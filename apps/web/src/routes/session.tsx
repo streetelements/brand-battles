@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult } from '@bb/engine';
 import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
-import { AdvisorPortrait } from '../components/Art';
+import { AdvisorPortrait, ArenaBackdrop, Avatar, Can, HeroTitle, Icon, tagIcon } from '../components/Art';
 import { Counter } from '../components/Counter';
 import { companyColor, companyName, lockDecision, startSession, type LoadedGame } from '../lib/game';
 import { delta, index, money, price, share, units } from '../lib/format';
@@ -25,71 +25,137 @@ function Defs({ s }: { s: Scenario }) {
 }
 
 /* ---------------- brief ---------------- */
+function Bars({ s, ids }: { s: Scenario; ids: string[] }) {
+  const g = useLoadedGame();
+  const rows = [['awareness', 'Awareness'], ['loyalty', 'Loyalty'], ['distribution', 'Reach'], ['innovation', 'Innovation']] as const;
+  return (
+    <div className="grid-2" style={{ gap: 14 }}>
+      {ids.map((id) => {
+        const c = g.state.companies.find((x) => x.id === id)!;
+        return (
+          <div key={id} className="stack" style={{ ['--s' as string]: '6px' }}>
+            <p className="title" style={{ fontSize: 19, margin: 0, color: companyColor(s, id) }}>{companyName(s, id)}</p>
+            {rows.map(([f, label]) => (
+              <div key={f} className="small" style={{ display: 'grid', gridTemplateColumns: '84px 1fr 28px', alignItems: 'center', gap: 8 }}>
+                <span style={{ color: 'var(--platinum)' }}>{label}</span>
+                <span className="progress" aria-hidden="true" style={{ height: 8 }}><span style={{ width: `${c[f] / 100}%` }} /></span>
+                <strong style={{ textAlign: 'right' }}>{index(c[f])}</strong>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function Brief() {
   const g = useLoadedGame();
   const s = g.scenario;
   const me = g.state.side;
   const rival = g.state.rivalId;
-  const start = s.companies.map((c) => ({ c, init: c.initial }));
+  const b = s.briefing;
+  const meC = s.companies.find((c) => c.id === me)!;
+  const rivalC = s.companies.find((c) => c.id === rival)!;
   const next = g.state.status !== 'active' ? `${base(g)}/final` : `${base(g)}/war-room`;
+  const startCash = g.results.length ? g.results[0]!.before.find((x) => x.id === me)!.cashCents : g.state.companies.find((x) => x.id === me)!.cashCents;
   return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <div className="stack">
-        <div className="row"><span className="tag tag-fiction">Fictional scenario</span><span className="tag">{s.difficultyProfiles[g.state.difficulty]!.label}</span></div>
-        <h1 className="display h1">The dossier</h1>
-        <p className="lede">You run <strong>{companyName(s, me)}</strong>. Your rival is <strong>{companyName(s, rival)}</strong>. {s.subtitle}</p>
-      </div>
-      <div className="grid-2">
-        <section className="panel stack" aria-labelledby="obj-h">
-          <h2 id="obj-h" className="title">Your objectives</h2>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
-            {s.objectives.map((o) => <li key={o.metric}><strong>{o.label}</strong> ({o.weight}% of score)</li>)}
-          </ul>
-          <p className="small muted" style={{ margin: 0 }}>Score up to 1,000. No single move wins: price, brand, reach and discipline can all score well.</p>
-        </section>
-        <section className="panel stack" aria-labelledby="mk-h">
-          <h2 id="mk-h" className="title">The market</h2>
-          <p style={{ margin: 0 }}>About {units(s.market.baseDemandUnits)} cans sell each round across three kinds of shoppers:</p>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
-            {s.segments.map((seg) => <li key={seg.id}>{seg.name}: {seg.weightBp / 100}% of demand, expect around {price(seg.referencePriceCents)}</li>)}
-          </ul>
-        </section>
-      </div>
-      <section aria-labelledby="base-h">
-        <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="base-h">
-          <table className="ledger">
-            <caption id="base-h">Starting position</caption>
-            <thead><tr><th scope="col">Company</th><th scope="col">Cash</th><th scope="col">Price</th><th scope="col">Unit cost</th><th scope="col">Overhead / round</th><th scope="col">Capacity</th><th scope="col">Awareness</th><th scope="col">Reach</th><th scope="col">Innovation</th></tr></thead>
-            <tbody>
-              {start.map(({ c }) => {
-                const live = g.results.length ? g.results[0]!.before.find((x) => x.id === c.id) : g.state.companies.find((x) => x.id === c.id);
-                const cs = g.state.companies.find((x) => x.id === c.id)!;
-                const cash = g.results.length ? live!.cashCents : cs.cashCents;
-                return (
-                  <tr key={c.id}>
-                    <th scope="row"><span className="row" style={{ gap: 8 }}><span className="chip-dot" style={{ background: c.color }} />{c.name}{c.id === me ? ' (you)' : ''}</span></th>
-                    <td>{money(cash)}</td><td>{price(c.initial.priceCents)}</td><td>{price(c.initial.unitCostCents)}</td><td>{money(c.initial.fixedCostCents)}</td>
-                    <td>{units(c.initial.capacity)}</td><td>{index(c.initial.awareness)}</td><td>{index(c.initial.distribution)}</td><td>{index(c.initial.innovation)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+    <>
+      <section className="hero-band home-hero" style={{ minHeight: 0 }}>
+        <ArenaBackdrop />
+        <div className="wrap hero-band-inner">
+          <div className="hero-grid">
+            <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} />
+            <div className="hero-center">
+              <HeroTitle kicker="Intelligence briefing" line1={`${s.title}:`} line2="Executive briefing" sub={`You run ${meC.name}. Your rival is ${rivalC.name}. ${s.subtitle}`} />
+              <p className="featured-caption"><span className="badge badge-quiet">Fictional scenario</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
+            </div>
+            <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} />
+          </div>
         </div>
-        <p className="small muted">Indices run 0 to 100. Values are simulated for a fictional market.</p>
       </section>
-      <section className="panel-quiet stack" aria-labelledby="as-h">
-        <h2 id="as-h" className="title">Sources and assumptions</h2>
-        <p className="small" style={{ margin: 0 }}>No sources: this battle is fully fictional and makes no historical claims.</p>
-        <ul className="small muted" style={{ margin: 0, paddingLeft: 20 }}>{s.assumptionNotes.map((n) => <li key={n}>{n}</li>)}</ul>
-      </section>
-      <Defs s={s} />
-      <div className="row"><Link className="btn btn-primary" to={next}>{g.state.status !== 'active' ? 'See final report' : g.state.round === 0 ? 'Enter the war room' : 'Back to the war room'}</Link></div>
-    </div>
+      <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        <div className="grid-3">
+          <section className="panel" aria-labelledby="sit-h">
+            <div className="panel-head"><Icon name="target" /><h2 id="sit-h" className="title">The situation</h2></div>
+            <p style={{ margin: 0 }}>{b?.situation ?? s.subtitle}</p>
+          </section>
+          <section className="panel" aria-labelledby="str-h">
+            <div className="panel-head"><Icon name="chart" /><h2 id="str-h" className="title">Brand strength</h2><span className="aside">0 to 100</span></div>
+            <Bars s={s} ids={[me, rival]} />
+          </section>
+          <section className="panel" aria-labelledby="mk-h">
+            <div className="panel-head"><Icon name="globe" /><h2 id="mk-h" className="title">Market overview</h2></div>
+            <div className="metrics" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+              <div className="metric"><span className="k">Cans / round</span><span className="v" style={{ fontSize: 28 }}>{Math.round(s.market.baseDemandUnits / 1000)}k</span></div>
+              <div className="metric"><span className="k">Your cash</span><span className="v" style={{ fontSize: 28 }}>{money(startCash, { compact: true })}</span></div>
+              <div className="metric"><span className="k">Rounds</span><span className="v" style={{ fontSize: 28 }}>{s.rounds.length}</span></div>
+            </div>
+            <ul className="bullets small" style={{ marginTop: 14 }}>
+              {s.segments.map((seg) => <li key={seg.id}>{seg.name}: {seg.weightBp / 100}% of demand, expect about {price(seg.referencePriceCents)}</li>)}
+            </ul>
+          </section>
+        </div>
+        <div className="grid-4">
+          <section className="panel" aria-labelledby="ca-h">
+            <div className="panel-head"><Icon name="scales" /><h2 id="ca-h" className="title">Competitor analysis</h2></div>
+            <div className="stack" style={{ ['--s' as string]: '12px' }}>
+              {[me, rival].map((id) => (
+                <div key={id}>
+                  <p className="side-name" style={{ color: companyColor(s, id), fontSize: 20, margin: '0 0 6px' }}>{companyName(s, id)}{id === me ? ' (you)' : ''}</p>
+                  <ul className="bullets small">{(b?.companyNotes[id] ?? []).map((n) => <li key={n}>{n}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="panel" aria-labelledby="kc-h">
+            <div className="panel-head"><Icon name="trend" /><h2 id="kc-h" className="title">Key challenges</h2></div>
+            <ul className="bullets small">{(b?.challenges ?? []).map((n) => <li key={n}>{n}</li>)}</ul>
+          </section>
+          <section className="panel" aria-labelledby="op-h">
+            <div className="panel-head"><Icon name="star" /><h2 id="op-h" className="title">Opportunities</h2></div>
+            <ul className="bullets small">{(b?.opportunities ?? []).map((n) => <li key={n}>{n}</li>)}</ul>
+          </section>
+          <section className="panel" aria-labelledby="as-h">
+            <div className="panel-head"><Icon name="book" /><h2 id="as-h" className="title">Sources and assumptions</h2></div>
+            <p className="small" style={{ margin: '0 0 8px' }}><strong>No historical record.</strong> This battle is fully fictional and makes no real-world claims.</p>
+            <details><summary>Simulation assumptions</summary><ul className="bullets tiny">{s.assumptionNotes.map((n) => <li key={n}>{n}</li>)}</ul></details>
+          </section>
+        </div>
+        <section className="panel" aria-labelledby="obj-h">
+          <div className="panel-head"><Icon name="trophy" /><h2 id="obj-h" className="title">Your objectives</h2><span className="aside">Score up to 1,000</span></div>
+          <div className="row" style={{ gap: 10 }}>{s.objectives.map((o) => <span key={o.metric} className="badge">{o.label}: {o.weight}%</span>)}</div>
+          <p className="small muted" style={{ margin: '12px 0 0' }}>No single move wins. Price, brand, reach and discipline can all score well.</p>
+        </section>
+        <section className="panel" aria-labelledby="base-h">
+          <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="base-h">
+            <table className="ledger">
+              <caption id="base-h">Starting position</caption>
+              <thead><tr><th scope="col">Company</th><th scope="col">Cash</th><th scope="col">Price</th><th scope="col">Unit cost</th><th scope="col">Overhead / round</th><th scope="col">Capacity</th></tr></thead>
+              <tbody>
+                {s.companies.map((c) => {
+                  const cash = g.results.length ? g.results[0]!.before.find((x) => x.id === c.id)!.cashCents : g.state.companies.find((x) => x.id === c.id)!.cashCents;
+                  return (
+                    <tr key={c.id}>
+                      <th scope="row"><span className="row" style={{ gap: 8 }}><span className="chip-dot" style={{ background: c.color, color: c.color }} />{c.name}{c.id === me ? ' (you)' : ''}</span></th>
+                      <td>{money(cash)}</td><td>{price(c.initial.priceCents)}</td><td>{price(c.initial.unitCostCents)}</td><td>{money(c.initial.fixedCostCents)}</td><td>{units(c.initial.capacity)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>Simulated values for a fictional market.</p>
+        </section>
+        <Defs s={s} />
+        <div className="row center"><Link className="btn btn-primary btn-xl" to={next}><Icon name="gamepad" />{g.state.status !== 'active' ? 'See final report' : g.state.round === 0 ? 'Continue to war room' : 'Back to the war room'}<Icon name="arrow" /></Link></div>
+      </div>
+    </>
   );
 }
 
 /* ---------------- war room ---------------- */
+const ROLE_SHORT: Record<string, string> = { cfo: 'CFO', cmo: 'CMO', coo: 'COO', legal: 'Legal', innovation: 'Innovation' };
 export function WarRoom() {
   const g = useLoadedGame();
   if (g.state.status !== 'active') return <Navigate to={`${base(g)}/final`} replace />;
@@ -98,37 +164,62 @@ export function WarRoom() {
   const titleOf = (id: string | null) => round.options.find((o) => o.id === id)?.title;
   const last = g.results[g.results.length - 1];
   return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <div className="stack">
-        <p className="small muted" style={{ margin: 0 }}>Round {g.state.round + 1} of {g.state.totalRounds}</p>
-        <h1 className="display h1">{round.title}</h1>
-        <p className="lede">{round.brief}</p>
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
+          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}</span></div>
+          <HeroTitle line1="Executive war room:" line2={round.title} sub={round.brief} />
+        </div>
+      </section>
+      <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
         {last && (
           <p className="notice small">Last round: you chose <strong>{last.optionTitle}</strong>{last.rivalAction ? <>; {companyName(g.scenario, g.state.rivalId)} <strong>{last.rivalAction.label.toLowerCase()}</strong></> : ''}{last.event ? <>; market news: {last.event.headline}</> : ''}.</p>
         )}
-      </div>
-      <h2 className="display h3">Your executive team</h2>
-      <p className="muted" style={{ marginTop: 8 }}>Each advisor reads a different part of the business. They will not all agree. That is the point.</p>
-      <ul className="grid-2" style={{ listStyle: 'none', padding: 0 }}>
-        {msgs.map((m) => (
-          <li key={m.advisor.role} className="advisor">
-            <AdvisorPortrait role={m.advisor.role} />
-            <div className="bubble">
-              <div className="who">{m.advisor.name}</div>
-              <div className="role">{m.advisor.title} · fictional advisor</div>
+        <div className="section-banner"><span>Your executive team</span><span className="magenta">They will not all agree</span></div>
+        <ul className="advisors">
+          {msgs.map((m) => (
+            <li key={m.advisor.role} className="panel advisor">
+              <div className="portrait-wrap">
+                <AdvisorPortrait role={m.advisor.role} name={m.advisor.name} />
+                <div><div className="role-short">{ROLE_SHORT[m.advisor.role]}</div><div className="who">{m.advisor.name}</div><div className="tiny muted">{m.advisor.title}</div></div>
+              </div>
               <p className="head">{m.headline}</p>
-              <p className="small" style={{ margin: 0, color: 'var(--platinum)' }}>{m.message}</p>
+              <p className="msg">{m.message}</p>
               {m.favorsOptionId && <p className="favors">Leans toward: <strong>{titleOf(m.favorsOptionId)}</strong></p>}
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="row"><Link className="btn btn-primary" to={`${base(g)}/decision`}>Make the call</Link></div>
-    </div>
+            </li>
+          ))}
+        </ul>
+        <div className="row center"><Link className="btn btn-primary btn-xl" to={`${base(g)}/decision`}><Icon name="gamepad" />Make the call<Icon name="arrow" /></Link></div>
+      </div>
+    </>
   );
 }
 
 /* ---------------- decision ---------------- */
+function CompanyCard({ s, id, round }: { s: Scenario; id: string; round: number }) {
+  const g = useLoadedGame();
+  const c = g.state.companies.find((x) => x.id === id)!;
+  const last = g.results[g.results.length - 1]?.ledgers.find((l) => l.companyId === id);
+  return (
+    <section className="co-card" style={{ ['--co' as string]: companyColor(s, id) }} aria-label={`${companyName(s, id)}${id === g.state.side ? ' (you)' : ''}`}>
+      <div className="co-name"><span className="chip-dot" style={{ background: companyColor(s, id), color: companyColor(s, id) }} />{companyName(s, id)}{id === g.state.side ? <span className="badge" style={{ fontStyle: 'normal' }}>You</span> : null}</div>
+      <div>
+        <div className="share-k">Market share</div>
+        <div className="share-big">{round === 0 ? 'N/A' : share(c.shareBp)}</div>
+        {round === 0 && <div className="tiny" style={{ color: 'var(--platinum)' }}>No sales yet</div>}
+      </div>
+      <dl>
+        <dt>Cash</dt><dd>{money(c.cashCents, { compact: true })}</dd>
+        <dt>Last round profit</dt><dd>{last ? money(last.operatingProfitCents, { compact: true }) : 'N/A'}</dd>
+        <dt>Price</dt><dd>{price(c.priceCents)}</dd>
+        <dt>Awareness</dt><dd>{index(c.awareness)}/100</dd>
+        <dt>Trust</dt><dd>{index(c.trust)}/100</dd>
+      </dl>
+    </section>
+  );
+}
+
 export function Decision() {
   const g = useLoadedGame();
   const nav = useNavigate();
@@ -145,6 +236,7 @@ export function Decision() {
   if (g.state.status !== 'active') return <Navigate to={`${base(g)}/final`} replace />;
   const round = g.scenario.rounds[g.state.round]!;
   const me = g.state.companies.find((c) => c.id === g.state.side)!;
+  const user = getProfile();
   const profits = [...previews.values()].filter(Boolean).map((p) => p!.operatingProfitCents).sort((a, b) => a - b);
   const median = profits.length ? profits[Math.floor(profits.length / 2)]! : 0;
   const shares = [...previews.values()].filter(Boolean).map((p) => p!.shareBp ?? 0).sort((a, b) => a - b);
@@ -167,47 +259,78 @@ export function Decision() {
   };
 
   return (
-    <div className="wrap page">
-      <div className="stack" style={{ ['--s' as string]: '12px' }}>
-        <p className="small muted" style={{ margin: 0 }}>Round {g.state.round + 1} of {g.state.totalRounds} · {round.title}</p>
-        <h1 className="display h1">Make the call</h1>
-        <p className="lede">Budget available: <strong>{money(me.cashCents)}</strong>. Pick one move. Options appear in a shuffled order.</p>
-        {profile.estimates === 'numeric' && <p className="small muted">Estimates assume your rival holds still and no market event hits. Real results will differ.</p>}
-        {profile.estimates === 'directional' && <p className="small muted">Arrows compare each option with the middle of the pack, assuming no rival move or market event.</p>}
-        {profile.estimates === 'hidden' && <p className="small muted">Executive difficulty: no estimates. Read the ledger and your advisors.</p>}
-      </div>
-      <div className="spacer" />
-      <div className="decision-grid" role="group" aria-label="Strategy options">
-        {views.map((v) => <StrategyCard key={v.option.id} o={v.option} affordable={v.affordable} reason={v.reason} selected={selected === v.option.id} onSelect={() => setSelected(v.option.id)}
-          estimate={previews.get(v.option.id) ?? null} mode={profile.estimates} median={median} medianShare={medianShare} />)}
-      </div>
-      {error && <p className="notice notice-warn" role="alert" style={{ marginTop: 20 }}>{error}</p>}
-      <div className="lockbar">
-        <span aria-live="polite">{selected ? <>Selected: <strong>{round.options.find((o) => o.id === selected)?.title}</strong></> : 'Select a strategy to continue.'}</span>
-        <button className="btn btn-primary" onClick={lock} disabled={!selected || locking}>Lock decision</button>
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner stack" style={{ ['--s' as string]: '18px', paddingBottom: 20 }}>
+          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}</span></div>
+          <HeroTitle line1={`${g.scenario.title}:`} line2={round.title} sub={`You're the CEO of ${companyName(g.scenario, me.id)}. Budget available: ${money(me.cashCents)}.`} />
+          <div className="vs-row">
+            <CompanyCard s={g.scenario} id={g.state.side} round={g.state.round} />
+            <span className="vs-word" aria-hidden="true">VS</span>
+            <CompanyCard s={g.scenario} id={g.state.rivalId} round={g.state.round} />
+          </div>
+        </div>
+      </section>
+      <div className="wrap page" style={{ paddingTop: 8 }}>
+        <h2 className="section-banner"><span>Your strategic decision:</span><span className="magenta">choose one for round {g.state.round + 1}</span></h2>
+        <p className="small muted" style={{ textAlign: 'center', margin: '10px auto 18px' }}>
+          Options are shuffled, so position means nothing.{' '}
+          {profile.estimates === 'numeric' && 'Projected impact assumes your rival holds still and no market event hits. Real results will differ.'}
+          {profile.estimates === 'directional' && 'Arrows compare each option with the middle of the pack, assuming no rival move or market event.'}
+          {profile.estimates === 'hidden' && 'Executive difficulty: no projections. Read the ledger and your advisors.'}
+        </p>
+        <div className="decision-grid" role="group" aria-label="Strategy options">
+          {views.map((v) => <StrategyCard key={v.option.id} o={v.option} round={g.state.round + 1} affordable={v.affordable} reason={v.reason} selected={selected === v.option.id} onSelect={() => setSelected(v.option.id)}
+            estimate={previews.get(v.option.id) ?? null} mode={profile.estimates} median={median} medianShare={medianShare} />)}
+        </div>
+        {error && <p className="notice notice-warn" role="alert" style={{ marginTop: 20 }}>{error}</p>}
+        <div className="statusbar">
+          <div className="who"><Avatar id={user?.avatarId ?? 'a1'} label="" /><div className="who-name"><div style={{ fontWeight: 800 }}>{user?.alias || 'Guest executive'}</div><div className="tiny muted">{user?.title || 'CEO'}, {companyName(g.scenario, me.id)}</div></div></div>
+          <div className="stat"><span className="k">Cash</span><span className="v">{money(me.cashCents, { compact: true })}</span></div>
+          <div className="stat"><span className="k">Share</span><span className="v">{share(me.shareBp)}</span></div>
+          <div className="stat"><span className="k">Trust</span><span className="v">{index(me.trust)}/100</span></div>
+          <span className="small" aria-live="polite" style={{ flex: '1 1 160px' }}>{selected ? <>Selected: <strong>{round.options.find((o) => o.id === selected)?.title}</strong></> : 'Select a strategy to continue.'}</span>
+          <button className="btn btn-primary" onClick={lock} disabled={!selected || locking}>Lock decision<Icon name="arrow" /></button>
+        </div>
       </div>
       {locking && <div className="lock-overlay" role="status"><span className="display">Locked in</span></div>}
-    </div>
+    </>
   );
 }
 
-function StrategyCard({ o, affordable, reason, selected, onSelect, estimate, mode, median, medianShare }: {
-  o: Option; affordable: boolean; reason: string | null; selected: boolean; onSelect: () => void;
+function StrategyCard({ o, round, affordable, reason, selected, onSelect, estimate, mode, median, medianShare }: {
+  o: Option; round: number; affordable: boolean; reason: string | null; selected: boolean; onSelect: () => void;
   estimate: ReturnType<typeof previewOption>; mode: 'numeric' | 'directional' | 'hidden'; median: number; medianShare: number;
 }) {
-  const dir = (v: number, m: number) => (v > m ? <span className="gain">▲ above most</span> : v < m ? <span className="loss">▼ below most</span> : <span className="flat">■ middle</span>);
+  const dir = (v: number, m: number) => (v > m ? <b className="gain">▲ Higher</b> : v < m ? <b className="loss">▼ Lower</b> : <b className="flat">■ Middle</b>);
   return (
     <button type="button" className="strategy" aria-pressed={selected} disabled={!affordable} onClick={onSelect}>
-      {selected && <span className="selected-mark">Selected</span>}
-      <span className="cost">{o.costCents === 0 ? 'No cost' : `${money(o.costCents)} ${o.costKind === 'capex' ? 'capital' : 'spend'}`}</span>
+      <span className="s-top"><Icon name={tagIcon(o.tags)} /><span className="cost">{o.costCents === 0 ? 'No cost' : `${money(o.costCents)} ${o.costKind === 'capex' ? 'capital' : 'spend'}`}</span><span className="radio" aria-hidden="true" /></span>
       <span className="title">{o.title}</span>
-      <span className="small" style={{ color: 'var(--platinum)' }}>{o.text}</span>
-      <dl>
-        <dt>Tradeoff</dt><dd>{o.tradeoff}</dd>
-        {o.risk && <><dt>Risk</dt><dd>{o.risk.label} (about {Math.round(o.risk.chanceBp / 100)}% base chance)</dd></>}
-        {mode === 'numeric' && estimate && <><dt>Est. profit</dt><dd>{money(estimate.operatingProfitCents, { sign: true })} this round</dd><dt>Est. share</dt><dd>{share(estimate.shareBp)}</dd></>}
-        {mode === 'directional' && estimate && <><dt>Profit</dt><dd>{dir(estimate.operatingProfitCents, median)}</dd><dt>Share</dt><dd>{dir(estimate.shareBp ?? 0, medianShare)}</dd></>}
-      </dl>
+      <span className="desc">{o.text}</span>
+      <span className="tradeoff"><strong>Tradeoff:</strong> {o.tradeoff}</span>
+      {o.risk && <span className="tradeoff"><strong>Risk:</strong> {o.risk.label} (about {Math.round(o.risk.chanceBp / 100)}% base chance)</span>}
+      {mode !== 'hidden' && estimate && (
+        <span className="impact">
+          <span className="impact-k">Projected impact (R{round})</span>
+          <span className="impact-row">
+            {mode === 'numeric' ? (
+              <>
+                <span>Profit<b>{money(estimate.operatingProfitCents, { compact: true, sign: true })}</b></span>
+                <span>Share<b>{share(estimate.shareBp)}</b></span>
+                <span>Cash after<b>{money(estimate.cashEndCents, { compact: true })}</b></span>
+              </>
+            ) : (
+              <>
+                <span>Profit{dir(estimate.operatingProfitCents, median)}</span>
+                <span>Share{dir(estimate.shareBp ?? 0, medianShare)}</span>
+                <span>Cost<b>{o.costCents === 0 ? 'None' : money(o.costCents, { compact: true })}</b></span>
+              </>
+            )}
+          </span>
+        </span>
+      )}
       {!affordable && reason && <span className="small loss">{reason}</span>}
     </button>
   );
@@ -226,35 +349,75 @@ export function Results() {
   const rivalName = companyName(s, g.state.rivalId);
   const done = g.state.status !== 'active';
   return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <div className="stack">
-        <p className="small muted" style={{ margin: 0 }}>Round {r.round} of {g.state.totalRounds} resolved</p>
-        <h1 className="display h1">{g.state.status === 'insolvent' ? 'Out of cash' : 'The market moved'}</h1>
-        <p className="lede">You chose <strong>{r.optionTitle}</strong>. {r.rivalAction ? <>{rivalName} {r.rivalAction.label.toLowerCase()}.</> : `${rivalName} made no move.`} {r.event ? <>Market news: {r.event.headline}.</> : 'No major market event this round.'}</p>
-        {r.riskTriggered && <p className="notice notice-warn">Risk hit: {r.riskTriggered.label}.</p>}
-        {r.dueEffects.filter((d) => d.actorId === me).map((d) => <p key={d.label} className="notice">Landed this round: {d.label}.</p>)}
-      </div>
-      <section className="panel" aria-labelledby="pulse">
-        <h2 id="pulse" className="sr-only">Your key numbers</h2>
-        <div className="metrics">
-          <Metric k="Operating profit" from={0} to={L.operatingProfitCents} fmt={(n) => money(n)} d={null} />
-          <Metric k="Cash" from={b.cashCents} to={a.cashCents} fmt={(n) => money(n)} d={a.cashCents - b.cashCents} dfmt={(n) => money(n)} />
-          <Metric k="Market share" from={b.shareBp ?? 0} to={a.shareBp ?? 0} fmt={(n) => share(n)} d={b.shareBp === null ? null : (a.shareBp ?? 0) - b.shareBp} dfmt={(n) => `${(n / 100).toFixed(1)} pts`} />
-          <Metric k="Units sold" from={b.unitsSold} to={a.unitsSold} fmt={units} d={r.round === 1 ? null : a.unitsSold - b.unitsSold} dfmt={units} />
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
+          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {r.round} of {g.state.totalRounds} results</span></div>
+          <HeroTitle line1={g.state.status === 'insolvent' ? 'Out of' : 'The market'} line2={g.state.status === 'insolvent' ? 'cash' : 'moved'} sub={`You chose ${r.optionTitle}. ${r.rivalAction ? `${rivalName} ${r.rivalAction.label.toLowerCase()}.` : `${rivalName} made no move.`} ${r.event ? `Market news: ${r.event.headline}.` : 'No major market event this round.'}`} />
         </div>
       </section>
-      <ShareBar s={s} r={r} />
-      <LedgerTable s={s} ledgers={r.ledgers} me={me} />
-      <section className="panel-quiet stack" aria-labelledby="why">
-        <h2 id="why" className="title">Why it moved</h2>
-        <ul style={{ margin: 0, paddingLeft: 20 }}>{r.explanations.map((e) => <li key={e}>{e}</li>)}</ul>
-        <BrandShifts before={b} after={a} />
-      </section>
-      <div className="row">
-        <Link className="btn btn-primary" to={done ? `${base(g)}/final` : `${base(g)}/war-room`}>{done ? 'See final report' : `On to round ${g.state.round + 1}`}</Link>
-        <Link className="btn btn-secondary" to={`${base(g)}/news`}>Read the headlines</Link>
+      <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        {r.riskTriggered && <p className="notice notice-warn">Risk hit: {r.riskTriggered.label}.</p>}
+        {r.dueEffects.filter((d) => d.actorId === me).map((d) => <p key={d.label} className="notice">Landed this round: {d.label}.</p>)}
+        <section className="panel" aria-labelledby="pulse">
+          <div className="panel-head"><Icon name="pulse" /><h2 id="pulse" className="title">Market pulse</h2><span className="aside">{companyName(s, me)}, round {r.round}</span></div>
+          <div className="metrics">
+            <Metric k="Operating profit" from={0} to={L.operatingProfitCents} fmt={(n) => money(n)} d={null} />
+            <Metric k="Cash" from={b.cashCents} to={a.cashCents} fmt={(n) => money(n)} d={a.cashCents - b.cashCents} dfmt={(n) => money(n)} />
+            <Metric k="Market share" from={b.shareBp ?? 0} to={a.shareBp ?? 0} fmt={(n) => share(n)} d={b.shareBp === null ? null : (a.shareBp ?? 0) - b.shareBp} dfmt={(n) => `${(n / 100).toFixed(1)} pts`} />
+            <Metric k="Units sold" from={b.unitsSold} to={a.unitsSold} fmt={units} d={r.round === 1 ? null : a.unitsSold - b.unitsSold} dfmt={units} />
+          </div>
+        </section>
+        <div className="grid-2">
+          <section className="panel"><ShareBar s={s} r={r} /></section>
+          <section className="panel"><ShareChart s={s} results={g.results} /></section>
+        </div>
+        <section className="panel"><LedgerTable s={s} ledgers={r.ledgers} me={me} /></section>
+        <section className="panel stack" aria-labelledby="why">
+          <div className="panel-head" style={{ marginBottom: 0 }}><Icon name="book" /><h2 id="why" className="title">Why it moved</h2></div>
+          <ul className="bullets">{r.explanations.map((e) => <li key={e}>{e}</li>)}</ul>
+          <BrandShifts before={b} after={a} />
+        </section>
+        <div className="row center">
+          <Link className="btn btn-primary btn-xl" to={done ? `${base(g)}/final` : `${base(g)}/war-room`}>{done ? 'See final report' : `On to round ${g.state.round + 1}`}<Icon name="arrow" /></Link>
+          <Link className="btn btn-secondary" to={`${base(g)}/news`}>Read the headlines</Link>
+        </div>
       </div>
-    </div>
+    </>
+  );
+}
+
+/** Share of units sold per round, drawn from the same engine results as the ledger. */
+function ShareChart({ s, results }: { s: Scenario; results: TurnResult[] }) {
+  const ids = s.companies.map((c) => c.id);
+  const W = 520, H = 220, L = 44, R = 12, T = 14, B = 34;
+  const n = results.length;
+  const xs = (i: number) => (n <= 1 ? L + (W - L - R) / 2 : L + (i * (W - L - R)) / (n - 1));
+  const vals = results.flatMap((r) => r.after.map((c) => c.shareBp ?? 0));
+  const max = Math.min(10000, Math.ceil((Math.max(...vals, 1000) + 500) / 1000) * 1000);
+  const min = Math.max(0, Math.floor((Math.min(...vals) - 500) / 1000) * 1000);
+  const ys = (bp: number) => T + (H - T - B) * (1 - (bp - min) / Math.max(1, max - min));
+  const ticks = [min, (min + max) / 2, max];
+  return (
+    <figure className="chart" style={{ margin: 0 }} aria-labelledby="sc-cap">
+      <figcaption id="sc-cap" className="title" style={{ fontSize: 20, marginBottom: 8 }}>Share by round</figcaption>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={results.map((r) => `Round ${r.round}: ${r.after.map((c) => `${companyName(s, c.id)} ${share(c.shareBp)}`).join(', ')}`).join('. ')}>
+        {ticks.map((t) => <g key={t}><line className="axis" x1={L} x2={W - R} y1={ys(t)} y2={ys(t)} /><text x={L - 6} y={ys(t) + 4} textAnchor="end">{Math.round(t / 100)}%</text></g>)}
+        {results.map((r, i) => <text key={r.round} x={xs(i)} y={H - 10} textAnchor="middle">R{r.round}</text>)}
+        {ids.map((id) => {
+          const pts = results.map((r, i) => `${xs(i)},${ys(r.after.find((c) => c.id === id)!.shareBp ?? 0)}`);
+          const col = companyColor(s, id);
+          return (
+            <g key={id}>
+              {n > 1 && <polyline points={pts.join(' ')} fill="none" stroke={col} strokeWidth={id === s.companies[0]!.id || id === s.companies[1]!.id ? 3 : 2} strokeDasharray={s.companies.find((c) => c.id === id)!.playable ? undefined : '6 5'} />}
+              {pts.map((p) => { const [x, y] = p.split(','); return <circle key={p} cx={x} cy={y} r="4.5" fill={col} stroke="#090510" strokeWidth="1.5" />; })}
+            </g>
+          );
+        })}
+      </svg>
+      <div className="legend">{s.companies.map((c) => <span key={c.id}><span className="chip-dot" style={{ background: c.color, color: c.color }} />{c.name}</span>)}</div>
+    </figure>
   );
 }
 
@@ -283,14 +446,15 @@ function BrandShifts({ before, after }: { before: TurnResult['before'][number]; 
 
 function ShareBar({ s, r }: { s: Scenario; r: TurnResult }) {
   return (
-    <section aria-labelledby="sb">
-      <h2 id="sb" className="title">Share of units sold</h2>
+    <div>
+      <h2 className="title" style={{ fontSize: 20 }}>Share of units sold</h2>
       <div className="sharebar" style={{ marginTop: 12 }} aria-hidden="true">
         {r.after.map((c) => <span key={c.id} style={{ width: `${(c.shareBp ?? 0) / 100}%`, background: companyColor(s, c.id) }} />)}
       </div>
       <div className="legend">{r.after.map((c) => <span key={c.id}><span className="chip-dot" style={{ background: companyColor(s, c.id) }} />{companyName(s, c.id)} {share(c.shareBp)}</span>)}</div>
       {r.unmetDemandUnits > 0 && <p className="small muted">{units(r.unmetDemandUnits)} units of demand went unserved.</p>}
-    </section>
+      <p className="tiny muted" style={{ margin: '10px 0 0' }}>Share means your units sold divided by all units sold this round.</p>
+    </div>
   );
 }
 
@@ -312,7 +476,7 @@ function LedgerTable({ s, ledgers, me }: { s: Scenario; ledgers: Ledger[]; me: s
     ['Cash at end', (l) => money(l.cashEndCents), true],
   ];
   return (
-    <section className="table-scroll" tabIndex={0} aria-labelledby="ledger-cap">
+    <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="ledger-cap">
       <table className="ledger">
         <caption id="ledger-cap">Round ledger</caption>
         <thead><tr><th scope="col">Line</th>{cols.map((l) => <th key={l.companyId} scope="col">{companyName(s, l.companyId)}{l.companyId === me ? ' (you)' : ''}</th>)}</tr></thead>
@@ -323,7 +487,7 @@ function LedgerTable({ s, ledgers, me }: { s: Scenario; ledgers: Ledger[]; me: s
         </tbody>
       </table>
       <p className="small muted">Simplified simulation ledger. Cash settles within the round; no taxes or depreciation. Not GAAP financial statements.</p>
-    </section>
+    </div>
   );
 }
 
@@ -374,8 +538,16 @@ export function Final() {
   const report = scoreSession(s, g.state);
   const me = g.state.companies.find((c) => c.id === g.state.side)!;
   const rival = g.state.companies.find((c) => c.id === g.state.rivalId)!;
-  const replaySame = () => { const n = startSession(s, { side: g.state.side, difficulty: g.state.difficulty, format: g.state.format }); if (n) nav(`/session/${n.id}/brief`); };
-  const switchSides = () => { const n = startSession(s, { side: g.state.rivalId, difficulty: g.state.difficulty, format: g.state.format }); if (n) nav(`/session/${n.id}/brief`); };
+  const daily = g.saved.dailyDate;
+  // Daily replays keep the day's seed (and count as practice); quick replays draw a fresh market seed.
+  const again = (side: string) => {
+    const n = daily
+      ? startSession(s, { side, difficulty: g.state.difficulty, format: 'daily', seed: g.state.seed }, { dailyDate: daily })
+      : startSession(s, { side, difficulty: g.state.difficulty, format: g.state.format });
+    if (n) nav(`/session/${n.id}/brief`);
+  };
+  const replaySame = () => again(g.state.side);
+  const switchSides = () => again(g.state.rivalId);
   const share_ = async () => {
     const text = `I scored ${report.score}/1000 running ${companyName(s, me.id)} in ${s.title} on Brand Battles (${s.difficultyProfiles[g.state.difficulty]!.label}).`;
     try {
@@ -384,20 +556,26 @@ export function Final() {
     } catch { setShared('Sharing was cancelled or blocked. Nothing was sent.'); }
   };
   return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }} data-state-hash={hashState(g.state)} data-score={report.score}>
-      <div className="grid-2" style={{ alignItems: 'end' }}>
-        <div className="stack">
-          <p className="small muted" style={{ margin: 0 }}>{s.title} · {companyName(s, me.id)} · {s.difficultyProfiles[g.state.difficulty]!.label}</p>
-          <h1 className="display h1">{g.state.status === 'insolvent' ? 'The money ran out' : 'Final report'}</h1>
-          {g.state.status === 'insolvent' && <p className="notice notice-warn">Cash went negative in round {g.state.round}, so the company could not keep operating. Your score is capped at 250. Look at where cash went in the ledger below, then try again.</p>}
-        </div>
-        <div aria-label={`Score ${report.score} out of 1000`}>
-          <div className="score-ring"><Counter from={0} to={report.score} format={(n) => String(n)} /></div>
-          <p className="muted" style={{ margin: 0 }}>out of 1,000</p>
+    <>
+    <section className="hero-band">
+      <ArenaBackdrop variant="short" />
+      <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
+        <div className="grid-2" style={{ alignItems: 'center' }}>
+          <div>
+            <p className="small" style={{ margin: '0 0 8px', color: 'var(--platinum)' }}>{s.title} · {companyName(s, me.id)} · {s.difficultyProfiles[g.state.difficulty]!.label}{daily ? ` · Daily ${daily}` : ''}</p>
+            <h1 className="display title-2tone" style={{ textAlign: 'left' }}><span className="l1">{g.state.status === 'insolvent' ? 'The money' : 'Final'}</span><span className="l2">{g.state.status === 'insolvent' ? 'ran out' : 'report'}</span></h1>
+          </div>
+          <div aria-label={`Score ${report.score} out of 1000`} style={{ textAlign: 'center' }}>
+            <div className="score-big"><Counter from={0} to={report.score} format={(n) => String(n)} /></div>
+            <p style={{ margin: 0, color: 'var(--platinum)', fontWeight: 700 }}>out of 1,000</p>
+          </div>
         </div>
       </div>
+    </section>
+    <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }} data-state-hash={hashState(g.state)} data-score={report.score}>
+      {g.state.status === 'insolvent' && <p className="notice notice-warn">Cash went negative in round {g.state.round}, so the company could not keep operating. Your score is capped at 250. Look at where cash went in the ledger below, then try again.</p>}
       <section className="panel stack" aria-labelledby="sc">
-        <h2 id="sc" className="title">Score breakdown</h2>
+        <div className="panel-head" style={{ marginBottom: 0 }}><Icon name="trophy" /><h2 id="sc" className="title">Score breakdown</h2></div>
         <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="sc">
           <table className="ledger stackable">
             <thead><tr><th scope="col">Objective</th><th scope="col">Result</th><th scope="col">Target</th><th scope="col">Attainment</th><th scope="col">Points</th></tr></thead>
@@ -443,8 +621,9 @@ export function Final() {
         <Link className="btn btn-ghost" to="/hq">Continue to HQ</Link>
       </div>
       {shared && <p role="status" className="small muted">{shared}</p>}
-      <p className="small muted">Play again uses a new market seed, so rival moves and events can differ. Verification ID: {hashState(g.state)}</p>
+      <p className="small muted">{daily ? 'Play again replays today\'s seed as practice; your first finished run stays official.' : 'Play again uses a new market seed, so rival moves and events can differ.'} Verification ID: {hashState(g.state)}</p>
     </div>
+    </>
   );
 }
 

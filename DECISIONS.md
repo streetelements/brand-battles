@@ -17,3 +17,14 @@ Format: date, decision, reason, who. "Owner" means David approved it; "Claude (p
 - **Estimates by difficulty:** Explorer numeric (labeled: assumes no rival move or event), Competitor directional arrows vs the middle of the pack, Executive none. Claude.
 - **State hash is FNV-1a 64-bit (non-cryptographic).** Used only for determinism checks; ranked trust will come from server replay, never a client hash. Claude.
 - **Production CSP injected at build time** (dev server needs the React refresh inline preamble). `style-src 'unsafe-inline'` remains because React style attributes are used. Claude.
+
+## 2026-12-08
+- **Design aligned to approved visuals 01-08.** Glow-edged glass panels, CSS/SVG stadium backdrops (no mockup images copied), crown + laurel title lockups, two-tone white/magenta display headlines as in the mockups, magenta gamepad CTAs. Barlow 900 italic added for the wordmark. Claude (proposal, needs owner approval).
+- **Nav shows only built features:** Home, Battles, Daily, HQ, How to play, Play free, profile. Rankings, Creator and Classroom from the mockups stay out until they work (spec G20, feature-flag incomplete routes). Claude.
+- **No real logos or fake activity from the mockups.** Coca-Cola/Pepsi/Apple etc. appear only as named research candidates in text. The mockup "activity ticker" became "Your activity" from real local saves. Claude.
+- **Avatars and advisors are illustrated fictional SVG presets** (12 avatars, deliberately diverse; 5 advisors). Not owner portraits or real people. Claude.
+- **Battle selection merged with setup** on one screen per visual 04; `/battles/:slug/setup` preselects. Claude.
+- **Profile became the 4-step wizard** from visual 03; play style sets a default difficulty (Casual and Student: Explorer, Business pro: Executive), editable. Claude.
+- **Daily challenge pulled forward (local only).** Seed `daily-<UTC date>-<difficulty>`; first finished run per date and difficulty is official, later runs practice and never replace it. No public rankings until server verification exists. Claude.
+- **Fizz Frontier v2.** Adds presentation-only `briefing` copy and the `daily` format. Golden snapshot ledger values unchanged; only state hashes changed because the version is part of state. v1 saves (test data only) no longer load. Claude.
+- **Private artifact preview** instead of any public deployment, so David can click through without a domain, account or cost. Claude.

@@ -9,9 +9,17 @@ const csp = (): Plugin => ({
   transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
 });
 
+const preview = process.env.VITE_PREVIEW === '1';
+const previewMeta = (): Plugin => ({
+  name: 'bb-preview-meta',
+  apply: 'build',
+  transformIndexHtml: (html) => html.replace('</title>', '</title>\n    <meta name="claude:search" content="Brand Battles private preview: a business strategy game where you run a fictional soda brand against a rival over three rounds. Pick a side, consult advisors, choose strategies and read the profit ledger. Neon purple and magenta arena styling, like a sports or esports game." />'),
+});
+
 export default defineConfig({
-  plugins: [react(), csp()],
-  build: { target: 'es2022', sourcemap: true, chunkSizeWarningLimit: 300 },
+  base: preview ? './' : '/',
+  plugins: preview ? [react(), previewMeta()] : [react(), csp()],
+  build: { target: 'es2022', sourcemap: !preview, chunkSizeWarningLimit: 300, outDir: preview ? 'dist-preview' : 'dist' },
   server: { port: 5173 },
   preview: { port: 4173, strictPort: true },
 });

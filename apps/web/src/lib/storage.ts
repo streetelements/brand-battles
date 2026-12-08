@@ -21,14 +21,20 @@ export interface SavedSession {
   stateHash: string;
   status: 'active' | 'complete' | 'insolvent';
   score: number | null;
+  /** UTC date (YYYY-MM-DD) when this is a daily challenge run. */
+  dailyDate?: string;
   createdAt: string;
   updatedAt: string;
 }
 
+export type PlayStyle = 'casual' | 'student' | 'pro';
 export interface Profile {
   alias: string;
   avatarId: string;
   company: string;
+  title?: string;
+  playStyle?: PlayStyle;
+  goals?: string[];
   defaultDifficulty: 'explorer' | 'competitor' | 'executive';
   showDefinitions: boolean;
 }

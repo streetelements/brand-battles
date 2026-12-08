@@ -8,14 +8,14 @@ export function scenarioById(id: string): Scenario | undefined {
   return SCENARIOS.find((s) => s.id === id);
 }
 
-export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed'> & { seed?: string }): SavedSession | null {
+export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed'> & { seed?: string }, extra: { dailyDate?: string } = {}): SavedSession | null {
   const seed = setup.seed ?? newId();
   const state = createSession(scenario, { ...setup, seed });
   const now = new Date().toISOString();
   const s: SavedSession = {
-    id: newId(), scenarioId: scenario.id, scenarioVersion: scenario.version, setup: { ...setup, seed },
+    id: newId(), scenarioId: scenario.id, scenarioVersion: scenario.version, setup: { side: setup.side, difficulty: setup.difficulty, format: setup.format, seed },
     choices: [], revision: 0, lastSubmissionId: null, stateHash: hashState(state), status: 'active', score: null,
-    createdAt: now, updatedAt: now,
+    createdAt: now, updatedAt: now, ...(extra.dailyDate ? { dailyDate: extra.dailyDate } : {}),
   };
   return putSession(s) ? s : null;
 }

@@ -25,27 +25,28 @@ test('G01/G07/G03: guest plays a full quick battle to the final report', async (
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Outthink');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Brand');
   await noOverflow(page); await axe(page, 'home'); await shot(page, '01-home');
 
-  await page.getByRole('link', { name: 'Play free' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Play free' }).click();
   await expect(page).toHaveURL(/\/battles\/fizz-frontier\/setup/);
   await noOverflow(page); await axe(page, 'setup'); await shot(page, '02-setup');
-  await page.getByRole('radio', { name: /Torque Pop/ }).check();
-  await page.getByRole('button', { name: 'Start battle' }).click();
+  await page.getByRole('button', { name: /^Torque Pop/ }).click();
+  await expect(page.getByRole('button', { name: /^Torque Pop/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Launch battle' }).click();
 
   await expect(page).toHaveURL(/\/session\/.+\/brief/);
   await noOverflow(page); await axe(page, 'brief'); await shot(page, '03-brief');
   const sessionUrl = page.url().replace(/\/brief$/, '');
-  await page.getByRole('link', { name: 'Enter the war room' }).click();
+  await page.getByRole('link', { name: /Continue to war room/ }).click();
 
   for (let round = 1; round <= 3; round++) {
     await expect(page).toHaveURL(/war-room/);
     await expect(page.getByText(`Round ${round} of 3`).first()).toBeVisible();
     if (round === 1) { await noOverflow(page); await axe(page, 'war-room'); await shot(page, '04-war-room'); }
-    await page.getByRole('link', { name: 'Make the call' }).click();
+    await page.getByRole('link', { name: /Make the call/ }).click();
     await expect(page).toHaveURL(/decision/);
-    const lock = page.getByRole('button', { name: 'Lock decision' });
+    const lock = page.getByRole('button', { name: /Lock decision/ });
     await expect(lock).toBeDisabled();
     const cards = page.getByRole('group', { name: 'Strategy options' }).getByRole('button');
     const n = await cards.count();
@@ -95,7 +96,7 @@ test('G01/G07/G03: guest plays a full quick battle to the final report', async (
   // HQ reflects real progress
   await page.goto('/hq');
   await expect(page.getByText('First Battle')).toBeVisible();
-  await expect(page.getByText('Earned.').first()).toBeVisible();
+  await expect(page.getByText('Unlocked').first()).toBeVisible();
   await noOverflow(page); await axe(page, 'hq'); await shot(page, '10-hq');
   await page.goto(sessionUrl + '/final');
   await expect(page.locator('[data-state-hash]')).toHaveAttribute('data-state-hash', browserHash!);
@@ -104,7 +105,7 @@ test('G01/G07/G03: guest plays a full quick battle to the final report', async (
 
 test('G08: refresh, resume, duplicate submission and two-tab concurrency keep one committed turn', async ({ page, context }) => {
   await page.goto('/battles/fizz-frontier/setup');
-  await page.getByRole('button', { name: 'Start battle' }).click();
+  await page.getByRole('button', { name: 'Launch battle' }).click();
   await expect(page).toHaveURL(/brief/);
   const base = page.url().replace(/\/brief$/, '');
   await page.goto(base + '/decision');
@@ -112,7 +113,7 @@ test('G08: refresh, resume, duplicate submission and two-tab concurrency keep on
   await other.goto(base + '/decision');
   // Tab A commits round 1
   await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
-  await page.getByRole('button', { name: 'Lock decision' }).click();
+  await page.getByRole('button', { name: /Lock decision/ }).click();
   await expect(page).toHaveURL(/results/);
   // Tab B tries to commit round 1 again with its stale view
   await other.reload(); // simulate refresh: stays consistent with storage
@@ -124,7 +125,7 @@ test('G08: refresh, resume, duplicate submission and two-tab concurrency keep on
   await stale.goto(base + '/decision');
   await page.goto(base + '/decision');
   await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
-  await page.getByRole('button', { name: 'Lock decision' }).click();
+  await page.getByRole('button', { name: /Lock decision/ }).click();
   await expect(page).toHaveURL(/results/);
   // Stale tab re-renders from storage events; it must now show round 3, not let round 2 be committed twice
   await expect(stale.getByText('Round 3 of 3').first()).toBeVisible();
@@ -135,19 +136,19 @@ test('G08: refresh, resume, duplicate submission and two-tab concurrency keep on
 test('G19: keyboard-only play and reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/battles/fizz-frontier/setup');
-  const start = page.getByRole('button', { name: 'Start battle' });
+  const start = page.getByRole('button', { name: 'Launch battle' });
   await start.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/brief/);
-  await page.getByRole('link', { name: 'Enter the war room' }).focus();
+  await page.getByRole('link', { name: /Continue to war room/ }).focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('link', { name: 'Make the call' }).focus();
+  await page.getByRole('link', { name: /Make the call/ }).focus();
   await page.keyboard.press('Enter');
   const first = page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first();
   await first.focus();
   await page.keyboard.press('Space');
   await expect(first).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Lock decision' }).focus();
+  await page.getByRole('button', { name: /Lock decision/ }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/results/); // reduced motion: no lock animation delay
   // Focus ring is visible on a focused control
@@ -158,7 +159,7 @@ test('G19: keyboard-only play and reduced motion', async ({ page }) => {
 });
 
 test('static pages pass axe and have no overflow', async ({ page }) => {
-  for (const [path, name] of [['/play', '11-play'], ['/battles', '12-battles'], ['/profile', '13-profile'], ['/settings', '14-settings'], ['/help', '15-help'], ['/nope', '16-404']] as const) {
+  for (const [path, name] of [['/play', '11-play'], ['/battles', '12-battles'], ['/profile', '13-profile'], ['/settings', '14-settings'], ['/help', '15-help'], ['/nope', '16-404'], ['/daily', '17-daily']] as const) {
     await page.goto(path);
     await noOverflow(page); await axe(page, path); await shot(page, name);
   }
@@ -168,12 +169,54 @@ test('G11: free game makes no external network calls', async ({ page }) => {
   const external: string[] = [];
   page.on('request', (r) => { const u = new URL(r.url()); if (u.hostname !== 'localhost') external.push(r.url()); });
   await page.goto('/battles/fizz-frontier/setup');
-  await page.getByRole('button', { name: 'Start battle' }).click();
+  await page.getByRole('button', { name: 'Launch battle' }).click();
   for (let i = 0; i < 3; i++) {
     await page.goto(page.url().replace(/\/[^/]+$/, '/decision'));
     await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
-    await page.getByRole('button', { name: 'Lock decision' }).click();
+    await page.getByRole('button', { name: /Lock decision/ }).click();
     await expect(page).toHaveURL(/results/);
   }
   expect(external).toEqual([]);
+});
+
+test('G13 (local): daily challenge shares a seed, first finished run stays official, replays are practice', async ({ page }) => {
+  const playThrough = async () => {
+    for (let i = 0; i < 3; i++) {
+      await page.goto(page.url().replace(/\/[^/]+$/, '/decision'));
+      await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+      await page.getByRole('button', { name: /Lock decision/ }).click();
+      await expect(page).toHaveURL(/results/);
+    }
+  };
+  await page.goto('/daily');
+  await page.getByRole('button', { name: /Competitor/ }).click();
+  await page.getByRole('button', { name: /Play official run/ }).click();
+  await expect(page).toHaveURL(/brief/);
+  await playThrough();
+  await page.goto('/daily');
+  await expect(page.getByText('Official', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /Play practice run/ }).click();
+  await expect(page).toHaveURL(/brief/);
+  await playThrough();
+  await page.goto('/daily');
+  await expect(page.getByText('Practice', { exact: true })).toBeVisible();
+  await expect(page.getByText('Official', { exact: true })).toHaveCount(1);
+  const saved = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('bb.v1')!).sessions) as any[]);
+  expect(saved).toHaveLength(2);
+  expect(new Set(saved.map((x) => x.setup.seed)).size).toBe(1);
+  expect(saved[0].setup.seed).toMatch(/^daily-\d{4}-\d{2}-\d{2}-competitor$/);
+  await axe(page, 'daily after runs');
+});
+
+test('profile wizard saves and HQ reflects it', async ({ page }) => {
+  await page.goto('/profile');
+  await page.getByRole('radio', { name: 'Avatar 3' }).check();
+  await page.getByLabel('Executive name').fill('NightShiftCEO');
+  await page.getByRole('radio', { name: /Business pro/ }).check();
+  await page.getByRole('checkbox', { name: 'Learn real-world marketing' }).check();
+  await page.getByRole('button', { name: /Create profile/ }).click();
+  await expect(page).toHaveURL(/\/hq$/);
+  await expect(page.getByRole('heading', { name: 'NightShiftCEO' })).toBeVisible();
+  await page.goto('/battles');
+  await expect(page.getByRole('button', { name: /^Executive/ })).toHaveAttribute('aria-pressed', 'true');
 });

@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { publishedScenarios, getScenario } from '@bb/content';
-import type { Difficulty } from '@bb/schema';
-import { Can } from '../components/Art';
+import type { Difficulty, Scenario } from '@bb/schema';
+import { ArenaBackdrop, Can, HeroTitle, Icon } from '../components/Art';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
-import { money } from '../lib/format';
+import { money, units } from '../lib/format';
+import { dailySeed, isPractice, officialAttempt, timeLeft, utcDate } from '../lib/daily';
 
-function useSessions(): SavedSession[] {
+export function useSessions(): SavedSession[] {
   const [list, setList] = useState(listSessions);
   useEffect(() => {
     const f = () => setList(listSessions());
@@ -17,7 +18,13 @@ function useSessions(): SavedSession[] {
   }, []);
   return list;
 }
-export { useSessions };
+
+function useTick(ms: number) {
+  const [, set] = useState(0);
+  useEffect(() => { const t = setInterval(() => set((n) => n + 1), ms); return () => clearInterval(t); }, [ms]);
+}
+
+/* ---------------------------------------------------------------- home */
 
 export function Home() {
   const featured = publishedScenarios();
@@ -33,69 +40,348 @@ export function Home() {
   }, [featured.length]);
   return (
     <>
-      <section className="arena" aria-labelledby="hero-title">
-        <div className="arena-bg" /><div className="arena-floor" />
-        <div className="wrap">
-          <div className="arena-copy">
-            <h1 id="hero-title" className="display h1"><span>Outthink</span><span>the rival.</span><span>Own the shelf.</span></h1>
-            <p className="lede">Step into the corner office of a challenger brand. Read the market, argue with your advisors, commit real budget and live with what happens next.</p>
-            <div className="row">
-              <Link className="btn btn-primary" to={`/battles/${s.slug}/setup`}>Play free</Link>
-              {active ? <Link className="btn btn-secondary" to={`/session/${active.id}/war-room`}>Resume your battle</Link>
-                : <Link className="btn btn-secondary" to="/help">How it works</Link>}
+      <section className="hero-band home-hero" aria-labelledby="hero-title">
+        <ArenaBackdrop />
+        <div className="wrap hero-band-inner">
+          <div className="hero-grid">
+            <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} />
+            <div className="hero-center reveal-t">
+              <HeroTitle id="hero-title" line1="Brand" line2="Battles" sub="Real companies. Real rivalries. Your decisions." />
+              <div className="hero-ctas">
+                <Link className="btn btn-primary btn-xl" to={`/battles/${s.slug}/setup`}><Icon name="gamepad" />Play free</Link>
+                {active
+                  ? <Link className="btn btn-secondary" to={`/session/${active.id}/${active.choices.length ? 'war-room' : 'brief'}`}><Icon name="play" />Resume your battle</Link>
+                  : <Link className="btn btn-secondary" to="/daily"><Icon name="calendar" />Today's challenge</Link>}
+              </div>
+              <p className="featured-caption">Featured: <strong>{s.title}</strong>, {a!.name} vs {b!.name}. A fictional rivalry; real-company battles are in research.</p>
             </div>
-            <p className="small muted" style={{ marginTop: 18 }}>No account needed. Core play is free with no energy limits and no paid advantages.</p>
-          </div>
-          <div aria-label={`Featured rivalry: ${s.title}`} role="group">
-            <div className="faceoff">
-              <Can className="can can-left reveal-l" color={a!.color} name={a!.name} />
-              <span className="vs reveal-vs" aria-hidden="true">VS</span>
-              <Can className="can can-right reveal-r" color={b!.color} name={b!.name} />
-            </div>
-            <div className="faceoff-names">
-              <span><span className="chip-dot" style={{ background: a!.color }} />{a!.name}</span>
-              <span>{b!.name}<span className="chip-dot" style={{ background: b!.color }} /></span>
-            </div>
-            <p className="small muted" style={{ marginTop: 8, textAlign: 'center' }}>Featured: {s.title}. A fictional rivalry.</p>
+            <Can className="hero-can hero-can-r reveal-r" color={b!.color} name={b!.name} />
           </div>
         </div>
       </section>
 
-      <section className="wrap page">
-        <div className="grid-3">
-          <div className="stack">
-            <h2 className="title">Real decisions, real tradeoffs</h2>
-            <p className="muted">Every move costs something. Price cuts thin your margin, campaigns cost cash now and pay later, and your rival reacts to what you do.</p>
-          </div>
-          <div className="stack">
-            <h2 className="title">Same choices, same result</h2>
-            <p className="muted">Outcomes come from a deterministic simulation. Replay with the same seed and choices and you get the same ledger, to the cent.</p>
-          </div>
-          <div className="stack">
-            <h2 className="title">Learn from the ledger</h2>
-            <p className="muted">After each round you see revenue, costs, profit and share side by side, with plain explanations of why they moved.</p>
-          </div>
+      <section className="wrap page stack" style={{ ['--s' as string]: '22px', paddingTop: 8 }} aria-label="Ways to play">
+        <div className="grid-4">
+          <ModeCard icon="hourglass" title="Historic mode" text="Replay real brand rivalries and try to change history." status="In research" />
+          <ModeCard icon="person" title="Personal mode" text="Put your own brand in the arena with your own numbers." status="Planned" />
+          <ModeCard icon="bolt" title="Imagined mode" text="Fictional brands, real strategy. Playable right now." to="/battles" status="Play now" />
+          <ModeCard icon="cap" title="Classroom edition" text="Lessons, teams and teacher reports, built for educators." status="Planned" />
         </div>
-        <hr className="divider" />
-        <h2 className="display h3">Your recent battles</h2>
-        {sessions.length === 0
-          ? <p className="muted" style={{ marginTop: 12 }}>Nothing yet. Your battles appear here once you play, saved in this browser.</p>
-          : <RunList sessions={sessions.slice(0, 4)} />}
+        <div className="grid-2">
+          <DailyStrip />
+          <section className="panel strip" aria-labelledby="act-h">
+            <Icon name="pulse" />
+            <div>
+              <h2 id="act-h" className="strip-title">Your activity</h2>
+              {sessions.length === 0
+                ? <p className="small muted" style={{ margin: '6px 0 0' }}>No battles yet. Your games show up here, saved in this browser. We never show made-up player activity.</p>
+                : <ul className="small" style={{ margin: '6px 0 0', paddingLeft: 18 }}>{sessions.slice(0, 3).map((x) => <li key={x.id}>{describeRun(x)}</li>)}</ul>}
+            </div>
+            <Link className="btn btn-ghost" to="/hq">Open HQ</Link>
+          </section>
+        </div>
+        <div className="features">
+          <Feature icon="gamepad" title="Free to play" text="No cost, no energy timers, no paid advantages." />
+          <Feature icon="users" title="All skill levels" text="Explorer, Competitor and Executive difficulty." />
+          <Feature icon="target" title="Same choices, same result" text="A deterministic simulation you can replay to the cent." />
+          <Feature icon="chart" title="Learn from the ledger" text="See exactly why revenue, profit and share moved." />
+        </div>
       </section>
     </>
   );
 }
 
+function describeRun(x: SavedSession) {
+  const sc = scenarioById(x.scenarioId);
+  const who = sc ? companyName(sc, x.setup.side) : x.setup.side;
+  if (x.status === 'active') return `${who} in ${sc?.title ?? x.scenarioId}: round ${x.choices.length + 1} in progress`;
+  if (x.status === 'insolvent') return `${who} in ${sc?.title ?? x.scenarioId}: ran out of cash`;
+  return `${who} in ${sc?.title ?? x.scenarioId}: scored ${x.score}`;
+}
+
+function ModeCard({ icon, title, text, status, to }: { icon: string; title: string; text: string; status: string; to?: string }) {
+  const body = (
+    <>
+      <Icon name={icon} />
+      <h2 className="title">{title}{to && <Icon name="arrow" className="icon" />}</h2>
+      <p>{text}</p>
+      <span><span className={`badge ${to ? 'badge-live' : 'badge-quiet'}`}>{status}</span></span>
+    </>
+  );
+  return to ? <Link to={to} className="panel mode-card">{body}</Link> : <section className="panel mode-card" aria-label={`${title}: ${status}`}>{body}</section>;
+}
+
+function Feature({ icon, title, text }: { icon: string; title: string; text: string }) {
+  return <div className="feature"><Icon name={icon} /><h3 className="title">{title}</h3><p>{text}</p></div>;
+}
+
+function DailyStrip() {
+  useTick(30000);
+  const s = publishedScenarios().find((x) => x.formats.includes('daily'));
+  if (!s) return null;
+  return (
+    <section className="panel strip" aria-labelledby="daily-h">
+      <Icon name="calendar" />
+      <div>
+        <h2 id="daily-h" className="strip-title">Daily challenge</h2>
+        <p className="small" style={{ margin: '6px 0 0' }}><strong>{s.title}</strong>: same market, same seed for everyone today. New challenge in {timeLeft()}.</p>
+      </div>
+      <Link className="btn btn-primary" to="/daily">Play today</Link>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- modes */
+
+export function Play() {
+  return (
+    <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
+      <HeroTitle line1="Choose your" line2="game mode" sub="Pick the kind of battle, then the format." />
+      <div className="grid-4">
+        <ModeCard icon="bolt" title="Imagined" text="Fictional companies in a believable market. Learn the levers without needing anyone's history." to="/battles" status="Play now" />
+        <ModeCard icon="calendar" title="Daily challenge" text="One shared seed per day and difficulty. First finished run counts; replays are practice." to="/daily" status="Play now" />
+        <ModeCard icon="hourglass" title="Historic" text="Real rivalries at documented decision points. None ship until every fact is sourced and reviewed, so you will not see invented history here." status="In research" />
+        <ModeCard icon="person" title="Personal" text="Model your own business with your own numbers, private by default. Arrives with the scenario creator." status="Planned" />
+      </div>
+      <p className="muted">Formats: Quick battles run 3 to 5 rounds in about 10 minutes and the daily runs 3 rounds. Campaigns (8 to 12 rounds) are in development.</p>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- battle selection */
+
+const DIFF_META: Record<Difficulty, { icon: string; hint: string }> = {
+  explorer: { icon: 'star', hint: 'Learn the basics' },
+  competitor: { icon: 'chart', hint: 'A real challenge' },
+  executive: { icon: 'trophy', hint: 'High-stakes strategy' },
+};
+
+export function BattleSelect() {
+  const { slug } = useParams();
+  const nav = useNavigate();
+  const all = publishedScenarios();
+  const profile = getProfile();
+  const [kind, setKind] = useState<'fictional' | 'real'>('fictional');
+  const [q, setQ] = useState('');
+  const industries = useMemo(() => [...new Set(all.map((s) => s.industry))], [all]);
+  const [industry, setIndustry] = useState<string>('all');
+  const [picked, setPicked] = useState<string>(slug && getScenario(slug) ? slug : all[0]!.slug);
+  const s = getScenario(picked)!;
+  const playable = s.companies.filter((c) => c.playable);
+  const [side, setSide] = useState(playable[0]!.id);
+  const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (!playable.some((c) => c.id === side)) setSide(playable[0]!.id); }, [picked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const list = kind === 'real' ? [] : all.filter((x) => x.fictional && (industry === 'all' || x.industry === industry)
+    && (q.trim() === '' || `${x.title} ${x.subtitle} ${x.industry} ${x.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())));
+
+  const launch = () => {
+    const created = startSession(s, { side, difficulty, format: 'quick' });
+    if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
+    nav(`/session/${created.id}/brief`);
+  };
+  const stepNow = 4;
+  return (
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner" style={{ paddingBottom: 24 }}>
+          <HeroTitle kicker="Battle selection" line1="Choose your" line2="battle" sub="Pick an industry, choose a rivalry, select your company and set your battle options." />
+        </div>
+      </section>
+      <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 12 }}>
+        <ol className="steps" aria-label="Setup steps">
+          {['Select industry', 'Choose a rivalry', 'Pick your company', 'Set battle options'].map((t, i) => (
+            <li key={t} className={i + 1 < stepNow ? 'done' : i + 1 === stepNow ? 'now' : ''}><span className="num">{i + 1}</span>{t}</li>
+          ))}
+        </ol>
+        <div className="select-layout">
+          <nav className="panel industry-rail" aria-labelledby="ind-h">
+            <div className="panel-head"><Icon name="target" /><h2 id="ind-h" className="title">Industry</h2></div>
+            <ul>
+              <li><button className="industry-btn" aria-pressed={industry === 'all'} onClick={() => setIndustry('all')}><Icon name="globe" />All industries<span className="count">{all.length}</span></button></li>
+              {industries.map((ind) => (
+                <li key={ind}><button className="industry-btn" aria-pressed={industry === ind} onClick={() => setIndustry(ind)}><Icon name="flask" />{ind}<span className="count">{all.filter((x) => x.industry === ind).length}</span></button></li>
+              ))}
+            </ul>
+            <p className="tiny muted" style={{ margin: '12px 0 0' }}>Only industries with a published battle are listed. More arrive as scenarios pass review.</p>
+          </nav>
+
+          <section className="stack" style={{ ['--s' as string]: '16px', minWidth: 0 }} aria-labelledby="rv-h">
+            <h2 id="rv-h" className="sr-only">Rivalries</h2>
+            <div className="row between">
+              <div className="seg" role="group" aria-label="Company type">
+                <button aria-pressed={kind === 'real'} onClick={() => setKind('real')}><Icon name="factory" />Real companies</button>
+                <button aria-pressed={kind === 'fictional'} onClick={() => setKind('fictional')}><Icon name="flask" />Fictional companies</button>
+              </div>
+              <div className="field" style={{ flex: '1 1 220px' }}>
+                <label htmlFor="q" className="sr-only">Search battles</label>
+                <input id="q" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search rivalries, companies or industries" />
+              </div>
+            </div>
+            {kind === 'real' ? (
+              <div className="panel stack">
+                <div className="panel-head"><Icon name="hourglass" /><h3 className="title">Real-company battles are in research</h3></div>
+                <p style={{ margin: 0 }}>Coca-Cola vs Pepsi, Apple vs Microsoft and Nike vs Adidas are candidates. Each one ships only after every fact has a cited source, an editorial review, a playtest and a trademark review. Until then we would rather show you nothing than invented history.</p>
+                <div><button className="btn btn-secondary" onClick={() => setKind('fictional')}>Show fictional battles</button></div>
+              </div>
+            ) : list.length === 0 ? (
+              <p className="panel-quiet">No published battles match that search. Clear the search or pick All industries.</p>
+            ) : list.map((x) => <RivalryHero key={x.id} s={x} selected={x.slug === picked} onSelect={() => setPicked(x.slug)} />)}
+            <div className="info-tiles">
+              <InfoTile icon="brief" title="Battle brief" text="The situation, stakes and objectives before you spend a dollar." />
+              <InfoTile icon="chart" title="Market intel" text={`${units(s.market.baseDemandUnits)} cans a round across ${s.segments.length} shopper segments.`} />
+              <InfoTile icon="users" title="Executive advisors" text="Five fictional executives who read the business differently." />
+            </div>
+          </section>
+
+          <aside className="stack" style={{ ['--s' as string]: '16px' }} aria-label="Your battle setup">
+            <fieldset className="panel stack" style={{ ['--s' as string]: '10px' }}>
+              <legend className="sr-only">Choose your company</legend>
+              <div className="panel-head" aria-hidden="true"><span className="badge">3</span><span className="title">Choose your company</span></div>
+              {playable.map((c) => (
+                <button key={c.id} className="side-btn" aria-pressed={side === c.id} onClick={() => setSide(c.id)}>
+                  <span className="radio" />
+                  <span><span className="side-name" style={{ color: c.color }}>{c.name}</span><span className="tiny" style={{ display: 'block', color: 'var(--platinum)', marginTop: 4 }}>{c.tagline}</span></span>
+                </button>
+              ))}
+            </fieldset>
+            <fieldset className="panel stack" style={{ ['--s' as string]: '12px' }}>
+              <legend className="sr-only">Set battle options</legend>
+              <div className="panel-head" aria-hidden="true"><span className="badge">4</span><span className="title">Set battle options</span></div>
+              <div className="label" id="diff-l" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
+              <div className="diff-grid" role="group" aria-labelledby="diff-l">
+                {(['explorer', 'competitor', 'executive'] as const).map((d) => (
+                  <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
+                    <Icon name={DIFF_META[d].icon} /><strong>{s.difficultyProfiles[d]!.label}</strong><span>{DIFF_META[d].hint}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="tiny muted" style={{ margin: 0 }}>{s.difficultyProfiles[difficulty]!.description}</p>
+              <dl className="kv">
+                <dt><Icon name="calendar" />Format</dt><dd>Quick, {s.rounds.length} rounds</dd>
+                <dt><Icon name="hourglass" />Time</dt><dd>About {s.estimatedMinutes} min</dd>
+                <dt><Icon name="piggy" />Starting cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
+                <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
+                <dt><Icon name="book" />Sources</dt><dd>Fictional, no claims</dd>
+              </dl>
+              <details>
+                <summary>How you are scored</summary>
+                <ul className="bullets small">{s.objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}</ul>
+              </details>
+            </fieldset>
+            {error && <p className="notice notice-warn" role="alert">{error}</p>}
+            <button className="btn btn-primary btn-xl btn-block" onClick={launch}><Icon name="gamepad" />Launch battle</button>
+            <p className="tiny muted" style={{ margin: 0, textAlign: 'center' }}>Your session is pinned to scenario version {s.version}. Team play and campaigns are not available yet.</p>
+          </aside>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function InfoTile({ icon, title, text }: { icon: string; title: string; text: string }) {
+  return <div className="panel info-tile"><Icon name={icon} /><h3 className="title">{title}</h3><p>{text}</p></div>;
+}
+
+function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean; onSelect: () => void }) {
+  const [a, b] = s.companies.filter((c) => c.playable);
+  return (
+    <button className="panel rivalry-hero" aria-pressed={selected} onClick={onSelect} aria-label={`${s.title}: ${a!.name} versus ${b!.name}${selected ? ', selected' : ''}`}>
+      <ArenaBackdrop variant="short" />
+      <Can className="can-art" color={a!.color} name={a!.name} />
+      <div className="rivalry-center">
+        <p className="title" style={{ fontSize: 22, margin: 0 }}>{a!.name} <span className="magenta">vs</span> {b!.name}</p>
+        <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}><span className="l1">{s.title.split(' ')[0]}</span><span className="l2">{s.title.split(' ').slice(1).join(' ')}</span></p>
+        <p className="small" style={{ margin: '0 auto', color: 'var(--text)' }}>{s.subtitle}</p>
+        <div className="facts"><span>{s.industry}</span><span>{s.rounds.length} rounds</span><span>Fictional</span><span>{s.segments.length} segments</span></div>
+      </div>
+      <Can className="can-art" color={b!.color} name={b!.name} />
+    </button>
+  );
+}
+
+/* ---------------------------------------------------------------- daily */
+
+export function Daily() {
+  useTick(30000);
+  const nav = useNavigate();
+  const sessions = useSessions();
+  const profile = getProfile();
+  const s = publishedScenarios().find((x) => x.formats.includes('daily'));
+  const date = utcDate();
+  const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
+  const [side, setSide] = useState(s?.companies.find((c) => c.playable)?.id ?? '');
+  const [error, setError] = useState<string | null>(null);
+  if (!s) return <div className="wrap page"><p>No daily challenge is published today.</p></div>;
+  const official = officialAttempt(sessions, date, difficulty);
+  const todays = sessions.filter((x) => x.dailyDate === date);
+  const rollover = new Date(Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)) + 1));
+  const start = () => {
+    const created = startSession(s, { side, difficulty, format: 'daily', seed: dailySeed(date, difficulty) }, { dailyDate: date });
+    if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
+    nav(`/session/${created.id}/brief`);
+  };
+  return (
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner"><HeroTitle kicker="Daily briefing" line1="Today's" line2="challenge" sub={`${s.title}, ${date} (UTC). Same market, same rival moves, same events for every player on your difficulty.`} /></div>
+      </section>
+      <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        <div className="grid-2">
+          <section className="panel stack" aria-labelledby="dc-h">
+            <div className="panel-head"><Icon name="calendar" /><h2 id="dc-h" className="title">Set up your run</h2><span className="aside">New challenge in {timeLeft()}</span></div>
+            <p className="small" style={{ margin: 0 }}>Resets at {rollover.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} your time. Your first finished run on each difficulty is your official score; anything after is practice and never replaces it.</p>
+            <div className="label" id="dside" style={{ fontWeight: 800, fontSize: 14 }}>Company</div>
+            <div className="diff-grid" style={{ gridTemplateColumns: '1fr 1fr' }} role="group" aria-labelledby="dside">
+              {s.companies.filter((c) => c.playable).map((c) => (
+                <button key={c.id} className="diff-btn" aria-pressed={side === c.id} onClick={() => setSide(c.id)}><strong>{c.name}</strong></button>
+              ))}
+            </div>
+            <div className="label" id="ddiff" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
+            <div className="diff-grid" role="group" aria-labelledby="ddiff">
+              {(['explorer', 'competitor', 'executive'] as const).map((d) => (
+                <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}><Icon name={DIFF_META[d].icon} /><strong>{s.difficultyProfiles[d]!.label}</strong></button>
+              ))}
+            </div>
+            {error && <p className="notice notice-warn" role="alert">{error}</p>}
+            <button className="btn btn-primary btn-xl btn-block" onClick={start}><Icon name="gamepad" />{official ? 'Play practice run' : 'Play official run'}</button>
+          </section>
+          <section className="panel stack" aria-labelledby="dr-h">
+            <div className="panel-head"><Icon name="trophy" /><h2 id="dr-h" className="title">Your results today</h2></div>
+            {todays.length === 0 ? <p className="muted" style={{ margin: 0 }}>You have not played today's challenge yet.</p> : (
+              <ul className="bullets">
+                {todays.map((x) => (
+                  <li key={x.id}>
+                    {s.difficultyProfiles[x.setup.difficulty]!.label}, {companyName(s, x.setup.side)}: {x.status === 'active' ? 'in progress' : `score ${x.score}`}{' '}
+                    <span className={`badge ${x.status === 'active' ? 'badge-quiet' : isPractice(x, sessions) ? 'badge-quiet' : 'badge-live'}`}>{x.status === 'active' ? 'In progress' : isPractice(x, sessions) ? 'Practice' : 'Official'}</span>{' '}
+                    <Link to={x.status === 'active' ? `/session/${x.id}/war-room` : `/session/${x.id}/final`}>{x.status === 'active' ? 'Resume' : 'Report'}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="tiny muted" style={{ margin: 0 }}>Scores are saved in this browser only. Public daily rankings need server-verified runs and are not live yet.</p>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- shared list */
+
 export function RunList({ sessions }: { sessions: SavedSession[] }) {
   return (
-    <ul className="stack" style={{ listStyle: 'none', padding: 0, marginTop: 16 }}>
+    <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, ['--s' as string]: '10px' }}>
       {sessions.map((x) => {
         const sc = scenarioById(x.scenarioId);
         const href = x.status === 'active' ? `/session/${x.id}/${x.choices.length ? 'war-room' : 'brief'}` : `/session/${x.id}/final`;
         return (
-          <li key={x.id} className="panel-quiet row" style={{ justifyContent: 'space-between' }}>
+          <li key={x.id} className="panel-quiet row between">
             <span>
-              <strong>{sc?.title ?? x.scenarioId}</strong> as {sc ? companyName(sc, x.setup.side) : x.setup.side} · {x.setup.difficulty}
+              <strong>{sc?.title ?? x.scenarioId}</strong> as {sc ? companyName(sc, x.setup.side) : x.setup.side} · {x.setup.difficulty}{x.dailyDate ? ` · daily ${x.dailyDate}` : ''}
               <span className="muted small"> · {x.status === 'active' ? `round ${x.choices.length + 1} of ${sc?.rounds.length ?? '?'}` : x.status === 'insolvent' ? 'ran out of cash' : `score ${x.score}`}</span>
             </span>
             <Link to={href}>{x.status === 'active' ? 'Resume' : 'View report'}</Link>
@@ -105,151 +391,3 @@ export function RunList({ sessions }: { sessions: SavedSession[] }) {
     </ul>
   );
 }
-
-export function Play() {
-  const s = publishedScenarios();
-  return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
-      <h1 className="display h1">Choose how to play</h1>
-      <div className="grid-3">
-        <section className="panel stack" aria-labelledby="m-imagined">
-          <span className="tag">Available</span>
-          <h2 id="m-imagined" className="title">Imagined</h2>
-          <p className="muted">Fictional companies in a believable market. Learn the levers without needing to know anyone's history.</p>
-          <Link className="btn btn-primary" to="/battles?mode=imagined">Browse imagined battles</Link>
-        </section>
-        <section className="panel stack" aria-labelledby="m-historic">
-          <span className="tag tag-fiction">In research</span>
-          <h2 id="m-historic" className="title">Historic</h2>
-          <p className="muted">Real rivalries at documented decision points. None are published yet: each needs sourced facts and editorial review before it ships, so you will not see invented history here.</p>
-        </section>
-        <section className="panel stack" aria-labelledby="m-personal">
-          <span className="tag tag-fiction">Planned</span>
-          <h2 id="m-personal" className="title">Personal</h2>
-          <p className="muted">Model your own business with your own numbers, kept private by default. Arrives with the scenario creator.</p>
-        </section>
-      </div>
-      <h2 className="display h3">Session formats</h2>
-      <p className="muted">Quick battles run 3 to 5 rounds in about 10 minutes. Campaigns and the daily challenge are in development. {s.length} published battle{s.length === 1 ? '' : 's'} today.</p>
-    </div>
-  );
-}
-
-export function Battles() {
-  const all = publishedScenarios();
-  const [q, setQ] = useState('');
-  const [industry, setIndustry] = useState('all');
-  const industries = [...new Set(all.map((s) => s.industry))];
-  const list = all.filter((s) => (industry === 'all' || s.industry === industry)
-    && (q.trim() === '' || `${s.title} ${s.subtitle} ${s.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())));
-  return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
-      <h1 className="display h1">Battles</h1>
-      <form className="row" role="search" onSubmit={(e) => e.preventDefault()}>
-        <div className="field" style={{ flex: '1 1 260px' }}>
-          <label htmlFor="q">Search battles</label>
-          <input id="q" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company, industry or title" />
-        </div>
-        <div className="field" style={{ flex: '0 1 220px' }}>
-          <label htmlFor="ind">Industry</label>
-          <select id="ind" className="input" value={industry} onChange={(e) => setIndustry(e.target.value)}>
-            <option value="all">All industries</option>
-            {industries.map((x) => <option key={x}>{x}</option>)}
-          </select>
-        </div>
-      </form>
-      <p className="small muted" aria-live="polite">{list.length} battle{list.length === 1 ? '' : 's'} published</p>
-      {list.length === 0 && <p>No published battles match that search. Clear the search to see everything available.</p>}
-      {list.map((s) => {
-        const [a, b] = s.companies.filter((c) => c.playable);
-        return (
-          <Link key={s.id} to={`/battles/${s.slug}/setup`} className="panel battle-card" aria-label={`${s.title}: ${a!.name} versus ${b!.name}. Set up battle.`}>
-            <div className="battle-art" aria-hidden="true">
-              <Can color={a!.color} name={a!.name} /><Can color={b!.color} name={b!.name} />
-            </div>
-            <div className="battle-body stack">
-              <div className="row"><span className="tag tag-fiction">Fictional</span><span className="tag">{s.mode === 'imagined' ? 'Imagined' : s.mode}</span></div>
-              <h2 className="display h3">{s.title}</h2>
-              <p className="muted" style={{ margin: 0 }}>{s.subtitle}</p>
-              <ul className="meta-list">
-                <li><strong>{a!.name}</strong> vs <strong>{b!.name}</strong></li>
-                <li>{s.industry}</li>
-                <li>{s.rounds.length} rounds</li>
-                <li>About {s.estimatedMinutes} min</li>
-                <li>3 difficulty levels</li>
-              </ul>
-            </div>
-          </Link>
-        );
-      })}
-    </div>
-  );
-}
-
-export function Setup() {
-  const { slug } = useParams();
-  const s = getScenario(slug ?? '');
-  const nav = useNavigate();
-  const profile = getProfile();
-  const playable = s?.companies.filter((c) => c.playable) ?? [];
-  const [side, setSide] = useState(playable[0]?.id ?? '');
-  const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
-  const [error, setError] = useState<string | null>(null);
-  if (!s) return <div className="wrap page"><h1 className="display h2">Battle not found</h1><p>This battle is not published. <Link to="/battles">See all battles</Link>.</p></div>;
-  const launch = () => {
-    const created = startSession(s, { side, difficulty, format: 'quick' });
-    if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
-    nav(`/session/${created.id}/brief`);
-  };
-  return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <div className="stack">
-        <span className="tag tag-fiction">Fictional scenario · {s.rounds.length} rounds · about {s.estimatedMinutes} minutes</span>
-        <h1 className="display h1">{s.title}</h1>
-        <p className="lede">{s.subtitle}</p>
-      </div>
-      <fieldset>
-        <legend>Choose your side</legend>
-        <div className="choice-grid">
-          {playable.map((c) => (
-            <label key={c.id} className="choice">
-              <input type="radio" name="side" value={c.id} checked={side === c.id} onChange={() => setSide(c.id)} />
-              <span className="choice-body">
-                <span className="choice-title"><span className="chip-dot" style={{ background: c.color }} />{c.name}</span>
-                <span className="small muted">{c.tagline}</span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Difficulty</legend>
-        <div className="choice-grid">
-          {(['explorer', 'competitor', 'executive'] as const).map((d) => {
-            const p = s.difficultyProfiles[d]!;
-            return (
-              <label key={d} className="choice">
-                <input type="radio" name="difficulty" value={d} checked={difficulty === d} onChange={() => setDifficulty(d)} />
-                <span className="choice-body">
-                  <span className="choice-title">{p.label}</span>
-                  <span className="small muted">{p.description} Starting cash {money(Math.floor(playable[0]!.initial.cashCents * p.startingCashBp / 10000))}.</span>
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-      <section className="panel-quiet stack" aria-labelledby="obj">
-        <h2 id="obj" className="title">How you are scored</h2>
-        <ul style={{ margin: 0, paddingLeft: 20 }}>
-          {s.objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}
-        </ul>
-        <p className="small muted" style={{ margin: 0 }}>Source status: fully fictional, no historical claims. Your session is pinned to scenario version {s.version}.</p>
-      </section>
-      {error && <p className="notice notice-warn" role="alert">{error}</p>}
-      <div className="row"><button className="btn btn-primary" onClick={launch}>Start battle</button><Link className="btn-ghost btn" to="/battles">Back to battles</Link></div>
-    </div>
-  );
-}
-
-export function useScenarioCount() { return useMemo(() => publishedScenarios().length, []); }

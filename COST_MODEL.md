@@ -5,7 +5,8 @@ Status: the prototype is not deployed and incurs no hosting cost. No paid servic
 ## What a game costs today (measured on local build)
 - External AI calls per game: **0** (verified by e2e network trace, G11).
 - Network requests during play after initial load: **0**. The engine runs in the browser; guest saves use localStorage.
-- Initial JavaScript: 383 KB minified, **117 KB gzip** (spec budget: under 300 KB compressed). CSS 5 KB gzip. Fonts: six WOFF2 subsets, about 20 KB each, loaded on use.
+- Initial JavaScript: 425 KB minified, **128 KB gzip** (Dec 8; spec budget under 300 KB compressed). CSS about 7 KB gzip. Fonts: eight WOFF2 subsets, about 20 KB each, loaded on use.
+- Private preview: hosted as a claude.ai artifact at no cost to the project; not a production host.
 - Artwork: inline SVG, no image downloads.
 
 ## Projected server usage once registered play and verification exist (model, not a quote)

@@ -236,6 +236,13 @@ export const Scenario = z.object({
   sources: z.array(Source).default([]),
   factualClaims: z.array(z.object({ text: z.string(), sourceIds: z.array(Id).min(1), asOf: z.string() })).default([]),
   assumptionNotes: z.array(z.string()).default([]),
+  /** Presentation-only briefing copy. Never affects simulation results. */
+  briefing: z.object({
+    situation: z.string().max(600),
+    challenges: z.array(z.string().max(160)).max(6),
+    opportunities: z.array(z.string().max(160)).max(6),
+    companyNotes: z.record(z.string(), z.array(z.string().max(120)).max(4)),
+  }).optional(),
   lessonMetadata: z.object({ objectives: z.array(z.string()), vocabulary: z.record(z.string(), z.string()) }).optional(),
   authorId: z.string(),
   visibility: z.enum(['public', 'private', 'class']),

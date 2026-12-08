@@ -1,38 +1,40 @@
 # Build status
 
-Last updated: 2026-12-07 by Claude (session 1). Evidence for every "Done" item is in `TEST_REPORT.md`.
+Last updated: 2026-12-08 by Claude (session 2: design alignment). Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
 
 ## Milestones
 | Milestone | Status | Notes |
 |---|---|---|
-| A0 Foundation | Done, pending owner visual approval | Repo, pnpm workspace, tokens, navigation, docs, screenshots at 360/768/1440. Brand Battles visual references (`visuals/01-08`) were NOT in the supplied package, so design alignment against them has not happened. |
+| A0 Foundation | Done, pending owner visual approval | Repo, pnpm workspace, tokens, navigation, docs. Dec 8: full design alignment against `docs/visuals/01-08` (arena backdrops, two-tone wordmark with crown and laurels, glow panels, illustrated fictional avatars and advisors). Screenshots in `docs/screenshots/`. Private preview: https://claude.ai/artifact/94N5jGWGnzBBCkQffj5M3V |
 | A1 Vertical slice | Done (local) | Fictional beverage battle "Fizz Frontier", guest start to final, ledger tests, save/resume, replay verification. Not deployed. |
+| A1+ Daily challenge | Done (local) | `/daily`: UTC date seed per difficulty, local reset countdown, first finished run official, replays marked practice. No public rankings (needs server verification). |
 | A2 Core beta | Not started | Profile/HQ exist in local-only form. Personal mode, scenario publishing pipeline, admin, staging, auth not started. |
 | B1-B3, C | Not started | |
 
 ## Routes
 | Route | Status |
 |---|---|
-| `/` | Working. Featured rivalry (rotates when 2+ published), Play free, resume, your recent battles (real local data or honest empty state). No daily challenge or creator/classroom links yet because those features do not exist. |
-| `/play` | Working. Imagined available; Historic shown as "In research"; Personal shown as "Planned". |
-| `/battles` | Working. Search + industry filter over published content only. |
-| `/battles/:slug/setup` | Working. Side, difficulty, objectives, source status; launches pinned session. Format fixed to quick (only format the fixture offers). |
-| `/session/:id/brief` | Working. Dossier, objectives, market, starting position, assumptions, source status. |
-| `/session/:id/war-room` | Working. Five fictional advisors, deterministic state-driven advice that conflicts. Portraits are abstract SVG, not illustrated people yet. |
-| `/session/:id/decision` | Working. 3-5 shuffled options, cost, tradeoff, risk, difficulty-dependent estimates, lock with idempotent commit. |
-| `/session/:id/results` | Working. Animated metrics between exact ledger values, share bar, full ledger, explanations. |
+| `/` | Working, aligned to visual 01. Arena hero with fictional cans, BRAND/BATTLES lockup, Play free, today's challenge or resume, four mode cards with honest status (only Imagined is live), daily challenge strip, your real activity (never fake), feature strip. |
+| `/play` | Working. Imagined and Daily playable; Historic "In research"; Personal "Planned". |
+| `/daily` | Working (local). |
+| `/battles`, `/battles/:slug/setup` | Working, aligned to visual 04 as one battle-selection screen: industry rail (published only), real/fictional toggle (real shows the research gate), search, rivalry hero card, choose company, difficulty tiles, format/time/cash/source summary, Launch battle. |
+| `/session/:id/brief` | Working, aligned to visual 05: intelligence briefing hero, situation, brand-strength bars, market overview, competitor analysis, challenges, opportunities, sources and assumptions, objectives, starting position. |
+| `/session/:id/war-room` | Working. Five fictional advisors with illustrated SVG portraits; deterministic, state-driven, conflicting advice. |
+| `/session/:id/decision` | Working, aligned to visual 06: round pill, VS company cards, strategy cards with icon and projected-impact row, sticky executive status bar with lock. |
+| `/session/:id/results` | Working. Market pulse tiles animate between exact ledger values, share bar, share-by-round chart, full ledger, explanations. |
 | `/session/:id/news` | Working. In-world headlines from actual results, persistent SIMULATED label. |
 | `/session/:id/final` | Working. Score breakdown, rival comparison, decision audit, play again, switch sides, share, HQ. |
 | `/session/:id/history` | Working for fictional content: honest "no real-world record" plus your decision timeline. Historical comparison awaits researched scenarios. |
-| `/hq` | Working (local). Resume, XP, rank, personal bests, achievements derived by replaying real completed runs. |
-| `/profile`, `/settings`, `/help`, `/privacy`, `/terms` | Working. Privacy/terms are drafts for owner and legal review. |
-| `/session/:id/map`, `/legacy`, `/rankings`, `/daily`, `/seasons`, `/challenges`, `/creator`, `/classroom`, `/join/:code`, `/admin` | Not built and not linked. |
+| `/hq` | Working (local), aligned to visual 02: identity card, XP and stats, headquarters hero, quick actions, active battles, today's daily, achievements, executive journey, personal bests. Globe animation not built. |
+| `/profile` | Working, aligned to visual 03: four-step wizard (12 diverse fictional avatars, executive identity, play style, up to 3 goals), rank journey, Create profile & enter HQ. |
+| `/settings`, `/help`, `/privacy`, `/terms` | Working. Privacy/terms are drafts for owner and legal review. |
+| `/session/:id/map`, `/legacy`, `/rankings`, `/seasons`, `/challenges`, `/creator`, `/classroom`, `/join/:code`, `/admin` | Not built and not linked. Visual 07 (classroom & creator) not implemented; Rankings/Creator/Classroom removed from the nav until they exist. |
 
 ## API (apps/worker, not deployed)
 `GET /api/health`, `GET /api/scenarios`, `GET /api/scenarios/:id/version/:v`, `POST /api/verify` (server replay; rejects tampered choices, reports forged score/hash). Sessions, turns, rankings, duels, creator, classroom endpoints and D1 persistence not built.
 
 ## Blockers and owner decisions needed
-1. Brand Battles visual references `visuals/01-home.png` to `08-overview-concept.png` and START_HERE.md were not in the upload (the zip was the BetterBrandBureau.com package). Needed for the design alignment pass.
+1. Resolved Dec 8: Brand Battles package received; spec identical to the one built from. Owner approval of the aligned screens is now the open item.
 2. Final BBB mark artwork (current wordmark is typeset text).
 3. GitHub: no authenticated GitHub access in this session, so no remote repository was created. Code exists as a local git repo and a zip handoff.
 4. Hosting, domain, auth provider, budget alerts: not needed until staging.
@@ -40,3 +42,9 @@ Last updated: 2026-12-07 by Claude (session 1). Evidence for every "Done" item i
 
 ## Known issues
 See `TEST_REPORT.md` "Known issues".
+
+## Commands and outcomes (Dec 8)
+- `pnpm test`: 21/21 pass.
+- `pnpm --filter @bb/web build`: pass, 128 KB gzip JS.
+- `pnpm test:e2e`: 21/21 pass (7 tests x 360/768/1440), zero axe violations.
+- Preview build: `VITE_PREVIEW=1 pnpm --filter @bb/web exec vite build` (memory routing, relative paths) to `apps/web/dist-preview`, smoke-tested end to end locally, then published as a private claude.ai artifact.

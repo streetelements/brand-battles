@@ -3,7 +3,7 @@
 Persistent instructions for every AI development session on this repository. Read this first, then `BUILD_STATUS.md`, then the latest entries in `DECISIONS.md`.
 
 ## What this is
-Brand Battles is a standalone, cinematic business strategy game ("Powered by Better Brand Bureau"). Product owner: David E. Bracken. The authoritative requirements are in `docs/MASTER_BUILD_SPEC.md` (v1.0, Dec 7, 2026). Where this file and the spec disagree, the spec wins unless `DECISIONS.md` records an owner-approved change.
+Brand Battles is a standalone, cinematic business strategy game ("Powered by Better Brand Bureau"). Product owner: David E. Bracken. The authoritative requirements are in `docs/MASTER_BUILD_SPEC.md` (v1.0, Dec 7, 2026), the kickoff in `docs/START_HERE.md`, and the approved visual references in `docs/visuals/01-08` (reference only: never paste them into the UI, never treat their numbers, logos or activity as real). Where this file and the spec disagree, the spec wins unless `DECISIONS.md` records an owner-approved change.
 
 This is a new project. Never modify, overwrite or delete earlier Brand Battles prototypes or any other repository.
 
@@ -32,7 +32,10 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
 
 ## Design system
-Tokens live in `apps/web/src/styles.css`: bg #090510, surface #200A35, violet #7928CA, magenta #EC00C9, text #F5F2FA, platinum #C7C6CE. These are owner-approved working colors, not audited BBB values. Display: Barlow Condensed 800 italic; body: Manrope (both OFL, self-hosted via @fontsource). Interface chrome is never blue/yellow; company art may use its own colors. Green/red always paired with ▲/▼ glyphs. Magenta primary buttons, outlined violet secondary. Respect reduced motion. Target WCAG 2.2 AA (axe runs in e2e). Breakpoints verified at 360, 768, 1440.
+Tokens live in `apps/web/src/styles.css`: obsidian #090510, deep purple #200A35, electric violet #7928CA, hot magenta #EC00C9, platinum white #F5F2FA, plus #C7C6CE for secondary text. Owner-approved working colors, not audited BBB values. Wordmark: Barlow 900 italic; display: Barlow Condensed 800 italic; body: Manrope (all OFL, self-hosted via @fontsource). Visual language from 01-08: glow-edged glass panels, CSS/SVG arena backdrops (`ArenaBackdrop`), crown + laurel `HeroTitle` with white/magenta two-tone headlines, magenta gamepad CTAs. All art is original SVG in `components/Art.tsx`. Interface chrome is never blue/yellow; company art may use its own colors. Green/red always paired with ▲/▼ glyphs. Magenta primary buttons, outlined violet secondary. Respect reduced motion. Target WCAG 2.2 AA (axe runs in e2e). Breakpoints verified at 360, 768, 1440.
+
+## Preview
+`VITE_PREVIEW=1` builds `apps/web/dist-preview` with in-memory routing and relative paths for the private claude.ai artifact preview (https://claude.ai/artifact/94N5jGWGnzBBCkQffj5M3V). Republish it after meaningful UI changes. Never deploy publicly without David's approval.
 
 ## Workflow for every session
 1. Read `BUILD_STATUS.md` and recent `DECISIONS.md` entries.

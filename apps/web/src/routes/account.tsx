@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { publishedScenarios } from '@bb/content';
-import { Avatar, AVATAR_IDS } from '../components/Art';
-import { computeProgress } from '../lib/progress';
-import { deleteAllData, exportData, getProfile, getSettings, saveProfile, saveSettings, type Profile, type Settings } from '../lib/storage';
+import { ArenaBackdrop, Avatar, AVATAR_IDS, HeroTitle, Icon } from '../components/Art';
+import { computeProgress, RANKS } from '../lib/progress';
+import { officialAttempt, timeLeft, utcDate } from '../lib/daily';
+import { deleteAllData, exportData, getProfile, getSettings, saveProfile, saveSettings, type PlayStyle, type Profile, type Settings } from '../lib/storage';
 import { applyMotionClass } from '../lib/motion';
 import { RunList, useSessions } from './public';
 
@@ -14,110 +15,226 @@ export function HQ() {
   const active = sessions.filter((s) => s.status === 'active');
   const finished = sessions.filter((s) => s.status !== 'active');
   const featured = publishedScenarios()[0]!;
+  const date = utcDate();
+  const todaysOfficial = (['explorer', 'competitor', 'executive'] as const).map((d) => officialAttempt(sessions, date, d)).filter(Boolean);
   const pct = progress.nextRank ? Math.min(100, Math.round((progress.xp / progress.nextRank.xp) * 100)) : 100;
+  const earned = progress.achievements.filter((a) => a.earned).length;
+  const rankIdx = RANKS.findIndex((r) => r.name === progress.rank);
   return (
-    <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <div className="row" style={{ gap: 20 }}>
-        <div style={{ width: 72 }}><Avatar id={profile?.avatarId ?? 'a1'} label="Your avatar" /></div>
-        <div>
-          <h1 className="display h1">{profile?.alias ? `${profile.alias}'s HQ` : 'Headquarters'}</h1>
-          <p className="muted" style={{ margin: 0 }}>{progress.rank} · {progress.xp} XP{profile?.company ? ` · ${profile.company}` : ''}</p>
-        </div>
-      </div>
-      <section className="panel stack" aria-labelledby="rank">
-        <h2 id="rank" className="title">Rank progress</h2>
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={progress.nextRank?.xp ?? progress.xp} aria-valuenow={progress.xp} aria-label="XP toward next rank"><span style={{ width: `${pct}%` }} /></div>
-        <p className="small muted" style={{ margin: 0 }}>{progress.nextRank ? `${progress.nextRank.xp - progress.xp} XP to ${progress.nextRank.name}.` : 'Top rank reached.'} XP comes from finishing battles (first five per battle) and mastering objectives (80%+ attainment, once each). It never buys an advantage.</p>
-        {!profile && <p className="small" style={{ margin: 0 }}><Link to="/profile">Set up your profile</Link> to pick an avatar and alias. Optional.</p>}
-      </section>
-      <section aria-labelledby="resume">
-        <h2 id="resume" className="display h3">Resume</h2>
-        {active.length ? <RunList sessions={active} /> : (
-          <div className="panel-quiet row" style={{ justifyContent: 'space-between', marginTop: 16 }}>
-            <span>No battles in progress.</span>
-            <Link className="btn btn-primary" to={`/battles/${featured.slug}/setup`}>Start {featured.title}</Link>
+    <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 20 }}>
+      <div className="hq-top">
+        <section className="panel stack" style={{ ['--s' as string]: '14px' }} aria-labelledby="id-h">
+          <div className="id-card">
+            <Avatar id={profile?.avatarId ?? 'a1'} label="Your avatar (fictional preset)" />
+            <div>
+              <h2 id="id-h" className="id-name">{profile?.alias || 'Guest executive'}</h2>
+              <p className="small" style={{ margin: '4px 0 0', color: 'var(--platinum)', fontStyle: 'italic' }}>{profile?.title || 'CEO'}{profile?.company ? `, ${profile.company}` : ''}</p>
+              <span className="level-chip">{progress.rank}</span>
+            </div>
           </div>
-        )}
-      </section>
-      <div className="grid-2">
-        <section className="panel-quiet stack" aria-labelledby="best">
-          <h2 id="best" className="title">Personal bests</h2>
-          {progress.bestScores.length === 0 ? <p className="muted" style={{ margin: 0 }}>Finish a battle to set your first score. Scores only compare within the same battle, side and difficulty.</p> : (
-            <ul style={{ margin: 0, paddingLeft: 20 }}>{progress.bestScores.map((b) => <li key={b.key}>{b.label}: <strong>{b.score}</strong></li>)}</ul>
-          )}
+          <div>
+            <div className="row between small"><strong>XP {progress.xp.toLocaleString('en-US')}{progress.nextRank ? ` / ${progress.nextRank.xp.toLocaleString('en-US')}` : ''}</strong><span>{pct}%</span></div>
+            <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={progress.nextRank?.xp ?? progress.xp} aria-valuenow={progress.xp} aria-label="XP toward next rank"><span style={{ width: `${pct}%` }} /></div>
+          </div>
+          <div className="statgrid">
+            <div><Icon name="gamepad" />Played<b>{sessions.length}</b></div>
+            <div><Icon name="check" />Finished<b>{finished.length}</b></div>
+            <div><Icon name="trophy" />Best<b>{progress.bestScores[0]?.score ?? '–'}</b></div>
+            <div><Icon name="star" />Trophies<b>{earned}</b></div>
+          </div>
+          {!profile && <Link className="btn btn-secondary btn-block" to="/profile">Create your executive profile</Link>}
         </section>
-        <section className="panel-quiet stack" aria-labelledby="ach">
-          <h2 id="ach" className="title">Achievements</h2>
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none' }} className="stack">
+        <section className="hq-center" aria-labelledby="hq-h">
+          <ArenaBackdrop variant="short" />
+          <HeroTitle id="hq-h" line1="Executive" line2="headquarters" sub="Run. Compete. Outstrategize." />
+        </section>
+        <nav className="panel" aria-labelledby="qa-h">
+          <div className="panel-head"><Icon name="bolt" /><h2 id="qa-h" className="title">Quick actions</h2></div>
+          <div className="quick-list">
+            <Link className="quick primary" to={`/battles/${featured.slug}/setup`}><Icon name="gamepad" /><strong>Play a battle</strong><span>Pick a side and launch</span><Icon name="arrow" className="icon chev" /></Link>
+            <Link className="quick" to="/daily"><Icon name="calendar" /><strong>Today's challenge</strong><span>Resets in {timeLeft()}</span><Icon name="arrow" className="icon chev" /></Link>
+            {active[0] && <Link className="quick" to={`/session/${active[0].id}/war-room`}><Icon name="play" /><strong>Resume battle</strong><span>Round {active[0].choices.length + 1} waiting</span><Icon name="arrow" className="icon chev" /></Link>}
+            <Link className="quick" to="/profile"><Icon name="profile" /><strong>Edit profile</strong><span>Avatar, style and goals</span><Icon name="arrow" className="icon chev" /></Link>
+          </div>
+        </nav>
+      </div>
+
+      <div className="grid-3 align-start">
+        <section className="panel stack" aria-labelledby="ab-h">
+          <div className="panel-head"><Icon name="target" /><h2 id="ab-h" className="title">Active battles</h2></div>
+          {active.length ? <RunList sessions={active} /> : <p className="muted" style={{ margin: 0 }}>No battles in progress. <Link to={`/battles/${featured.slug}/setup`}>Start {featured.title}</Link>.</p>}
+        </section>
+        <section className="panel stack" aria-labelledby="dd-h">
+          <div className="panel-head"><Icon name="calendar" /><h2 id="dd-h" className="title">Today's daily challenge</h2></div>
+          <p style={{ margin: 0 }}><strong>{featured.title}</strong>, {date} UTC. {todaysOfficial.length ? `Official runs today: ${todaysOfficial.map((x) => `${x!.setup.difficulty} ${x!.score}`).join(', ')}.` : 'No official run yet today.'}</p>
+          <Link className="btn btn-primary" to="/daily">Play today</Link>
+        </section>
+        <section className="panel" aria-labelledby="ach-h">
+          <div className="panel-head"><Icon name="trophy" /><h2 id="ach-h" className="title">Achievements</h2><span className="aside">{earned} of {progress.achievements.length}</span></div>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {progress.achievements.map((a) => (
-              <li key={a.id}><strong>{a.earned ? '★' : '☆'} {a.title}</strong> <span className="small muted">{a.earned ? 'Earned.' : a.requirement}</span></li>
+              <li key={a.id} className={`ach ${a.earned ? 'earned' : ''}`}>
+                <span className="hex"><Icon name={a.earned ? 'trophy' : 'star'} /></span>
+                <strong>{a.title}</strong>
+                <span className="state">{a.earned ? 'Unlocked' : 'Locked'}</span>
+                <span>{a.requirement}</span>
+              </li>
             ))}
           </ul>
         </section>
       </div>
-      {finished.length > 0 && <section aria-labelledby="hist"><h2 id="hist" className="display h3">Completed battles</h2><RunList sessions={finished} /></section>}
+
+      <section className="panel stack" aria-labelledby="jr-h">
+        <div className="panel-head"><Icon name="trend" /><h2 id="jr-h" className="title">Your executive journey</h2><span className="aside">{progress.nextRank ? `${(progress.nextRank.xp - progress.xp).toLocaleString('en-US')} XP to ${progress.nextRank.name}` : 'Top rank reached'}</span></div>
+        <Journey reached={rankIdx} />
+        <p className="tiny muted" style={{ margin: 0 }}>XP comes from finishing battles (first five per battle) and mastering objectives (80%+ attainment, once each). It unlocks recognition, never a gameplay advantage.</p>
+      </section>
+
+      <div className="grid-2">
+        <section className="panel stack" aria-labelledby="best">
+          <div className="panel-head"><Icon name="chart" /><h2 id="best" className="title">Personal bests</h2></div>
+          {progress.bestScores.length === 0 ? <p className="muted" style={{ margin: 0 }}>Finish a battle to set your first score. Scores only compare within the same battle, side and difficulty.</p> : (
+            <ul className="bullets">{progress.bestScores.map((b) => <li key={b.key}>{b.label}: <strong>{b.score}</strong></li>)}</ul>
+          )}
+        </section>
+        <section className="panel stack" aria-labelledby="hist">
+          <div className="panel-head"><Icon name="book" /><h2 id="hist" className="title">Completed battles</h2></div>
+          {finished.length ? <RunList sessions={finished.slice(0, 6)} /> : <p className="muted" style={{ margin: 0 }}>Nothing finished yet.</p>}
+        </section>
+      </div>
       <p className="small muted">Guest progress lives in this browser only. Clearing site data removes it. You can export it from Settings.</p>
     </div>
   );
 }
 
+const RANK_ICONS = ['star', 'trend', 'chart', 'trophy', 'shield'];
+export function Journey({ reached }: { reached: number }) {
+  return (
+    <ol className="journey" aria-label="Rank ladder">
+      {RANKS.map((r, i) => (
+        <li key={r.name}>
+          {i > 0 && <span className="link" aria-hidden="true" />}
+          <span className={`rank ${i <= reached ? 'reached' : ''} ${i === reached ? 'current' : ''}`} aria-current={i === reached ? 'step' : undefined}>
+            <Icon name={RANK_ICONS[i]!} />{r.name}<span className="tiny" style={{ fontStyle: 'normal', fontFamily: 'var(--font-body)', fontWeight: 700, color: 'var(--platinum)' }}>{r.xp.toLocaleString('en-US')} XP</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const TITLES = ['CEO', 'Founder', 'Chief Marketing Officer', 'Brand Manager', 'Student', 'Educator'];
+const STYLES: { id: PlayStyle; icon: string; title: string; text: string; difficulty: Profile['defaultDifficulty']; defs: boolean }[] = [
+  { id: 'casual', icon: 'gamepad', title: 'Casual gamer', text: 'Play at your own pace with estimates on. Fun first.', difficulty: 'explorer', defs: false },
+  { id: 'student', icon: 'cap', title: 'Student mode', text: 'Guided play with business terms explained as you go.', difficulty: 'explorer', defs: true },
+  { id: 'pro', icon: 'chart', title: 'Business pro', text: 'Tighter budgets, sharper rivals and no estimates.', difficulty: 'executive', defs: false },
+];
+const GOALS = ['Grow my brand strategy skills', 'Learn real-world marketing', 'Understand business finance', 'Prepare for class or work', 'Just have fun and play'];
+
 export function ProfilePage() {
+  const nav = useNavigate();
   const existing = getProfile();
-  const [p, setP] = useState<Profile>(existing ?? { alias: '', avatarId: 'a1', company: '', defaultDifficulty: 'competitor', showDefinitions: true });
-  const [msg, setMsg] = useState<string | null>(null);
+  const [p, setP] = useState<Profile>(existing ?? { alias: '', avatarId: 'a1', company: '', title: 'CEO', playStyle: 'casual', goals: [], defaultDifficulty: 'explorer', showDefinitions: false });
   const [err, setErr] = useState<string | null>(null);
+  const goals = p.goals ?? [];
+  const done = [true, p.alias.trim().length > 0, !!p.playStyle, goals.length > 0];
+  const firstOpen = done.findIndex((d) => !d);
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     const alias = p.alias.trim();
-    if (alias.length > 24 || !/^[\p{L}\p{N} _.-]*$/u.test(alias)) { setErr('Use up to 24 letters, numbers, spaces, dots, dashes or underscores.'); return; }
+    if (alias.length > 24 || !/^[\p{L}\p{N} _.-]*$/u.test(alias)) { setErr('Executive name: use up to 24 letters, numbers, spaces, dots, dashes or underscores.'); return; }
     setErr(null);
-    setMsg(saveProfile({ ...p, alias, company: p.company.trim().slice(0, 60) }) ? 'Profile saved in this browser.' : 'Your browser blocked saving. Nothing was stored.');
+    if (!saveProfile({ ...p, alias, company: p.company.trim().slice(0, 60) })) { setErr('Your browser blocked saving. Nothing was stored.'); return; }
+    nav('/hq');
+  };
+  const toggleGoal = (g: string) => {
+    if (goals.includes(g)) setP({ ...p, goals: goals.filter((x) => x !== g) });
+    else if (goals.length < 3) setP({ ...p, goals: [...goals, g] });
   };
   return (
-    <div className="wrap page">
-      <form className="stack" style={{ ['--s' as string]: '28px', maxWidth: 760 }} onSubmit={save}>
-        <h1 className="display h1">Profile</h1>
-        <p className="lede">Optional. Skip it and play as a guest any time. Nothing here leaves your browser.</p>
-        <fieldset>
-          <legend>Avatar</legend>
-          <div className="avatar-grid">
-            {AVATAR_IDS.map((id, i) => (
-              <label key={id} className="choice">
-                <input type="radio" name="avatar" checked={p.avatarId === id} onChange={() => setP({ ...p, avatarId: id })} aria-label={`Avatar preset ${i + 1}`} />
-                <span className="choice-body"><Avatar id={id} /></span>
+    <>
+      <section className="hero-band">
+        <ArenaBackdrop variant="short" />
+        <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
+          <HeroTitle line1="Create your" line2="executive profile" sub="Build your executive identity and step into headquarters. Optional: you can play as a guest any time." />
+        </div>
+      </section>
+      <form className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 12 }} onSubmit={save}>
+        <ol className="steps wizard-steps" aria-label="Profile steps">
+          {['Choose avatar', 'Executive details', 'Play style', 'Set goals'].map((t, i) => (
+            <li key={t} className={done[i] && i !== firstOpen ? 'done' : i === (firstOpen === -1 ? 3 : firstOpen) ? 'now' : ''}><span className="num">{i + 1}</span>{t}{done[i] ? <span className="sr-only"> (complete)</span> : null}</li>
+          ))}
+        </ol>
+        <div className="grid-4" style={{ alignItems: 'start' }}>
+          <fieldset className="panel stack" style={{ ['--s' as string]: '12px' }}>
+            <legend className="panel-head" style={{ float: 'left', width: '100%' }}><span className="badge">1</span><span className="title">Choose your avatar</span></legend>
+            <p className="small muted" style={{ margin: 0, clear: 'both' }}>Fictional executive presets. Not real people.</p>
+            <div className="avatar-grid">
+              {AVATAR_IDS.map((id, i) => (
+                <label key={id} className="choice">
+                  <input type="radio" name="avatar" checked={p.avatarId === id} onChange={() => setP({ ...p, avatarId: id })} aria-label={`Avatar ${i + 1}`} />
+                  <span className="choice-body"><Avatar id={id} label="" /></span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="panel stack" style={{ ['--s' as string]: '14px' }}>
+            <legend className="panel-head" style={{ float: 'left', width: '100%' }}><span className="badge">2</span><span className="title">Executive identity</span></legend>
+            <div className="field" style={{ clear: 'both' }}>
+              <label htmlFor="alias">Executive name</label>
+              <input id="alias" className="input" value={p.alias} maxLength={24} onChange={(e) => setP({ ...p, alias: e.target.value })} placeholder="e.g. NightShiftCEO" aria-describedby="alias-help" />
+              <span id="alias-help" className="tiny muted">An alias is best. Do not use your full legal name.</span>
+            </div>
+            <div className="field">
+              <label htmlFor="company">Company or brand (optional)</label>
+              <input id="company" className="input" value={p.company} maxLength={60} onChange={(e) => setP({ ...p, company: e.target.value })} placeholder="e.g. Carter Brands" />
+            </div>
+            <div className="field">
+              <label htmlFor="title">Title</label>
+              <select id="title" className="input" value={p.title ?? 'CEO'} onChange={(e) => setP({ ...p, title: e.target.value })}>{TITLES.map((t) => <option key={t}>{t}</option>)}</select>
+            </div>
+          </fieldset>
+          <fieldset className="panel stack" style={{ ['--s' as string]: '10px' }}>
+            <legend className="panel-head" style={{ float: 'left', width: '100%' }}><span className="badge">3</span><span className="title">Choose your play style</span></legend>
+            <div style={{ clear: 'both' }} />
+            {STYLES.map((st) => (
+              <label key={st.id} className="choice style-card">
+                <input type="radio" name="playstyle" checked={p.playStyle === st.id} onChange={() => setP({ ...p, playStyle: st.id, defaultDifficulty: st.difficulty, showDefinitions: st.defs })} />
+                <span className="choice-body"><Icon name={st.icon} /><strong className="title" style={{ fontSize: 20 }}>{st.title}</strong><span className="choice-check" aria-hidden="true" /><span className="tiny" style={{ color: 'var(--platinum)' }}>{st.text}</span></span>
               </label>
             ))}
-          </div>
-        </fieldset>
-        <div className="field">
-          <label htmlFor="alias">Display alias</label>
-          <input id="alias" className="input" value={p.alias} maxLength={24} onChange={(e) => setP({ ...p, alias: e.target.value })} placeholder="e.g. NightShiftCEO" aria-describedby="alias-help" />
-          <span id="alias-help" className="small muted">Shown only to you for now. Do not use your full name.</span>
-        </div>
-        <div className="field">
-          <label htmlFor="company">Company or school (optional)</label>
-          <input id="company" className="input" value={p.company} maxLength={60} onChange={(e) => setP({ ...p, company: e.target.value })} />
-        </div>
-        <fieldset>
-          <legend>Default difficulty</legend>
-          <div className="choice-grid">
-            {(['explorer', 'competitor', 'executive'] as const).map((d) => (
-              <label key={d} className="choice">
-                <input type="radio" name="diff" checked={p.defaultDifficulty === d} onChange={() => setP({ ...p, defaultDifficulty: d })} />
-                <span className="choice-body"><span className="choice-title">{d[0]!.toUpperCase() + d.slice(1)}</span></span>
+            <div className="field">
+              <label htmlFor="diff">Default difficulty</label>
+              <select id="diff" className="input" value={p.defaultDifficulty} onChange={(e) => setP({ ...p, defaultDifficulty: e.target.value as Profile['defaultDifficulty'] })}>
+                <option value="explorer">Explorer</option><option value="competitor">Competitor</option><option value="executive">Executive</option>
+              </select>
+            </div>
+            <label className="check-row small"><input type="checkbox" checked={p.showDefinitions} onChange={(e) => setP({ ...p, showDefinitions: e.target.checked })} />Explain business terms during battles</label>
+          </fieldset>
+          <fieldset className="panel stack" style={{ ['--s' as string]: '8px' }}>
+            <legend className="panel-head" style={{ float: 'left', width: '100%' }}><span className="badge">4</span><span className="title">Set your goals</span></legend>
+            <p className="small muted" style={{ margin: 0, clear: 'both' }} id="goal-help">Pick up to 3. {goals.length}/3 selected.</p>
+            {GOALS.map((g) => (
+              <label key={g} className="choice">
+                <input type="checkbox" checked={goals.includes(g)} disabled={!goals.includes(g) && goals.length >= 3} onChange={() => toggleGoal(g)} aria-describedby="goal-help" />
+                <span className="choice-body"><span className="choice-title" style={{ fontWeight: 700 }}><span className="choice-check" aria-hidden="true" style={{ marginLeft: 0 }} />{g}</span></span>
               </label>
             ))}
-          </div>
-        </fieldset>
-        <label className="row" style={{ gap: 10 }}>
-          <input type="checkbox" checked={p.showDefinitions} onChange={(e) => setP({ ...p, showDefinitions: e.target.checked })} style={{ width: 22, height: 22 }} />
-          Show business term definitions during battles
-        </label>
+          </fieldset>
+        </div>
+        <section className="panel row" style={{ gap: 20 }} aria-labelledby="jy">
+          <h2 id="jy" className="title" style={{ fontSize: 26 }}>Your executive journey</h2>
+          <p className="small muted" style={{ margin: 0, flex: '1 1 220px' }}>Start as a rising executive and climb the ranks through strategy, learning and finished battles.</p>
+          <Journey reached={0} />
+        </section>
         {err && <p className="notice notice-warn" role="alert">{err}</p>}
-        {msg && <p className="notice" role="status">{msg}</p>}
-        <div className="row"><button className="btn btn-primary" type="submit">Save profile</button><Link className="btn btn-ghost" to="/hq">Skip for now</Link></div>
+        <div className="row center">
+          <button className="btn btn-primary btn-xl" type="submit">{existing ? 'Save profile & enter HQ' : 'Create profile & enter HQ'}<Icon name="arrow" /></button>
+          <Link className="btn btn-ghost" to="/hq">Skip for now</Link>
+        </div>
+        <p className="tiny muted centered">Your profile is stored only in this browser.</p>
       </form>
-    </div>
+    </>
   );
 }
 
