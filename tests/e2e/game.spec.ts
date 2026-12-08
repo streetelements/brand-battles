@@ -1,0 +1,179 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { parseScenario } from '@bb/schema';
+import { replay, hashState } from '@bb/engine';
+
+const shot = (page: Page, name: string) => page.screenshot({ path: `docs/screenshots/${test.info().project.name}-${name}.png`, fullPage: true });
+
+async function noOverflow(page: Page) {
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(over, 'horizontal overflow in px').toBeLessThanOrEqual(0);
+}
+async function axe(page: Page, label: string) {
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  const v = r.violations.map((x) => `${x.id} (${x.nodes.length}): ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
+  expect(v, `axe violations on ${label}`).toEqual([]);
+}
+
+test.beforeEach(async ({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+  await page.addInitScript(() => { (window as any).__errors = []; });
+});
+
+test('G01/G07/G03: guest plays a full quick battle to the final report', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Outthink');
+  await noOverflow(page); await axe(page, 'home'); await shot(page, '01-home');
+
+  await page.getByRole('link', { name: 'Play free' }).click();
+  await expect(page).toHaveURL(/\/battles\/fizz-frontier\/setup/);
+  await noOverflow(page); await axe(page, 'setup'); await shot(page, '02-setup');
+  await page.getByRole('radio', { name: /Torque Pop/ }).check();
+  await page.getByRole('button', { name: 'Start battle' }).click();
+
+  await expect(page).toHaveURL(/\/session\/.+\/brief/);
+  await noOverflow(page); await axe(page, 'brief'); await shot(page, '03-brief');
+  const sessionUrl = page.url().replace(/\/brief$/, '');
+  await page.getByRole('link', { name: 'Enter the war room' }).click();
+
+  for (let round = 1; round <= 3; round++) {
+    await expect(page).toHaveURL(/war-room/);
+    await expect(page.getByText(`Round ${round} of 3`).first()).toBeVisible();
+    if (round === 1) { await noOverflow(page); await axe(page, 'war-room'); await shot(page, '04-war-room'); }
+    await page.getByRole('link', { name: 'Make the call' }).click();
+    await expect(page).toHaveURL(/decision/);
+    const lock = page.getByRole('button', { name: 'Lock decision' });
+    await expect(lock).toBeDisabled();
+    const cards = page.getByRole('group', { name: 'Strategy options' }).getByRole('button');
+    const n = await cards.count();
+    expect(n).toBeGreaterThanOrEqual(3);
+    expect(n).toBeLessThanOrEqual(5);
+    await cards.nth(n - 1).click();
+    await expect(cards.nth(n - 1)).toHaveAttribute('aria-pressed', 'true');
+    if (round === 1) { await noOverflow(page); await axe(page, 'decision'); await shot(page, '05-decision'); }
+    await lock.click();
+    await expect(page).toHaveURL(/results/);
+    await expect(page.getByRole('table')).toBeVisible();
+    if (round === 1) { await page.waitForTimeout(1100); await noOverflow(page); await axe(page, 'results'); await shot(page, '06-results'); }
+    if (round === 2) {
+      await page.getByRole('link', { name: 'Read the headlines' }).click();
+      await expect(page.getByText('SIMULATED', { exact: true })).toBeVisible();
+      await noOverflow(page); await axe(page, 'news'); await shot(page, '07-news');
+      await page.goBack();
+    }
+    if (round < 3) await page.getByRole('link', { name: `On to round ${round + 1}` }).click();
+    else await page.getByRole('link', { name: 'See final report' }).click();
+  }
+
+  await expect(page).toHaveURL(/final/);
+  await page.waitForTimeout(1100);
+  await noOverflow(page); await axe(page, 'final'); await shot(page, '08-final');
+  const final = page.locator('[data-state-hash]');
+  const browserHash = await final.getAttribute('data-state-hash');
+  const browserScore = Number(await final.getAttribute('data-score'));
+
+  // G03: rebuild the same run in Node from the browser's saved setup + choices
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bb.v1')!));
+  const sess = Object.values(saved.sessions)[0] as any;
+  const scenario = parseScenario(JSON.parse(readFileSync('content/scenarios/fizz-frontier.json', 'utf8')));
+  const node = replay(scenario, sess.setup, sess.choices);
+  expect(hashState(node.state)).toBe(browserHash);
+  expect(sess.score).toBe(browserScore);
+
+  // G07: history and switch sides
+  await page.getByRole('link', { name: 'Rewrite history' }).click();
+  await expect(page.getByText('There is no real-world record for this battle.')).toBeVisible();
+  await noOverflow(page); await axe(page, 'history'); await shot(page, '09-history');
+  await page.getByRole('link', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Switch sides' }).click();
+  await expect(page).toHaveURL(/brief/);
+  await expect(page.getByText('You run Lumen Fizz', { exact: false })).toBeVisible();
+
+  // HQ reflects real progress
+  await page.goto('/hq');
+  await expect(page.getByText('First Battle')).toBeVisible();
+  await expect(page.getByText('Earned.').first()).toBeVisible();
+  await noOverflow(page); await axe(page, 'hq'); await shot(page, '10-hq');
+  await page.goto(sessionUrl + '/final');
+  await expect(page.locator('[data-state-hash]')).toHaveAttribute('data-state-hash', browserHash!);
+  expect(errors).toEqual([]);
+});
+
+test('G08: refresh, resume, duplicate submission and two-tab concurrency keep one committed turn', async ({ page, context }) => {
+  await page.goto('/battles/fizz-frontier/setup');
+  await page.getByRole('button', { name: 'Start battle' }).click();
+  await expect(page).toHaveURL(/brief/);
+  const base = page.url().replace(/\/brief$/, '');
+  await page.goto(base + '/decision');
+  const other = await context.newPage();
+  await other.goto(base + '/decision');
+  // Tab A commits round 1
+  await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+  await page.getByRole('button', { name: 'Lock decision' }).click();
+  await expect(page).toHaveURL(/results/);
+  // Tab B tries to commit round 1 again with its stale view
+  await other.reload(); // simulate refresh: stays consistent with storage
+  await expect(other.getByText('Round 2 of 3').first()).toBeVisible();
+  const choicesAfter = await page.evaluate(() => (Object.values(JSON.parse(localStorage.getItem('bb.v1')!).sessions)[0] as any).choices.length);
+  expect(choicesAfter).toBe(1);
+  // Stale tab without reload: open a second tab, commit in first, then try in second
+  const stale = await context.newPage();
+  await stale.goto(base + '/decision');
+  await page.goto(base + '/decision');
+  await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+  await page.getByRole('button', { name: 'Lock decision' }).click();
+  await expect(page).toHaveURL(/results/);
+  // Stale tab re-renders from storage events; it must now show round 3, not let round 2 be committed twice
+  await expect(stale.getByText('Round 3 of 3').first()).toBeVisible();
+  const count = await page.evaluate(() => (Object.values(JSON.parse(localStorage.getItem('bb.v1')!).sessions)[0] as any).choices.length);
+  expect(count).toBe(2);
+});
+
+test('G19: keyboard-only play and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/battles/fizz-frontier/setup');
+  const start = page.getByRole('button', { name: 'Start battle' });
+  await start.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/brief/);
+  await page.getByRole('link', { name: 'Enter the war room' }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: 'Make the call' }).focus();
+  await page.keyboard.press('Enter');
+  const first = page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first();
+  await first.focus();
+  await page.keyboard.press('Space');
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Lock decision' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/results/); // reduced motion: no lock animation delay
+  // Focus ring is visible on a focused control
+  const link = page.getByRole('link', { name: /On to round 2/ });
+  await link.focus();
+  const outline = await link.evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).not.toBe('none');
+});
+
+test('static pages pass axe and have no overflow', async ({ page }) => {
+  for (const [path, name] of [['/play', '11-play'], ['/battles', '12-battles'], ['/profile', '13-profile'], ['/settings', '14-settings'], ['/help', '15-help'], ['/nope', '16-404']] as const) {
+    await page.goto(path);
+    await noOverflow(page); await axe(page, path); await shot(page, name);
+  }
+});
+
+test('G11: free game makes no external network calls', async ({ page }) => {
+  const external: string[] = [];
+  page.on('request', (r) => { const u = new URL(r.url()); if (u.hostname !== 'localhost') external.push(r.url()); });
+  await page.goto('/battles/fizz-frontier/setup');
+  await page.getByRole('button', { name: 'Start battle' }).click();
+  for (let i = 0; i < 3; i++) {
+    await page.goto(page.url().replace(/\/[^/]+$/, '/decision'));
+    await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+    await page.getByRole('button', { name: 'Lock decision' }).click();
+    await expect(page).toHaveURL(/results/);
+  }
+  expect(external).toEqual([]);
+});

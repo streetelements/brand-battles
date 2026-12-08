@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "fizz-frontier",
+  "slug": "fizz-frontier",
+  "version": 1,
+  "status": "published",
+  "mode": "imagined",
+  "fictional": true,
+  "title": "Fizz Frontier",
+  "subtitle": "Two challenger soda brands. One crowded cooler. Three rounds to prove whose strategy is real.",
+  "industry": "Beverages",
+  "era": "Fictional present day",
+  "jurisdiction": "Fictional regional market",
+  "currency": "USD",
+  "estimatedMinutes": 8,
+  "formats": ["quick"],
+  "companies": [
+    {
+      "id": "lumen",
+      "name": "Lumen Fizz",
+      "tagline": "Bright citrus soda with a loud fan base and a thin product pipeline.",
+      "playable": true,
+      "color": "#B7F34A",
+      "initial": {
+        "cashCents": 25000000, "debtCents": 0, "priceCents": 200, "unitCostCents": 90,
+        "fixedCostCents": 2500000, "capacity": 65000,
+        "awareness": 5800, "loyalty": 5000, "trust": 6000, "innovation": 4500, "distribution": 5200, "risk": 5000
+      }
+    },
+    {
+      "id": "torque",
+      "name": "Torque Pop",
+      "tagline": "Bold ginger-cola challenger with better recipes and weaker shelf presence.",
+      "playable": true,
+      "color": "#FF6A3D",
+      "initial": {
+        "cashCents": 25000000, "debtCents": 0, "priceCents": 200, "unitCostCents": 90,
+        "fixedCostCents": 2500000, "capacity": 65000,
+        "awareness": 5200, "loyalty": 5000, "trust": 6000, "innovation": 5500, "distribution": 4800, "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Store brands and others",
+      "tagline": "Private labels and small regional sodas. They compete on price and shelf space.",
+      "playable": false,
+      "color": "#8E8A99",
+      "initial": {
+        "cashCents": 100000000, "debtCents": 0, "priceCents": 160, "unitCostCents": 80,
+        "fixedCostCents": 1500000, "capacity": 60000,
+        "awareness": 3000, "loyalty": 3500, "trust": 5500, "innovation": 2500, "distribution": 6000, "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    { "id": "value", "name": "Value shoppers", "weightBp": 3000, "referencePriceCents": 180, "priceSensitivityBp": 25000 },
+    { "id": "mainstream", "name": "Mainstream", "weightBp": 5000, "referencePriceCents": 200, "priceSensitivityBp": 12000 },
+    { "id": "premium", "name": "Premium seekers", "weightBp": 2000, "referencePriceCents": 240, "priceSensitivityBp": 5000 }
+  ],
+  "market": { "baseDemandUnits": 100000, "interestRateBpPerRound": 150, "attractionExponent": 2 },
+  "objectives": [
+    { "metric": "cumulativeOperatingProfitCents", "label": "Operating profit (3 rounds)", "baseline": -2000000, "target": 4000000, "direction": "higher", "weight": 30 },
+    { "metric": "finalShareBp", "label": "Final market share", "baseline": 3000, "target": 4300, "direction": "higher", "weight": 25 },
+    { "metric": "cashRetainedBp", "label": "Cash resilience (vs. starting cash)", "baseline": 8000, "target": 12000, "direction": "higher", "weight": 20 },
+    { "metric": "finalTrust", "label": "Customer trust", "baseline": 5500, "target": 7000, "direction": "higher", "weight": 15 },
+    { "metric": "finalInnovation", "label": "Innovation", "baseline": 4500, "target": 7000, "direction": "higher", "weight": 10 }
+  ],
+  "rounds": [
+    {
+      "id": "opening-bell",
+      "title": "Opening Bell",
+      "brief": "Summer is coming and both challengers are stuck at about a third of the cooler each. Store brands own the bargain shelf. You have one budget, one quarter, and a rival who is watching every move.",
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "price-cut",
+          "title": "Cut price to $1.79",
+          "text": "Drop the shelf price 21 cents to pull value shoppers away from store brands and your rival.",
+          "tags": ["price"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "multiply", "target": "self", "field": "priceCents", "factorBp": 8950 },
+            { "op": "add", "target": "self", "field": "awareness", "value": 300 },
+            { "op": "setFlag", "target": "self", "flag": "price-cut", "on": true }
+          ],
+          "requirements": [],
+          "tradeoff": "Wins price-driven shoppers, but every can now earns 21 cents less and your rival can match it.",
+          "advisorNotes": {
+            "cfo": "Margin drops from $1.10 to $0.89 a can. Volume has to jump about 24% just to stand still.",
+            "cmo": "A price cut is a message. Make sure it is the one we want to be known for.",
+            "legal": "Pricing is our call. Just do not promise a permanent price we cannot hold."
+          }
+        },
+        {
+          "id": "marketing-blitz",
+          "title": "Launch a summer ad blitz",
+          "text": "Spend $25,000 on a short, loud campaign across social and out-of-home in your best neighborhoods.",
+          "tags": ["marketing", "brand"],
+          "costCents": 2500000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "awareness", "value": 2500 },
+            { "op": "add", "target": "self", "field": "loyalty", "value": 500 },
+            { "op": "schedule", "delay": 1, "label": "Campaign buzz keeps circulating", "effects": [
+              { "op": "add", "target": "self", "field": "awareness", "value": 600 }
+            ] }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness and loyalty climb immediately, but the $25,000 lands as an expense this round.",
+          "advisorNotes": {
+            "cmo": "This is how a challenger gets remembered. Awareness compounds if we keep showing up.",
+            "cfo": "That is a full round of profit spent up front. I need to see share move to justify it."
+          }
+        },
+        {
+          "id": "distribution-push",
+          "title": "Fund a distribution expansion",
+          "text": "Invest $40,000 in trucks, coolers and a co-packer contract. New capacity and shelf reach arrive next round.",
+          "tags": ["distribution", "capacity"],
+          "costCents": 4000000,
+          "costKind": "capex",
+          "effects": [
+            { "op": "setFlag", "target": "self", "flag": "distribution-deal", "on": true },
+            { "op": "schedule", "delay": 1, "label": "New coolers and co-packer line come online", "effects": [
+              { "op": "add", "target": "self", "field": "capacity", "value": 15000 },
+              { "op": "add", "target": "self", "field": "distribution", "value": 2800 },
+              { "op": "add", "target": "self", "field": "loyalty", "value": 300 }
+            ] }
+          ],
+          "requirements": [],
+          "tradeoff": "Nothing changes this round and cash drops by $40,000, but reach and capacity jump next round. Capital spending is not an operating expense.",
+          "advisorNotes": {
+            "coo": "This is the only option that makes us bigger, not just louder. It just takes a round to land.",
+            "cfo": "It is capital spending, so profit holds up, but cash takes the hit."
+          }
+        },
+        {
+          "id": "conserve",
+          "title": "Hold course and trim overhead",
+          "text": "Keep price and spending steady while cutting 4% of fixed overhead. Bank the cash.",
+          "tags": ["conserve", "efficiency"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "multiply", "target": "self", "field": "fixedCostCents", "factorBp": 9600 },
+            { "op": "add", "target": "self", "field": "risk", "value": -800 }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk and better cash, but you give your rival a free round to make the first move.",
+          "advisorNotes": {
+            "cfo": "Cheapest round we can play. We keep every option open.",
+            "cmo": "Silence is a strategy too, but our rival will fill it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-counterpunch",
+      "title": "The Counterpunch",
+      "brief": "Your first move is out in the market and your rival has responded. Retailers are watching who has momentum. What you did last round now shapes what you can do next.",
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "heatwave",
+          "headline": "Early heatwave sends cold-drink demand soaring",
+          "body": "A week of record temperatures lifts category demand across the region. Brands with spare capacity benefit most.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [ { "op": "add", "target": "market", "field": "demandModifierBp", "value": 1500 } ],
+          "once": true
+        },
+        {
+          "id": "sugar-backlash",
+          "headline": "Local health campaign targets sugary sodas",
+          "body": "A city-wide campaign trims overall soda demand. Brands with a lighter product story hold up better.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            { "op": "add", "target": "market", "field": "demandModifierBp", "value": -800 },
+            { "op": "conditional", "if": [ { "kind": "flag", "flag": "new-line", "present": true } ], "then": [
+              { "op": "add", "target": "self", "field": "awareness", "value": 800 }
+            ] }
+          ],
+          "once": true
+        },
+        {
+          "id": "retailer-fees",
+          "headline": "Grocery chain raises promotional fees",
+          "body": "A regional grocery chain charges brands without a distribution agreement a one-time $8,000 shelf fee.",
+          "weight": 1500,
+          "requirements": [ { "kind": "flag", "flag": "distribution-deal", "present": false } ],
+          "effects": [ { "op": "add", "target": "self", "field": "cashCents", "value": -800000 } ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "restore-price",
+          "title": "Restore price to $1.99",
+          "text": "Take the margin back now that you have new customers trying the brand.",
+          "tags": ["price", "margin"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "priceCents", "value": 20 },
+            { "op": "add", "target": "self", "field": "trust", "value": -300 },
+            { "op": "setFlag", "target": "self", "flag": "price-cut", "on": false }
+          ],
+          "requirements": [ { "kind": "flag", "flag": "price-cut", "present": true } ],
+          "tradeoff": "Margin comes back, but some customers notice the jump and trust dips.",
+          "advisorNotes": { "cfo": "Every cent of price drops straight to profit. Take it back." }
+        },
+        {
+          "id": "deepen-cut",
+          "title": "Go deeper: $1.69",
+          "text": "Push the price war further to lock in value shoppers before your rival can.",
+          "tags": ["price"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "priceCents", "value": -10 },
+            { "op": "add", "target": "self", "field": "awareness", "value": 300 }
+          ],
+          "requirements": [ { "kind": "flag", "flag": "price-cut", "present": true } ],
+          "risk": {
+            "chanceBp": 3000,
+            "label": "Shoppers start reading the brand as cheap",
+            "effects": [ { "op": "add", "target": "self", "field": "trust", "value": -700 } ]
+          },
+          "tradeoff": "Strong pull with value shoppers, thinner margins, and a real chance the brand starts to look cheap.",
+          "advisorNotes": { "legal": "Repeated deep cuts can make the brand look desperate. That is a trust problem." }
+        },
+        {
+          "id": "sustain-campaign",
+          "title": "Sustain the campaign",
+          "text": "Spend $20,000 to keep the brand in front of shoppers through the peak season.",
+          "tags": ["marketing", "brand"],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "awareness", "value": 1400 },
+            { "op": "add", "target": "self", "field": "loyalty", "value": 500 }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps awareness from fading and builds loyalty, at the cost of another expense this round.",
+          "advisorNotes": { "cmo": "Awareness fades every round we go quiet. Consistency is what turns trial into habit." }
+        },
+        {
+          "id": "retail-partnership",
+          "title": "Sign a retailer end-cap deal",
+          "text": "Use your new distribution footprint to win premium end-cap placement for $15,000.",
+          "tags": ["distribution", "loyalty"],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "distribution", "value": 1500 },
+            { "op": "add", "target": "self", "field": "loyalty", "value": 400 },
+            { "op": "add", "target": "rival", "field": "distribution", "value": -600 },
+            { "op": "setFlag", "target": "self", "flag": "retail-partner", "on": true }
+          ],
+          "requirements": [ { "kind": "flag", "flag": "distribution-deal", "present": true } ],
+          "risk": {
+            "chanceBp": 1500,
+            "label": "Retailer squeezes your margin as part of the deal",
+            "effects": [ { "op": "add", "target": "self", "field": "unitCostCents", "value": 5 } ]
+          },
+          "tradeoff": "Best shelf in the store, partly at your rival's expense. Retailers rarely give without taking.",
+          "advisorNotes": { "coo": "We built the trucks. This is where they pay off." }
+        },
+        {
+          "id": "zero-sugar-line",
+          "title": "Develop a zero-sugar line",
+          "text": "Spend $30,000 on recipe development. The new line lands next round.",
+          "tags": ["innovation", "brand"],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "setFlag", "target": "self", "flag": "new-line", "on": true },
+            { "op": "add", "target": "self", "field": "innovation", "value": 600 },
+            { "op": "schedule", "delay": 1, "label": "Zero-sugar line hits shelves", "effects": [
+              { "op": "add", "target": "self", "field": "innovation", "value": 1300 },
+              { "op": "add", "target": "self", "field": "awareness", "value": 500 },
+              { "op": "add", "target": "self", "field": "trust", "value": 300 },
+              { "op": "add", "target": "self", "field": "unitCostCents", "value": 4 }
+            ] }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive now with a delayed payoff. It changes the product story, not just the price tag.",
+          "advisorNotes": { "innovation": "Price cuts can be matched by Friday. A better product cannot." }
+        },
+        {
+          "id": "lean-suppliers",
+          "title": "Switch to cheaper suppliers",
+          "text": "Renegotiate ingredients and packaging to cut 6 cents from every can.",
+          "tags": ["efficiency", "conserve"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [ { "op": "add", "target": "self", "field": "unitCostCents", "value": -6 } ],
+          "requirements": [],
+          "risk": {
+            "chanceBp": 4000,
+            "label": "A cheaper supplier ships a bad batch",
+            "effects": [
+              { "op": "add", "target": "self", "field": "trust", "value": -1300 },
+              { "op": "add", "target": "self", "field": "loyalty", "value": -500 },
+              { "op": "setFlag", "target": "self", "flag": "cut-corners", "on": true },
+              { "op": "setFlag", "target": "global", "flag": "quality-issue", "on": true }
+            ]
+          },
+          "tradeoff": "Better margin on every can, with a real chance of a quality problem you will have to answer for.",
+          "advisorNotes": {
+            "cfo": "Six cents on 35,000 cans is real money every round.",
+            "legal": "If a batch goes bad, we will own that headline. Know the risk before you sign."
+          }
+        }
+      ]
+    },
+    {
+      "id": "make-or-break",
+      "title": "Make or Break",
+      "brief": "Peak season. This is the round that decides how the year is remembered. Your earlier choices have opened some doors and closed others.",
+      "quietWeight": 3500,
+      "events": [
+        {
+          "id": "cold-snap",
+          "headline": "Unseasonable cold snap cools soda sales",
+          "body": "A run of cold, rainy weekends trims category demand for the season.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [ { "op": "add", "target": "market", "field": "demandModifierBp", "value": -1200 } ],
+          "once": true
+        },
+        {
+          "id": "creator-review",
+          "headline": "Popular food creator posts a glowing review",
+          "body": "A widely followed local food creator calls your soda the drink of the summer. Fictional event.",
+          "weight": 2000,
+          "requirements": [ { "kind": "metricAtLeast", "field": "trust", "value": 5500 } ],
+          "effects": [ { "op": "add", "target": "self", "field": "awareness", "value": 1000 } ],
+          "once": true
+        },
+        {
+          "id": "quality-followup",
+          "headline": "Customers keep posting about the bad batch",
+          "body": "The quality complaints from last round keep circulating. Trust erodes further unless the brand answers clearly.",
+          "weight": 4000,
+          "requirements": [ { "kind": "globalFlag", "flag": "quality-issue", "present": true } ],
+          "effects": [ { "op": "add", "target": "self", "field": "loyalty", "value": -600 } ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "second-line",
+          "title": "Build a second bottling line",
+          "text": "Invest $60,000 in capacity that comes online immediately with a higher overhead base.",
+          "tags": ["capacity", "expansion"],
+          "costCents": 6000000,
+          "costKind": "capex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "capacity", "value": 20000 },
+            { "op": "add", "target": "self", "field": "fixedCostCents", "value": 400000 },
+            { "op": "add", "target": "self", "field": "innovation", "value": 300 }
+          ],
+          "requirements": [ { "kind": "minCash", "cents": 6000000 } ],
+          "tradeoff": "Only pays off if demand outruns your current capacity. Cash takes a big hit and overhead rises.",
+          "advisorNotes": {
+            "coo": "If we sold out last round, this is how we stop leaving money on the table.",
+            "cfo": "That is a lot of cash for capacity we might not fill."
+          }
+        },
+        {
+          "id": "voluntary-recall",
+          "title": "Issue a voluntary recall",
+          "text": "Pull the affected batch, refund customers and publish what went wrong. Costs $35,000.",
+          "tags": ["trust", "quality"],
+          "costCents": 3500000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "trust", "value": 2000 },
+            { "op": "add", "target": "self", "field": "loyalty", "value": 500 },
+            { "op": "setFlag", "target": "global", "flag": "quality-issue", "on": false }
+          ],
+          "requirements": [ { "kind": "globalFlag", "flag": "quality-issue", "present": true } ],
+          "tradeoff": "Expensive and public, but it rebuilds trust and closes the story.",
+          "advisorNotes": { "legal": "Own it fast. A clear recall is cheaper than a slow-motion scandal." }
+        },
+        {
+          "id": "ride-it-out",
+          "title": "Stay quiet and ride it out",
+          "text": "Say nothing, keep selling and hope the story fades.",
+          "tags": ["conserve"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [],
+          "requirements": [ { "kind": "globalFlag", "flag": "quality-issue", "present": true } ],
+          "risk": {
+            "chanceBp": 5000,
+            "label": "The story escalates and a local outlet picks it up",
+            "effects": [
+              { "op": "add", "target": "self", "field": "trust", "value": -1500 },
+              { "op": "add", "target": "self", "field": "awareness", "value": -800 }
+            ]
+          },
+          "tradeoff": "Costs nothing today. Coin-flip odds that it costs you a lot more.",
+          "advisorNotes": { "legal": "Silence is a decision. If this escalates, we will look like we hid it." }
+        },
+        {
+          "id": "premium-edition",
+          "title": "Launch a premium glass-bottle edition",
+          "text": "Spend $20,000 on a limited edition, raise price 20 cents and chase premium shoppers.",
+          "tags": ["brand", "innovation"],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "priceCents", "value": 20 },
+            { "op": "add", "target": "self", "field": "innovation", "value": 900 },
+            { "op": "add", "target": "self", "field": "awareness", "value": 600 }
+          ],
+          "requirements": [ { "kind": "globalFlag", "flag": "quality-issue", "present": false } ],
+          "tradeoff": "Higher margin and a stronger brand story, but price-sensitive shoppers drift away.",
+          "advisorNotes": { "innovation": "Premium is where challengers make real margin. We just have to earn it." }
+        },
+        {
+          "id": "rewards-program",
+          "title": "Launch a rewards program",
+          "text": "Spend $18,000 on a simple scan-to-earn program that rewards repeat buyers.",
+          "tags": ["loyalty", "marketing", "trust"],
+          "costCents": 1800000,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "loyalty", "value": 1500 },
+            { "op": "add", "target": "self", "field": "trust", "value": 400 }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds habits and trust. The payoff is steady, not explosive.",
+          "advisorNotes": { "cmo": "Loyal customers are the cheapest customers we will ever have." }
+        },
+        {
+          "id": "all-in-price-war",
+          "title": "Go all in on price",
+          "text": "Cut another 15 cents to grab every value shopper left in the market.",
+          "tags": ["price"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "add", "target": "self", "field": "priceCents", "value": -15 },
+            { "op": "add", "target": "self", "field": "awareness", "value": 400 },
+            { "op": "add", "target": "self", "field": "trust", "value": -300 }
+          ],
+          "requirements": [ { "kind": "flag", "flag": "price-cut", "present": true } ],
+          "tradeoff": "Maximum volume, thinnest margin and a brand increasingly defined by its discount.",
+          "advisorNotes": { "cfo": "We could sell more cans and make less money. Check the math." }
+        },
+        {
+          "id": "harvest-cash",
+          "title": "Harvest: cut spend and bank cash",
+          "text": "Trim overhead 8% and pull back on everything discretionary.",
+          "tags": ["conserve", "efficiency"],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            { "op": "multiply", "target": "self", "field": "fixedCostCents", "factorBp": 9200 },
+            { "op": "add", "target": "self", "field": "awareness", "value": -1000 },
+            { "op": "add", "target": "self", "field": "loyalty", "value": -300 }
+          ],
+          "requirements": [ { "kind": "globalFlag", "flag": "quality-issue", "present": false } ],
+          "tradeoff": "Protects cash and profit this round. Awareness fades with less investment behind the brand.",
+          "advisorNotes": { "cfo": "Finish strong on the ledger. Cash is what lets us fight next season." }
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival keeps its plan steady",
+      "tags": ["conserve"],
+      "costCents": 0, "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "match-price",
+      "label": "Matches your price",
+      "headline": "Rival slashes its price to match yours",
+      "tags": ["price"],
+      "costCents": 0, "costKind": "opex",
+      "effects": [
+        { "op": "multiply", "target": "self", "field": "priceCents", "factorBp": 9000 },
+        { "op": "setFlag", "target": "self", "flag": "price-cut", "on": true }
+      ],
+      "requirements": [ { "kind": "flag", "flag": "price-cut", "present": false } ],
+      "baseWeight": 300,
+      "modifiers": [ { "whenPlayerTag": "price", "addWeight": 7000 } ],
+      "aggressive": true
+    },
+    {
+      "id": "ad-blitz",
+      "label": "Launches an ad blitz",
+      "headline": "Rival floods social feeds with a new campaign",
+      "tags": ["marketing"],
+      "costCents": 2000000, "costKind": "opex",
+      "effects": [ { "op": "add", "target": "self", "field": "awareness", "value": 1800 } ],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [ { "whenPlayerTag": "marketing", "addWeight": 2000 } ],
+      "aggressive": true
+    },
+    {
+      "id": "poach-shelf",
+      "label": "Poaches shelf space",
+      "headline": "Rival outbids you for prime cooler space",
+      "tags": ["distribution"],
+      "costCents": 1500000, "costKind": "opex",
+      "effects": [
+        { "op": "add", "target": "self", "field": "distribution", "value": 1000 },
+        { "op": "add", "target": "rival", "field": "distribution", "value": -600 }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [ { "whenPlayerTag": "distribution", "addWeight": 2500 } ],
+      "aggressive": true
+    },
+    {
+      "id": "new-flavor",
+      "label": "Launches a new flavor",
+      "headline": "Rival unveils a limited-edition flavor",
+      "tags": ["innovation"],
+      "costCents": 2500000, "costKind": "opex",
+      "effects": [
+        { "op": "add", "target": "self", "field": "innovation", "value": 1500 },
+        { "op": "add", "target": "self", "field": "awareness", "value": 500 }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [ { "whenPlayerTag": "innovation", "addWeight": 1500 } ],
+      "aggressive": false
+    },
+    {
+      "id": "cost-cutting",
+      "label": "Cuts costs",
+      "headline": "Rival quietly trims costs across its operation",
+      "tags": ["efficiency"],
+      "costCents": 0, "costKind": "opex",
+      "effects": [
+        { "op": "add", "target": "self", "field": "unitCostCents", "value": -4 },
+        { "op": "add", "target": "self", "field": "trust", "value": -200 }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [ { "when": [ { "kind": "metricAtMost", "field": "cashCents", "value": 15000000 } ], "addWeight": 4000 } ],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More starting cash, a calmer rival, softer shocks, numeric estimates and plain-language definitions.",
+      "startingCashBp": 12000, "rivalAggressionBp": 6000, "eventSeverityBp": 7000,
+      "estimates": "numeric", "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction, not exact numbers.",
+      "startingCashBp": 10000, "rivalAggressionBp": 10000, "eventSeverityBp": 10000,
+      "estimates": "directional", "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Tighter budget, a more responsive rival, harsher shocks and no estimates.",
+      "startingCashBp": 8000, "rivalAggressionBp": 14000, "eventSeverityBp": 13000,
+      "estimates": "hidden", "definitions": false
+    }
+  },
+  "sources": [],
+  "factualClaims": [],
+  "assumptionNotes": [
+    "Fully fictional companies and market. No real brand, product or event is depicted.",
+    "Each round settles in cash immediately. No taxes, depreciation or receivables are modeled.",
+    "Total category demand is fixed per round except where an event changes it; price changes move share between brands, not total category size.",
+    "Interest is 1.5% of outstanding debt per round. Starting debt is zero.",
+    "Awareness fades 4% per round without reinforcement. Loyalty drifts 8% per round toward trust.",
+    "Results are a simplified teaching simulation, not a forecast or business advice."
+  ],
+  "lessonMetadata": {
+    "objectives": [
+      "Distinguish revenue from profit",
+      "Explain opportunity cost",
+      "Justify a strategy using evidence from the ledger"
+    ],
+    "vocabulary": {
+      "Revenue": "Money from sales: units sold times price.",
+      "Gross profit": "Revenue minus the cost of making what you sold.",
+      "Operating profit": "Gross profit minus fixed costs, one-time operating spending and interest.",
+      "Capital spending": "Money spent on long-lived assets like equipment. It reduces cash but is not an operating expense.",
+      "Market share": "Your units sold divided by all units sold in the market.",
+      "Opportunity cost": "The value of the best option you gave up by choosing another."
+    }
+  },
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

@@ -1,0 +1,43 @@
+# CLAUDE.md: Brand Battles
+
+Persistent instructions for every AI development session on this repository. Read this first, then `BUILD_STATUS.md`, then the latest entries in `DECISIONS.md`.
+
+## What this is
+Brand Battles is a standalone, cinematic business strategy game ("Powered by Better Brand Bureau"). Product owner: David E. Bracken. The authoritative requirements are in `docs/MASTER_BUILD_SPEC.md` (v1.0, Dec 7, 2026). Where this file and the spec disagree, the spec wins unless `DECISIONS.md` records an owner-approved change.
+
+This is a new project. Never modify, overwrite or delete earlier Brand Battles prototypes or any other repository.
+
+## Non-negotiables
+- Core gameplay is free and unlimited: no energy gates, no paid advantages, no gambling, no required AI subscription.
+- Zero LLM or external AI calls in free gameplay. No per-turn AI, no live market feeds, no constant polling.
+- No fabricated data: no fake players, activity, testimonials, metrics or historical facts. Empty states are honest.
+- Historical content ships only after the evidence gate in spec section 5 (sourced claims, editorial review, playtest). Until then historic mode shows "In research".
+- No real company logos or implied affiliation. Fictional brands only until rights are cleared.
+- Ask David before: purchases, paid services, public deployment, domain/DNS changes, destructive operations. Local preview and tests are fine without asking.
+- Never claim a test passed, a feature works or a deployment exists without evidence recorded in `TEST_REPORT.md` or `BUILD_STATUS.md`.
+- No secrets in the repo, logs or shared docs. `.env.example` holds placeholder names only.
+
+## Architecture (see README for commands)
+- `packages/schema`: Zod scenario schema. Effects are an allowlisted typed vocabulary (add, multiply, setFlag, schedule, conditional, borrow). Never execute user code or formulas.
+- `packages/engine`: pure deterministic TypeScript engine. No network, Date, Math.random, Math.pow or other transcendental math in the simulation path. Money is integer cents (BigInt for products), shares in basis points, indices 0 to 10000. Seeded PRNG (xmur3 + sfc32) with namespaces `options`, `rival`, `event`, `risk`, so UI ordering cannot change outcomes.
+- `packages/content`: bundles and validates published scenario JSON from `content/scenarios/`.
+- `apps/web`: React 18 + Vite + React Router. Guest saves in localStorage store only setup + choices; state is always rebuilt by replay and verified against the stored hash.
+- `apps/worker`: Hono app (Cloudflare Workers compatible, NOT deployed). Scenario catalog and authoritative replay verification. No D1/auth yet.
+
+## Engine rules that must not drift
+- Resolution order: eligibility/affordability, one-time costs, due scheduled effects, player effects, rival action, event, option risk, market allocation, financials, persistence (awareness fade, loyalty drift), status checks, immutable result + state hash.
+- Market share = units sold / total units sold (largest-remainder to exactly 10000 bp). N/A when nothing sold.
+- Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest.
+- Scores compare only within identical scenario version, side, difficulty and format.
+- Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
+
+## Design system
+Tokens live in `apps/web/src/styles.css`: bg #090510, surface #200A35, violet #7928CA, magenta #EC00C9, text #F5F2FA, platinum #C7C6CE. These are owner-approved working colors, not audited BBB values. Display: Barlow Condensed 800 italic; body: Manrope (both OFL, self-hosted via @fontsource). Interface chrome is never blue/yellow; company art may use its own colors. Green/red always paired with ▲/▼ glyphs. Magenta primary buttons, outlined violet secondary. Respect reduced motion. Target WCAG 2.2 AA (axe runs in e2e). Breakpoints verified at 360, 768, 1440.
+
+## Workflow for every session
+1. Read `BUILD_STATUS.md` and recent `DECISIONS.md` entries.
+2. Work on a feature branch. Keep commits small and descriptive.
+3. Run `pnpm test` and `pnpm test:e2e` (needs `pnpm --filter @bb/web build` first) before claiming anything works.
+4. Update `BUILD_STATUS.md`, `DECISIONS.md`, `TEST_REPORT.md` (observed results only) and, when relevant, `CONTENT_SOURCES.md` and `COST_MODEL.md`.
+5. Record assumptions and blockers. Stop at a gate when credentials, legal clearance or research are missing; continue unrelated tasks.
+6. Shared project memory lives in dAvId OS (Google Drive). After meaningful work, save a dated session update there and read it back.

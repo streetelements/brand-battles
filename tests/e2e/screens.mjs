@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://localhost:4173/');
+await p.waitForTimeout(1500);
+await p.screenshot({ path: '/tmp/home.png' });
+console.log('errors', errs);
+await b.close();

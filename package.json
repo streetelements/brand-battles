@@ -1,0 +1,26 @@
+{
+  "name": "brand-battles",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @bb/web dev",
+    "build": "pnpm -r --filter ./packages/* --filter ./apps/* run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "balance": "tsx scripts/balance-report.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@bb/content": "workspace:*",
+    "@bb/engine": "workspace:*",
+    "@bb/schema": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  },
+  "type": "module"
+}

@@ -1,0 +1,275 @@
+/**
+ * Brand Battles scenario schema.
+ * Content is data only. Effects are an allowlisted, typed, bounded vocabulary.
+ * No user-supplied code, formulas or expressions are ever executed.
+ */
+import { z } from 'zod';
+
+export const SCHEMA_VERSION = '1.0.0';
+
+/** Money is integer cents. Bounded well inside Number.MAX_SAFE_INTEGER so products stay exact. */
+export const MAX_MONEY_CENTS = 1_000_000_000_000; // $10B
+export const Cents = z.number().int().min(-MAX_MONEY_CENTS).max(MAX_MONEY_CENTS);
+export const NonNegCents = z.number().int().min(0).max(MAX_MONEY_CENTS);
+/** Indices are integers 0..10000 (10000 = 100%). */
+export const Index = z.number().int().min(0).max(10000);
+export const Bp = z.number().int().min(0).max(10000);
+export const Units = z.number().int().min(0).max(1_000_000_000);
+const Id = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,63}$/, 'ids are lowercase slugs');
+
+/** Fields an effect may touch on a company. */
+export const COMPANY_FIELDS = [
+  'cashCents', 'debtCents', 'priceCents', 'unitCostCents', 'fixedCostCents', 'capacity',
+  'awareness', 'loyalty', 'trust', 'innovation', 'distribution', 'risk',
+] as const;
+export const CompanyField = z.enum(COMPANY_FIELDS);
+export type CompanyField = z.infer<typeof CompanyField>;
+
+/** Fields an effect may touch on the market. */
+export const MARKET_FIELDS = ['demandModifierBp'] as const;
+export const MarketField = z.enum(MARKET_FIELDS);
+
+/** Who an effect applies to, relative to the actor. */
+export const Target = z.enum(['self', 'rival', 'other', 'all_brands', 'market']);
+export type Target = z.infer<typeof Target>;
+
+export const Condition: z.ZodType<ConditionT> = z.lazy(() =>
+  z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('minCash'), cents: NonNegCents }),
+    z.object({ kind: z.literal('flag'), flag: Id, present: z.boolean() }),
+    z.object({ kind: z.literal('rivalFlag'), flag: Id, present: z.boolean() }),
+    z.object({ kind: z.literal('globalFlag'), flag: Id, present: z.boolean() }),
+    z.object({ kind: z.literal('metricAtLeast'), field: CompanyField, value: z.number().int() }),
+    z.object({ kind: z.literal('metricAtMost'), field: CompanyField, value: z.number().int() }),
+    z.object({ kind: z.literal('roundAtLeast'), round: z.number().int().min(1).max(50) }),
+  ]),
+);
+export type ConditionT =
+  | { kind: 'minCash'; cents: number }
+  | { kind: 'flag'; flag: string; present: boolean }
+  | { kind: 'rivalFlag'; flag: string; present: boolean }
+  | { kind: 'globalFlag'; flag: string; present: boolean }
+  | { kind: 'metricAtLeast'; field: CompanyField; value: number }
+  | { kind: 'metricAtMost'; field: CompanyField; value: number }
+  | { kind: 'roundAtLeast'; round: number };
+
+export type EffectT =
+  | { op: 'add'; target: Target; field: string; value: number }
+  | { op: 'multiply'; target: Target; field: string; factorBp: number }
+  | { op: 'setFlag'; target: 'self' | 'rival' | 'global'; flag: string; on: boolean }
+  | { op: 'schedule'; delay: number; label: string; effects: EffectT[] }
+  | { op: 'conditional'; if: ConditionT[]; then: EffectT[]; else?: EffectT[] }
+  | { op: 'borrow'; cents: number };
+
+const ADD_LIMIT = 1_000_000_000; // per-effect bound
+export const Effect: z.ZodType<EffectT> = z.lazy(() =>
+  z.discriminatedUnion('op', [
+    z.object({
+      op: z.literal('add'), target: Target,
+      field: z.union([CompanyField, MarketField]),
+      value: z.number().int().min(-ADD_LIMIT).max(ADD_LIMIT),
+    }),
+    z.object({
+      op: z.literal('multiply'), target: Target,
+      field: z.union([CompanyField, MarketField]),
+      factorBp: z.number().int().min(0).max(30000),
+    }),
+    z.object({ op: z.literal('setFlag'), target: z.enum(['self', 'rival', 'global']), flag: Id, on: z.boolean() }),
+    z.object({
+      op: z.literal('schedule'), delay: z.number().int().min(1).max(12),
+      label: z.string().min(1).max(160), effects: z.array(Effect).min(1).max(12),
+    }),
+    z.object({
+      op: z.literal('conditional'), if: z.array(Condition).min(1).max(6),
+      then: z.array(Effect).max(12), else: z.array(Effect).max(12).optional(),
+    }),
+    z.object({ op: z.literal('borrow'), cents: NonNegCents }),
+  ]),
+);
+
+export const Risk = z.object({
+  chanceBp: Bp,
+  label: z.string().max(200),
+  effects: z.array(Effect).max(12),
+});
+
+export const AdvisorRole = z.enum(['cfo', 'cmo', 'coo', 'legal', 'innovation']);
+export type AdvisorRole = z.infer<typeof AdvisorRole>;
+
+export const Option = z.object({
+  id: Id,
+  title: z.string().min(1).max(80),
+  text: z.string().min(1).max(400),
+  tags: z.array(Id).max(8),
+  costCents: NonNegCents,
+  costKind: z.enum(['opex', 'capex']),
+  effects: z.array(Effect).max(16),
+  requirements: z.array(Condition).max(6).default([]),
+  risk: Risk.optional(),
+  tradeoff: z.string().max(300),
+  advisorNotes: z.record(AdvisorRole, z.string().max(300)).default({}),
+});
+export type Option = z.infer<typeof Option>;
+
+export const ScenarioEvent = z.object({
+  id: Id,
+  headline: z.string().min(1).max(140),
+  body: z.string().max(500),
+  weight: z.number().int().min(0).max(10000),
+  requirements: z.array(Condition).max(6).default([]),
+  /** Effects resolve with the player as "self". */
+  effects: z.array(Effect).max(12),
+  once: z.boolean().default(true),
+});
+
+export const Round = z.object({
+  id: Id,
+  title: z.string().max(80),
+  brief: z.string().max(800),
+  options: z.array(Option).min(3).max(8),
+  events: z.array(ScenarioEvent).max(12).default([]),
+  /** Weight of "no event this round" in the event draw. */
+  quietWeight: z.number().int().min(0).max(10000).default(0),
+});
+
+export const RivalAction = z.object({
+  id: Id,
+  label: z.string().max(80),
+  headline: z.string().max(140),
+  tags: z.array(Id).max(8),
+  costCents: NonNegCents,
+  costKind: z.enum(['opex', 'capex']),
+  effects: z.array(Effect).max(12),
+  requirements: z.array(Condition).max(6).default([]),
+  baseWeight: z.number().int().min(0).max(10000),
+  /** Weight adjustments. `whenPlayerTag` reacts to the player's last move; aggression scales with difficulty. */
+  modifiers: z.array(z.object({
+    whenPlayerTag: Id.optional(),
+    when: z.array(Condition).max(4).optional(),
+    addWeight: z.number().int().min(-10000).max(10000),
+  })).max(8).default([]),
+  aggressive: z.boolean().default(false),
+});
+
+export const Company = z.object({
+  id: Id,
+  name: z.string().min(1).max(60),
+  tagline: z.string().max(120),
+  playable: z.boolean(),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  initial: z.object({
+    cashCents: Cents, debtCents: NonNegCents, priceCents: NonNegCents, unitCostCents: NonNegCents,
+    fixedCostCents: NonNegCents, capacity: Units,
+    awareness: Index, loyalty: Index, trust: Index, innovation: Index, distribution: Index, risk: Index,
+  }),
+});
+
+export const Segment = z.object({
+  id: Id,
+  name: z.string().max(40),
+  weightBp: Bp,
+  referencePriceCents: z.number().int().min(1).max(MAX_MONEY_CENTS),
+  /** How strongly price differences move attraction, in bp (10000 = 1.0). */
+  priceSensitivityBp: z.number().int().min(0).max(40000),
+});
+
+export const ObjectiveMetric = z.enum([
+  'cumulativeOperatingProfitCents', 'finalShareBp', 'finalCashCents', 'cashRetainedBp', 'finalTrust', 'finalInnovation', 'finalAwareness',
+]);
+export const Objective = z.object({
+  metric: ObjectiveMetric,
+  label: z.string().max(80),
+  baseline: z.number().int(),
+  target: z.number().int(),
+  direction: z.enum(['higher', 'lower']),
+  weight: z.number().int().min(0).max(100),
+});
+
+export const Difficulty = z.enum(['explorer', 'competitor', 'executive']);
+export type Difficulty = z.infer<typeof Difficulty>;
+
+export const DifficultyProfile = z.object({
+  label: z.string(),
+  description: z.string(),
+  startingCashBp: z.number().int().min(1000).max(30000),
+  rivalAggressionBp: z.number().int().min(0).max(30000),
+  eventSeverityBp: z.number().int().min(0).max(30000),
+  estimates: z.enum(['numeric', 'directional', 'hidden']),
+  definitions: z.boolean(),
+});
+
+export const Source = z.object({
+  id: Id, url: z.string().url(), title: z.string(), publisher: z.string(),
+  publishedDate: z.string().optional(), eventDate: z.string().optional(), accessDate: z.string(),
+  locator: z.string().optional(), excerpt: z.string().max(400).optional(),
+  confidence: z.enum(['high', 'medium', 'low']),
+});
+
+export const Scenario = z.object({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  id: Id,
+  slug: Id,
+  version: z.number().int().min(1),
+  status: z.enum(['draft', 'review', 'approved', 'published', 'retired']),
+  mode: z.enum(['historic', 'personal', 'imagined']),
+  fictional: z.boolean(),
+  title: z.string().max(80),
+  subtitle: z.string().max(160),
+  industry: z.string().max(40),
+  era: z.string().max(60),
+  jurisdiction: z.string().max(60),
+  currency: z.literal('USD'),
+  estimatedMinutes: z.number().int().min(1).max(120),
+  formats: z.array(z.enum(['quick', 'campaign', 'daily'])).min(1),
+  companies: z.array(Company).min(2).max(6),
+  segments: z.array(Segment).min(1).max(6),
+  market: z.object({
+    baseDemandUnits: Units,
+    interestRateBpPerRound: z.number().int().min(0).max(5000),
+    /** Competitive sensitivity: attraction is raised to this integer power before normalizing (1 = linear). */
+    attractionExponent: z.number().int().min(1).max(3).default(1),
+  }),
+  objectives: z.array(Objective).min(1).max(6),
+  rounds: z.array(Round).min(1).max(12),
+  rivalPolicy: z.array(RivalAction).min(1).max(16),
+  difficultyProfiles: z.record(Difficulty, DifficultyProfile),
+  sources: z.array(Source).default([]),
+  factualClaims: z.array(z.object({ text: z.string(), sourceIds: z.array(Id).min(1), asOf: z.string() })).default([]),
+  assumptionNotes: z.array(z.string()).default([]),
+  lessonMetadata: z.object({ objectives: z.array(z.string()), vocabulary: z.record(z.string(), z.string()) }).optional(),
+  authorId: z.string(),
+  visibility: z.enum(['public', 'private', 'class']),
+}).superRefine((s, ctx) => {
+  const total = s.objectives.reduce((a, o) => a + o.weight, 0);
+  if (total !== 100) ctx.addIssue({ code: 'custom', message: `objective weights must total 100 (got ${total})` });
+  const segTotal = s.segments.reduce((a, g) => a + g.weightBp, 0);
+  if (segTotal !== 10000) ctx.addIssue({ code: 'custom', message: `segment weights must total 10000 bp (got ${segTotal})` });
+  if (s.companies.filter((c) => c.playable).length < 2) ctx.addIssue({ code: 'custom', message: 'need two playable companies' });
+  if (!s.fictional && s.factualClaims.length === 0) ctx.addIssue({ code: 'custom', message: 'non-fictional scenarios require sourced factual claims' });
+  const sourceIds = new Set(s.sources.map((x) => x.id));
+  for (const c of s.factualClaims) for (const id of c.sourceIds) if (!sourceIds.has(id)) ctx.addIssue({ code: 'custom', message: `claim references unknown source ${id}` });
+  const ids = new Set<string>();
+  for (const r of s.rounds) for (const o of r.options) {
+    const key = `${r.id}:${o.id}`;
+    if (ids.has(key)) ctx.addIssue({ code: 'custom', message: `duplicate option ${key}` });
+    ids.add(key);
+  }
+  for (const d of ['explorer', 'competitor', 'executive'] as const) {
+    if (!s.difficultyProfiles[d]) ctx.addIssue({ code: 'custom', message: `missing difficulty profile ${d}` });
+  }
+});
+export type Scenario = z.infer<typeof Scenario>;
+export type Company = z.infer<typeof Company>;
+export type Round = z.infer<typeof Round>;
+export type RivalAction = z.infer<typeof RivalAction>;
+export type ScenarioEvent = z.infer<typeof ScenarioEvent>;
+export type Objective = z.infer<typeof Objective>;
+export type DifficultyProfile = z.infer<typeof DifficultyProfile>;
+export type Segment = z.infer<typeof Segment>;
+
+export function parseScenario(input: unknown): Scenario {
+  return Scenario.parse(input);
+}
+export function safeParseScenario(input: unknown) {
+  return Scenario.safeParse(input);
+}

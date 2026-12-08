@@ -1,0 +1,53 @@
+# Test report
+
+Run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
+
+## Summary
+| Suite | Result |
+|---|---|
+| TypeScript typecheck (schema, engine, content, worker, web) | 5/5 pass |
+| Production build (`apps/web`) | Pass. JS 117 KB gzip, CSS 5 KB gzip |
+| Vitest (engine, schema, API) | 21/21 pass, 2 golden snapshots |
+| Playwright e2e at 360, 768, 1440 px | 15/15 pass (5 tests x 3 viewports) |
+
+## Acceptance tests (spec section 11)
+| ID | Status | Evidence |
+|---|---|---|
+| G01 | Pass | e2e: guest plays all 3 rounds to final at 3 viewports without login; every screen has a forward action. |
+| G02 | N/A | No historic Cola scenario exists yet. |
+| G03 | Pass | e2e rebuilds the browser's saved run in Node and compares state hashes (equal); worker test confirms server replay hash equals engine hash. |
+| G04 | Pass | 1,000 seeded runs (3,000 turns) across all difficulties and sides: ledger reconciles exactly, gross/operating profit identities hold, revenue = units x price, units <= capacity, sold + unmet = demand, shares sum to 10,000 bp, indices in range, no NaN/Infinity. Insolvency path tested with a forced low-cash variant (ends session, score capped at 250). |
+| G05 | Pass, calibration documented | 120 seeds per difficulty/side. Mean scores: first-shown 418-462, random 412-453, advisor-majority 443-476, informed rollout 491-564. First-shown is within 40 points of random (order behaves like chance) and the informed policy beats it by 71-104 points in every cohort. No 50% win-rate enforced. |
+| G06 | Pass | Distribution push lands capacity +15,000 next round and unlocks the retailer deal; price cut multiplies rival match-price weight >5x and unlocks price follow-ups; quality issue unlocks recall and removes premium edition. |
+| G07 | Pass | e2e: final report opens, Rewrite History routes correctly, Switch sides starts a new session as the other company. |
+| G08 | Pass (guest/local) | e2e: two tabs on the same session; the second tab reloads to the next round after the first commits, never a double commit (choices length checked). Refresh/resume via replay. Server-side idempotency not built yet. |
+| G09 | Pass for current content | Only fictional content; schema rejects non-fictional scenarios without sourced claims. UI labels fiction and SIMULATED news. |
+| G10 | Not started | No personal mode yet. |
+| G11 | Pass | e2e network trace during a full game: zero requests to any host other than localhost. No paid gates exist. |
+| G12 | Pass (verification endpoint) | Worker rejects tampered choices (400 ineligible), reports forged score mismatch and returns the replayed score. Rankings not built. |
+| G13-G18 | Not started | Daily, duels, creator, moderation, classroom not built. |
+| G19 | Partial pass | axe-core (WCAG 2.0/2.1/2.2 A and AA tags) reports zero violations on all 15 tested routes/states at 360, 768 and 1440; no horizontal overflow on any; keyboard-only round completed; reduced-motion run skips the lock animation; focus outline present. Manual screen-reader testing not done. |
+| G20 | Pass for built features | No dummy data, fake activity or fake buttons; unbuilt routes are not linked. |
+| G21 | Not started | No staging. |
+
+## Fixes made during testing
+- axe: SIMULATED stamp contrast (white on magenta at 12px) fixed with dark text.
+- axe: scrollable tables and HUD were not keyboard focusable; tables now focusable regions, HUD wraps on mobile instead of scrolling.
+- Layout: `.page` padding overrode `.wrap` gutters; fixed.
+- Mobile: score breakdown table now stacks into labeled rows below 600px.
+
+## Balance snapshot (pnpm balance 30)
+Every legal path (64 per seed) x 30 seeds per cohort. Score p10/p50/p90: explorer about 335/435/534, competitor 297/407/534, executive 266/386/518. Top paths span four distinct styles (distribution + retail partnership, price war, brand campaign + lean suppliers, conserve + lean), each within about 5% of the best average, so no single dominant line.
+
+## Known issues
+| Severity | Issue | Repro / note |
+|---|---|---|
+| Medium | Brand Battles visual references were not supplied; UI not yet compared against approved mockups. | Owner to provide `visuals/01-08`. |
+| Medium | Insolvency never occurs in Fizz Frontier at any difficulty, so Executive lacks real failure pressure. | `pnpm balance` shows 0 insolvent runs. Consider tighter Executive cash or a larger capex option. |
+| Low | "Build a second bottling line" is a trap in a 3-round game because capacity never binds. Intentional teaching moment, but it may read as a bad option rather than a tradeoff. | Revisit with campaign format. |
+| Low | Executive max scores slightly exceed Explorer max in some seeds because harsher shocks hit the rival too. Scores are only compared within cohort, so no fairness issue. | Calibration note. |
+| Low | Advisor portraits are abstract SVG glyphs, not illustrated characters as the spec envisions. | Art direction pending. |
+| Info | Real-device and Safari/Firefox testing not performed; only headless Chromium. | |
+| Info | Full-page screenshots show sticky header/HUD mid-page; that is a capture artifact, not a layout bug. | |
+
+Screenshots: `docs/screenshots/{mobile-360,tablet-768,desktop-1440}-NN-*.png` (16 states each).
