@@ -1,3 +1,4 @@
+import { getScenario } from '@bb/content';
 import { describe, expect, it } from 'vitest';
 import { applyTurn, availableOptions, createSession, EngineError, replay, rivalWeights, scoreSession, type GameState } from '@bb/engine';
 import { safeParseScenario, type Scenario, type Difficulty } from '@bb/schema';
@@ -58,7 +59,8 @@ describe('input validation', () => {
     const done = replay(s, { seed: 'val', side: 'lumen', difficulty: 'competitor', format: 'quick' }, ['conserve', 'sustain-campaign', 'rewards-program']).state;
     expect(code(() => applyTurn(s, done, 'conserve'))).toBe('game_over');
     expect(code(() => createSession(s, { seed: 'x', side: 'others', difficulty: 'competitor', format: 'quick' }))).toBe('invalid_setup');
-    expect(code(() => createSession(s, { seed: 'x', side: 'lumen', difficulty: 'competitor', format: 'campaign' }))).toBe('invalid_setup');
+    const noCampaign = getScenario('spin-cycle')!;
+    expect(code(() => createSession(noCampaign, { seed: 'x', side: 'suds-city', difficulty: 'competitor', format: 'campaign' }))).toBe('invalid_setup');
   });
   it('rejects a tampered choice list on replay', () => {
     expect(() => replay(s, { seed: 'v', side: 'lumen', difficulty: 'competitor', format: 'quick' }, ['conserve', 'retail-partnership', 'rewards-program'])).toThrow(EngineError);

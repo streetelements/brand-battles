@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CAMPAIGNS, SCENARIOS, getScenario } from '@bb/content';
-import { applyTurn, availableOptions, createSession, scoreSession, stableStringify } from '@bb/engine';
+import { applyTurn, availableOptions, createSession, forFormat, hashState, metricValue, replay, scoreSession, stableStringify } from '@bb/engine';
 import type { Difficulty } from '@bb/schema';
 import { randomPolicy } from './helpers';
 
@@ -81,5 +81,46 @@ describe('Fictional battles stay fictional', () => {
     expect(s.fictional).toBe(true);
     expect(s.sources).toEqual([]);
     expect(s.factualClaims).toEqual([]);
+  });
+});
+
+describe('Campaign format (8 to 12 rounds)', () => {
+  const s = getScenario('fizz-frontier')!;
+  it('quick keeps the original 3 rounds; campaign plays a 10-round season with season targets', () => {
+    expect(forFormat(s, 'quick').rounds.map((r) => r.id)).toEqual(['opening-bell', 'the-counterpunch', 'make-or-break']);
+    expect(forFormat(s, 'daily').rounds.length).toBe(3);
+    const c = forFormat(s, 'campaign');
+    expect(c.rounds.length).toBe(10);
+    expect(c.objectives.find((o) => o.metric === 'cumulativeOperatingProfitCents')!.target).toBeGreaterThan(s.objectives.find((o) => o.metric === 'cumulativeOperatingProfitCents')!.target);
+    expect(forFormat(c, 'campaign')).toBe(c); // idempotent
+  });
+  it('300 seeded seasons reconcile every ledger and finish in 10 rounds or insolvency', () => {
+    for (let i = 0; i < 300; i++) {
+      let st = createSession(s, { seed: `season-${i}`, side: i % 2 ? 'lumen' : 'torque', difficulty: DIFFS[i % 3]!, format: 'campaign' });
+      expect(st.totalRounds).toBe(10);
+      const policy = randomPolicy(`sp-${i}`);
+      while (st.status === 'active') {
+        expect(availableOptions(s, st).some((v) => v.affordable)).toBe(true);
+        const { state, result } = applyTurn(s, st, policy(s, st));
+        for (const L of result.ledgers) expect(L.cashEndCents).toBe(L.cashStartCents - L.actionOpexCents - L.capexCents + L.otherItemsCents + L.borrowingCents
+          + L.revenueCents - L.cogsCents - L.fixedCostCents - L.interestCents - L.debtRepaymentCents);
+        st = state;
+      }
+      if (st.status === 'complete') expect(st.round).toBe(10);
+      const sc = scoreSession(s, st);
+      expect(sc.score).toBeGreaterThanOrEqual(0); expect(sc.score).toBeLessThanOrEqual(1000);
+    }
+  });
+  it('replay of a campaign is deterministic', () => {
+    const setup = { seed: 'rep', side: 'lumen', difficulty: 'competitor', format: 'campaign' } as const;
+    let st = createSession(s, setup); const choices: string[] = [];
+    while (st.status === 'active') { const id = randomPolicy('rp')(s, st); choices.push(id); st = applyTurn(s, st, id).state; }
+    expect(hashState(replay(s, setup, choices).state)).toBe(hashState(st));
+  });
+  it('borrowing cannot pad the cash score', () => {
+    const st = createSession(s, { seed: 'b', side: 'lumen', difficulty: 'competitor', format: 'campaign' });
+    const padded = JSON.parse(JSON.stringify(st)); const me = padded.companies.find((c: { id: string }) => c.id === 'lumen');
+    me.cashCents += 4000000; me.debtCents += 4000000;
+    expect(metricValue(padded, 'cashRetainedBp')).toBe(metricValue(st, 'cashRetainedBp'));
   });
 });
