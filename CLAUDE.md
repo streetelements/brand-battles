@@ -43,7 +43,7 @@ Tokens live in `apps/web/src/styles.css`: obsidian #090510, deep purple #200A35,
 
 ## Workflow for every session
 1. Read `BUILD_STATUS.md` and recent `DECISIONS.md` entries.
-2. Work on a feature branch. Keep commits small and descriptive.
+2. Work on a feature branch off main and push it to https://github.com/streetelements/brand-battles (private). Keep commits small and descriptive. Never force-push main.
 3. Run `pnpm test` and `pnpm test:e2e` (needs `pnpm --filter @bb/web build` first) before claiming anything works.
 4. Update `BUILD_STATUS.md`, `DECISIONS.md`, `TEST_REPORT.md` (observed results only) and, when relevant, `CONTENT_SOURCES.md` and `COST_MODEL.md`.
 5. Record assumptions and blockers. Stop at a gate when credentials, legal clearance or research are missing; continue unrelated tasks.

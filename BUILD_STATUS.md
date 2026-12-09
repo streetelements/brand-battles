@@ -36,7 +36,7 @@ Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liqui
 ## Blockers and owner decisions needed
 1. Resolved Dec 8: Brand Battles package received; spec identical to the one built from. Owner approval of the aligned screens is now the open item.
 2. Final BBB mark artwork (current wordmark is typeset text).
-3. GitHub: connected as `streetelements` with push to existing repos, but repo creation is not possible from this session. Waiting for David to create empty private `streetelements/brand-battles`; then push main and feature branches.
+3. Resolved Dec 8: code is on GitHub at https://github.com/streetelements/brand-battles (private). Branches: main, feature/design-alignment, feature/bbb-logo-executive.
 4. Hosting, domain, auth provider, budget alerts: not needed until staging.
 5. Historical scenarios (Coca-Cola vs Pepsi, Apple vs Microsoft, Nike vs Adidas): research not started; trademark/rights review required before any real names or marks.
 

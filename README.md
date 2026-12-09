@@ -2,7 +2,7 @@
 
 A cinematic business strategy game. Real decisions, real tradeoffs, deterministic results. Powered by Better Brand Bureau.
 
-Status: local prototype (milestones A0 + A1). Not deployed. See `BUILD_STATUS.md`.
+Repository: https://github.com/streetelements/brand-battles (private). Status: playable prototype (A0, A1, local daily). Not publicly deployed. Private preview: https://claude.ai/artifact/94N5jGWGnzBBCkQffj5M3V. See `BUILD_STATUS.md`.
 
 ## Requirements
 Node 22+, pnpm 10. Playwright's Chromium for e2e tests.
