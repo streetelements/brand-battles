@@ -27,7 +27,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 ## Engine rules that must not drift
 - Resolution order: eligibility/affordability, one-time costs, due scheduled effects, player effects, rival action, event, option risk, market allocation, financials, persistence (awareness fade, loyalty drift), status checks, immutable result + state hash.
 - Market share = units sold / total units sold (largest-remainder to exactly 10000 bp). N/A when nothing sold.
-- Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest.
+- Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest - debtRepayment.
 - Scores compare only within identical scenario version, side, difficulty and format.
 - Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, eventSeverityBp, estimates). Executive is a leveraged start; re-run `npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender >90% insolvent, careful play <5%.
 - Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
