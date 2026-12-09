@@ -2,36 +2,78 @@ import { CampaignDetail, CampaignRecord, Collection, parseScenario, type Scenari
 import registry from '../../../content/registry/campaigns.json';
 import collections from '../../../content/registry/collections.json';
 import logoManifest from '../../../content/logos.json';
-import bb001Detail from '../../../content/campaigns/BB001.json';
-import bb002Detail from '../../../content/campaigns/BB002.json';
-import bb003Detail from '../../../content/campaigns/BB003.json';
-import fizzFrontier from '../../../content/scenarios/fizz-frontier.json';
-import colaWars from '../../../content/scenarios/coca-cola-vs-pepsi.json';
-import spinCycle from '../../../content/scenarios/spin-cycle.json';
-import heatCheck from '../../../content/scenarios/heat-check.json';
-import sneakerWars from '../../../content/scenarios/nike-vs-adidas.json';
-import bb001s01 from '../../../content/scenarios/bb001-s01-pepsi-challenge.json';
-import bb001s02 from '../../../content/scenarios/bb001-s02-diet-cola-battle.json';
-import bb001s03 from '../../../content/scenarios/bb001-s03-celebrity-advantage.json';
-import bb001s04 from '../../../content/scenarios/bb001-s04-new-coke-decision.json';
-import bb001s05 from '../../../content/scenarios/bb001-s05-global-domination.json';
-import bb002s01 from '../../../content/scenarios/bb002-s01-the-rookie.json';
-import bb002s02 from '../../../content/scenarios/bb002-s02-aerobics-and-air.json';
-import bb002s03 from '../../../content/scenarios/bb002-s03-just-do-it.json';
-import bb002s04 from '../../../content/scenarios/bb002-s04-the-turnaround.json';
-import bb002s05 from '../../../content/scenarios/bb002-s05-the-world-game.json';
-import bb003s01 from '../../../content/scenarios/bb003-s01-subscription-bet.json';
-import bb003s02 from '../../../content/scenarios/bb003-s02-mailbox-vs-megastore.json';
-import bb003s03 from '../../../content/scenarios/bb003-s03-late-fee-war.json';
-import bb003s04 from '../../../content/scenarios/bb003-s04-total-access.json';
-import bb003s05 from '../../../content/scenarios/bb003-s05-streams-and-kiosks.json';
+// <generated: scripts/gen-content-index.py>
+import s_fizz_frontier from '../../../content/scenarios/fizz-frontier.json';
+import s_coca_cola_vs_pepsi from '../../../content/scenarios/coca-cola-vs-pepsi.json';
+import s_nike_vs_adidas from '../../../content/scenarios/nike-vs-adidas.json';
+import s_spin_cycle from '../../../content/scenarios/spin-cycle.json';
+import s_heat_check from '../../../content/scenarios/heat-check.json';
+import s_bb001_s01_pepsi_challenge from '../../../content/scenarios/bb001-s01-pepsi-challenge.json';
+import s_bb001_s02_diet_cola_battle from '../../../content/scenarios/bb001-s02-diet-cola-battle.json';
+import s_bb001_s03_celebrity_advantage from '../../../content/scenarios/bb001-s03-celebrity-advantage.json';
+import s_bb001_s04_new_coke_decision from '../../../content/scenarios/bb001-s04-new-coke-decision.json';
+import s_bb001_s05_global_domination from '../../../content/scenarios/bb001-s05-global-domination.json';
+import s_bb002_s01_the_rookie from '../../../content/scenarios/bb002-s01-the-rookie.json';
+import s_bb002_s02_aerobics_and_air from '../../../content/scenarios/bb002-s02-aerobics-and-air.json';
+import s_bb002_s03_just_do_it from '../../../content/scenarios/bb002-s03-just-do-it.json';
+import s_bb002_s04_the_turnaround from '../../../content/scenarios/bb002-s04-the-turnaround.json';
+import s_bb002_s05_the_world_game from '../../../content/scenarios/bb002-s05-the-world-game.json';
+import s_bb003_s01_subscription_bet from '../../../content/scenarios/bb003-s01-subscription-bet.json';
+import s_bb003_s02_mailbox_vs_megastore from '../../../content/scenarios/bb003-s02-mailbox-vs-megastore.json';
+import s_bb003_s03_late_fee_war from '../../../content/scenarios/bb003-s03-late-fee-war.json';
+import s_bb003_s04_total_access from '../../../content/scenarios/bb003-s04-total-access.json';
+import s_bb003_s05_streams_and_kiosks from '../../../content/scenarios/bb003-s05-streams-and-kiosks.json';
+import s_bb004_s01_have_it_your_way from '../../../content/scenarios/bb004-s01-have-it-your-way.json';
+import s_bb004_s02_battle_of_the_burgers from '../../../content/scenarios/bb004-s02-battle-of-the-burgers.json';
+import s_bb004_s03_wheres_herb from '../../../content/scenarios/bb004-s03-wheres-herb.json';
+import s_bb004_s04_new_owners from '../../../content/scenarios/bb004-s04-new-owners.json';
+import s_bb004_s05_grown_up_burgers from '../../../content/scenarios/bb004-s05-grown-up-burgers.json';
+import s_bb005_s01_two_ninety_nine from '../../../content/scenarios/bb005-s01-two-ninety-nine.json';
+import s_bb005_s02_final_fantasy_moves from '../../../content/scenarios/bb005-s02-final-fantasy-moves.json';
+import s_bb005_s03_the_dvd_player from '../../../content/scenarios/bb005-s03-the-dvd-player.json';
+import s_bb005_s04_motion_vs_power from '../../../content/scenarios/bb005-s04-motion-vs-power.json';
+import s_bb005_s05_the_switch from '../../../content/scenarios/bb005-s05-the-switch.json';
+import s_bb006_s01_america_runs_on_dunkin from '../../../content/scenarios/bb006-s01-america-runs-on-dunkin.json';
+import s_bb006_s02_back_to_basics from '../../../content/scenarios/bb006-s02-back-to-basics.json';
+import s_bb006_s03_going_public from '../../../content/scenarios/bb006-s03-going-public.json';
+import s_bb006_s04_the_app from '../../../content/scenarios/bb006-s04-the-app.json';
+import s_bb006_s05_dropping_the_donuts from '../../../content/scenarios/bb006-s05-dropping-the-donuts.json';
+import s_bb007_s01_nineteen_eighty_four from '../../../content/scenarios/bb007-s01-nineteen-eighty-four.json';
+import s_bb007_s02_look_and_feel from '../../../content/scenarios/bb007-s02-look-and-feel.json';
+import s_bb007_s03_windows_95 from '../../../content/scenarios/bb007-s03-windows-95.json';
+import s_bb007_s04_the_investment from '../../../content/scenarios/bb007-s04-the-investment.json';
+import s_bb007_s05_pockets from '../../../content/scenarios/bb007-s05-pockets.json';
+import s_bb008_s01_the_marvel_age from '../../../content/scenarios/bb008-s01-the-marvel-age.json';
+import s_bb008_s02_hollywood_calling from '../../../content/scenarios/bb008-s02-hollywood-calling.json';
+import s_bb008_s03_boom_and_bust from '../../../content/scenarios/bb008-s03-boom-and-bust.json';
+import s_bb008_s04_betting_the_characters from '../../../content/scenarios/bb008-s04-betting-the-characters.json';
+import s_bb008_s05_shared_universes from '../../../content/scenarios/bb008-s05-shared-universes.json';
+import s_bb009_s01_the_diaper_war from '../../../content/scenarios/bb009-s01-the-diaper-war.json';
+import s_bb009_s02_buying_jet from '../../../content/scenarios/bb009-s02-buying-jet.json';
+import s_bb009_s03_whole_foods from '../../../content/scenarios/bb009-s03-whole-foods.json';
+import s_bb009_s04_one_day from '../../../content/scenarios/bb009-s04-one-day.json';
+import s_bb009_s05_walmart_plus from '../../../content/scenarios/bb009-s05-walmart-plus.json';
+import s_bb010_s01_the_touchscreen from '../../../content/scenarios/bb010-s01-the-touchscreen.json';
+import s_bb010_s02_the_app_store from '../../../content/scenarios/bb010-s02-the-app-store.json';
+import s_bb010_s03_the_peak from '../../../content/scenarios/bb010-s03-the-peak.json';
+import s_bb010_s04_the_outage from '../../../content/scenarios/bb010-s04-the-outage.json';
+import s_bb010_s05_blackberry_10 from '../../../content/scenarios/bb010-s05-blackberry-10.json';
+import d_BB001 from '../../../content/campaigns/BB001.json';
+import d_BB002 from '../../../content/campaigns/BB002.json';
+import d_BB003 from '../../../content/campaigns/BB003.json';
+import d_BB004 from '../../../content/campaigns/BB004.json';
+import d_BB005 from '../../../content/campaigns/BB005.json';
+import d_BB006 from '../../../content/campaigns/BB006.json';
+import d_BB007 from '../../../content/campaigns/BB007.json';
+import d_BB008 from '../../../content/campaigns/BB008.json';
+import d_BB009 from '../../../content/campaigns/BB009.json';
+import d_BB010 from '../../../content/campaigns/BB010.json';
+const SCENARIO_FILES: unknown[] = [s_fizz_frontier, s_coca_cola_vs_pepsi, s_nike_vs_adidas, s_spin_cycle, s_heat_check, s_bb001_s01_pepsi_challenge, s_bb001_s02_diet_cola_battle, s_bb001_s03_celebrity_advantage, s_bb001_s04_new_coke_decision, s_bb001_s05_global_domination, s_bb002_s01_the_rookie, s_bb002_s02_aerobics_and_air, s_bb002_s03_just_do_it, s_bb002_s04_the_turnaround, s_bb002_s05_the_world_game, s_bb003_s01_subscription_bet, s_bb003_s02_mailbox_vs_megastore, s_bb003_s03_late_fee_war, s_bb003_s04_total_access, s_bb003_s05_streams_and_kiosks, s_bb004_s01_have_it_your_way, s_bb004_s02_battle_of_the_burgers, s_bb004_s03_wheres_herb, s_bb004_s04_new_owners, s_bb004_s05_grown_up_burgers, s_bb005_s01_two_ninety_nine, s_bb005_s02_final_fantasy_moves, s_bb005_s03_the_dvd_player, s_bb005_s04_motion_vs_power, s_bb005_s05_the_switch, s_bb006_s01_america_runs_on_dunkin, s_bb006_s02_back_to_basics, s_bb006_s03_going_public, s_bb006_s04_the_app, s_bb006_s05_dropping_the_donuts, s_bb007_s01_nineteen_eighty_four, s_bb007_s02_look_and_feel, s_bb007_s03_windows_95, s_bb007_s04_the_investment, s_bb007_s05_pockets, s_bb008_s01_the_marvel_age, s_bb008_s02_hollywood_calling, s_bb008_s03_boom_and_bust, s_bb008_s04_betting_the_characters, s_bb008_s05_shared_universes, s_bb009_s01_the_diaper_war, s_bb009_s02_buying_jet, s_bb009_s03_whole_foods, s_bb009_s04_one_day, s_bb009_s05_walmart_plus, s_bb010_s01_the_touchscreen, s_bb010_s02_the_app_store, s_bb010_s03_the_peak, s_bb010_s04_the_outage, s_bb010_s05_blackberry_10];
+const DETAIL_FILES: unknown[] = [d_BB001, d_BB002, d_BB003, d_BB004, d_BB005, d_BB006, d_BB007, d_BB008, d_BB009, d_BB010];
+// </generated>
 
 /** Published, schema-validated scenarios bundled with the app. Validation runs at import. */
-export const SCENARIOS: Scenario[] = [
-  parseScenario(fizzFrontier), parseScenario(colaWars), parseScenario(sneakerWars), parseScenario(spinCycle), parseScenario(heatCheck),
-  parseScenario(bb001s01), parseScenario(bb001s02), parseScenario(bb001s03), parseScenario(bb001s04), parseScenario(bb001s05),
-  parseScenario(bb002s01), parseScenario(bb002s02), parseScenario(bb002s03), parseScenario(bb002s04), parseScenario(bb002s05), parseScenario(bb003s01), parseScenario(bb003s02), parseScenario(bb003s03), parseScenario(bb003s04), parseScenario(bb003s05),
-];
+export const SCENARIOS: Scenario[] = SCENARIO_FILES.map((x) => parseScenario(x));
 
 export function getScenario(slug: string): Scenario | undefined {
   return SCENARIOS.find((s) => s.slug === slug && s.status === 'published');
@@ -48,7 +90,7 @@ export const COLLECTIONS: Collection[] = Collection.array().parse(collections);
 /** Master Campaign Library registry (BB001 to BB078). Validated at import. */
 export const CAMPAIGNS: CampaignRecord[] = CampaignRecord.array().parse(registry);
 /** Campaign details (scenario graph, overview, timeline) for campaigns that have playable scenarios. */
-export const CAMPAIGN_DETAILS: CampaignDetail[] = [bb001Detail, bb002Detail, bb003Detail].map((d) => CampaignDetail.parse(d));
+export const CAMPAIGN_DETAILS: CampaignDetail[] = DETAIL_FILES.map((d) => CampaignDetail.parse(d));
 
 export function getCampaign(id: string): CampaignRecord | undefined {
   return CAMPAIGNS.find((c) => c.id === id);

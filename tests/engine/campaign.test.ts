@@ -236,3 +236,43 @@ describe('Milestone 6: BB002 and BB003 as five-scenario campaigns', () => {
     expect(outcomes.has('complete')).toBe(true);
   });
 });
+
+describe('Phase 1: every playable campaign is five sourced scenarios and a working full campaign', () => {
+  const ids = CAMPAIGNS.filter((c) => c.phase === 1).map((c) => c.id);
+  it('all ten Phase 1 campaigns have campaign details', () => {
+    expect(ids).toHaveLength(10);
+    for (const id of ids) expect(getCampaignDetail(id)).toBeDefined();
+  });
+  for (const id of ids) {
+    it(`${id}: five scenarios, records cite their own sources, 3+ options per side, full campaign replays for both companies`, () => {
+      const detail = getCampaignDetail(id)!;
+      const scen = campaignScenarios(id);
+      expect(scen.map((x) => x.entry.scenarioId)).toEqual([1, 2, 3, 4, 5].map((n) => `${id}-S0${n}`));
+      for (const { scenario } of scen) {
+        const ids2 = new Set(scenario.sources.map((s) => s.id));
+        for (const r of scenario.rounds) for (const sid of scenario.history!.rounds[r.id]!.sourceIds) expect(ids2.has(sid)).toBe(true);
+        for (const c of detail.companies) {
+          const st = createSession(scenario, { seed: 'p1', side: c.id, difficulty: 'competitor', format: 'quick' });
+          expect(availableOptions(scenario, st).filter((v) => v.eligible).length).toBeGreaterThanOrEqual(3);
+        }
+      }
+      for (const c of detail.companies) {
+        const run = () => {
+          let carry: CampaignCarry | undefined; const played: string[] = []; const hashes: string[] = [];
+          for (;;) {
+            const next = planNextScenario(detail, getScenario, played, carry ?? null, c.id);
+            if (!next) break;
+            const s = getScenario(next.slug)!;
+            const st = playThrough(s, { seed: `p1-${next.scenarioId}`, side: c.id, difficulty: 'competitor', format: 'quick' }, (x) => randomPolicy('p1')(s, x), carry);
+            expect(st.status).toBe('complete');
+            hashes.push(hashState(st)); played.push(next.scenarioId); carry = extractCarry(st, carry);
+          }
+          return hashes;
+        };
+        const a = run();
+        expect(a).toHaveLength(5);
+        expect(run()).toEqual(a);
+      }
+    });
+  }
+});

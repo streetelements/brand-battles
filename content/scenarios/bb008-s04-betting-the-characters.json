@@ -1,0 +1,1694 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb008-s04-betting-the-characters",
+  "slug": "bb008-s04-betting-the-characters",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB008",
+  "scenarioId": "BB008-S04",
+  "title": "Betting the Characters",
+  "subtitle": "2005 to 2009: Marvel pledges its heroes to make its own movies.",
+  "industry": "Comics and entertainment",
+  "era": "2005-2009",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "marvel",
+      "name": "Marvel",
+      "tagline": "The upstart publisher whose heroes have everyday problems.",
+      "playable": true,
+      "color": "#E62429",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 8600,
+        "loyalty": 7400,
+        "trust": 7000,
+        "innovation": 7400,
+        "distribution": 7000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "marvel-comics/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "tagline": "Home of Superman and Batman, the original superheroes.",
+      "playable": true,
+      "color": "#0476F2",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 7400,
+        "trust": 7000,
+        "innovation": 6600,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "dc-comics/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other publishers and studios",
+      "tagline": "Every other comic, film and entertainment company.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Comic fans and collectors",
+      "weightBp": 3000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "mainstream",
+      "name": "Mainstream audiences",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "families",
+      "name": "Families and kids",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 16000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3100000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11300,
+      "target": 13150,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 7600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6600,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb008s4-r1",
+      "title": "The Collateral",
+      "date": "2005",
+      "brief": "2005. A bank offers $525 million to fund Marvel's own films, secured by its characters.",
+      "sideBriefs": {
+        "marvel": "2005. You can borrow $525 million, putting your characters up as collateral.",
+        "dc": "2005. Marvel wants to make its own movies. Your parent makes yours."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb008s4-r1-mar-1",
+          "title": "Take the $525 million",
+          "text": "Pledge characters to fund your own studio.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 800
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "studio",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control. If the films fail, the bank gets the heroes.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-mar-2",
+          "title": "Keep licensing",
+          "text": "Let studios pay you.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe. Small share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-mar-3",
+          "title": "Stick to comics",
+          "text": "No film risk.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-dc-1",
+          "title": "Relaunch Batman on film",
+          "text": "A serious new take.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Prestige.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-dc-2",
+          "title": "Comics push",
+          "text": "Big events.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Engagement.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-dc-3",
+          "title": "Games and toys",
+          "text": "Licensing.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r1-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb008s4-r2",
+      "title": "Iron Man",
+      "date": "2008",
+      "brief": "2008. Marvel's first self-made film stars a second-tier hero.",
+      "sideBriefs": {
+        "marvel": "2008. Your first film is Iron Man.",
+        "dc": "2008. Marvel is releasing its own film."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb008s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb008s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb008s4-r2-mar-1",
+          "title": "Release Iron Man and tease a team",
+          "text": "Plant a post-credits scene for a future team film.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mcu",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Iron Man launches a film universe",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 700
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 600
+                }
+              ]
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "studio",
+              "present": true
+            }
+          ],
+          "tradeoff": "A universe if it works.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-mar-2",
+          "title": "A smaller film",
+          "text": "Low budget.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-mar-3",
+          "title": "Big marketing",
+          "text": "Promote heavily.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-mar-4",
+          "title": "License instead",
+          "text": "Studio partner.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-dc-1",
+          "title": "Big Batman sequel",
+          "text": "Prestige film.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Box office.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-dc-2",
+          "title": "Plan a universe",
+          "text": "Connect your films.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dc-universe",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-dc-3",
+          "title": "Comics push",
+          "text": "Engagement.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Engagement.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r2-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb008s4-r3",
+      "title": "Disney Calls",
+      "date": "2009",
+      "brief": "2009. Disney offers to buy Marvel for $4 billion.",
+      "sideBriefs": {
+        "marvel": "2009. Disney offers $4 billion.",
+        "dc": "2009. Disney may buy Marvel."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb008s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb008s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb008s4-r3-mar-1",
+          "title": "Sell to Disney",
+          "text": "Accept $4 billion.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "debtCents",
+              "value": -3000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 800
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "disney",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Resources. Independence lost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-mar-2",
+          "title": "Stay independent",
+          "text": "Grow alone.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-mar-3",
+          "title": "More films",
+          "text": "Keep producing.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Momentum.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-dc-1",
+          "title": "Build your universe",
+          "text": "Plan connected films.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-dc-2",
+          "title": "Merch",
+          "text": "Licensing.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-dc-3",
+          "title": "Comics",
+          "text": "Engagement.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Engagement.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s4-r3-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "marvel-ads",
+      "label": "Runs a big campaign",
+      "headline": "Marvel launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-launch",
+      "label": "Launches something new",
+      "headline": "Marvel launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-reach",
+      "label": "Expands its reach",
+      "headline": "Marvel expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-price",
+      "label": "Cuts prices",
+      "headline": "Marvel cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-cut",
+      "label": "Trims costs",
+      "headline": "Marvel trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dc-ads",
+      "label": "Runs a big campaign",
+      "headline": "DC launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-launch",
+      "label": "Launches something new",
+      "headline": "DC launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-reach",
+      "label": "Expands its reach",
+      "headline": "DC expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-price",
+      "label": "Cuts prices",
+      "headline": "DC cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-cut",
+      "label": "Trims costs",
+      "headline": "DC trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "acca-mcu",
+      "title": "Marvel's stratospheric success",
+      "url": "https://abmagazine.accaglobal.com/global/articles/2024/dec/business/marvel-s-stratospheric-success.html",
+      "publisher": "AB Magazine (ACCA)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Superman (1978) is credited as the first successful big-screen comic adaptation; DC's Batman (1989) followed; Iron Man (2008) took $586 million."
+    },
+    {
+      "id": "wiki-me",
+      "title": "Marvel Entertainment",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Entertainment",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Marvel Entertainment Group was sold to New World in 1986; Ronald Perelman's MacAndrews & Forbes bought it on January 6, 1989 for $82.5 million; Toy Biz merger in 1998; Disney bought Marvel for $4 billion in 2009."
+    },
+    {
+      "id": "wtr-marvel",
+      "title": "Marvel always possessed the House of Ideas",
+      "url": "https://www.worldtrademarkreview.com/brand-management/marvel-always-possessed-the-house-of-ideas-it-had-learn-how-unleash-its-ip",
+      "publisher": "World Trademark Review",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 2005 Marvel Studios raised $525 million from Merrill Lynch, putting characters including Captain America and the Avengers up as collateral."
+    },
+    {
+      "id": "screencrush-marvel",
+      "title": "Marvel from bankruptcy to billions",
+      "url": "https://screencrush.com/marvel-bankruptcy-billions/",
+      "publisher": "ScreenCrush",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Marvel earned only $25,000 from Blade's $70 million U.S. gross; the 2005 deal was a seven-year, $525 million financing with Paramount distributing."
+    },
+    {
+      "id": "gamesradar-disney",
+      "title": "Disney buys Marvel",
+      "url": "https://www.gamesradar.com/uk/disney-buys-marvel",
+      "publisher": "GamesRadar+",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On August 31, 2009 Disney bought Marvel Entertainment for $4 billion, gaining more than 5,000 characters.",
+      "publishedDate": "2009-08-31"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Disney bought Marvel for $4 billion in 2009.",
+      "sourceIds": [
+        "gamesradar-disney"
+      ],
+      "asOf": "2009"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Comic sales, film grosses and company sizes are simplified into game units; cited figures appear in the record.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "2005",
+    "periodEnd": "2009",
+    "summary": "Marvel borrowed $525 million against its characters, made Iron Man, and was bought by Disney for $4 billion.",
+    "rounds": {
+      "bb008s4-r1": {
+        "date": "2005",
+        "actual": "In 2005 Marvel Studios raised $525 million in a seven-year deal with Merrill Lynch, putting characters including Captain America and the Avengers up as collateral, after earning only $25,000 from Blade.",
+        "sourceIds": [
+          "wtr-marvel",
+          "screencrush-marvel"
+        ]
+      },
+      "bb008s4-r2": {
+        "date": "2008",
+        "actual": "Marvel Studios' first film, Iron Man (2008), took about $585 million worldwide and launched the Marvel Cinematic Universe.",
+        "sourceIds": [
+          "acca-mcu"
+        ]
+      },
+      "bb008s4-r3": {
+        "date": "2009",
+        "actual": "Disney bought Marvel Entertainment for $4 billion on August 31, 2009, gaining more than 5,000 characters.",
+        "sourceIds": [
+          "gamesradar-disney",
+          "wiki-me"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2005",
+        "event": "Marvel's $525 million film financing.",
+        "sourceIds": [
+          "wtr-marvel"
+        ]
+      },
+      {
+        "date": "2008",
+        "event": "Iron Man.",
+        "sourceIds": [
+          "acca-mcu"
+        ]
+      },
+      {
+        "date": "2009-08-31",
+        "event": "Disney buys Marvel.",
+        "sourceIds": [
+          "gamesradar-disney"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Marvel turned its riskiest bet into the most valuable film franchise; DC's films stayed separate.",
+      "sourceIds": [
+        "acca-mcu",
+        "gamesradar-disney"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Was pledging the characters brave or reckless?",
+      "Why did a second-tier hero work?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2005 Marvel has watched studios earn billions from its characters while it earned little. It wants to make its own films with the characters it still controls.",
+    "challenges": [
+      "Characters are only as valuable as the stories told with them",
+      "Licensing brings cash now and gives up control",
+      "Fans punish lazy cash grabs"
+    ],
+    "opportunities": [
+      "Film and television",
+      "Shared universes",
+      "Merchandise and licensing"
+    ],
+    "companyNotes": {
+      "marvel": [
+        "The upstart: relatable heroes",
+        "Often short of money"
+      ],
+      "dc": [
+        "The original: Superman and Batman",
+        "Backed by a media parent"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how intellectual property creates value over time",
+      "Weigh licensing against producing yourself",
+      "Describe how a bubble forms and bursts"
+    ],
+    "vocabulary": {
+      "Intellectual property": "Creations such as characters and stories that a company owns and can license.",
+      "Licensing": "Letting another company use your characters for a fee.",
+      "Shared universe": "Separate stories set in one connected world.",
+      "Speculator bubble": "Prices driven up by buyers hoping to resell, not by real demand."
+    }
+  },
+  "skills": [
+    "Financing",
+    "Vertical integration"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Bankruptcy left you lean",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "bankrupt",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "multiply",
+            "target": "self",
+            "field": "fixedCostCents",
+            "factorBp": 9500
+          }
+        ]
+      },
+      {
+        "note": "Variants burned collectors' trust",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "variants",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -300
+          }
+        ]
+      }
+    ]
+  }
+}

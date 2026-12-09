@@ -1,0 +1,1768 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb006-s02-back-to-basics",
+  "slug": "bb006-s02-back-to-basics",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB006",
+  "scenarioId": "BB006-S02",
+  "title": "Back to Basics",
+  "subtitle": "2008: closing every store for an evening, and 600 for good.",
+  "industry": "Coffee and quick service",
+  "era": "2008",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "tagline": "Premium coffeehouses that sell an experience, not just a cup.",
+      "playable": true,
+      "color": "#00704A",
+      "initial": {
+        "cashCents": 30000000,
+        "debtCents": 0,
+        "priceCents": 215,
+        "unitCostCents": 100,
+        "fixedCostCents": 1800000,
+        "capacity": 60000,
+        "awareness": 9300,
+        "loyalty": 6900,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "starbucks/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dunkin",
+      "name": "Dunkin'",
+      "tagline": "Fast, friendly, affordable coffee and donuts.",
+      "playable": true,
+      "color": "#FF671F",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 190,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 8400,
+        "loyalty": 7200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 7200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "dunkin/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "McDonald's McCafe and others",
+      "tagline": "Fast food coffee, independents and everyone else.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "commuters",
+      "name": "Commuters",
+      "weightBp": 4000,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe lovers",
+      "weightBp": 3000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "value",
+      "name": "Value seekers",
+      "weightBp": 3000,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 18000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2700000,
+      "target": 5300000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11100,
+      "target": 12100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 8350,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb006s2-r1",
+      "title": "The Retraining",
+      "date": "February 2008",
+      "brief": "February 26, 2008. Starbucks plans to close all its U.S. stores for an evening to retrain baristas.",
+      "sideBriefs": {
+        "starbucks": "February 2008. You can close every U.S. store for three hours to retrain 135,000 baristas.",
+        "dunkin": "February 2008. Starbucks will be closed tonight. Coffee drinkers need somewhere to go."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb006s2-r1-sta-1",
+          "title": "Close for retraining",
+          "text": "Shut 7,100 stores for an evening.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "retraining",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Better drinks win back regulars",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 500
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A public promise on quality. A night of lost sales.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-sta-2",
+          "title": "Retrain quietly",
+          "text": "Train in shifts without closing.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "No lost sales. No statement.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-sta-3",
+          "title": "Run promotions",
+          "text": "Discount to boost traffic.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic. Dilution.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-dun-1",
+          "title": "99-cent espresso night",
+          "text": "Sell espresso drinks for 99 cents while Starbucks is closed.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "99-cents",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Free publicity. Thin margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-dun-2",
+          "title": "Advertise the moment",
+          "text": "Remind people you are always open.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap and quick.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-dun-3",
+          "title": "Train your own crews",
+          "text": "Improve espresso quality.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Credibility.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r1-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb006s2-r2",
+      "title": "Six Hundred Stores",
+      "date": "July 2008",
+      "brief": "July 2008. The recession deepens. Starbucks has too many stores too close together.",
+      "sideBriefs": {
+        "starbucks": "July 2008. You can close 600 underperforming U.S. stores.",
+        "dunkin": "July 2008. Starbucks is shrinking. You could grab its customers or its locations."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb006s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb006s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb006s2-r2-sta-1",
+          "title": "Close 600 stores",
+          "text": "Shut weak stores this year.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": -500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "closed-600",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower costs. Painful headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-sta-2",
+          "title": "Launch instant coffee",
+          "text": "A premium instant product.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-sta-3",
+          "title": "Value menu",
+          "text": "Cheaper drink and food pairings.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-dun-1",
+          "title": "Take over empty sites",
+          "text": "Open where Starbucks closed.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-dun-2",
+          "title": "Value messaging",
+          "text": "Good coffee for less in hard times.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-dun-3",
+          "title": "Hold costs",
+          "text": "Protect margins.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r2-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb006s2-r3",
+      "title": "The Taste Test",
+      "date": "October 2008",
+      "brief": "October 2008. Dunkin' announces that a blind taste test found more people preferred its coffee.",
+      "sideBriefs": {
+        "starbucks": "October 2008. Dunkin' says it beat you in a taste test it paid for.",
+        "dunkin": "October 2008. Your commissioned taste test says a majority prefer your coffee."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb006s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb006s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb006s2-r3-sta-1",
+          "title": "Answer with quality",
+          "text": "Promote your sourcing and roasting.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Credibility.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-sta-2",
+          "title": "Ignore it and advertise",
+          "text": "Run your own campaign.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-sta-3",
+          "title": "Cheaper brewed coffee",
+          "text": "Compete on drip coffee price.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-dun-1",
+          "title": "Advertise the win",
+          "text": "Put the taste test in ads.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Persuasive. Rivals may question it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Critics note who paid for the test",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -300
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb006s2-r3-dun-2",
+          "title": "Grow west",
+          "text": "Open in new states.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-dun-3",
+          "title": "New drinks",
+          "text": "Expand the menu.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s2-r3-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "starbucks-ads",
+      "label": "Runs a big campaign",
+      "headline": "Starbucks launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-launch",
+      "label": "Launches something new",
+      "headline": "Starbucks launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-reach",
+      "label": "Expands its reach",
+      "headline": "Starbucks expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-price",
+      "label": "Cuts prices",
+      "headline": "Starbucks cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-cut",
+      "label": "Trims costs",
+      "headline": "Starbucks trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dunkin-ads",
+      "label": "Runs a big campaign",
+      "headline": "Dunkin' launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-launch",
+      "label": "Launches something new",
+      "headline": "Dunkin' launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-reach",
+      "label": "Expands its reach",
+      "headline": "Dunkin' expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-price",
+      "label": "Cuts prices",
+      "headline": "Dunkin' cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-cut",
+      "label": "Trims costs",
+      "headline": "Dunkin' trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "npr-onward",
+      "title": "Excerpt: Onward",
+      "url": "https://www.npr.org/2011/03/25/134857975/excerpt-onward",
+      "publisher": "NPR (book excerpt, Howard Schultz)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "One Tuesday afternoon in February 2008 Starbucks closed all of its 7,100 U.S. stores to retrain baristas.",
+      "publishedDate": "2011-03-25"
+    },
+    {
+      "id": "rce-7100",
+      "title": "Starbucks closes 7,100 stores for training",
+      "url": "https://www.retailcustomerexperience.com/news/starbucks-closes-7100-stores-for-training/",
+      "publisher": "Retail Customer Experience (WSJ)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Closed most U.S. locations from 5:30 to 9 p.m. on February 26, 2008; Schultz: we kind of lost our way.",
+      "publishedDate": "2008-02-26"
+    },
+    {
+      "id": "tutor2u-7100",
+      "title": "Starbucks closes 7,100 US outlets",
+      "url": "https://tutor2u.net/business/blog/starbucks-closes-7100-us-outlets",
+      "publisher": "tutor2u",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Dunkin' Donuts declared a 99-cent espresso drink day during the closure.",
+      "publishedDate": "2008-02-27"
+    },
+    {
+      "id": "slideshare-600",
+      "title": "Starbucks back to basics",
+      "url": "https://www.slideshare.net/slideshow/starbucks-back-to-basics-1116/10438002",
+      "publisher": "SlideShare (case presentation citing NYT, July 2, 2008)",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "In July 2008 Starbucks announced it would close 600 U.S. stores that year."
+    },
+    {
+      "id": "franchising-taste",
+      "title": "Dunkin' Donuts beat Starbucks in independent taste test",
+      "url": "https://www.franchising.com/news/20081020_winner_in_the_battle_of_the_brews_dunkin_donuts_be.html",
+      "publisher": "Franchising.com (Dunkin' press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "A double-blind test of 476 adults in ten markets, commissioned for Dunkin', found a majority preferred Dunkin' coffee.",
+      "publishedDate": "2008-10-20"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Starbucks closed about 7,100 U.S. stores on February 26, 2008 to retrain baristas.",
+      "sourceIds": [
+        "rce-7100"
+      ],
+      "asOf": "2008"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. No Starbucks logo file was supplied, so its name is typeset.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "2008",
+    "periodEnd": "2008",
+    "summary": "Starbucks closed its U.S. stores for an evening of retraining and later closed 600 stores. Dunkin' sold 99-cent espresso drinks and claimed a taste-test win.",
+    "rounds": {
+      "bb006s2-r1": {
+        "date": "February 2008",
+        "actual": "On February 26, 2008 Starbucks closed nearly 7,100 U.S. stores from 5:30 to 9 p.m. to retrain baristas; Schultz told employees, \"Over the years we kind of lost our way.\" Dunkin' Donuts declared a 99-cent espresso drink day.",
+        "sourceIds": [
+          "rce-7100",
+          "npr-onward",
+          "tutor2u-7100"
+        ]
+      },
+      "bb006s2-r2": {
+        "date": "July 2008",
+        "actual": "In July 2008 Starbucks announced it would close 600 U.S. stores that year.",
+        "sourceIds": [
+          "slideshare-600"
+        ]
+      },
+      "bb006s2-r3": {
+        "date": "October 2008",
+        "actual": "In October 2008 Dunkin' announced that a double-blind test of 476 coffee drinkers in ten markets, run by A&G Research for Dunkin', found a majority preferred its coffee to Starbucks'.",
+        "sourceIds": [
+          "franchising-taste"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2008-02-26",
+        "event": "Starbucks closes 7,100 stores to retrain.",
+        "sourceIds": [
+          "rce-7100"
+        ]
+      },
+      {
+        "date": "2008-07",
+        "event": "Starbucks announces 600 closures.",
+        "sourceIds": [
+          "slideshare-600"
+        ]
+      },
+      {
+        "date": "2008-10",
+        "event": "Dunkin' announces taste test results.",
+        "sourceIds": [
+          "franchising-taste"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Starbucks shrank to recover its quality; Dunkin' grew its reputation as the practical choice.",
+      "sourceIds": [
+        "npr-onward",
+        "franchising-taste"
+      ]
+    },
+    "contested": [
+      "Dunkin's 2008 taste test was commissioned by Dunkin'."
+    ],
+    "discussion": [
+      "Is closing stores a sign of weakness or of discipline?",
+      "How should a brand respond to a rival's stunt?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2008 a recession is starting. Starbucks is retraining its baristas and closing stores. Dunkin' sees an opening.",
+    "challenges": [
+      "Premium only works if quality is real",
+      "Speed and price pull customers away",
+      "Technology changes how people order"
+    ],
+    "opportunities": [
+      "Loyalty programs",
+      "Drive-thru and mobile ordering",
+      "New neighborhoods and regions"
+    ],
+    "companyNotes": {
+      "starbucks": [
+        "Premium positioning",
+        "Thousands of company-run stores"
+      ],
+      "dunkin": [
+        "Affordable and fast",
+        "Franchised, strongest in the Northeast"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare premium and value positioning",
+      "Explain how loyalty and mobile ordering change competition",
+      "Describe how ownership and capital shape strategy"
+    ],
+    "vocabulary": {
+      "Premium positioning": "Charging more by offering a better or more special experience.",
+      "Loyalty program": "Rewards that encourage customers to return.",
+      "IPO": "An initial public offering: selling shares to the public for the first time.",
+      "Same-store sales": "Sales growth at locations open at least a year."
+    }
+  },
+  "skills": [
+    "Turnarounds",
+    "Competitive response"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Overexpansion diluted the brand",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "overexpand",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -300
+          }
+        ]
+      },
+      {
+        "note": "Back-to-basics focus is under way",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "basics",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Your slogan defines you",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "runs-on",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

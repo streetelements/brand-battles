@@ -1,0 +1,1770 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb004-s02-battle-of-the-burgers",
+  "slug": "bb004-s02-battle-of-the-burgers",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB004",
+  "scenarioId": "BB004-S02",
+  "title": "The Battle of the Burgers",
+  "subtitle": "1982 to 1983: naming your rival on national TV.",
+  "industry": "Fast food",
+  "era": "1982-1983",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "tagline": "The biggest burger chain in America, built on speed and sameness.",
+      "playable": true,
+      "color": "#FFC72C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9300,
+        "loyalty": 7000,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 8900,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "mcdonald-s/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "burger-king",
+      "name": "Burger King",
+      "tagline": "The flame-broiled number two, home of the Whopper.",
+      "playable": true,
+      "color": "#D62300",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8000,
+        "loyalty": 6200,
+        "trust": 7200,
+        "innovation": 6200,
+        "distribution": 7000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "burger-king/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Wendy's and other chains",
+      "tagline": "Every other burger and fast food chain.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families with kids",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "adults",
+      "name": "Adults on the go",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "value",
+      "name": "Value hunters",
+      "weightBp": 2500,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 20000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 400,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2100000,
+      "target": 5400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10800,
+      "target": 12100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb004s2-r1",
+      "title": "Name Them",
+      "date": "1982",
+      "brief": "Fall 1982. Burger King's new ads say McDonald's burgers are smaller and fried, not flame-broiled.",
+      "sideBriefs": {
+        "mcdonalds": "Fall 1982. Burger King is calling you out by name on TV. Your lawyers want an injunction.",
+        "burger-king": "Fall 1982. Your ads name McDonald's and claim its burgers are 20% smaller. Expect a fight."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb004s2-r1-mcd-1",
+          "title": "Go to court",
+          "text": "Seek an injunction to pull the ads.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sued",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Could stop them. Could make it a bigger story.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ],
+          "risk": {
+            "chanceBp": 5000,
+            "label": "The judge refuses the injunction",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -400
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb004s2-r1-mcd-2",
+          "title": "Ignore it and advertise",
+          "text": "Stay above it with warm brand ads.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Dignified. Lets the claim stand.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r1-mcd-3",
+          "title": "Answer with a product",
+          "text": "Launch a bigger burger of your own.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Changes the subject. Costs money.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r1-mcd-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r1-bur-1",
+          "title": "Run the comparison ads",
+          "text": "Name McDonald's: smaller burgers, fried not flame-broiled.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "attack-ads",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big attention. Lawsuits likely.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Critics call some claims misleading",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -400
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb004s2-r1-bur-2",
+          "title": "Stay positive",
+          "text": "Sell flame-broiling without naming anyone.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe. Less memorable.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r1-bur-3",
+          "title": "Undercut on price",
+          "text": "Make the Whopper the better deal.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume. Margin pressure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r1-bur-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb004s2-r2",
+      "title": "Taste Tests",
+      "date": "1982-1983",
+      "brief": "Late 1982. Burger King follows with taste-test claims. Wendy's is suing too.",
+      "sideBriefs": {
+        "mcdonalds": "Late 1982. The attack ads are on every network. Your franchisees want an answer.",
+        "burger-king": "Late 1982. The ads are working. Do you press harder or bank the gains before the courts decide?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb004s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb004s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb004s2-r2-mcd-1",
+          "title": "Outspend them",
+          "text": "Flood TV with your own ads.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume beats claims. Expensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-mcd-2",
+          "title": "Run value promotions",
+          "text": "Bring customers back with deals.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic now. Margin later.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-mcd-3",
+          "title": "Settle quietly",
+          "text": "Negotiate an end to the dispute.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "settled",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Ends the story. Looks like retreat.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-mcd-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-bur-1",
+          "title": "Press harder",
+          "text": "More comparison spots and taste tests.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "attack-ads",
+              "present": true
+            }
+          ],
+          "tradeoff": "Momentum. More legal exposure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ],
+          "risk": {
+            "chanceBp": 2500,
+            "label": "A court rules against one claim",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb004s2-r2-bur-2",
+          "title": "Open more restaurants",
+          "text": "Turn attention into locations.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Captures new customers.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-bur-3",
+          "title": "Fix the claims",
+          "text": "Make sure every claim can be proven.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-bur-4",
+          "title": "Switch to brand ads",
+          "text": "Move on from attacks.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects trust. Loses edge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r2-bur-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb004s2-r3",
+      "title": "The Settlement",
+      "date": "1983",
+      "brief": "1983. The lawsuits are winding toward settlement. Both chains have to decide what kind of fight comes next.",
+      "sideBriefs": {
+        "mcdonalds": "1983. The legal fight is ending. You are still far bigger. What do you build next?",
+        "burger-king": "1983. The suit is settling. You gained sales. Can you keep them without the fight?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb004s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb004s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb004s2-r3-mcd-1",
+          "title": "Launch new menu items",
+          "text": "Broaden the menu.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New reasons to visit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-mcd-2",
+          "title": "Expand overseas",
+          "text": "Put the system into new countries.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Long-term growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-mcd-3",
+          "title": "Tighten costs",
+          "text": "Trim overhead.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit now.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-mcd-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mcdonalds"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-bur-1",
+          "title": "Build on flame-broiling",
+          "text": "Make the cooking method the brand.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lasting identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-bur-2",
+          "title": "Expand the menu",
+          "text": "Add new sandwiches.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety. Complexity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-bur-3",
+          "title": "Squeeze costs",
+          "text": "Cut food and labor costs.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit. Quality risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        },
+        {
+          "id": "bb004s2-r3-bur-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "burger-king"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "mcdonalds-ads",
+      "label": "Runs a big campaign",
+      "headline": "McDonald's launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mcdonalds"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mcdonalds-launch",
+      "label": "Launches something new",
+      "headline": "McDonald's launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mcdonalds"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mcdonalds-reach",
+      "label": "Expands its reach",
+      "headline": "McDonald's expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mcdonalds"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mcdonalds-price",
+      "label": "Cuts prices",
+      "headline": "McDonald's cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mcdonalds"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mcdonalds-cut",
+      "label": "Trims costs",
+      "headline": "McDonald's trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mcdonalds"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "burger-king-ads",
+      "label": "Runs a big campaign",
+      "headline": "Burger King launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "burger-king"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "burger-king-launch",
+      "label": "Launches something new",
+      "headline": "Burger King launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "burger-king"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "burger-king-reach",
+      "label": "Expands its reach",
+      "headline": "Burger King expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "burger-king"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "burger-king-price",
+      "label": "Cuts prices",
+      "headline": "Burger King cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "burger-king"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "burger-king-cut",
+      "label": "Trims costs",
+      "headline": "Burger King trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "burger-king"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (McDonald's x1.95, Burger King x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "mcdonalds": 19500,
+        "burger-king": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "marketingdive-burgerwars",
+      "title": "Burger wars: how Burger King's rivalry with McDonald's reverberates",
+      "url": "https://www.marketingdive.com/news/burger-wars-how-burger-kings-rivalry-with-mcdonalds-reverberates-through/621713/",
+      "publisher": "Marketing Dive",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "1982 ads named McDonald's and claimed its burgers were 20% smaller; the ads boosted same-store sales; Where's Herb cost $40 million and profits fell 40% in 1986."
+    },
+    {
+      "id": "press-1982",
+      "title": "'Battle of the burgers'",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19821011.2.67.9",
+      "publisher": "The Press (NZPA-Reuter)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "A federal judge refused to order Burger King to withdraw the commercial; Wendy's also filed a claim.",
+      "publishedDate": "1982-10-11"
+    },
+    {
+      "id": "huffpost-gellar",
+      "title": "Is Sarah Michelle Gellar banned from McDonald's?",
+      "url": "https://www.huffpost.com/entry/is-sarah-michelle-gellar_b_8531828/amp",
+      "publisher": "HuffPost",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The campaign launched in fall 1982; several popular versions of the story are false; the suit was settled."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Burger King's 1982 ads named McDonald's.",
+      "sourceIds": [
+        "marketingdive-burgerwars"
+      ],
+      "asOf": "1982"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. McDonald's was several times Burger King's size throughout; the game narrows the gap so both sides are playable.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (McDonald's x1.95, Burger King x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1982",
+    "periodEnd": "1983",
+    "summary": "Burger King named McDonald's on national TV. McDonald's sued, lost the first round, and the attack ads lifted Burger King's sales.",
+    "rounds": {
+      "bb004s2-r1": {
+        "date": "1982",
+        "actual": "In fall 1982 Burger King aired ads naming McDonald's and claiming its burgers were 20% smaller. McDonald's sought an injunction; a federal judge refused to order the ads withdrawn, and Wendy's filed its own claim.",
+        "sourceIds": [
+          "marketingdive-burgerwars",
+          "press-1982",
+          "huffpost-gellar"
+        ]
+      },
+      "bb004s2-r2": {
+        "date": "1982-1983",
+        "actual": "Burger King's comparison ads boosted its same-store sales, according to Marketing Dive's account of the burger wars.",
+        "sourceIds": [
+          "marketingdive-burgerwars"
+        ]
+      },
+      "bb004s2-r3": {
+        "date": "1983",
+        "actual": "McDonald's lawsuit was settled the following year on undisclosed terms.",
+        "sourceIds": [
+          "huffpost-gellar",
+          "marketingdive-burgerwars"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1982",
+        "event": "Burger King ads name McDonald's.",
+        "sourceIds": [
+          "marketingdive-burgerwars"
+        ]
+      },
+      {
+        "date": "1982-10",
+        "event": "Judge refuses to pull the ads.",
+        "sourceIds": [
+          "press-1982"
+        ]
+      },
+      {
+        "date": "1983",
+        "event": "The suit is settled.",
+        "sourceIds": [
+          "huffpost-gellar"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The comparison ads lifted Burger King's sales and made the rivalry public, but Burger King would soon be in trouble again.",
+      "sourceIds": [
+        "marketingdive-burgerwars"
+      ]
+    },
+    "contested": [
+      "Popular versions of the story say a child actor was banned from McDonald's for life; HuffPost found that largely untrue."
+    ],
+    "discussion": [
+      "When is attacking a rival by name worth the legal risk?",
+      "Why did the attacks help the smaller company?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 1982 Burger King has a better-run system and a product it believes beats McDonald's. Its agency wants to do something almost nobody does on television: name the rival and attack.",
+    "challenges": [
+      "Thousands of franchisees must buy in to every change",
+      "Price cuts get copied within weeks",
+      "One bad campaign can cost a year"
+    ],
+    "opportunities": [
+      "Kids and families",
+      "A product people talk about",
+      "Owners who will invest"
+    ],
+    "companyNotes": {
+      "mcdonalds": [
+        "The leader: system, scale and speed",
+        "Every franchisee is a stakeholder"
+      ],
+      "burger-king": [
+        "The challenger: flame-broiled and flexible",
+        "Owned by a food conglomerate"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a challenger positions against a leader",
+      "Weigh flashy campaigns against operational basics",
+      "Describe how ownership changes affect a brand"
+    ],
+    "vocabulary": {
+      "Franchise": "An independently owned restaurant licensed to use the brand and system.",
+      "Comparative advertising": "Ads that name a competitor and compare directly.",
+      "Same-store sales": "Sales growth at restaurants open at least a year, which removes the effect of new openings.",
+      "Value menu": "Low-priced items meant to bring in budget customers."
+    }
+  },
+  "skills": [
+    "Comparative advertising",
+    "Legal risk"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Your Way still defines the brand",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "your-way",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Reforms made the restaurants more consistent",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "smith-reforms",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "The kids' meal keeps families coming",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "happy-meal",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 400
+          }
+        ]
+      }
+    ]
+  }
+}

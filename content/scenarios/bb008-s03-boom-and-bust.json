@@ -1,0 +1,1753 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb008-s03-boom-and-bust",
+  "slug": "bb008-s03-boom-and-bust",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB008",
+  "scenarioId": "BB008-S03",
+  "title": "Boom and Bust",
+  "subtitle": "1991 to 1998: eight million copies, then bankruptcy.",
+  "industry": "Comics and entertainment",
+  "era": "1991-1998",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "marvel",
+      "name": "Marvel",
+      "tagline": "The upstart publisher whose heroes have everyday problems.",
+      "playable": true,
+      "color": "#E62429",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 3000000,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8600,
+        "loyalty": 7000,
+        "trust": 7000,
+        "innovation": 7200,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "marvel-comics/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "tagline": "Home of Superman and Batman, the original superheroes.",
+      "playable": true,
+      "color": "#0476F2",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 7200,
+        "trust": 7000,
+        "innovation": 6600,
+        "distribution": 8600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "dc-comics/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other publishers and studios",
+      "tagline": "Every other comic, film and entertainment company.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Comic fans and collectors",
+      "weightBp": 3000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "mainstream",
+      "name": "Mainstream audiences",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "families",
+      "name": "Families and kids",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 16000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3200000,
+      "target": 6800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10500,
+      "target": 12200,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6350,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6600,
+      "target": 7600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb008s3-r1",
+      "title": "Variant Covers",
+      "date": "1991",
+      "brief": "1991. Marvel can print one issue with five different covers.",
+      "sideBriefs": {
+        "marvel": "1991. Your new X-Men #1 can ship with five covers. Collectors will buy them all.",
+        "dc": "1991. Marvel is selling millions with variant covers."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb008s3-r1-mar-1",
+          "title": "Five covers",
+          "text": "Sell collectors every variant.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "variants",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Record sales. Fuels a bubble.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-mar-2",
+          "title": "One cover, great story",
+          "text": "Sell to readers, not speculators.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Healthier. Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-mar-3",
+          "title": "Buy other companies",
+          "text": "Use borrowed money to buy card and toy companies.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 2500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "acquisitions",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Diversify. Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-dc-1",
+          "title": "Kill Superman",
+          "text": "A huge event storyline.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1000000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "death-superman",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Massive sales. A stunt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-dc-2",
+          "title": "Stories first",
+          "text": "Avoid gimmicks.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Healthier.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-dc-3",
+          "title": "New imprints",
+          "text": "Mature lines.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r1-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb008s3-r2",
+      "title": "The Death of Superman",
+      "date": "1992-1993",
+      "brief": "1992. DC's biggest event kills Superman.",
+      "sideBriefs": {
+        "marvel": "1992. DC's event is selling millions too. Speculators are everywhere.",
+        "dc": "1992. The Death of Superman is selling millions."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb008s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb008s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb008s3-r2-mar-1",
+          "title": "More variants",
+          "text": "Keep feeding collectors.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue. Bubble.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-mar-2",
+          "title": "Pull back",
+          "text": "Fewer titles.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-mar-3",
+          "title": "Story quality",
+          "text": "Better books.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-dc-1",
+          "title": "Bring him back",
+          "text": "A return storyline.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Sales.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-dc-2",
+          "title": "Story quality",
+          "text": "Better books.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-dc-3",
+          "title": "Bookstores",
+          "text": "Reach new readers.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r2-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb008s3-r3",
+      "title": "The Crash",
+      "date": "1996-1998",
+      "brief": "1996. Collectors have stopped buying. Comic shops are closing. Debts are due.",
+      "sideBriefs": {
+        "marvel": "1996. Sales have collapsed and your owner's debts are due.",
+        "dc": "1996. The market has crashed. Your parent company can absorb the losses."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb008s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb008s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb008s3-r3-mar-1",
+          "title": "File for bankruptcy protection",
+          "text": "Reorganize debts in court.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "debtCents",
+              "value": -3000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -500
+            },
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 8500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bankrupt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Survival. Lose control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-mar-2",
+          "title": "Sell film rights",
+          "text": "Raise cash from studios.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash. Characters gone for years.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-mar-3",
+          "title": "Layoffs",
+          "text": "Cut a third of staff.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash. Morale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "marvel"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-dc-1",
+          "title": "Stay steady",
+          "text": "Keep publishing.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stability.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-dc-2",
+          "title": "Cut titles",
+          "text": "Fewer books.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-dc-3",
+          "title": "Animation",
+          "text": "TV cartoons.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        },
+        {
+          "id": "bb008s3-r3-dc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dc"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "marvel-ads",
+      "label": "Runs a big campaign",
+      "headline": "Marvel launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-launch",
+      "label": "Launches something new",
+      "headline": "Marvel launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-reach",
+      "label": "Expands its reach",
+      "headline": "Marvel expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-price",
+      "label": "Cuts prices",
+      "headline": "Marvel cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "marvel-cut",
+      "label": "Trims costs",
+      "headline": "Marvel trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "marvel"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dc-ads",
+      "label": "Runs a big campaign",
+      "headline": "DC launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-launch",
+      "label": "Launches something new",
+      "headline": "DC launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-reach",
+      "label": "Expands its reach",
+      "headline": "DC expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-price",
+      "label": "Cuts prices",
+      "headline": "DC cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dc-cut",
+      "label": "Trims costs",
+      "headline": "DC trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dc"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "brit-marvel",
+      "title": "Marvel Comics",
+      "url": "https://www.britannica.com/topic/Marvel-Comics",
+      "publisher": "Encyclopaedia Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Goodman commissioned Stan Lee and Jack Kirby to create the Fantastic Four in 1961; management decisions and an industry slump drove Marvel into bankruptcy in 1996."
+    },
+    {
+      "id": "wiki-collecting",
+      "title": "Comic book collecting",
+      "url": "https://en.wikipedia.org/wiki/Comic_book_collecting",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Mainstream attention returned in 1989 with the Batman movie and in 1992 with The Death of Superman; speculation peaked from 1985 to 1993."
+    },
+    {
+      "id": "wiki-me",
+      "title": "Marvel Entertainment",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Entertainment",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Marvel Entertainment Group was sold to New World in 1986; Ronald Perelman's MacAndrews & Forbes bought it on January 6, 1989 for $82.5 million; Toy Biz merger in 1998; Disney bought Marvel for $4 billion in 2009."
+    },
+    {
+      "id": "bookriot-marvel",
+      "title": "What's the deal with Marvel movies?",
+      "url": "https://bookriot.com/whats-the-deal-with-marvel-movies/",
+      "publisher": "Book Riot",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Perelman took Marvel public in 1991 and spent about $700 million buying other companies; X-Men film rights were sold to Fox in 1993 to 1994."
+    },
+    {
+      "id": "tcj-howe",
+      "title": "Marvel's bottom line (Sean Howe)",
+      "url": "https://www.tcj.com/sean-howe/",
+      "publisher": "The Comics Journal",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In August 1991 X-Men #1, with five variant covers, sold nearly 8 million copies."
+    },
+    {
+      "id": "toledo-xmen",
+      "title": "35 years of X-Men #1",
+      "url": "https://www.toledolibrary.org/?p=44796",
+      "publisher": "Toledo Lucas County Public Library",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "At 8.1 million copies, X-Men #1 (1991) holds the record; its five covers symbolized the speculator bubble."
+    },
+    {
+      "id": "fool-bubble",
+      "title": "With great sales comes great instability",
+      "url": "https://www.fool.com/investing/2023/02/12/with-great-sales-comes-great-instability-can-super/",
+      "publisher": "The Motley Fool",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Death of Superman sold 6 million copies worldwide."
+    },
+    {
+      "id": "lepslair-marvel",
+      "title": "Marvel",
+      "url": "https://lepslair.com/brands/marvel",
+      "publisher": "Lep's Lair",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Marvel filed for Chapter 11 in December 1996 after the speculation bubble burst."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "X-Men #1 (1991) sold about 8 million copies.",
+      "sourceIds": [
+        "tcj-howe"
+      ],
+      "asOf": "1991"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Comic sales, film grosses and company sizes are simplified into game units; cited figures appear in the record.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "1991",
+    "periodEnd": "1998",
+    "summary": "X-Men #1 sold about 8 million copies; the bubble burst and Marvel filed for bankruptcy in 1996.",
+    "rounds": {
+      "bb008s3-r1": {
+        "date": "1991",
+        "actual": "In August 1991 X-Men #1, with five variant covers, sold nearly 8 million copies, still a record. Marvel's owner had taken it public in 1991 and spent about $700 million buying other companies.",
+        "sourceIds": [
+          "tcj-howe",
+          "toledo-xmen",
+          "bookriot-marvel"
+        ]
+      },
+      "bb008s3-r2": {
+        "date": "1992-1993",
+        "actual": "The Death of Superman storyline sold about 6 million copies and drew mainstream attention in 1992; speculation peaked between 1985 and 1993.",
+        "sourceIds": [
+          "fool-bubble",
+          "wiki-collecting"
+        ]
+      },
+      "bb008s3-r3": {
+        "date": "1996-1998",
+        "actual": "Marvel filed for Chapter 11 bankruptcy protection in December 1996 after the speculation bubble burst, and in 1998 merged with Toy Biz.",
+        "sourceIds": [
+          "brit-marvel",
+          "lepslair-marvel",
+          "wiki-me"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1991",
+        "event": "X-Men #1 sells about 8 million copies.",
+        "sourceIds": [
+          "tcj-howe"
+        ]
+      },
+      {
+        "date": "1992",
+        "event": "The Death of Superman.",
+        "sourceIds": [
+          "fool-bubble"
+        ]
+      },
+      {
+        "date": "1996-12",
+        "event": "Marvel files for bankruptcy.",
+        "sourceIds": [
+          "lepslair-marvel"
+        ]
+      },
+      {
+        "date": "1998",
+        "event": "Marvel merges with Toy Biz.",
+        "sourceIds": [
+          "wiki-me"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The bubble made and then nearly broke Marvel; DC, inside a media company, rode it out.",
+      "sourceIds": [
+        "brit-marvel",
+        "wiki-me"
+      ]
+    },
+    "contested": [
+      "Some argue the 1990s comics market was not a true bubble."
+    ],
+    "discussion": [
+      "How do you tell real demand from speculation?",
+      "What did selling film rights cost Marvel later?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1991 comics are investments. Collectors buy multiple copies of every first issue. Marvel's owner is borrowing to buy other companies.",
+    "challenges": [
+      "Characters are only as valuable as the stories told with them",
+      "Licensing brings cash now and gives up control",
+      "Fans punish lazy cash grabs"
+    ],
+    "opportunities": [
+      "Film and television",
+      "Shared universes",
+      "Merchandise and licensing"
+    ],
+    "companyNotes": {
+      "marvel": [
+        "The upstart: relatable heroes",
+        "Often short of money"
+      ],
+      "dc": [
+        "The original: Superman and Batman",
+        "Backed by a media parent"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how intellectual property creates value over time",
+      "Weigh licensing against producing yourself",
+      "Describe how a bubble forms and bursts"
+    ],
+    "vocabulary": {
+      "Intellectual property": "Creations such as characters and stories that a company owns and can license.",
+      "Licensing": "Letting another company use your characters for a fee.",
+      "Shared universe": "Separate stories set in one connected world.",
+      "Speculator bubble": "Prices driven up by buyers hoping to resell, not by real demand."
+    }
+  },
+  "skills": [
+    "Bubbles",
+    "Financial risk"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "An investor owner wants growth",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "perelman",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "risk",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "Film rights already sold",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "sold-rights",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": -200
+          }
+        ]
+      },
+      {
+        "note": "Superman films made DC mainstream",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "superman-film",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

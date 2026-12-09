@@ -209,6 +209,8 @@ export const DifficultyProfile = z.object({
   startingCashBp: z.number().int().min(1000).max(30000),
   /** Scales the player's overhead (fixed cost per round). 10000 = unchanged. */
   fixedCostBp: z.number().int().min(5000).max(20000).default(10000),
+  /** Optional per-company override of fixedCostBp, so one difficulty can fit a large leader and a small challenger. */
+  sideFixedCostBp: z.record(z.string(), z.number().int().min(5000).max(25000)).optional(),
   /** Optional starting loan for the player: cash and debt rise at start, full principal is repaid at the end of dueRound. */
   loan: z.object({ principalCents: NonNegCents, dueRound: z.number().int().min(1).max(12) }).optional(),
   rivalAggressionBp: z.number().int().min(0).max(30000),

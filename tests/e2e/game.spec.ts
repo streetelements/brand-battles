@@ -321,3 +321,14 @@ test('Milestone 6: Nike vs. Adidas and Netflix vs. Blockbuster are full campaign
   await page.goto(page.url().replace(/[^/]+$/, 'decision'));
   await expect(page.getByRole('group', { name: 'Strategy options' }).getByRole('button', { name: /Stock up on DVDs/ })).toBeVisible();
 });
+
+test('Phase 1: BB004 to BB010 campaign pages are playable and accessible', async ({ page }) => {
+  for (const id of ['BB004', 'BB005', 'BB006', 'BB007', 'BB008', 'BB009', 'BB010']) {
+    await page.goto(`/campaigns/${id}`);
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await expect(page.getByText(/not playable yet/)).toHaveCount(0);
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  await page.goto('/campaigns/BB006');
+  await expect(page.getByText('Starbucks').first()).toBeVisible();
+});

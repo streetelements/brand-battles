@@ -64,7 +64,7 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup, carry
     const i = c.initial;
     const isPlayer = c.id === side.id;
     const cash = isPlayer ? mulDivFloor(i.cashCents, profile.startingCashBp, 10000) : i.cashCents;
-    const fixed = isPlayer ? mulDivFloor(i.fixedCostCents, profile.fixedCostBp, 10000) : i.fixedCostCents;
+    const fixed = isPlayer ? mulDivFloor(i.fixedCostCents, profile.sideFixedCostBp?.[c.id] ?? profile.fixedCostBp, 10000) : i.fixedCostCents;
     return {
       id: c.id, cashCents: cash, debtCents: i.debtCents, priceCents: i.priceCents, unitCostCents: i.unitCostCents,
       fixedCostCents: fixed, capacity: i.capacity, awareness: i.awareness, loyalty: i.loyalty,

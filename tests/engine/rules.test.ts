@@ -192,3 +192,16 @@ describe('Legend, the fourth difficulty', () => {
     }
   });
 });
+
+describe('Per-company Executive overhead', () => {
+  it('sideFixedCostBp overrides fixedCostBp only for the named company', () => {
+    const base = getScenario('fizz-frontier')!;
+    const ex = base.difficultyProfiles.executive!;
+    const s: Scenario = { ...base, difficultyProfiles: { ...base.difficultyProfiles, executive: { ...ex, sideFixedCostBp: { lumen: 20000 } } } };
+    const init = (id: string) => base.companies.find((c) => c.id === id)!.initial.fixedCostCents;
+    const lumen = createSession(s, { seed: 'o', side: 'lumen', difficulty: 'executive', format: 'quick' });
+    const torque = createSession(s, { seed: 'o', side: 'torque', difficulty: 'executive', format: 'quick' });
+    expect(lumen.companies.find((c) => c.id === 'lumen')!.fixedCostCents).toBe(Math.floor(init('lumen') * 2));
+    expect(torque.companies.find((c) => c.id === 'torque')!.fixedCostCents).toBe(Math.floor((init('torque') * ex.fixedCostBp) / 10000));
+  });
+});

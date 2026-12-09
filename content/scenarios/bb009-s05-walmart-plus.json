@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb009-s05-walmart-plus",
+  "slug": "bb009-s05-walmart-plus",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB009",
+  "scenarioId": "BB009-S05",
+  "title": "Walmart+",
+  "subtitle": "2020: a pandemic and a Prime rival.",
+  "industry": "Retail and e-commerce",
+  "era": "2020",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "tagline": "The online store that wants to sell everything, delivered fast.",
+      "playable": true,
+      "color": "#FF9900",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 8400,
+        "trust": 7000,
+        "innovation": 8600,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "amazon/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "tagline": "The world's biggest retailer, with a store near nearly everyone.",
+      "playable": true,
+      "color": "#0071CE",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9500,
+        "loyalty": 7600,
+        "trust": 7000,
+        "innovation": 7400,
+        "distribution": 9200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "walmart/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Target, grocers and others",
+      "tagline": "Every other retailer, online and off.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "convenience",
+      "name": "Convenience shoppers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "families",
+      "name": "Family budgets",
+      "weightBp": 4000,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 16000
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery shoppers",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 14000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 4100000,
+      "target": 7100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11250,
+      "target": 12650,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 7800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 7400,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb009s5-r1",
+      "title": "Everyone Online",
+      "date": "Spring 2020",
+      "brief": "Spring 2020. Stores are crowded or closed. Online orders explode.",
+      "sideBriefs": {
+        "amazon": "Spring 2020. Orders are overwhelming your warehouses.",
+        "walmart": "Spring 2020. Online grocery orders are exploding."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "bb009s5-r1-hist",
+          "headline": "Pandemic shifts shopping online",
+          "body": "Historical: demand moves online almost overnight.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 1200
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb009s5-r1-ama-1",
+          "title": "Hire and expand",
+          "text": "Add warehouse workers.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-ama-2",
+          "title": "Prioritize essentials",
+          "text": "Ship what matters.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-ama-3",
+          "title": "Hold prices",
+          "text": "Margin.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-ama-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-wal-1",
+          "title": "Pickup at scale",
+          "text": "Curbside everywhere.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-wal-2",
+          "title": "Online capacity",
+          "text": "More fulfillment.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-wal-3",
+          "title": "Essentials",
+          "text": "Keep shelves stocked.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r1-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb009s5-r2",
+      "title": "The Membership",
+      "date": "September 2020",
+      "brief": "September 2020. Walmart is ready to launch a membership.",
+      "sideBriefs": {
+        "amazon": "September 2020. Walmart is launching a Prime rival at $98.",
+        "walmart": "September 2020. Walmart+ can launch at $98 a year."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb009s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb009s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb009s5-r2-ama-1",
+          "title": "Add Prime perks",
+          "text": "More value.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-ama-2",
+          "title": "Discount Prime",
+          "text": "Lower the fee for some.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-ama-3",
+          "title": "Advertise Prime",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-ama-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-wal-1",
+          "title": "Launch Walmart+",
+          "text": "$98 a year: delivery from stores and fuel discounts.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "walmart-plus",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Walmart+ members shop more often",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 600
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty. Costs.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-wal-2",
+          "title": "Free delivery for all",
+          "text": "No membership.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-wal-3",
+          "title": "Price leadership",
+          "text": "Lower prices.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r2-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb009s5-r3",
+      "title": "The Holiday",
+      "date": "Late 2020",
+      "brief": "Late 2020. A holiday season like no other.",
+      "sideBriefs": {
+        "amazon": "Late 2020. The biggest online holiday ever.",
+        "walmart": "Late 2020. Your membership is new."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb009s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb009s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb009s5-r3-ama-1",
+          "title": "Capacity",
+          "text": "More warehouses.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-ama-2",
+          "title": "Holiday push",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-ama-3",
+          "title": "Reliability",
+          "text": "On-time delivery.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-ama-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "amazon"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-wal-1",
+          "title": "Drop the minimum",
+          "text": "No order minimum for members.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-wal-2",
+          "title": "Holiday push",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-wal-3",
+          "title": "Delivery",
+          "text": "More.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb009s5-r3-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "amazon-ads",
+      "label": "Runs a big campaign",
+      "headline": "Amazon launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "amazon"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "amazon-launch",
+      "label": "Launches something new",
+      "headline": "Amazon launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "amazon"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "amazon-reach",
+      "label": "Expands its reach",
+      "headline": "Amazon expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "amazon"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "amazon-price",
+      "label": "Cuts prices",
+      "headline": "Amazon cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "amazon"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "amazon-cut",
+      "label": "Trims costs",
+      "headline": "Amazon trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "amazon"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "walmart-ads",
+      "label": "Runs a big campaign",
+      "headline": "Walmart launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-launch",
+      "label": "Launches something new",
+      "headline": "Walmart launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-reach",
+      "label": "Expands its reach",
+      "headline": "Walmart expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-price",
+      "label": "Cuts prices",
+      "headline": "Walmart cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-cut",
+      "label": "Trims costs",
+      "headline": "Walmart trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fortune-wplus",
+      "title": "Walmart's Amazon Prime challenger is launching Sept. 15",
+      "url": "https://fortune.com/2020/09/01/walmart-plus-amazon-prime-challenger-sept-15-launch-date/",
+      "publisher": "Fortune (Bloomberg)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Walmart+ costs $98 a year versus Prime's $119 and includes unlimited delivery from stores and fuel discounts.",
+      "publishedDate": "2020-09-01"
+    },
+    {
+      "id": "walmart-plus",
+      "title": "Walmart+ is here",
+      "url": "https://corporate.walmart.com/news/2020/09/15/walmart-is-here",
+      "publisher": "Walmart",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Walmart+ launched September 15, 2020 at $98 a year or $12.95 a month.",
+      "publishedDate": "2020-09-15"
+    },
+    {
+      "id": "foxbiz-wplus",
+      "title": "Walmart launches long-awaited subscription service",
+      "url": "https://www.foxbusiness.com/lifestyle/walmart-launches-subscription-service",
+      "publisher": "Fox Business",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Walmart's e-commerce revenue rose 97% in the three months through June 2020."
+    },
+    {
+      "id": "ap-wplus",
+      "title": "15 years later, Walmart launches its answer to Amazon Prime",
+      "url": "https://www.washingtontimes.com/news/2020/sep/1/15-years-later-walmart-launches-its-answer-to-amaz/",
+      "publisher": "Associated Press",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Prime launched in 2005 and had more than 150 million members; Walmart was still a distant second online.",
+      "publishedDate": "2020-09-01"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Walmart+ launched September 15, 2020 at $98 a year.",
+      "sourceIds": [
+        "walmart-plus"
+      ],
+      "asOf": "2020"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. In reality Walmart's total sales exceeded Amazon's in these years while Amazon led online.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "2020",
+    "periodEnd": "2020",
+    "summary": "Walmart launched Walmart+ at $98 a year against Prime's $119 as its online sales nearly doubled.",
+    "rounds": {
+      "bb009s5-r1": {
+        "date": "Spring 2020",
+        "actual": "Walmart's e-commerce revenue rose 97% in the three months through June 2020.",
+        "sourceIds": [
+          "foxbiz-wplus"
+        ]
+      },
+      "bb009s5-r2": {
+        "date": "September 2020",
+        "actual": "Walmart+ launched September 15, 2020 at $98 a year or $12.95 a month, compared with Amazon Prime's $119; Prime, launched in 2005, had more than 150 million members.",
+        "sourceIds": [
+          "walmart-plus",
+          "fortune-wplus",
+          "ap-wplus"
+        ]
+      },
+      "bb009s5-r3": {
+        "date": "Late 2020",
+        "actual": "Walmart was still a distant second online to Amazon when it launched Walmart+.",
+        "sourceIds": [
+          "ap-wplus"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2020",
+        "event": "Pandemic shifts shopping online.",
+        "sourceIds": [
+          "foxbiz-wplus"
+        ]
+      },
+      {
+        "date": "2020-09-15",
+        "event": "Walmart+ launches.",
+        "sourceIds": [
+          "walmart-plus"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Amazon stayed the online leader; Walmart used its stores and a cheaper membership to become a real online rival.",
+      "sourceIds": [
+        "ap-wplus",
+        "walmart-plus"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Can a membership beat one that is 15 years older?",
+      "Why did stores matter more in a pandemic?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2020 a pandemic sends shoppers online overnight. Walmart's e-commerce is surging, and it is ready to launch a membership.",
+    "challenges": [
+      "Shipping fast costs a fortune",
+      "Shoppers compare prices in seconds",
+      "Building warehouses or stores takes years"
+    ],
+    "opportunities": [
+      "Memberships that lock in loyalty",
+      "Stores as warehouses",
+      "Groceries, the last big category online"
+    ],
+    "companyNotes": {
+      "amazon": [
+        "Online first, fast delivery",
+        "Prime membership"
+      ],
+      "walmart": [
+        "Thousands of stores near customers",
+        "Everyday low prices"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare online-first and store-first strategies",
+      "Explain how memberships create loyalty",
+      "Weigh building capabilities against buying them"
+    ],
+    "vocabulary": {
+      "Fulfillment": "Storing, packing and shipping customer orders.",
+      "Membership program": "An annual fee for benefits such as free shipping.",
+      "Omnichannel": "Selling through stores, websites and apps as one system.",
+      "Acquisition": "Buying another company."
+    }
+  },
+  "skills": [
+    "Subscriptions",
+    "Crisis growth"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "One-day Prime deepened loyalty",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "one-day",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Next-day without a fee won shoppers",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "next-day",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "The membership plan is ready",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "plan-plus",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb006-s04-the-app",
+  "slug": "bb006-s04-the-app",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB006",
+  "scenarioId": "BB006-S04",
+  "title": "The App",
+  "subtitle": "2015 to 2016: ordering ahead and a rewards revolt.",
+  "industry": "Coffee and quick service",
+  "era": "2015-2016",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "tagline": "Premium coffeehouses that sell an experience, not just a cup.",
+      "playable": true,
+      "color": "#00704A",
+      "initial": {
+        "cashCents": 32000000,
+        "debtCents": 0,
+        "priceCents": 215,
+        "unitCostCents": 100,
+        "fixedCostCents": 1920000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 7600,
+        "trust": 7400,
+        "innovation": 8200,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "starbucks/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dunkin",
+      "name": "Dunkin'",
+      "tagline": "Fast, friendly, affordable coffee and donuts.",
+      "playable": true,
+      "color": "#FF671F",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 190,
+        "unitCostCents": 100,
+        "fixedCostCents": 1440000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 7400,
+        "trust": 7000,
+        "innovation": 6200,
+        "distribution": 8000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "dunkin/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "McDonald's McCafe and others",
+      "tagline": "Fast food coffee, independents and everyone else.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "commuters",
+      "name": "Commuters",
+      "weightBp": 4000,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe lovers",
+      "weightBp": 3000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "value",
+      "name": "Value seekers",
+      "weightBp": 3000,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 18000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2100000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10850,
+      "target": 11850,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6200,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb006s4-r1",
+      "title": "Order Ahead",
+      "date": "September 2015",
+      "brief": "September 2015. Starbucks can let customers order and pay on their phones at every U.S. store.",
+      "sideBriefs": {
+        "starbucks": "September 2015. Your Mobile Order & Pay is ready for 7,400 stores.",
+        "dunkin": "2015. Starbucks is letting customers skip the line. You are behind."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb006s4-r1-sta-1",
+          "title": "Roll out mobile ordering",
+          "text": "Order and pay ahead nationwide.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mobile",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Mobile orders become a habit",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 600
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Speed and loyalty. Crowded pickup counters.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-sta-2",
+          "title": "Fix in-store speed",
+          "text": "More baristas.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Better service.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-sta-3",
+          "title": "Promote the app",
+          "text": "Get more people to download it.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Users.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-dun-1",
+          "title": "Build mobile ordering",
+          "text": "Develop your own order-ahead.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dd-mobile",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Catching up.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-dun-2",
+          "title": "Value deals",
+          "text": "Cheaper coffee.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-dun-3",
+          "title": "More drive-thrus",
+          "text": "Speed the old way.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r1-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb006s4-r2",
+      "title": "The Rewards Change",
+      "date": "April 2016",
+      "brief": "April 2016. Starbucks plans to reward dollars spent instead of visits.",
+      "sideBriefs": {
+        "starbucks": "April 2016. Your loyalty program will reward spending, not visits. Small-order regulars will earn less.",
+        "dunkin": "April 2016. Starbucks customers are angry about rewards. Your app is launching."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb006s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb006s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb006s4-r2-sta-1",
+          "title": "Switch to spend-based rewards",
+          "text": "Reward dollars, not visits.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "rewards-change",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More profitable. Regulars revolt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-sta-2",
+          "title": "Keep visit-based rewards",
+          "text": "Leave the program alone.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Goodwill. Costs more.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-sta-3",
+          "title": "Personalized offers",
+          "text": "Use data for tailored deals.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smarter loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-dun-1",
+          "title": "Launch the new app",
+          "text": "New app timed to Starbucks' change.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dd-app",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Catches unhappy customers.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-dun-2",
+          "title": "Advertise your rewards",
+          "text": "Simpler, friendlier rewards.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-dun-3",
+          "title": "Deals for switchers",
+          "text": "Win over Starbucks regulars.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r2-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb006s4-r3",
+      "title": "On the Go",
+      "date": "June 2016",
+      "brief": "June 2016. Dunkin' is ready to offer ordering ahead nationwide.",
+      "sideBriefs": {
+        "starbucks": "June 2016. Dunkin' is catching up on mobile ordering.",
+        "dunkin": "June 2016. Your On-the-Go Ordering can go live at 8,000 restaurants."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb006s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb006s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb006s4-r3-sta-1",
+          "title": "Next digital step",
+          "text": "Delivery and personalization.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stay ahead.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-sta-2",
+          "title": "More stores",
+          "text": "Keep growing.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-sta-3",
+          "title": "Win back regulars",
+          "text": "Fix the rewards backlash.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-sta-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "starbucks"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-dun-1",
+          "title": "Launch nationwide",
+          "text": "Order ahead at 8,000 restaurants.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "dd-mobile",
+              "present": true
+            }
+          ],
+          "tradeoff": "Parity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-dun-2",
+          "title": "Launch a simpler version",
+          "text": "Basic order-ahead.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Partial.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-dun-3",
+          "title": "Promote speed",
+          "text": "Fast service message.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-dun-4",
+          "title": "Drive-thru lanes",
+          "text": "Mobile pickup lanes.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        },
+        {
+          "id": "bb006s4-r3-dun-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dunkin"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "starbucks-ads",
+      "label": "Runs a big campaign",
+      "headline": "Starbucks launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-launch",
+      "label": "Launches something new",
+      "headline": "Starbucks launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-reach",
+      "label": "Expands its reach",
+      "headline": "Starbucks expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-price",
+      "label": "Cuts prices",
+      "headline": "Starbucks cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "starbucks-cut",
+      "label": "Trims costs",
+      "headline": "Starbucks trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "starbucks"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dunkin-ads",
+      "label": "Runs a big campaign",
+      "headline": "Dunkin' launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-launch",
+      "label": "Launches something new",
+      "headline": "Dunkin' launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-reach",
+      "label": "Expands its reach",
+      "headline": "Dunkin' expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-price",
+      "label": "Cuts prices",
+      "headline": "Dunkin' cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dunkin-cut",
+      "label": "Trims costs",
+      "headline": "Dunkin' trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dunkin"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fortune-mop",
+      "title": "You can now order Starbucks before you get to the store",
+      "url": "https://fortune.com/2015/09/22/starbucks-order-pay-app/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Starbucks rolled out Mobile Order & Pay to 7,400 U.S. stores.",
+      "publishedDate": "2015-09-22"
+    },
+    {
+      "id": "tc-rewards",
+      "title": "Starbucks rolls out a more personalized app and revamped rewards",
+      "url": "https://techcrunch.com/2016/04/12/starbucks-rolls-out-a-more-personalized-mobile-app-along-with-a-revamped-rewards-program",
+      "publisher": "TechCrunch",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Rewards now earned by dollars spent, not visits; backlash from customers; mobile payments were 20% of U.S. transactions.",
+      "publishedDate": "2016-04-12"
+    },
+    {
+      "id": "fortune-ddperks",
+      "title": "Dunkin' Donuts takes aim at Starbucks' loyalty program",
+      "url": "https://fortune.com/2016/04/12/dunkin-mobile-app/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "4.3 million DD Perks members versus 12 million at Starbucks.",
+      "publishedDate": "2016-04-12"
+    },
+    {
+      "id": "fortune-ddorder",
+      "title": "Dunkin' mobile ordering nationwide",
+      "url": "https://fortune.com/2016/06/13/dunkin-donuts-mobile-ordering-app/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On-the-Go Ordering available nationwide to DD Perks members at more than 8,000 restaurants.",
+      "publishedDate": "2016-06-13"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Starbucks rolled out Mobile Order & Pay to 7,400 U.S. stores in September 2015.",
+      "sourceIds": [
+        "fortune-mop"
+      ],
+      "asOf": "2015"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. No Starbucks logo file was supplied, so its name is typeset.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "2015",
+    "periodEnd": "2016",
+    "summary": "Starbucks rolled out mobile ordering, then angered customers by changing its rewards. Dunkin' answered with its own app and ordering.",
+    "rounds": {
+      "bb006s4-r1": {
+        "date": "September 2015",
+        "actual": "In September 2015 Starbucks rolled out Mobile Order & Pay to 7,400 U.S. stores.",
+        "sourceIds": [
+          "fortune-mop"
+        ]
+      },
+      "bb006s4-r2": {
+        "date": "April 2016",
+        "actual": "In April 2016 Starbucks Rewards switched to stars earned per dollar spent rather than per visit, drawing customer backlash. The same week Dunkin' launched a new app; it had 4.3 million DD Perks members to Starbucks' 12 million.",
+        "sourceIds": [
+          "tc-rewards",
+          "fortune-ddperks"
+        ]
+      },
+      "bb006s4-r3": {
+        "date": "June 2016",
+        "actual": "In June 2016 Dunkin' made On-the-Go Ordering available nationwide to DD Perks members at more than 8,000 restaurants.",
+        "sourceIds": [
+          "fortune-ddorder"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2015-09",
+        "event": "Starbucks Mobile Order & Pay nationwide.",
+        "sourceIds": [
+          "fortune-mop"
+        ]
+      },
+      {
+        "date": "2016-04",
+        "event": "Starbucks Rewards changes; Dunkin' new app.",
+        "sourceIds": [
+          "tc-rewards",
+          "fortune-ddperks"
+        ]
+      },
+      {
+        "date": "2016-06",
+        "event": "Dunkin' On-the-Go Ordering nationwide.",
+        "sourceIds": [
+          "fortune-ddorder"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Starbucks kept a large digital lead despite the rewards backlash; Dunkin' closed part of the gap.",
+      "sourceIds": [
+        "tc-rewards",
+        "fortune-ddorder"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Should a loyalty program reward visits or spending?",
+      "When is it worth being second to a technology?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2015 Starbucks takes a fifth of its U.S. payments by phone. Dunkin' has an app too, but far fewer members.",
+    "challenges": [
+      "Premium only works if quality is real",
+      "Speed and price pull customers away",
+      "Technology changes how people order"
+    ],
+    "opportunities": [
+      "Loyalty programs",
+      "Drive-thru and mobile ordering",
+      "New neighborhoods and regions"
+    ],
+    "companyNotes": {
+      "starbucks": [
+        "Premium positioning",
+        "Thousands of company-run stores"
+      ],
+      "dunkin": [
+        "Affordable and fast",
+        "Franchised, strongest in the Northeast"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare premium and value positioning",
+      "Explain how loyalty and mobile ordering change competition",
+      "Describe how ownership and capital shape strategy"
+    ],
+    "vocabulary": {
+      "Premium positioning": "Charging more by offering a better or more special experience.",
+      "Loyalty program": "Rewards that encourage customers to return.",
+      "IPO": "An initial public offering: selling shares to the public for the first time.",
+      "Same-store sales": "Sales growth at locations open at least a year."
+    }
+  },
+  "skills": [
+    "Digital strategy",
+    "Loyalty programs"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Going public funded growth",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ipo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Pods put you in kitchens",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "pods",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+"""Regenerates the generated import block in packages/content/src/index.ts from content/scenarios and content/campaigns."""
+import os,re,glob
+root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+p=os.path.join(root,'packages/content/src/index.ts'); s=open(p).read()
+core=['fizz-frontier','coca-cola-vs-pepsi','nike-vs-adidas','spin-cycle','heat-check']
+camp=sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(root,'content/scenarios/bb0*-s0*.json')))
+details=sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(root,'content/campaigns/BB*.json')))
+var=lambda x:'s_'+re.sub(r'[^a-zA-Z0-9]','_',x)
+imp="// <generated: scripts/gen-content-index.py>\n"
+imp+="".join(f"import {var(x)} from '../../../content/scenarios/{x}.json';\n" for x in core+camp)
+imp+="".join(f"import d_{d} from '../../../content/campaigns/{d}.json';\n" for d in details)
+imp+="const SCENARIO_FILES: unknown[] = ["+", ".join(var(x) for x in core+camp)+"];\n"
+imp+="const DETAIL_FILES: unknown[] = ["+", ".join(f"d_{d}" for d in details)+"];\n// </generated>\n"
+if '// <generated' in s:
+    s=re.sub(r"// <generated.*?// </generated>\n",imp,s,flags=re.S)
+else:
+    s=re.sub(r"import bb001Detail from[^\n]*\n","",s)
+    s=re.sub(r"import (fizzFrontier|colaWars|spinCycle|heatCheck|sneakerWars|bb00\d\w+) from[^\n]*\n","",s)
+    s=s.replace("import logoManifest from '../../../content/logos.json';\n","import logoManifest from '../../../content/logos.json';\n"+imp)
+    s=re.sub(r"export const SCENARIOS: Scenario\[\] = \[.*?\];","export const SCENARIOS: Scenario[] = SCENARIO_FILES.map((x) => parseScenario(x));",s,flags=re.S)
+    s=re.sub(r"export const CAMPAIGN_DETAILS: CampaignDetail\[\] = [^;]*;","export const CAMPAIGN_DETAILS: CampaignDetail[] = DETAIL_FILES.map((d) => CampaignDetail.parse(d));",s)
+open(p,'w').write(s); print(len(core+camp),'scenarios',len(details),'details')

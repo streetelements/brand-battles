@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb010-s04-the-outage",
+  "slug": "bb010-s04-the-outage",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB010",
+  "scenarioId": "BB010-S04",
+  "title": "The Outage",
+  "subtitle": "2011: a tablet without email and three days offline.",
+  "industry": "Smartphones",
+  "era": "2011",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "blackberry",
+      "name": "BlackBerry",
+      "tagline": "The secure, keyboard-driven phone that ran corporate America.",
+      "playable": true,
+      "color": "#5A5A5A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 7400,
+        "trust": 8400,
+        "innovation": 6800,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "blackberry/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "iphone",
+      "name": "Apple iPhone",
+      "tagline": "A touchscreen phone, music player and internet device in one.",
+      "playable": true,
+      "color": "#A2AAAD",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 215,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 8200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "iphone/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Nokia, Android makers and others",
+      "tagline": "Every other phone maker.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "business",
+      "name": "Business users",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 7000
+    },
+    {
+      "id": "consumers",
+      "name": "Everyday consumers",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "value",
+      "name": "Budget buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 18000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3500000,
+      "target": 6400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11350,
+      "target": 12400,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 8400,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6800,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb010s4-r1",
+      "title": "The PlayBook",
+      "date": "April 2011",
+      "brief": "April 2011. The PlayBook is ready, but email and messenger require a BlackBerry phone.",
+      "sideBriefs": {
+        "blackberry": "April 2011. Your tablet works, but has no built-in email.",
+        "iphone": "April 2011. BlackBerry's tablet launches against the iPad."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb010s4-r1-bla-1",
+          "title": "Launch now",
+          "text": "Ship without native email.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "pb-launch",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "On time. Weak reviews.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ],
+          "risk": {
+            "chanceBp": 6000,
+            "label": "Reviewers mock the missing email",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb010s4-r1-bla-2",
+          "title": "Delay to add email",
+          "text": "Finish it first.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Better product. Late.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-bla-3",
+          "title": "Cancel the tablet",
+          "text": "Focus on phones.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Saves money.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-bla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-iph-1",
+          "title": "New iPhone",
+          "text": "Momentum.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Momentum.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-iph-2",
+          "title": "Enterprise",
+          "text": "Business.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-iph-3",
+          "title": "Older model cheaper",
+          "text": "Volume.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r1-iph-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb010s4-r2",
+      "title": "Three Days",
+      "date": "October 2011",
+      "brief": "October 10, 2011. A failure in BlackBerry's network disrupts email and internet for millions.",
+      "sideBriefs": {
+        "blackberry": "October 2011. A core switch failed and the backup did not work. Customers are offline.",
+        "iphone": "October 2011. BlackBerry users are offline."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "bb010s4-r2-hist",
+          "headline": "A three-day BlackBerry outage",
+          "body": "Historical: email and internet fail for BlackBerry users for three days.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "other",
+              "field": "awareness",
+              "value": 200
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb010s4-r2-bla-1",
+          "title": "Apologize and compensate",
+          "text": "Free apps and support.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Rebuilds some trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-bla-2",
+          "title": "Say little",
+          "text": "Fix it quietly.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheaper. Angry users.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-bla-3",
+          "title": "Reliability campaign",
+          "text": "Promise never again.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Hollow?",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-bla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-iph-1",
+          "title": "Advertise reliability",
+          "text": "Contrast.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-iph-2",
+          "title": "Enterprise push",
+          "text": "Win businesses.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-iph-3",
+          "title": "Service",
+          "text": "Support.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r2-iph-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "trust",
+              "value": -800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb010s4-r3",
+      "title": "The Write-Down",
+      "date": "December 2011",
+      "brief": "December 2011. PlayBook sales are collapsing and the new phones are delayed.",
+      "sideBriefs": {
+        "blackberry": "December 2011. You may need a $485 million charge on PlayBooks and the new phones won't ship until late 2012.",
+        "iphone": "December 2011. BlackBerry is struggling."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb010s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb010s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb010s4-r3-bla-1",
+          "title": "Take the charge and cut",
+          "text": "Write down the PlayBook and cut costs.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "writedown",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Clean slate.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-bla-2",
+          "title": "Discount the PlayBook",
+          "text": "Sell it cheap.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume. Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-bla-3",
+          "title": "Speed up the new OS",
+          "text": "Push engineers.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-bla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blackberry"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-iph-1",
+          "title": "New features",
+          "text": "Voice assistant.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Innovation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-iph-2",
+          "title": "Production",
+          "text": "Capacity.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-iph-3",
+          "title": "Global",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        },
+        {
+          "id": "bb010s4-r3-iph-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "iphone"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "blackberry-ads",
+      "label": "Runs a big campaign",
+      "headline": "BlackBerry launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blackberry"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blackberry-launch",
+      "label": "Launches something new",
+      "headline": "BlackBerry launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blackberry"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blackberry-reach",
+      "label": "Expands its reach",
+      "headline": "BlackBerry expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blackberry"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blackberry-price",
+      "label": "Cuts prices",
+      "headline": "BlackBerry cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blackberry"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blackberry-cut",
+      "label": "Trims costs",
+      "headline": "BlackBerry trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blackberry"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "iphone-ads",
+      "label": "Runs a big campaign",
+      "headline": "Apple iPhone launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "iphone"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "iphone-launch",
+      "label": "Launches something new",
+      "headline": "Apple iPhone launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "iphone"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "iphone-reach",
+      "label": "Expands its reach",
+      "headline": "Apple iPhone expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "iphone"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "iphone-price",
+      "label": "Cuts prices",
+      "headline": "Apple iPhone cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "iphone"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "iphone-cut",
+      "label": "Trims costs",
+      "headline": "Apple iPhone trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "iphone"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.65, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "silicon-bb",
+      "title": "Tales in tech history: BlackBerry",
+      "url": "https://silicon.co.uk/e-innovation/tales-tech-history-blackberry-223557",
+      "publisher": "Silicon UK",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "By 2007 RIM had 10 million subscribers and released the first Curve; the 2011 PlayBook lacked built-in email and messenger."
+    },
+    {
+      "id": "cw-playbook",
+      "title": "PlayBook sales decline; RIM takes $485M charge",
+      "url": "https://www.computerworld.com/article/1475827/playbook-sales-decline-rim-takes-485m-charge.html",
+      "publisher": "Computerworld",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "A $485 million PlayBook charge and a $50 million charge for the near-global three-day outage in mid-October 2011; the PlayBook launched in April at $499.",
+      "publishedDate": "2011-12"
+    },
+    {
+      "id": "phys-rim",
+      "title": "BlackBerry maker Research In Motion timeline",
+      "url": "https://phys.org/news/2012-06-blackberry-maker-motion.pdf",
+      "publisher": "AP via Phys.org",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "October 10, 2011: email and internet disrupted for three days; December 15, 2011: BlackBerry 10 phones delayed to late 2012.",
+      "publishedDate": "2012-06"
+    },
+    {
+      "id": "wiki-bbphones",
+      "title": "BlackBerry",
+      "url": "https://en.wikipedia.org/wiki/BlackBerry",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "85 million subscribers at the September 2011 peak, 23 million by March 2016; on September 28, 2016 BlackBerry said it would stop designing its own devices."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "BlackBerry services were disrupted for three days from October 10, 2011.",
+      "sourceIds": [
+        "phys-rim"
+      ],
+      "asOf": "2011"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. BlackBerry's subscribers and Apple's unit sales are not directly comparable.",
+    "The October 2011 outage costs BlackBerry 8 trust points in round 2 whichever company you play; it is applied alongside every round 2 decision.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.65."
+  ],
+  "history": {
+    "periodStart": "2011",
+    "periodEnd": "2011",
+    "summary": "The PlayBook launched without built-in email; a three-day outage hit the brand's core promise.",
+    "rounds": {
+      "bb010s4-r1": {
+        "date": "April 2011",
+        "actual": "The PlayBook went on sale in April 2011 at $499 and lacked built-in email and messenger.",
+        "sourceIds": [
+          "cw-playbook",
+          "silicon-bb"
+        ]
+      },
+      "bb010s4-r2": {
+        "date": "October 2011",
+        "actual": "On October 10, 2011 BlackBerry email and internet services were disrupted for three days, mainly outside North America, after a core link and its backup failed. RIM took a $50 million charge for the outage.",
+        "sourceIds": [
+          "phys-rim",
+          "cw-playbook"
+        ]
+      },
+      "bb010s4-r3": {
+        "date": "December 2011",
+        "actual": "RIM took a $485 million PlayBook charge as sales fell and said its BlackBerry 10 phones would not ship until late 2012. BlackBerry subscribers had peaked at 85 million in September 2011.",
+        "sourceIds": [
+          "cw-playbook",
+          "phys-rim",
+          "wiki-bbphones"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2011-04",
+        "event": "PlayBook launches.",
+        "sourceIds": [
+          "cw-playbook"
+        ]
+      },
+      {
+        "date": "2011-10-10",
+        "event": "Three-day outage begins.",
+        "sourceIds": [
+          "phys-rim"
+        ]
+      },
+      {
+        "date": "2011-12",
+        "event": "$485 million PlayBook charge; BB10 delayed.",
+        "sourceIds": [
+          "cw-playbook",
+          "phys-rim"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "BlackBerry lost the two things it was known for in one year: reliability and momentum.",
+      "sourceIds": [
+        "phys-rim",
+        "cw-playbook"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "What happens when a brand breaks its core promise?",
+      "When should you delay a product?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2011 BlackBerry is launching a tablet and preparing a new phone platform. Its strength is reliability.",
+    "challenges": [
+      "Developers follow users",
+      "Carriers control distribution",
+      "A big platform shift takes years"
+    ],
+    "opportunities": [
+      "Apps",
+      "Consumers, not just companies",
+      "Reliability and security"
+    ],
+    "companyNotes": {
+      "blackberry": [
+        "Keyboards, email and security",
+        "Strong with businesses and governments"
+      ],
+      "iphone": [
+        "Touchscreen and full web browser",
+        "Consumer-first design"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why incumbents miss platform shifts",
+      "Compare product quality with ecosystem strength",
+      "Describe how a company manages decline"
+    ],
+    "vocabulary": {
+      "Platform": "A product others build on, such as an operating system with apps.",
+      "App store": "A marketplace for downloading software.",
+      "Incumbent": "The established market leader.",
+      "Write-down": "Reducing the recorded value of an asset, such as unsold products."
+    }
+  },
+  "skills": [
+    "Reliability",
+    "Crisis management"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "The PlayBook is coming",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "playbook",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "A new OS is in development",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "new-os",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}
