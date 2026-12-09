@@ -1,0 +1,1631 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb014-s01-the-colonels-recipe",
+  "slug": "bb014-s01-the-colonels-recipe",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB014",
+  "scenarioId": "BB014-S01",
+  "title": "The Colonel's Recipe",
+  "subtitle": "1952 to 1967: a franchise in Utah, a $2 million sale and a counter in a mall.",
+  "industry": "Chicken restaurants",
+  "era": "1952-1967",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "kfc",
+      "name": "KFC",
+      "tagline": "Colonel Sanders' fried chicken, franchised across the world.",
+      "playable": true,
+      "color": "#E4002B",
+      "initial": {
+        "cashCents": 28000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1680000,
+        "capacity": 60000,
+        "awareness": 7000,
+        "loyalty": 6800,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 6400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "kfc/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "chick-fil-a",
+      "name": "Chick-fil-A",
+      "tagline": "Truett Cathy's boneless chicken sandwich, family-owned and closed on Sundays.",
+      "playable": true,
+      "color": "#DD0031",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 5600,
+        "loyalty": 6200,
+        "trust": 7800,
+        "innovation": 6800,
+        "distribution": 5400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "chick-fil-a/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Popeyes, burger chains and other restaurants",
+      "tagline": "Every other quick-service restaurant.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families and buckets",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "lunch",
+      "name": "Lunch on the go",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "value",
+      "name": "Value hunters",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 19000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1600000,
+      "target": 4700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10550,
+      "target": 11900,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7700,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb014s1-r1",
+      "title": "The First Franchise",
+      "date": "1952",
+      "brief": "1952. Sanders is offering his recipe to restaurant owners for a fee on every chicken sold.",
+      "sideBriefs": {
+        "kfc": "1952. A Salt Lake City restaurant owner wants your recipe. Franchising could spread it everywhere.",
+        "chick-fil-a": "1952. Your Atlanta diner serves workers from the nearby plant. You are experimenting with chicken."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb014s1-r1-kfc-1",
+          "title": "Franchise the recipe",
+          "text": "Sell it to restaurants across the country.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "franchising",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast growth. Little control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-kfc-2",
+          "title": "Keep it in your own café",
+          "text": "Perfect it at home.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality. Tiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-kfc-3",
+          "title": "Make yourself the brand",
+          "text": "The Colonel on every sign.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "colonel",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A face people trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-chi-1",
+          "title": "Perfect a chicken sandwich",
+          "text": "Boneless breast, pressure-cooked, on a bun.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sandwich",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow. Could be the product.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-chi-2",
+          "title": "Run the diner well",
+          "text": "Service and loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-chi-3",
+          "title": "Open a second diner",
+          "text": "Grow.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r1-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb014s1-r2",
+      "title": "The Sale",
+      "date": "1964",
+      "brief": "1964. Sanders, 73, has over 600 outlets and an offer from two investors. Cathy is licensing his sandwich to other restaurants.",
+      "sideBriefs": {
+        "kfc": "1964. Two investors offer $2 million and a salary to keep the Colonel as the face.",
+        "chick-fil-a": "1964. More than fifty restaurants want to sell your sandwich."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb014s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb014s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb014s1-r2-kfc-1",
+          "title": "Sell to the investors",
+          "text": "Take the money and stay the face.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sold",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Professional growth. Less control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-kfc-2",
+          "title": "Keep running it",
+          "text": "Sanders stays in charge.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Alternative history: control. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-kfc-3",
+          "title": "Sell more franchises",
+          "text": "Grow first, sell later.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-chi-1",
+          "title": "License widely",
+          "text": "Sell the sandwich through other restaurants.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "licensing",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach. No control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-chi-2",
+          "title": "Name it Chick-fil-A",
+          "text": "Trademark it.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "named",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-chi-3",
+          "title": "Keep it at the diner",
+          "text": "Exclusive.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r2-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb014s1-r3",
+      "title": "The Mall",
+      "date": "November 1967",
+      "brief": "1967. Cathy wants his own restaurant in a new kind of place: an enclosed shopping mall.",
+      "sideBriefs": {
+        "kfc": "1967. Your new owners are opening hundreds of stores.",
+        "chick-fil-a": "1967. A 384-square-foot counter in Atlanta's Greenbriar Mall could be the first Chick-fil-A."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb014s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb014s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb014s1-r3-kfc-1",
+          "title": "Open as fast as possible",
+          "text": "Hundreds a year.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale. Quality risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-kfc-2",
+          "title": "Advertise the Colonel",
+          "text": "National TV.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-kfc-3",
+          "title": "Standardize the recipe",
+          "text": "Every store the same.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-chi-1",
+          "title": "Open in the mall",
+          "text": "Your own counter, sandwich only.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mall",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small, cheap, controlled.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-chi-2",
+          "title": "Keep licensing",
+          "text": "Other restaurants sell it.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach without control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-chi-3",
+          "title": "Choose operators carefully",
+          "text": "Hand-pick each operator.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow. Strong.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s1-r3-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "kfc-ads",
+      "label": "Runs a big campaign",
+      "headline": "KFC launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-launch",
+      "label": "Launches something new",
+      "headline": "KFC launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-reach",
+      "label": "Expands its reach",
+      "headline": "KFC expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-price",
+      "label": "Cuts prices",
+      "headline": "KFC cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-cut",
+      "label": "Trims costs",
+      "headline": "KFC trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "chick-fil-a-ads",
+      "label": "Runs a big campaign",
+      "headline": "Chick-fil-A launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-launch",
+      "label": "Launches something new",
+      "headline": "Chick-fil-A launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-reach",
+      "label": "Expands its reach",
+      "headline": "Chick-fil-A expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-price",
+      "label": "Cuts prices",
+      "headline": "Chick-fil-A cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-cut",
+      "label": "Trims costs",
+      "headline": "Chick-fil-A trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (KFC x1.50, Chick-fil-A x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "kfc": 15000,
+        "chick-fil-a": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-kfc",
+      "title": "History of KFC",
+      "url": "https://en.wikipedia.org/wiki/History_of_KFC",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Sanders franchised his recipe to Pete Harman of South Salt Lake, Utah, in 1952; in 1964 he sold the company to investors led by John Y. Brown Jr. and Jack Massey; it later passed to Heublein, R.J. Reynolds and PepsiCo."
+    },
+    {
+      "id": "unh-sanders",
+      "title": "Harland 'Colonel' Sanders",
+      "url": "https://paulcollege.unh.edu/rosenberg/pioneers/harland-colonel-sanders",
+      "publisher": "University of New Hampshire Paul College",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Sanders signed up only five restaurants in the first two years of franchising; he sold the company for $2 million and became its ambassador."
+    },
+    {
+      "id": "bio-sanders",
+      "title": "Colonel Harland Sanders",
+      "url": "https://www.biography.com/business-figure/colonel-harland-sanders",
+      "publisher": "Biography.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1964, with more than 600 franchised outlets, Sanders sold his interest for $2 million; KFC went public in 1966; Heublein acquired it in 1971 for $285 million with more than 3,500 restaurants."
+    },
+    {
+      "id": "wiki-cfa",
+      "title": "Chick-fil-A",
+      "url": "https://en.wikipedia.org/wiki/Chick-fil-A",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "From 1964 to 1967 the sandwich was licensed to more than fifty eateries; the first Chick-fil-A opened in Atlanta's Greenbriar Mall in 1967; the chain grew in mall food courts through the 1970s and early 1980s; the first freestanding restaurant opened April 16, 1986."
+    },
+    {
+      "id": "ga-ency-cfa",
+      "title": "Chick-fil-A",
+      "url": "https://www.georgiaencyclopedia.org/articles/business-economy/chick-fil",
+      "publisher": "New Georgia Encyclopedia",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The first restaurant in Greenbriar Mall occupied 384 square feet; the 'Eat Mor Chikin' cows debuted on Atlanta billboards in 1995 and became its most successful campaign."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Sanders sold the company in 1964 for $2 million.",
+      "sourceIds": [
+        "bio-sanders"
+      ],
+      "asOf": "1964"
+    },
+    {
+      "text": "The first Chick-fil-A opened in 1967.",
+      "sourceIds": [
+        "ga-ency-cfa"
+      ],
+      "asOf": "1967"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. KFC was far larger than Chick-fil-A for decades; the game narrows the gap so both sides are playable.",
+    "Chick-fil-A's Sunday closing is a long-standing company policy; the game does not model it separately.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (KFC x1.50, Chick-fil-A x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1952",
+    "periodEnd": "1967",
+    "summary": "Sanders franchised and then sold KFC; Cathy licensed his sandwich, then pulled it back for his own mall restaurant.",
+    "rounds": {
+      "bb014s1-r1": {
+        "date": "1952",
+        "actual": "In 1952 Sanders franchised his recipe to Pete Harman, a restaurant operator in South Salt Lake, Utah. He signed up only five restaurants in the first two years.",
+        "sourceIds": [
+          "wiki-kfc",
+          "unh-sanders"
+        ]
+      },
+      "bb014s1-r2": {
+        "date": "1964",
+        "actual": "In 1964, with more than 600 franchised outlets, Sanders sold the company for $2 million to investors led by John Y. Brown Jr. and Jack Massey. From 1964 to 1967 Cathy's sandwich was licensed to more than fifty eateries.",
+        "sourceIds": [
+          "bio-sanders",
+          "wiki-kfc",
+          "wiki-cfa"
+        ]
+      },
+      "bb014s1-r3": {
+        "date": "November 1967",
+        "actual": "The first Chick-fil-A opened in Atlanta's Greenbriar Mall in 1967, in 384 square feet, and the sandwich was withdrawn from other restaurants.",
+        "sourceIds": [
+          "ga-ency-cfa",
+          "wiki-cfa"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1952",
+        "event": "First Kentucky Fried Chicken franchise.",
+        "sourceIds": [
+          "wiki-kfc"
+        ]
+      },
+      {
+        "date": "1964",
+        "event": "Sanders sells KFC for $2 million.",
+        "sourceIds": [
+          "bio-sanders"
+        ]
+      },
+      {
+        "date": "1967",
+        "event": "First Chick-fil-A opens.",
+        "sourceIds": [
+          "ga-ency-cfa"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "KFC was ready to scale under professional owners; Chick-fil-A started small and controlled.",
+      "sourceIds": [
+        "bio-sanders",
+        "wiki-cfa"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "What did Sanders gain and lose by selling?",
+      "Why did Cathy stop licensing his sandwich?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1952 Harland Sanders is selling his fried chicken recipe to restaurant owners. In Georgia, Truett Cathy runs a small diner and is working on a boneless chicken sandwich.",
+    "challenges": [
+      "Owners change and franchisees pay for it",
+      "Service quality is hard to scale",
+      "A promotion can overwhelm kitchens"
+    ],
+    "opportunities": [
+      "Chicken growing faster than beef",
+      "Malls, then drive-thrus",
+      "A founder people recognize"
+    ],
+    "companyNotes": {
+      "kfc": [
+        "The pioneer: buckets, the Colonel and thousands of franchises",
+        "Owned by a series of conglomerates"
+      ],
+      "chick-fil-a": [
+        "The specialist: one sandwich, careful growth",
+        "Family-owned and closed on Sundays"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare growth by footprint with growth by sales per restaurant",
+      "Explain how ownership changes affect a brand",
+      "Weigh promotions against kitchen capacity"
+    ],
+    "vocabulary": {
+      "Franchise operator": "An independent owner who runs a restaurant under the brand's rules.",
+      "Average unit volume": "Average sales per restaurant, a measure of how busy each one is.",
+      "Rain check": "A promise to honor an offer later when it cannot be honored now.",
+      "Food court": "A shared dining area in a mall with many counters."
+    }
+  },
+  "skills": [
+    "Franchising",
+    "Focus"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

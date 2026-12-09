@@ -1,4 +1,4 @@
-"""Per-side Executive tuning. Start each side at the scenario's tuned value; each pass: informed>3.4% -> -1500; spender<50% and informed<=3.4 -> +1500. Caps: S01 17500, others 24000; floor 10000."""
+"""Per-side Executive tuning. Start each side at the scenario's tuned value; each pass: informed>3.4% -> -1500; spender<50% and informed<=3.4 -> +1500. Caps: S01 15000, others 24000; floor 10000."""
 import json,subprocess,sys,re,glob,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 ROOT='/home/claude/brand-battles/'
@@ -19,7 +19,7 @@ todo=list(slugs); rep={}; bad={s:{} for s in slugs}
 for it in range(6):
     apply({s:st[s] for s in todo}); out=check(todo); nxt=[]
     for s,t in out.items():
-        rep[s]=t; cap=17500 if '-s01-' in s else 24000; changed=False
+        rep[s]=t; cap=15000 if '-s01-' in s else 24000; changed=False
         for side in st[s]:
             inf=per_side(t,side,'informed'); sp=per_side(t,side,'big spender')
             if inf is None: continue

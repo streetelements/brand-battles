@@ -92,7 +92,7 @@ def campaign(cid,camp):
         if n==1: d.pop('campaignEntry',None)
         write(d); specs.append((sid,slug,sc['title']))
     write_detail({"id":cid,"version":1,"overview":camp['overview'],
-     "companies":[{"id":A_[0],"name":A_[1],"color":A_[3],"logo":A_[4]},{"id":B_[0],"name":B_[1],"color":B_[3],"logo":B_[4]}],
+     "companies":[{k:v for k,v in {"id":X[0],"name":X[1],"color":X[3],"logo":X[4]}.items() if v} for X in (A_,B_)],
      "scenarios":[{"scenarioId":s[0],"slug":s[1],"order":i+1,"title":s[2],"prerequisites":[specs[i-1][0]] if i else []} for i,s in enumerate(specs)],
      "timeline":camp['timeline'],"objectives":camp['objectives'],"outcome":camp['outcome'][0],"sources":pick(camp['outcome'][1]),"quickBattleSlug":specs[0][1]})
     return specs

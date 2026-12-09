@@ -332,3 +332,15 @@ test('Phase 1: BB004 to BB010 campaign pages are playable and accessible', async
   await page.goto('/campaigns/BB006');
   await expect(page.getByText('Starbucks').first()).toBeVisible();
 });
+
+test('Phase 2: Battle for the Consumer campaign pages are playable and accessible', async ({ page }) => {
+  for (const id of ['BB011', 'BB012', 'BB013', 'BB014', 'BB015']) {
+    await page.goto(`/campaigns/${id}`);
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await expect(page.getByText(/not playable yet/)).toHaveCount(0);
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  await page.goto('/campaigns/BB012');
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  await expect(page.getByText('Monster').first()).toBeVisible();
+});

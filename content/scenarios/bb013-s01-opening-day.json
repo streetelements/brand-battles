@@ -1,0 +1,1655 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb013-s01-opening-day",
+  "slug": "bb013-s01-opening-day",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB013",
+  "scenarioId": "BB013-S01",
+  "title": "Opening Day",
+  "subtitle": "1962 to 1971: two discount chains open in the same year.",
+  "industry": "Discount retail",
+  "era": "1962-1971",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "target",
+      "name": "Target",
+      "tagline": "A department store company's discount chain, built to feel a little nicer than a discounter.",
+      "playable": true,
+      "color": "#CC0000",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 6800,
+        "loyalty": 6200,
+        "trust": 7400,
+        "innovation": 6000,
+        "distribution": 6000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "target-corporation/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "tagline": "Sam Walton's small-town discount stores, built on low prices and logistics.",
+      "playable": true,
+      "color": "#0071CE",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1440000,
+        "capacity": 60000,
+        "awareness": 6400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 6200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "walmart/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Kmart, Sears and other retailers",
+      "tagline": "Every other discount and department store.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "budget",
+      "name": "Budget households",
+      "weightBp": 4000,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 19000
+    },
+    {
+      "id": "families",
+      "name": "Suburban families",
+      "weightBp": 3500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "style",
+      "name": "Style-minded shoppers",
+      "weightBp": 2500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1900000,
+      "target": 4800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10500,
+      "target": 11950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6850,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 6600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb013s1-r1",
+      "title": "Opening Day",
+      "date": "1962",
+      "brief": "1962. Target opens in a Minneapolis suburb. Wal-Mart opens in Rogers, Arkansas.",
+      "sideBriefs": {
+        "target": "May 1962. Your parent runs department stores. You want discount prices with department store quality.",
+        "walmart": "July 1962. Your first Wal-Mart is in a small Arkansas town. Big chains ignore towns like this."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb013s1-r1-tar-1",
+          "title": "Quality at discount prices",
+          "text": "Name brands and clean, bright stores.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "nicer",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A clear identity. Costs more to run.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-tar-2",
+          "title": "Open several stores at once",
+          "text": "Four Twin Cities stores and Duluth in year one.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast footprint. Risky.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-tar-3",
+          "title": "Compete on price alone",
+          "text": "Be the cheapest.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic. Plain image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-wal-1",
+          "title": "Lowest prices in town",
+          "text": "Beat every price in the county.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "everyday-low",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic. Thin margins.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-wal-2",
+          "title": "Open in other small towns",
+          "text": "Where no chain will go.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth. Spread thin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-wal-3",
+          "title": "Know every customer",
+          "text": "Friendly local stores.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r1-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb013s1-r2",
+      "title": "Going Public",
+      "date": "1969-1970",
+      "brief": "1969. Target's parent merges with a Detroit department store company. Wal-Mart plans to sell shares.",
+      "sideBriefs": {
+        "target": "1969. Your parent is merging with J.L. Hudson. Target is one division among several.",
+        "walmart": "1970. Selling shares would fund expansion. You would answer to investors."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb013s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb013s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb013s1-r2-tar-1",
+          "title": "Expand into new states",
+          "text": "Use the bigger parent's money.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-tar-2",
+          "title": "Perfect the format",
+          "text": "Fewer stores, better run.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-tar-3",
+          "title": "Advertise",
+          "text": "Build the name.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-wal-1",
+          "title": "Go public",
+          "text": "Sell shares to fund growth.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "public",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital. Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-wal-2",
+          "title": "Grow with cash flow",
+          "text": "Slow, self-funded growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-wal-3",
+          "title": "Keep costs tiny",
+          "text": "Frugal headquarters.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r2-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb013s1-r3",
+      "title": "The Warehouse",
+      "date": "1970-1971",
+      "brief": "1970. Wal-Mart wants its own warehouse to supply its stores instead of relying on wholesalers.",
+      "sideBriefs": {
+        "target": "1970. Wal-Mart is building its own distribution. You rely on your parent's buying.",
+        "walmart": "1970. Your own distribution center would cut costs, but it is a big bet for a small chain."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb013s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb013s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb013s1-r3-tar-1",
+          "title": "Build your own warehouse",
+          "text": "Control supply.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower costs later.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-tar-2",
+          "title": "Better merchandise",
+          "text": "Exclusive goods.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Differentiation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-tar-3",
+          "title": "More stores",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-wal-1",
+          "title": "Build the distribution center",
+          "text": "Supply every store from Bentonville.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "logistics",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive now. Cheaper forever.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-wal-2",
+          "title": "Open stores instead",
+          "text": "Growth now.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-wal-3",
+          "title": "Rely on wholesalers",
+          "text": "No big capital.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s1-r3-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "target-ads",
+      "label": "Runs a big campaign",
+      "headline": "Target launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-launch",
+      "label": "Launches something new",
+      "headline": "Target launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-reach",
+      "label": "Expands its reach",
+      "headline": "Target expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-price",
+      "label": "Cuts prices",
+      "headline": "Target cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-cut",
+      "label": "Trims costs",
+      "headline": "Target trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "walmart-ads",
+      "label": "Runs a big campaign",
+      "headline": "Walmart launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-launch",
+      "label": "Launches something new",
+      "headline": "Walmart launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-reach",
+      "label": "Expands its reach",
+      "headline": "Walmart expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-price",
+      "label": "Cuts prices",
+      "headline": "Walmart cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-cut",
+      "label": "Trims costs",
+      "headline": "Walmart trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Target x1.50, Walmart x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "target": 15000,
+        "walmart": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "target-60",
+      "title": "Cheers to 60 years: the opening of Target's first store",
+      "url": "https://corporate.target.com/article/2022/05/60th-anniversary",
+      "publisher": "Target Corporation",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On May 1, 1962, shoppers lined up for Target's first grand opening in Roseville, Minnesota.",
+      "publishedDate": "2022-05-31"
+    },
+    {
+      "id": "target-firsts",
+      "title": "Fifty, fun and friendly: a look back at Target firsts",
+      "url": "https://corporate.target.com/article/2012/05/look-back-at-target-firsts-50-anniversary",
+      "publisher": "Target Corporation",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "By the end of 1962 Target had four Twin Cities stores and one in Duluth; 1973 brought its first TV ads; 1999 brought its first designer partnerships with Michael Graves and Sonia Kashuk.",
+      "publishedDate": "2012-05"
+    },
+    {
+      "id": "yahoo-wmt",
+      "title": "The history of Walmart: company timeline and facts",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/history-walmart-company-timeline-facts-163700296.html",
+      "publisher": "Yahoo Finance",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The first Walmart opened on July 2, 1962, in Rogers, Arkansas; it went public on October 1, 1970; the first Sam's Club opened April 7, 1983; the first Supercenter opened March 1, 1988."
+    },
+    {
+      "id": "wmt-history",
+      "title": "Walmart history",
+      "url": "https://corporate.walmart.com/about/history",
+      "publisher": "Walmart Inc.",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Walmart went public in 1970 at $16.50 a share; the first distribution center and home office opened in Bentonville; it reached $1 billion in annual sales in 1980 with 276 stores."
+    },
+    {
+      "id": "sn-wmt50",
+      "title": "Wal-Mart's 50 years: from Rogers, Ark., to global behemoth",
+      "url": "https://www.supermarketnews.com/independents-regional-grocers/wal-mart-s-50-years-from-rogers-ark-to-global-behemoth",
+      "publisher": "Supermarket News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "1970: first distribution center in Bentonville. 1979: $1.248 billion in sales at 276 stores. 1990: largest U.S. retailer. 1991: first store outside the U.S., in Mexico City. 2007: 'Save Money, Live Better' replaces 'Always Low Prices, Always.'"
+    },
+    {
+      "id": "wiki-target-history",
+      "title": "History of Target Corporation",
+      "url": "https://en.wikipedia.org/wiki/History_of_Target_Corporation",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Dayton Company opened the first Target in Roseville in 1962, became the Dayton Corporation in 1967 and Dayton-Hudson after merging with J.L. Hudson in 1969; it was renamed Target Corporation in 2000."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Target opened its first store on May 1, 1962.",
+      "sourceIds": [
+        "target-60"
+      ],
+      "asOf": "1962"
+    },
+    {
+      "text": "Wal-Mart opened its first store on July 2, 1962.",
+      "sourceIds": [
+        "yahoo-wmt"
+      ],
+      "asOf": "1962"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Walmart became far larger than Target; the game narrows the gap so both sides are playable.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Target x1.50, Walmart x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1962",
+    "periodEnd": "1971",
+    "summary": "Both chains opened in 1962; Walmart went public and built a distribution center to feed small-town stores.",
+    "rounds": {
+      "bb013s1-r1": {
+        "date": "1962",
+        "actual": "Target opened its first store in Roseville, Minnesota, on May 1, 1962, and had five stores by the end of the year. The first Wal-Mart opened in Rogers, Arkansas, on July 2, 1962.",
+        "sourceIds": [
+          "target-60",
+          "target-firsts",
+          "yahoo-wmt"
+        ]
+      },
+      "bb013s1-r2": {
+        "date": "1969-1970",
+        "actual": "The Dayton Corporation merged with J.L. Hudson in 1969 to become Dayton-Hudson. Wal-Mart went public on October 1, 1970, at $16.50 a share.",
+        "sourceIds": [
+          "wiki-target-history",
+          "yahoo-wmt",
+          "wmt-history"
+        ]
+      },
+      "bb013s1-r3": {
+        "date": "1970-1971",
+        "actual": "Wal-Mart opened its first distribution center and home office in Bentonville, Arkansas, around 1970 and 1971.",
+        "sourceIds": [
+          "sn-wmt50",
+          "wmt-history"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1962-05",
+        "event": "First Target opens.",
+        "sourceIds": [
+          "target-60"
+        ]
+      },
+      {
+        "date": "1962-07",
+        "event": "First Wal-Mart opens.",
+        "sourceIds": [
+          "yahoo-wmt"
+        ]
+      },
+      {
+        "date": "1970-10",
+        "event": "Wal-Mart goes public.",
+        "sourceIds": [
+          "yahoo-wmt"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Both chains survived their first decade; Wal-Mart had public money and its own warehouse.",
+      "sourceIds": [
+        "yahoo-wmt",
+        "sn-wmt50"
+      ]
+    },
+    "contested": [
+      "Walmart's own timeline dates the first distribution center to 1971; other accounts say 1970."
+    ],
+    "discussion": [
+      "Why would anyone open a discount store in a small town?",
+      "Why does a warehouse matter to a retailer?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1962 discount stores are spreading. A Minneapolis department store company opens a discount chain called Target. In Arkansas, Sam Walton opens Wal-Mart Discount City.",
+    "challenges": [
+      "Margins are thin",
+      "Rivals copy formats quickly",
+      "Growth eats cash"
+    ],
+    "opportunities": [
+      "Suburbs and small towns",
+      "Groceries",
+      "Design and online shopping"
+    ],
+    "companyNotes": {
+      "target": [
+        "The stylish discounter",
+        "Owned by a department store company"
+      ],
+      "walmart": [
+        "The low-price machine",
+        "Founder-led, built on distribution"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare competing on price with competing on experience",
+      "Explain why logistics can be a strategy",
+      "Weigh fast expansion against execution risk"
+    ],
+    "vocabulary": {
+      "Discount store": "A store that sells name brands below department store prices.",
+      "Distribution center": "A warehouse that supplies many stores, cutting shipping costs.",
+      "Supercenter": "A discount store and a full supermarket under one roof.",
+      "Same-day delivery": "Orders delivered within hours, usually from nearby stores."
+    }
+  },
+  "skills": [
+    "Positioning",
+    "Operations"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

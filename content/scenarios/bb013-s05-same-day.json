@@ -1,0 +1,1739 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb013-s05-same-day",
+  "slug": "bb013-s05-same-day",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB013",
+  "scenarioId": "BB013-S05",
+  "title": "Same Day",
+  "subtitle": "2013 to 2017: a failed expansion, a startup and a delivery app.",
+  "industry": "Discount retail",
+  "era": "2013-2017",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "target",
+      "name": "Target",
+      "tagline": "A department store company's discount chain, built to feel a little nicer than a discounter.",
+      "playable": true,
+      "color": "#CC0000",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 7400,
+        "innovation": 6000,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "target-corporation/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "tagline": "Sam Walton's small-town discount stores, built on low prices and logistics.",
+      "playable": true,
+      "color": "#0071CE",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9300,
+        "loyalty": 7200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "walmart/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Kmart, Sears and other retailers",
+      "tagline": "Every other discount and department store.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "budget",
+      "name": "Budget households",
+      "weightBp": 4000,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 19000
+    },
+    {
+      "id": "families",
+      "name": "Suburban families",
+      "weightBp": 3500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "style",
+      "name": "Style-minded shoppers",
+      "weightBp": 2500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": -400000,
+      "target": 4800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9800,
+      "target": 11800,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6700,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7800,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb013s5-r1",
+      "title": "Into Canada",
+      "date": "2013",
+      "brief": "March 2013. Target is opening its first Canadian stores, more than a hundred within a year.",
+      "sideBriefs": {
+        "target": "2013. You are opening more than a hundred Canadian stores in former Zellers locations. Canadians already love your U.S. stores.",
+        "walmart": "2013. You are already Canada's biggest retailer. Target is coming."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb013s5-r1-tar-1",
+          "title": "Open everywhere at once",
+          "text": "More than 100 stores in a year.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1950000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "canada",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast scale. Execution risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ],
+          "risk": {
+            "chanceBp": 6500,
+            "label": "Empty shelves and high prices",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -700
+              },
+              {
+                "op": "add",
+                "target": "self",
+                "field": "cashCents",
+                "value": -2000000
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb013s5-r1-tar-2",
+          "title": "Open slowly",
+          "text": "A few stores, then more.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-tar-3",
+          "title": "Fix supply first",
+          "text": "Systems before stores.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive delay.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-wal-1",
+          "title": "Cut prices in Canada",
+          "text": "Defend at the register.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic. Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-wal-2",
+          "title": "More Supercenters",
+          "text": "Groceries.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-wal-3",
+          "title": "Better stores",
+          "text": "Service.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r1-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb013s5-r2",
+      "title": "Pulling Out",
+      "date": "January 2015",
+      "brief": "January 2015. Target Canada is losing money. The CEO sees no path to profit before 2021.",
+      "sideBriefs": {
+        "target": "January 2015. You can keep losing money in Canada or shut down all 133 stores.",
+        "walmart": "2015. Target may leave Canada. Online is where the fight is moving."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb013s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb013s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb013s5-r2-tar-1",
+          "title": "Exit Canada",
+          "text": "Close all 133 stores and refocus.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -1200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "exit-canada",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Painful. Stops the bleeding.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-tar-2",
+          "title": "Stay and fix it",
+          "text": "Keep investing.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Alternative history: could recover. Could sink more.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ],
+          "risk": {
+            "chanceBp": 6000,
+            "label": "Losses keep growing",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "cashCents",
+                "value": -2500000
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb013s5-r2-tar-3",
+          "title": "Refocus on digital",
+          "text": "Shift money to online.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-wal-1",
+          "title": "Build e-commerce",
+          "text": "Bigger online store.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-wal-2",
+          "title": "Price investment",
+          "text": "Lower prices.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-wal-3",
+          "title": "Raise wages",
+          "text": "Better service.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r2-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb013s5-r3",
+      "title": "Buying Speed",
+      "date": "2016-2017",
+      "brief": "2016. Walmart buys an online startup. A year later, Target is offered a same-day delivery app.",
+      "sideBriefs": {
+        "target": "2017. Shipt could bring same-day delivery to half your stores within months.",
+        "walmart": "2016. Jet.com and its founder could rebuild your online business."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb013s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb013s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb013s5-r3-tar-1",
+          "title": "Buy Shipt",
+          "text": "Same-day delivery from your stores.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2000000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "shipt",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Speed. $550 million.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-tar-2",
+          "title": "Build your own delivery",
+          "text": "In-house.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control. Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-tar-3",
+          "title": "Store pickup",
+          "text": "Order online, pick up.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap. Useful.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-tar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "target"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-wal-1",
+          "title": "Buy Jet.com",
+          "text": "A $3.3 billion bet on talent and tech.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2400000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "jet",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 240000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Speed. Expensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-wal-2",
+          "title": "Build in-house",
+          "text": "Grow Walmart.com.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-wal-3",
+          "title": "Grocery pickup",
+          "text": "Use your stores.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        },
+        {
+          "id": "bb013s5-r3-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walmart"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "target-ads",
+      "label": "Runs a big campaign",
+      "headline": "Target launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-launch",
+      "label": "Launches something new",
+      "headline": "Target launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-reach",
+      "label": "Expands its reach",
+      "headline": "Target expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-price",
+      "label": "Cuts prices",
+      "headline": "Target cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "target-cut",
+      "label": "Trims costs",
+      "headline": "Target trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "target"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "walmart-ads",
+      "label": "Runs a big campaign",
+      "headline": "Walmart launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-launch",
+      "label": "Launches something new",
+      "headline": "Walmart launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-reach",
+      "label": "Expands its reach",
+      "headline": "Walmart expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-price",
+      "label": "Cuts prices",
+      "headline": "Walmart cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walmart-cut",
+      "label": "Trims costs",
+      "headline": "Walmart trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walmart"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Target x1.50, Walmart x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "target": 15000,
+        "walmart": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "pbs-canada",
+      "title": "Target shutting Canada after two years",
+      "url": "https://www.pbs.org/newshour/economy/target-shutting-canada-two-years",
+      "publisher": "PBS NewsHour",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Target launched in Canada in March 2013; empty shelves and higher prices followed; the exit cost about $2 billion and a writedown of more than $5 billion.",
+      "publishedDate": "2015-01-15"
+    },
+    {
+      "id": "target-canada-pr",
+      "title": "Target Corporation announces plans to discontinue Canadian operations",
+      "url": "https://corporate.target.com/press/release/2015/01/target-corporation-announces-plans-to-discontinue-canadian-operations",
+      "publisher": "Target Corporation (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Target Canada had 133 stores and about 17,600 employees.",
+      "publishedDate": "2015-01-15"
+    },
+    {
+      "id": "cnn-jet",
+      "title": "Meet the guy Walmart is betting $3.3 billion on",
+      "url": "https://money.cnn.com/2016/08/08/technology/jet-walmart-marc-lore/index.html",
+      "publisher": "CNNMoney",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 2016 Walmart agreed to buy Jet.com for $3.3 billion in cash and stock, the largest acquisition of a U.S. e-commerce company.",
+      "publishedDate": "2016-08-08"
+    },
+    {
+      "id": "target-shipt",
+      "title": "Target to acquire same-day delivery platform Shipt",
+      "url": "https://corporate.target.com/press/release/2017/12/target-to-acquire-same-day-delivery-platform-shipt,-inc-to-bolster-fulfillment-capabilities",
+      "publisher": "Target Corporation (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Target agreed to buy Shipt for $550 million in cash, bringing same-day delivery to about half its stores by early 2018.",
+      "publishedDate": "2017-12-13"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Target closed its 133 Canadian stores after announcing its exit in January 2015.",
+      "sourceIds": [
+        "target-canada-pr"
+      ],
+      "asOf": "2015"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Walmart became far larger than Target; the game narrows the gap so both sides are playable.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Target x1.50, Walmart x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2013",
+    "periodEnd": "2017",
+    "summary": "Target's Canadian expansion failed in two years; Walmart bought Jet.com; Target bought Shipt for same-day delivery.",
+    "rounds": {
+      "bb013s5-r1": {
+        "date": "2013",
+        "actual": "Target launched in Canada in March 2013. Customers found empty shelves and prices higher than in its U.S. stores.",
+        "sourceIds": [
+          "pbs-canada"
+        ]
+      },
+      "bb013s5-r2": {
+        "date": "January 2015",
+        "actual": "In January 2015 Target announced it would discontinue its Canadian operations, closing 133 stores with about 17,600 employees. The expansion cost about $2 billion and led to a writedown of more than $5 billion.",
+        "sourceIds": [
+          "target-canada-pr",
+          "pbs-canada"
+        ]
+      },
+      "bb013s5-r3": {
+        "date": "2016-2017",
+        "actual": "In 2016 Walmart agreed to buy Jet.com for $3.3 billion. In December 2017 Target agreed to buy Shipt for $550 million to offer same-day delivery at about half its stores by early 2018.",
+        "sourceIds": [
+          "cnn-jet",
+          "target-shipt"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2013-03",
+        "event": "Target opens in Canada.",
+        "sourceIds": [
+          "pbs-canada"
+        ]
+      },
+      {
+        "date": "2015-01",
+        "event": "Target exits Canada.",
+        "sourceIds": [
+          "target-canada-pr"
+        ]
+      },
+      {
+        "date": "2016",
+        "event": "Walmart buys Jet.com.",
+        "sourceIds": [
+          "cnn-jet"
+        ]
+      },
+      {
+        "date": "2017-12",
+        "event": "Target buys Shipt.",
+        "sourceIds": [
+          "target-shipt"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Target recovered from Canada by focusing at home and turning its stores into delivery hubs; Walmart bought its way into e-commerce.",
+      "sourceIds": [
+        "target-canada-pr",
+        "target-shipt",
+        "cnn-jet"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did Target fail in a country that loved it?",
+      "When is it smarter to buy a capability than build it?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2013 Target goes to Canada with over a hundred stores at once. Online shopping is growing, and both chains are behind Amazon.",
+    "challenges": [
+      "Margins are thin",
+      "Rivals copy formats quickly",
+      "Growth eats cash"
+    ],
+    "opportunities": [
+      "Suburbs and small towns",
+      "Groceries",
+      "Design and online shopping"
+    ],
+    "companyNotes": {
+      "target": [
+        "The stylish discounter",
+        "Owned by a department store company"
+      ],
+      "walmart": [
+        "The low-price machine",
+        "Founder-led, built on distribution"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare competing on price with competing on experience",
+      "Explain why logistics can be a strategy",
+      "Weigh fast expansion against execution risk"
+    ],
+    "vocabulary": {
+      "Discount store": "A store that sells name brands below department store prices.",
+      "Distribution center": "A warehouse that supplies many stores, cutting shipping costs.",
+      "Supercenter": "A discount store and a full supermarket under one roof.",
+      "Same-day delivery": "Orders delivered within hours, usually from nearby stores."
+    }
+  },
+  "skills": [
+    "Expansion risk",
+    "Buying capabilities"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Design built loyalty",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "design",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "A focused brand name",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "target-corp",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "A warmer Walmart",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "live-better",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

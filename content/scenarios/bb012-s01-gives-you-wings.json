@@ -1,0 +1,1650 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb012-s01-gives-you-wings",
+  "slug": "bb012-s01-gives-you-wings",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB012",
+  "scenarioId": "BB012-S01",
+  "title": "Gives You Wings",
+  "subtitle": "1997 to 2002: an Austrian drink lands in California, and a juice company notices.",
+  "industry": "Energy drinks",
+  "era": "1997-2002",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "red-bull",
+      "name": "Red Bull",
+      "tagline": "The Austrian drink that invented the energy drink category and sold it through events, not ads alone.",
+      "playable": true,
+      "color": "#DB0A40",
+      "initial": {
+        "cashCents": 30000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1800000,
+        "capacity": 60000,
+        "awareness": 7600,
+        "loyalty": 6800,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 6400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "red-bull/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "monster",
+      "name": "Monster",
+      "tagline": "Hansen Natural's black can with a green claw, twice the size at the same price.",
+      "playable": true,
+      "color": "#7AC143",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 6200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 6200,
+        "distribution": 6600,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Rockstar and other energy drinks",
+      "tagline": "Every other energy drink and caffeinated soda.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "students",
+      "name": "Students and gamers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 17000
+    },
+    {
+      "id": "workers",
+      "name": "Workers and drivers",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "nightlife",
+      "name": "Clubs and nightlife",
+      "weightBp": 3000,
+      "referencePriceCents": 230,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1600000,
+      "target": 4100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10600,
+      "target": 11750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 7800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb012s1-r1",
+      "title": "Landing in California",
+      "date": "1997",
+      "brief": "1997. Red Bull starts selling in California. Hansen launches its own energy drink in a small can.",
+      "sideBriefs": {
+        "red-bull": "1997. You are entering America. You can go into bars and clubs first to set a premium price, or chase supermarkets.",
+        "monster": "1997. Your natural sodas sell well. You are testing an 8.3-ounce energy drink under the Hansen name."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb012s1-r1-red-1",
+          "title": "Bars and clubs first",
+          "text": "Sell on-premise to set a premium price before stores.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "on-premise",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow. Protects the price.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-red-2",
+          "title": "Go straight to supermarkets",
+          "text": "Get on shelves fast.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume. Cheaper image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-red-3",
+          "title": "Sampling vans",
+          "text": "Hand out cans at campuses and events.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trial. Costs staff.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-red-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-mon-1",
+          "title": "Launch a Hansen's energy drink",
+          "text": "Small can under the family name.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Low risk. Wholesome image doesn't fit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-mon-2",
+          "title": "Stay natural",
+          "text": "Stick to sodas and juices.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe. Misses the trend.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-mon-3",
+          "title": "Use your soda distributors",
+          "text": "Push the new drink through existing trucks.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach. Weak focus.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r1-mon-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb012s1-r2",
+      "title": "Going Global",
+      "date": "2000",
+      "brief": "2000. Red Bull is spreading worldwide, from Europe to the Middle East. In the U.S., copycats are appearing.",
+      "sideBriefs": {
+        "red-bull": "2000. You are in dozens of countries. Copycats are arriving in your new U.S. markets.",
+        "monster": "2000. Your small energy can is one of many copies. Red Bull owns the category."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb012s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb012s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb012s1-r2-red-1",
+          "title": "Stunts and events",
+          "text": "Air races, flight days, athletes.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds the myth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-red-2",
+          "title": "Expand across the U.S.",
+          "text": "State by state.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-red-3",
+          "title": "Hold the premium price",
+          "text": "Never discount.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin and status.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-red-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-mon-1",
+          "title": "Develop a new energy brand",
+          "text": "A bold new brand, not the family name.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "new-brand",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Investment. Could change everything.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-mon-2",
+          "title": "Undercut Red Bull",
+          "text": "Cheaper small cans.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume. Thin margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-mon-3",
+          "title": "Keep it natural",
+          "text": "Juice-based energy.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Distinct. Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r2-mon-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb012s1-r3",
+      "title": "The Big Can",
+      "date": "April 2002",
+      "brief": "April 2002. Hansen is ready to launch a new brand in a black 16-ounce can at Red Bull's price.",
+      "sideBriefs": {
+        "red-bull": "April 2002. A rival is about to sell twice the drink for the same money.",
+        "monster": "April 2002. Monster is ready: black can, green claw, 16 ounces, priced like Red Bull's 8."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb012s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb012s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb012s1-r3-red-1",
+          "title": "Stay small and premium",
+          "text": "Keep the slim can and the price.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Status. Value gap.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-red-2",
+          "title": "Launch a bigger can",
+          "text": "Match the size.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Matches. Dilutes the icon.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-red-3",
+          "title": "Outspend on events",
+          "text": "Make Red Bull the cool one.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Brand. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-red-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "red-bull"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-mon-1",
+          "title": "Launch Monster at Red Bull's price",
+          "text": "Twice the drink for the same money.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "monster",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "The big can catches on",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 500
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 500
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A clear deal. A new brand to build.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-mon-2",
+          "title": "Launch it cheaper",
+          "text": "Undercut on price too.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume. Lower margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-mon-3",
+          "title": "Keep the Hansen name on it",
+          "text": "Lean on the family brand.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer. Weaker edge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        },
+        {
+          "id": "bb012s1-r3-mon-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "monster"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "red-bull-ads",
+      "label": "Runs a big campaign",
+      "headline": "Red Bull launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "red-bull"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "red-bull-launch",
+      "label": "Launches something new",
+      "headline": "Red Bull launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "red-bull"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "red-bull-reach",
+      "label": "Expands its reach",
+      "headline": "Red Bull expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "red-bull"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "red-bull-price",
+      "label": "Cuts prices",
+      "headline": "Red Bull cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "red-bull"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "red-bull-cut",
+      "label": "Trims costs",
+      "headline": "Red Bull trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "red-bull"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "monster-ads",
+      "label": "Runs a big campaign",
+      "headline": "Monster launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "monster"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "monster-launch",
+      "label": "Launches something new",
+      "headline": "Monster launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "monster"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "monster-reach",
+      "label": "Expands its reach",
+      "headline": "Monster expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "monster"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "monster-price",
+      "label": "Cuts prices",
+      "headline": "Monster cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "monster"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "monster-cut",
+      "label": "Trims costs",
+      "headline": "Monster trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "monster"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Red Bull x1.50, Monster x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "red-bull": 15000,
+        "monster": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-rb",
+      "title": "Red Bull",
+      "url": "https://en.wikipedia.org/wiki/Red_Bull",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Red Bull GmbH was founded in 1984; the drink launched in Austria on 1 April 1987, reached Germany and the UK in 1994, the United States via California in 1997 and the Middle East in 2000."
+    },
+    {
+      "id": "funding-rb",
+      "title": "Red Bull GmbH history",
+      "url": "https://www.fundinguniverse.com/company-histories/red-bull-gmbh-history/",
+      "publisher": "FundingUniverse (International Directory of Company Histories)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "1997: Red Bull enters the U.S. market via California. January 2003: a sugar-free version is introduced."
+    },
+    {
+      "id": "bevnet-rb20",
+      "title": "Red Bull at 20",
+      "url": "https://www.bevnet.com/magazine/issue/2017/red-bull-20",
+      "publisher": "BevNET",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Red Bull launched on the U.S. West Coast in 1997 with a bare-bones staff and entered each market on-premise first to set its price point."
+    },
+    {
+      "id": "oasis-monster",
+      "title": "Monster Energy logo and can design history",
+      "url": "https://www.historyoasis.com/post/monster-energy-can-design-history",
+      "publisher": "History Oasis",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Hansen launched Hansen's Energy in 8.3-ounce cans in 1997; Monster went on sale in April 2002 in a black 16-ounce can; Hansen's 2002 annual report listed Red Bull as a direct competitor."
+    },
+    {
+      "id": "bevind-sacks",
+      "title": "2011 Executive of the Year: Rodney Sacks",
+      "url": "https://www.bevindustry.com/articles/85000-2011-executive-of-the-year-rodney-sacks",
+      "publisher": "Beverage Industry",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Hansen introduced Monster Energy in 16-ounce cans in April 2002, designed with masculine appeal and a black can to stand out."
+    },
+    {
+      "id": "mr-monster",
+      "title": "Monster Beverage's extensive line of energy drinks",
+      "url": "https://marketrealist.com/2015/01/monster-beverages-extensive-line-energy-drinks",
+      "publisher": "Market Realist",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Monster was twice the size of a Red Bull but sold at the same price."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Red Bull entered the U.S. in 1997.",
+      "sourceIds": [
+        "funding-rb"
+      ],
+      "asOf": "1997"
+    },
+    {
+      "text": "Monster launched in April 2002.",
+      "sourceIds": [
+        "bevind-sacks"
+      ],
+      "asOf": "2002"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Red Bull was far ahead of Hansen until the mid-2000s; the game narrows the gap so both sides are playable.",
+    "Retail share figures in the round records come from a design agency's case study and cover U.S. retail channels only.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Red Bull x1.50, Monster x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1997",
+    "periodEnd": "2002",
+    "summary": "Red Bull built the category from bars and campuses out; Hansen tried a small can, then launched a big one.",
+    "rounds": {
+      "bb012s1-r1": {
+        "date": "1997",
+        "actual": "Red Bull entered the United States through California in 1997, launching on the West Coast with a small staff and selling in bars and clubs first to set its price. Hansen launched Hansen's Energy in 8.3-ounce cans the same year.",
+        "sourceIds": [
+          "funding-rb",
+          "bevnet-rb20",
+          "oasis-monster"
+        ]
+      },
+      "bb012s1-r2": {
+        "date": "2000",
+        "actual": "Red Bull had reached Germany and the UK in 1994 and the United States in 1997, and entered the Middle East in 2000.",
+        "sourceIds": [
+          "wiki-rb"
+        ]
+      },
+      "bb012s1-r3": {
+        "date": "April 2002",
+        "actual": "Hansen introduced Monster Energy in April 2002 in a black 16-ounce can, about twice the size of Red Bull's can and sold at the same price. Hansen's 2002 annual report named Red Bull as a direct competitor.",
+        "sourceIds": [
+          "bevind-sacks",
+          "mr-monster",
+          "oasis-monster"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1997",
+        "event": "Red Bull enters the U.S. through California.",
+        "sourceIds": [
+          "funding-rb"
+        ]
+      },
+      {
+        "date": "2000",
+        "event": "Red Bull reaches the Middle East.",
+        "sourceIds": [
+          "wiki-rb"
+        ]
+      },
+      {
+        "date": "2002-04",
+        "event": "Monster launches in a 16-ounce can.",
+        "sourceIds": [
+          "bevind-sacks"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Red Bull defined the American energy drink; Monster arrived with a value proposition Red Bull refused to match.",
+      "sourceIds": [
+        "bevnet-rb20",
+        "mr-monster"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "How do you price a product nobody has tried?",
+      "Why did Hansen launch a new brand instead of using its own name?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1997 Red Bull arrives in the United States through California. Energy drinks barely exist as a category here. Hansen Natural, a California maker of natural sodas and juices, decides to try one.",
+    "challenges": [
+      "The category is new and regulators are watching",
+      "Distribution decides who reaches the cooler",
+      "Health claims invite lawsuits"
+    ],
+    "opportunities": [
+      "Young drinkers who ignore normal ads",
+      "Bigger cans and new flavors",
+      "Partners with trucks"
+    ],
+    "companyNotes": {
+      "red-bull": [
+        "The pioneer: premium price, small can, stunt marketing",
+        "Private and controlled by its founder"
+      ],
+      "monster": [
+        "The challenger: big can, same price, extreme sports",
+        "A small natural soda company that bet on energy"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a challenger can win on value without cutting price",
+      "Describe why distribution partners matter in drinks",
+      "Weigh stunt marketing against legal and health risk"
+    ],
+    "vocabulary": {
+      "On-premise": "Sales in bars, clubs and restaurants, as opposed to stores.",
+      "Direct store delivery": "Distributors who deliver to stores and stock shelves themselves.",
+      "Category creator": "The first brand in a new kind of product, which often sets its rules.",
+      "Equity stake": "A share of ownership in a company."
+    }
+  },
+  "skills": [
+    "Category creation",
+    "Pricing"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

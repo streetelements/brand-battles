@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb015-s04-not-for-sale",
+  "slug": "bb015-s04-not-for-sale",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB015",
+  "scenarioId": "BB015-S04",
+  "title": "Not For Sale",
+  "subtitle": "2002 to 2008: a town stops a sale, and Mars buys a gum giant.",
+  "industry": "Candy and chocolate",
+  "era": "2002-2008",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "hershey",
+      "name": "Hershey",
+      "tagline": "The Pennsylvania chocolate maker that put a milk chocolate bar in every American pocket.",
+      "playable": true,
+      "color": "#5A3E36",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 7600,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "the-hershey-company/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "tagline": "A secretive family company that built Milky Way, Snickers and M&M's.",
+      "playable": true,
+      "color": "#0000A0",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9100,
+        "loyalty": 7400,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "mars-incorporated/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Nestlé, Cadbury and other candy makers",
+      "tagline": "Every other candy and snack maker.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "impulse",
+      "name": "Checkout impulse buyers",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "families",
+      "name": "Families and holidays",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 15000
+    },
+    {
+      "id": "snackers",
+      "name": "Snackers and movie-goers",
+      "weightBp": 2500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3000000,
+      "target": 7800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10750,
+      "target": 13000,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb015s4-r1",
+      "title": "For Sale",
+      "date": "July 2002",
+      "brief": "July 2002. The Hershey Trust, which controls the company, wants to sell to diversify the school's endowment.",
+      "sideBriefs": {
+        "hershey": "July 2002. Your controlling trust has put you up for sale. Employees and the town are protesting.",
+        "mars": "2002. Hershey may be sold. A merger could make a giant."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb015s4-r1-her-1",
+          "title": "Reassure the town",
+          "text": "Promise to protect jobs.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Goodwill.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-her-2",
+          "title": "Cut costs to raise value",
+          "text": "Close plants.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Value. Anger.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-her-3",
+          "title": "New products",
+          "text": "Show growth.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Momentum.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-her-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-mar-1",
+          "title": "Stay private",
+          "text": "Not your fight.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Focus.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-mar-2",
+          "title": "New products",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shelf.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-mar-3",
+          "title": "Grow abroad",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r1-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb015s4-r2",
+      "title": "The Bid",
+      "date": "September 2002",
+      "brief": "September 2002. Wrigley has bid about $12.5 billion. The trust must decide.",
+      "sideBriefs": {
+        "hershey": "September 2002. Wrigley offers about $12.5 billion.",
+        "mars": "2002. If Hershey sells, the market changes."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb015s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb015s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb015s4-r2-her-1",
+          "title": "Reject all bids",
+          "text": "Stay independent.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "independent",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps the town. Pressure to grow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-her-2",
+          "title": "Sell to Wrigley",
+          "text": "Take the money.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 2000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sold-wrigley",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Alternative history: a new owner.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-her-3",
+          "title": "Restructure",
+          "text": "Cut and stay.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-her-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-mar-1",
+          "title": "Advertise",
+          "text": "Share.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-mar-2",
+          "title": "Premium chocolate",
+          "text": "New lines.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-mar-3",
+          "title": "Efficiency",
+          "text": "Costs.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r2-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb015s4-r3",
+      "title": "Mars Buys Wrigley",
+      "date": "April 2008",
+      "brief": "April 2008. Mars agrees to buy Wrigley for about $23 billion, with Berkshire Hathaway's help.",
+      "sideBriefs": {
+        "hershey": "April 2008. Mars and Wrigley together would pass your share of U.S. candy.",
+        "mars": "April 2008. Buying Wrigley would make you the largest candy company in the world."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb015s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb015s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb015s4-r3-her-1",
+          "title": "New products",
+          "text": "Respond with innovation.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Momentum.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-her-2",
+          "title": "Grow abroad",
+          "text": "China and beyond.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-her-3",
+          "title": "Efficiency",
+          "text": "Costs.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-her-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hershey"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-mar-1",
+          "title": "Buy Wrigley",
+          "text": "Gum, mints and candy under one roof.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2400000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "wrigley",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 240000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale. Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-mar-2",
+          "title": "Grow organically",
+          "text": "Your own brands.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-mar-3",
+          "title": "Abroad",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        },
+        {
+          "id": "bb015s4-r3-mar-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mars"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "hershey-ads",
+      "label": "Runs a big campaign",
+      "headline": "Hershey launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hershey"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hershey-launch",
+      "label": "Launches something new",
+      "headline": "Hershey launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hershey"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hershey-reach",
+      "label": "Expands its reach",
+      "headline": "Hershey expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hershey"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hershey-price",
+      "label": "Cuts prices",
+      "headline": "Hershey cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hershey"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hershey-cut",
+      "label": "Trims costs",
+      "headline": "Hershey trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hershey"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "mars-ads",
+      "label": "Runs a big campaign",
+      "headline": "Mars launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mars"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mars-launch",
+      "label": "Launches something new",
+      "headline": "Mars launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mars"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mars-reach",
+      "label": "Expands its reach",
+      "headline": "Mars expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mars"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mars-price",
+      "label": "Cuts prices",
+      "headline": "Mars cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mars"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mars-cut",
+      "label": "Trims costs",
+      "headline": "Mars trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mars"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Hershey x1.95, Mars x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 19500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "hershey": 19500,
+        "mars": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "cbs-hershey-2002",
+      "title": "Hershey kisses off deal",
+      "url": "https://www.cbsnews.com/news/hershey-kisses-off-deal",
+      "publisher": "CBS News (AP)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Almost two months after Hershey put itself up for sale, triggering protests, the trust board rejected all bids; it had been close to selling to Wrigley for $12.5 billion.",
+      "publishedDate": "2002-09"
+    },
+    {
+      "id": "fp-mars-wrigley",
+      "title": "Mars' Wrigley purchase should reshape the candy industry",
+      "url": "https://www.foodprocessing.com/industrynews/2008/037/",
+      "publisher": "Food Processing",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On April 28, 2008, Mars agreed to buy Wrigley for about $23 billion, with $2.1 billion of financing from Berkshire Hathaway.",
+      "publishedDate": "2008-04-28"
+    },
+    {
+      "id": "dh-2008",
+      "title": "Mars-Wrigley deal may force Hershey, Cadbury merger",
+      "url": "https://www.dailyherald.com/?p=984926",
+      "publisher": "Daily Herald (Bloomberg)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Mars and Wrigley together would control almost 28 percent of the U.S. candy market, eclipsing Hershey's 24 percent share.",
+      "publishedDate": "2008-05"
+    },
+    {
+      "id": "fortune-trust",
+      "title": "Mondelez's bid may find gaps in Hershey's armor",
+      "url": "https://fortune.com/2016/07/03/mondelezs-bid-gaps-in-hershey/",
+      "publisher": "Fortune (Reuters)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The Hershey Trust holds 81% of the company's voting stock and blocked a 2002 takeover bid.",
+      "publishedDate": "2016-07-03"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Mars agreed to buy Wrigley for about $23 billion on April 28, 2008.",
+      "sourceIds": [
+        "fp-mars-wrigley"
+      ],
+      "asOf": "2008"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Hershey and Mars traded the lead in U.S. candy share over the decades; the game keeps them close.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Hershey x1.95, Mars x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2002",
+    "periodEnd": "2008",
+    "summary": "Hershey's trust rejected all bids after protests; six years later Mars bought Wrigley and became the largest candy company.",
+    "rounds": {
+      "bb015s4-r1": {
+        "date": "July 2002",
+        "actual": "Hershey put itself up for sale in 2002 at the direction of the Hershey Trust, which controls most of its voting stock, triggering protests and fears of plant closings.",
+        "sourceIds": [
+          "cbs-hershey-2002",
+          "fortune-trust"
+        ]
+      },
+      "bb015s4-r2": {
+        "date": "September 2002",
+        "actual": "In September 2002 the trust board rejected all bids and asked Hershey to end the sale process; it had been close to selling to Wrigley for $12.5 billion.",
+        "sourceIds": [
+          "cbs-hershey-2002"
+        ]
+      },
+      "bb015s4-r3": {
+        "date": "April 2008",
+        "actual": "On April 28, 2008, Mars agreed to buy Wrigley for about $23 billion, with financing from Berkshire Hathaway. Together they would hold almost 28% of the U.S. candy market against Hershey's 24%.",
+        "sourceIds": [
+          "fp-mars-wrigley",
+          "dh-2008"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2002-07",
+        "event": "Hershey put up for sale.",
+        "sourceIds": [
+          "cbs-hershey-2002"
+        ]
+      },
+      {
+        "date": "2002-09",
+        "event": "The trust rejects all bids.",
+        "sourceIds": [
+          "cbs-hershey-2002"
+        ]
+      },
+      {
+        "date": "2008-04",
+        "event": "Mars agrees to buy Wrigley.",
+        "sourceIds": [
+          "fp-mars-wrigley"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Hershey stayed independent because of its trust and its town; Mars became the world's largest candy company by buying Wrigley.",
+      "sourceIds": [
+        "cbs-hershey-2002",
+        "fp-mars-wrigley"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Who should decide whether a company is sold?",
+      "Why did Mars buy a gum company?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2002 the trust that controls Hershey puts the company up for sale. The town of Hershey protests. A gum company bids.",
+    "challenges": [
+      "Cocoa and sugar prices swing",
+      "Shelf space at checkout is limited",
+      "Snacking habits keep changing"
+    ],
+    "opportunities": [
+      "Holidays and movies",
+      "New formats and licenses",
+      "Salty and healthier snacks"
+    ],
+    "companyNotes": {
+      "hershey": [
+        "The original American chocolate bar",
+        "Controlled by a charitable trust that funds a school"
+      ],
+      "mars": [
+        "The challenger family business",
+        "Private, no public shareholders"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a supplier can create its own competitor",
+      "Compare advertising with distribution and product as growth levers",
+      "Describe how ownership structure shapes strategy"
+    ],
+    "vocabulary": {
+      "Line extension": "A new product under an existing brand name.",
+      "Product placement": "Paying or trading to have a product appear in a film or show.",
+      "Charitable trust": "A legal body that owns assets to fund a charity; Hershey's trust controls most of the company's votes.",
+      "Panning": "Coating centers with layers of hard candy shell in rotating pans."
+    }
+  },
+  "skills": [
+    "Ownership",
+    "Mergers"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "E.T. made Reese's Pieces famous",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "et",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "M&M's starred in E.T.",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "mm-et",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Cadbury U.S. added share",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cadbury",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Mars missed the movie",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "passed-et",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": -100
+          }
+        ]
+      }
+    ]
+  }
+}

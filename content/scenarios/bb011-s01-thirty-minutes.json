@@ -1,0 +1,1709 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb011-s01-thirty-minutes",
+  "slug": "bb011-s01-thirty-minutes",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB011",
+  "scenarioId": "BB011-S01",
+  "title": "Thirty Minutes",
+  "subtitle": "1977 to 1984: a soft drink giant buys the leader, and the delivery chain makes a promise.",
+  "industry": "Pizza chains",
+  "era": "1977-1984",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "pizza-hut",
+      "name": "Pizza Hut",
+      "tagline": "The red-roofed sit-down pizza restaurant that became the biggest chain in the world.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 32000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1920000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6800,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 8600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "pizza-hut/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's",
+      "tagline": "A delivery-only chain built on speed, a short menu and franchisees.",
+      "playable": true,
+      "color": "#006491",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 6800,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 6400,
+        "distribution": 6200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "domino-s-pizza/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Little Caesars, Papa John's and local pizzerias",
+      "tagline": "Every other pizza seller.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families ordering in",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "diners",
+      "name": "Sit-down diners",
+      "weightBp": 2500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "late",
+      "name": "Students and late nights",
+      "weightBp": 3500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 19000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1300000,
+      "target": 4200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10550,
+      "target": 11550,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb011s1-r1",
+      "title": "The Pepsi Deal",
+      "date": "1977",
+      "brief": "1977. PepsiCo wants to buy Pizza Hut. Domino's has no dining rooms at all.",
+      "sideBriefs": {
+        "pizza-hut": "1977. PepsiCo is buying you. Its money could fund faster growth, but you will answer to a soft drink company.",
+        "dominos": "1977. The leader is about to get a rich owner. You only deliver, and you sell two sizes of pizza."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb011s1-r1-piz-1",
+          "title": "Use Pepsi's money to expand",
+          "text": "Open restaurants as fast as the new owner will fund them.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale fast. More overhead.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-piz-2",
+          "title": "Sell the dine-in experience",
+          "text": "Advertise the red roof as a family night out.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Plays to your strength.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-piz-3",
+          "title": "Tighten franchise standards",
+          "text": "Make every restaurant consistent before growing.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slower. Builds trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-piz-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-dom-1",
+          "title": "Stay delivery-only",
+          "text": "Keep the menu short and every store fast.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "focused",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Focus. Less to sell.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-dom-2",
+          "title": "Sign more franchisees",
+          "text": "Grow through owners who buy into the system.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth. Quality risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-dom-3",
+          "title": "Undercut on price",
+          "text": "Compete on cheap pies.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic. Thin margins.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r1-dom-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb011s1-r2",
+      "title": "Deep Pans",
+      "date": "1980",
+      "brief": "1980. Pizza Hut is rolling out a thicker crust baked in deep pans.",
+      "sideBriefs": {
+        "pizza-hut": "1980. Your new pan pizza is ready for every restaurant.",
+        "dominos": "1980. The leader has a new crust. Your customers care most about getting a hot pizza fast."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb011s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb011s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb011s1-r2-piz-1",
+          "title": "Roll out Pan Pizza",
+          "text": "Put the new thick crust in every restaurant.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "pan-pizza",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A new reason to visit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-piz-2",
+          "title": "Advertise the family night",
+          "text": "Spend on TV.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-piz-3",
+          "title": "Squeeze costs",
+          "text": "Cheaper ingredients and suppliers.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin. Small quality risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-piz-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-dom-1",
+          "title": "Train for speed",
+          "text": "Drill every store to bake and deliver faster.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fast-stores",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds the habit that matters.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-dom-2",
+          "title": "Add more menu items",
+          "text": "Follow the leader with new products.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety. Slower kitchens.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-dom-3",
+          "title": "Advertise delivery",
+          "text": "Tell people they never have to leave home.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r2-dom-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb011s1-r3",
+      "title": "The Promise",
+      "date": "1983-1984",
+      "brief": "1983. Domino's is opening its first stores abroad and wants to promise delivery in 30 minutes or the pizza costs less.",
+      "sideBriefs": {
+        "pizza-hut": "1983. Domino's is about to put a clock on every delivery.",
+        "dominos": "1983. Most of your deliveries already arrive in under 30 minutes. A guarantee would make that the brand, and drivers would feel the clock."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb011s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb011s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb011s1-r3-piz-1",
+          "title": "Open carryout counters",
+          "text": "Answer convenience with more takeout.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Partial answer.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-piz-2",
+          "title": "Stay the place to eat in",
+          "text": "Dining rooms as the difference.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Clear. Misses the trend.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-piz-3",
+          "title": "Test delivery quietly",
+          "text": "Try delivery in a few markets.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "delivery-test",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Learns early. Costs money.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-piz-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pizza-hut"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-dom-1",
+          "title": "Guarantee 30 minutes",
+          "text": "Put the clock in every ad: 30 minutes or money off.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "guarantee",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "The promise becomes famous",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 600
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 400
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Defines the brand. Pressure on drivers.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Crashes involving drivers draw lawsuits",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb011s1-r3-dom-2",
+          "title": "Open abroad",
+          "text": "First stores in Canada and Australia.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "abroad",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New markets. Distance.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-dom-3",
+          "title": "Promise hot, not fast",
+          "text": "Advertise quality without a clock.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer. Less memorable.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        },
+        {
+          "id": "bb011s1-r3-dom-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dominos"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "pizza-hut-ads",
+      "label": "Runs a big campaign",
+      "headline": "Pizza Hut launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pizza-hut"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pizza-hut-launch",
+      "label": "Launches something new",
+      "headline": "Pizza Hut launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pizza-hut"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pizza-hut-reach",
+      "label": "Expands its reach",
+      "headline": "Pizza Hut expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pizza-hut"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pizza-hut-price",
+      "label": "Cuts prices",
+      "headline": "Pizza Hut cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pizza-hut"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pizza-hut-cut",
+      "label": "Trims costs",
+      "headline": "Pizza Hut trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pizza-hut"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dominos-ads",
+      "label": "Runs a big campaign",
+      "headline": "Domino's launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dominos"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dominos-launch",
+      "label": "Launches something new",
+      "headline": "Domino's launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dominos"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dominos-reach",
+      "label": "Expands its reach",
+      "headline": "Domino's expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dominos"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dominos-price",
+      "label": "Cuts prices",
+      "headline": "Domino's cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dominos"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dominos-cut",
+      "label": "Trims costs",
+      "headline": "Domino's trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dominos"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Pizza Hut x1.50, Domino's x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "pizza-hut": 15000,
+        "dominos": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wsu-ph",
+      "title": "Pizza Hut Museum: Northeast Corner",
+      "url": "https://wichita.edu/museums/pizzahutmuseum/signs/pizza-hut-museum-northeast-corner.html",
+      "publisher": "Wichita State University",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On November 7, 1977, PepsiCo bought Pizza Hut; Frank Carney stayed on as CEO until June 1980."
+    },
+    {
+      "id": "plains-ph",
+      "title": "Pizza Hut (Encyclopedia of the Great Plains)",
+      "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.ind.049.html",
+      "publisher": "University of Nebraska-Lincoln",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Founded in Wichita in 1958; stockholders approved a merger with PepsiCo in 1977 for a reported $300 million."
+    },
+    {
+      "id": "ency-ph",
+      "title": "Pizza Hut Inc.",
+      "url": "https://www.encyclopedia.com/economics/economics-magazines/pizza-hut-inc",
+      "publisher": "Encyclopedia.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Pizza Hut introduced Pan Pizza across its network in 1980; in 1986 it opened its 5,000th unit and began home delivery."
+    },
+    {
+      "id": "dpz-10k-2019",
+      "title": "Domino's Pizza Inc. Form 10-K, fiscal 2019",
+      "url": "https://www.sec.gov/Archives/edgar/data/1286681/000119312520042675/d796357d10k.htm",
+      "publisher": "Domino's Pizza Inc. (SEC filing)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Founded 1960 in Ypsilanti; became Domino's Pizza in 1965; first franchised store 1967; first international stores in 1983."
+    },
+    {
+      "id": "hustle-30min",
+      "title": "The failure of the Domino's 30-minute delivery guarantee",
+      "url": "https://thehustle.co/originals/the-failure-of-the-dominos-30-minute-delivery-guarantee",
+      "publisher": "The Hustle",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Domino's stores sold two sizes of pizza and soft drinks and had no tables; Pizza Hut began delivery in 1986 without a time guarantee; Monaghan's 1987 annual report made the guarantee the top priority."
+    },
+    {
+      "id": "nrn-30min",
+      "title": "No guarantee in sight, but Domino's returns to 30-minute delivery",
+      "url": "https://www.nrn.com/delivery-takeout-solutions/no-guarantee-in-sight-but-new-domino-s-campaign-returns-the-chain-to-the-days-of-30-minute-delivery",
+      "publisher": "Nation's Restaurant News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Beginning in the mid-1980s Domino's guaranteed 30-minute delivery; the guarantee ended in 1993 after a $79 million judgment."
+    },
+    {
+      "id": "roanoke-1993",
+      "title": "Domino's scraps 30-minute guarantee",
+      "url": "https://scholar-dev.cloud.lib.vt.edu/VA-news/ROA-Times/issues/1993/rt9312/931222/12220134.htm",
+      "publisher": "The Roanoke Times (AP)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Domino's, the No. 1 delivery chain, dropped its 30-minute guarantee after a jury awarded nearly $79 million to a St. Louis woman; the paper dates the guarantee to 1984.",
+      "publishedDate": "1993-12-22"
+    },
+    {
+      "id": "dailymeal-dpz",
+      "title": "The storied history of Domino's",
+      "url": "https://www.thedailymeal.com/1140755/the-storied-history-of-dominos",
+      "publisher": "The Daily Meal",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Noid launched in 1986 and urged viewers to avoid him; The Washington Post dated the delivery guarantee to 1979."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "PepsiCo bought Pizza Hut in November 1977.",
+      "sourceIds": [
+        "wsu-ph"
+      ],
+      "asOf": "1977"
+    },
+    {
+      "text": "Domino's opened its first international stores in 1983.",
+      "sourceIds": [
+        "dpz-10k-2019"
+      ],
+      "asOf": "1983"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Pizza Hut was much larger than Domino's for most of this history; the game narrows the gap so both sides are playable.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Pizza Hut x1.50, Domino's x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1977",
+    "periodEnd": "1984",
+    "summary": "Pizza Hut gained a deep-pocketed owner and a new crust; Domino's turned speed into a guarantee and went abroad.",
+    "rounds": {
+      "bb011s1-r1": {
+        "date": "1977",
+        "actual": "PepsiCo bought Pizza Hut in November 1977, in a merger reported at about $300 million. Domino's, founded in 1960 and franchising since 1967, sold delivery pizza from stores with no tables.",
+        "sourceIds": [
+          "wsu-ph",
+          "plains-ph",
+          "dpz-10k-2019",
+          "hustle-30min"
+        ]
+      },
+      "bb011s1-r2": {
+        "date": "1980",
+        "actual": "Pizza Hut introduced Pan Pizza across its network in 1980. Domino's kept its menu minimal and built its business around delivery.",
+        "sourceIds": [
+          "ency-ph",
+          "hustle-30min"
+        ]
+      },
+      "bb011s1-r3": {
+        "date": "1983-1984",
+        "actual": "Domino's opened its first international stores in 1983, in Canada and Australia. By the mid-1980s it guaranteed delivery in 30 minutes; a 1993 newspaper account dates the guarantee to 1984, while other accounts trace it to 1979.",
+        "sourceIds": [
+          "dpz-10k-2019",
+          "nrn-30min",
+          "roanoke-1993",
+          "dailymeal-dpz"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1977-11",
+        "event": "PepsiCo buys Pizza Hut.",
+        "sourceIds": [
+          "wsu-ph"
+        ]
+      },
+      {
+        "date": "1980",
+        "event": "Pizza Hut introduces Pan Pizza.",
+        "sourceIds": [
+          "ency-ph"
+        ]
+      },
+      {
+        "date": "1983",
+        "event": "Domino's opens its first international stores.",
+        "sourceIds": [
+          "dpz-10k-2019"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Pizza Hut grew under PepsiCo as a restaurant chain; Domino's made speed its identity with a delivery guarantee.",
+      "sourceIds": [
+        "wsu-ph",
+        "nrn-30min"
+      ]
+    },
+    "contested": [
+      "Sources disagree on when the 30-minute guarantee began, with dates from 1979 to the mid-1980s."
+    ],
+    "discussion": [
+      "Why is a promise more powerful than a claim?",
+      "What does focus cost a company, and what does it buy?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1977 Pizza Hut is the biggest pizza chain in America, built on dine-in restaurants. Domino's is a smaller chain from Michigan that only delivers and sells almost nothing but pizza.",
+    "challenges": [
+      "Franchisees carry most of the cost of every change",
+      "A delivery promise is only as good as the slowest store",
+      "Price deals are copied overnight"
+    ],
+    "opportunities": [
+      "Delivery and carryout growth",
+      "A product people talk about",
+      "Ordering technology"
+    ],
+    "companyNotes": {
+      "pizza-hut": [
+        "The giant: restaurants, dining rooms and a famous red roof",
+        "Owned by a beverage conglomerate for twenty years"
+      ],
+      "dominos": [
+        "The specialist: delivery, speed and a short menu",
+        "Founder-led until 1998, then owned by investors"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a specialist attacks a generalist leader",
+      "Weigh the value of a promise against its risk",
+      "Describe how admitting a weakness can rebuild a brand"
+    ],
+    "vocabulary": {
+      "Delivery channel": "Pizza that customers order to their door, as opposed to dining in or carryout.",
+      "Same-store sales": "Sales growth at stores open at least a year.",
+      "Leveraged buyout": "A purchase paid for largely with borrowed money that the bought company must repay.",
+      "Global retail sales": "Total sales at all company-owned and franchised stores worldwide."
+    }
+  },
+  "skills": [
+    "Positioning",
+    "Focus"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

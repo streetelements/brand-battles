@@ -237,10 +237,10 @@ describe('Milestone 6: BB002 and BB003 as five-scenario campaigns', () => {
   });
 });
 
-describe('Phase 1: every playable campaign is five sourced scenarios and a working full campaign', () => {
-  const ids = CAMPAIGNS.filter((c) => c.phase === 1).map((c) => c.id);
-  it('all ten Phase 1 campaigns have campaign details', () => {
-    expect(ids).toHaveLength(10);
+describe('Every playable campaign is five sourced scenarios and a working full campaign', () => {
+  const ids = CAMPAIGNS.filter((c) => c.status !== 'planned').map((c) => c.id);
+  it('all ten Phase 1 campaigns are playable and every playable campaign has details', () => {
+    expect(CAMPAIGNS.filter((c) => c.phase === 1 && c.status !== 'planned')).toHaveLength(10);
     for (const id of ids) expect(getCampaignDetail(id)).toBeDefined();
   });
   for (const id of ids) {

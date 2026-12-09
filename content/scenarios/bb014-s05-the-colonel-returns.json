@@ -1,0 +1,1691 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb014-s05-the-colonel-returns",
+  "slug": "bb014-s05-the-colonel-returns",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB014",
+  "scenarioId": "BB014-S05",
+  "title": "The Colonel Returns",
+  "subtitle": "2012 to 2019: a new number one, a revived founder and a sandwich war.",
+  "industry": "Chicken restaurants",
+  "era": "2012-2019",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "kfc",
+      "name": "KFC",
+      "tagline": "Colonel Sanders' fried chicken, franchised across the world.",
+      "playable": true,
+      "color": "#E4002B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 6400,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "kfc/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "chick-fil-a",
+      "name": "Chick-fil-A",
+      "tagline": "Truett Cathy's boneless chicken sandwich, family-owned and closed on Sundays.",
+      "playable": true,
+      "color": "#DD0031",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 7800,
+        "trust": 8400,
+        "innovation": 6000,
+        "distribution": 8000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "chick-fil-a/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Popeyes, burger chains and other restaurants",
+      "tagline": "Every other quick-service restaurant.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families and buckets",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "lunch",
+      "name": "Lunch on the go",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "value",
+      "name": "Value hunters",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 19000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2300000,
+      "target": 4700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10750,
+      "target": 11800,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6150,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb014s5-r1",
+      "title": "Number One",
+      "date": "2012-2013",
+      "brief": "2012. Chick-fil-A's U.S. sales pass KFC's, with less than half as many restaurants.",
+      "sideBriefs": {
+        "kfc": "2012. You have more than twice as many U.S. restaurants and less in sales.",
+        "chick-fil-a": "2012. You are now the top chicken chain in the U.S."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb014s5-r1-kfc-1",
+          "title": "Close weak stores",
+          "text": "Shrink to the strong ones.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit. Fewer stores.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-kfc-2",
+          "title": "Remodel and retrain",
+          "text": "Fix the restaurants.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-kfc-3",
+          "title": "New menu",
+          "text": "Boneless chicken.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-chi-1",
+          "title": "Expand outside the South",
+          "text": "New cities.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-chi-2",
+          "title": "Protect service",
+          "text": "Don't grow faster than operators.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-chi-3",
+          "title": "Double drive-thrus",
+          "text": "Capacity for crowds.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Throughput.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r1-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb014s5-r2",
+      "title": "The Colonel Returns",
+      "date": "May 2015",
+      "brief": "May 2015. KFC brings back Colonel Sanders, played by a comedian.",
+      "sideBriefs": {
+        "kfc": "2015. An actor could play the Colonel in a comic campaign.",
+        "chick-fil-a": "2015. KFC is reviving its founder."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb014s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb014s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb014s5-r2-kfc-1",
+          "title": "Bring back the Colonel",
+          "text": "Comedians play Sanders; remodels and recipe fixes follow.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "colonel-back",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Talked about. Could feel like a gimmick.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-kfc-2",
+          "title": "Value deals",
+          "text": "Cheap buckets.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-kfc-3",
+          "title": "Quality first",
+          "text": "Fix food quietly.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-chi-1",
+          "title": "Mobile app",
+          "text": "Order ahead.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "app",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Speed.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-chi-2",
+          "title": "Big cities",
+          "text": "New York, Los Angeles.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-chi-3",
+          "title": "Stay humble",
+          "text": "Service.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r2-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb014s5-r3",
+      "title": "The Sandwich War",
+      "date": "August 2019",
+      "brief": "August 2019. Popeyes launches a chicken sandwich and picks a fight with Chick-fil-A online.",
+      "sideBriefs": {
+        "kfc": "August 2019. Everyone is arguing about chicken sandwiches, and nobody is talking about KFC.",
+        "chick-fil-a": "August 2019. Popeyes says its sandwich beats yours. The internet is choosing sides."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb014s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb014s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb014s5-r3-kfc-1",
+          "title": "Launch a sandwich fast",
+          "text": "Join the fight.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Relevant. Me-too.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-kfc-2",
+          "title": "Mock the fight",
+          "text": "Colonel jokes.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Attention.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-kfc-3",
+          "title": "Deals",
+          "text": "Traffic.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-kfc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kfc"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-chi-1",
+          "title": "Say you were first",
+          "text": "A gentle reminder you invented it.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Confident. Risk of looking defensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-chi-2",
+          "title": "Say nothing",
+          "text": "Let the lines speak.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-chi-3",
+          "title": "Advertise the original",
+          "text": "Run ads.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        },
+        {
+          "id": "bb014s5-r3-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chick-fil-a"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "kfc-ads",
+      "label": "Runs a big campaign",
+      "headline": "KFC launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-launch",
+      "label": "Launches something new",
+      "headline": "KFC launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-reach",
+      "label": "Expands its reach",
+      "headline": "KFC expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-price",
+      "label": "Cuts prices",
+      "headline": "KFC cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kfc-cut",
+      "label": "Trims costs",
+      "headline": "KFC trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kfc"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "chick-fil-a-ads",
+      "label": "Runs a big campaign",
+      "headline": "Chick-fil-A launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-launch",
+      "label": "Launches something new",
+      "headline": "Chick-fil-A launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-reach",
+      "label": "Expands its reach",
+      "headline": "Chick-fil-A expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-price",
+      "label": "Cuts prices",
+      "headline": "Chick-fil-A cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chick-fil-a-cut",
+      "label": "Trims costs",
+      "headline": "Chick-fil-A trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chick-fil-a"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (KFC x1.50, Chick-fil-A x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "kfc": 15000,
+        "chick-fil-a": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "cbs-cfa",
+      "title": "Chick-fil-A again tops KFC as top chicken chain",
+      "url": "https://www.cbsnews.com/amp/news/chick-fil-a-again-tops-kfc-as-top-chicken-chain",
+      "publisher": "CBS News (AP)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Chick-fil-A first passed KFC as the top U.S. chicken chain in 2012; the next year it had 1,775 locations and $5.05 billion in U.S. sales against KFC's 4,438 stores and $4.22 billion, according to Technomic."
+    },
+    {
+      "id": "fortune-colonel",
+      "title": "KFC brings back Colonel Sanders",
+      "url": "https://fortune.com/2015/05/19/kfc-colonel-sanders-darrell-hammond/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Ads with Darrell Hammond as Colonel Sanders started airing May 25, 2015; Fortune said Chick-fil-A had passed KFC in sales the year before.",
+      "publishedDate": "2015-05-19"
+    },
+    {
+      "id": "nrn-overhaul",
+      "title": "KFC launches brand overhaul",
+      "url": "https://www.nrn.com/marketing/kfc-launches-brand-overhaul",
+      "publisher": "Nation's Restaurant News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "KFC's U.S. sales had struggled for more than a decade; Chick-fil-A was now the largest quick-service chicken chain in the U.S.",
+      "publishedDate": "2015-05-20"
+    },
+    {
+      "id": "cnbc-popeyes",
+      "title": "Popeyes has sold out of its chicken sandwich in less than a month",
+      "url": "https://www.cnbc.com/2019/08/27/popeyes-has-sold-out-of-its-chicken-sandwich-in-less-than-a-month.html",
+      "publisher": "CNBC",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Popeyes sold out after a social media feud with Chick-fil-A sent customers to try its new sandwich.",
+      "publishedDate": "2019-08-27"
+    },
+    {
+      "id": "fox19-popeyes",
+      "title": "Popeyes runs out of new chicken sandwiches nationwide",
+      "url": "https://www.fox19.com/2019/08/27/popeyes-runs-out-new-chicken-sandwiches-nationwide/",
+      "publisher": "FOX19",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Popeyes launched the sandwich on August 12, 2019, sparking a debate over whether it beat Chick-fil-A's.",
+      "publishedDate": "2019-08-27"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Chick-fil-A first passed KFC in U.S. sales in 2012, according to Technomic.",
+      "sourceIds": [
+        "cbs-cfa"
+      ],
+      "asOf": "2012"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. KFC was far larger than Chick-fil-A for decades; the game narrows the gap so both sides are playable.",
+    "Chick-fil-A's Sunday closing is a long-standing company policy; the game does not model it separately.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (KFC x1.50, Chick-fil-A x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2012",
+    "periodEnd": "2019",
+    "summary": "Chick-fil-A became America's top chicken chain; KFC revived Colonel Sanders; Popeyes started a sandwich war.",
+    "rounds": {
+      "bb014s5-r1": {
+        "date": "2012-2013",
+        "actual": "Chick-fil-A first passed KFC as the top U.S. chicken chain by sales in 2012, according to Technomic. The next year it had 1,775 locations and $5.05 billion in U.S. sales against KFC's 4,438 stores and $4.22 billion.",
+        "sourceIds": [
+          "cbs-cfa"
+        ]
+      },
+      "bb014s5-r2": {
+        "date": "May 2015",
+        "actual": "KFC's ads starring Darrell Hammond as Colonel Sanders began airing on May 25, 2015, part of a brand overhaul after more than a decade of struggling U.S. sales.",
+        "sourceIds": [
+          "fortune-colonel",
+          "nrn-overhaul"
+        ]
+      },
+      "bb014s5-r3": {
+        "date": "August 2019",
+        "actual": "Popeyes launched its chicken sandwich on August 12, 2019. A social media feud with Chick-fil-A sent customers flooding in, and Popeyes sold out within about two weeks.",
+        "sourceIds": [
+          "fox19-popeyes",
+          "cnbc-popeyes"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2012",
+        "event": "Chick-fil-A passes KFC in U.S. sales.",
+        "sourceIds": [
+          "cbs-cfa"
+        ]
+      },
+      {
+        "date": "2015-05",
+        "event": "The Colonel returns in ads.",
+        "sourceIds": [
+          "fortune-colonel"
+        ]
+      },
+      {
+        "date": "2019-08",
+        "event": "The chicken sandwich war.",
+        "sourceIds": [
+          "cnbc-popeyes"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Chick-fil-A became America's top chicken chain on sales per restaurant; KFC stayed far larger worldwide and fought to stay relevant at home.",
+      "sourceIds": [
+        "cbs-cfa",
+        "nrn-overhaul"
+      ]
+    },
+    "contested": [
+      "Sources differ on the year Chick-fil-A passed KFC: Technomic data cited by AP says 2012; some reports say 2014."
+    ],
+    "discussion": [
+      "How can a chain with fewer stores sell more?",
+      "Can a brand revive its founder without seeming fake?"
+    ]
+  },
+  "briefing": {
+    "situation": "By the 2010s Chick-fil-A sells more chicken in the U.S. than KFC with far fewer restaurants. KFC wants its founder back.",
+    "challenges": [
+      "Owners change and franchisees pay for it",
+      "Service quality is hard to scale",
+      "A promotion can overwhelm kitchens"
+    ],
+    "opportunities": [
+      "Chicken growing faster than beef",
+      "Malls, then drive-thrus",
+      "A founder people recognize"
+    ],
+    "companyNotes": {
+      "kfc": [
+        "The pioneer: buckets, the Colonel and thousands of franchises",
+        "Owned by a series of conglomerates"
+      ],
+      "chick-fil-a": [
+        "The specialist: one sandwich, careful growth",
+        "Family-owned and closed on Sundays"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare growth by footprint with growth by sales per restaurant",
+      "Explain how ownership changes affect a brand",
+      "Weigh promotions against kitchen capacity"
+    ],
+    "vocabulary": {
+      "Franchise operator": "An independent owner who runs a restaurant under the brand's rules.",
+      "Average unit volume": "Average sales per restaurant, a measure of how busy each one is.",
+      "Rain check": "A promise to honor an offer later when it cannot be honored now.",
+      "Food court": "A shared dining area in a mall with many counters."
+    }
+  },
+  "skills": [
+    "Brand revival",
+    "Competitive response"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "The cows are famous",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cows",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "The Oprah fiasco still stings",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "oprah",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -300
+          }
+        ]
+      }
+    ]
+  }
+}
