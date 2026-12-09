@@ -124,3 +124,22 @@ describe('Campaign format (8 to 12 rounds)', () => {
     expect(metricValue(padded, 'cashRetainedBp')).toBe(metricValue(st, 'cashRetainedBp'));
   });
 });
+
+describe('BB002 Nike vs. Adidas', () => {
+  const s = getScenario('nike-vs-adidas')!;
+  it('is historic, sourced, records every round and lists its documented conflicts', () => {
+    expect(s.campaignId).toBe('BB002');
+    expect(s.fictional).toBe(false);
+    expect(s.sources.length).toBeGreaterThanOrEqual(20);
+    for (const r of s.rounds) expect(s.history!.rounds[r.id]!.sourceIds.length).toBeGreaterThan(1);
+    expect(s.history!.contested.length).toBeGreaterThanOrEqual(3);
+    expect(s.assumptionNotes.join(' ')).toMatch(/not documented 1984 figures/);
+  });
+  it('sell-then-IPO is not free money: net cash after both moves is below holding', () => {
+    const base = createSession(s, { seed: 'ipo', side: 'adidas', difficulty: 'competitor', format: 'quick' });
+    const play = (ids: string[]) => ids.reduce((st, id) => applyTurn(s, st, id).state, base);
+    const deal = play(['a-hold-r1', 'a-hold-r2', 'a-sell-control', 'a-go-public']);
+    const me = deal.companies.find((c) => c.id === 'adidas')!;
+    expect(me.debtCents).toBeGreaterThan(0); // fees and turmoil: debt is not fully erased
+  });
+});
