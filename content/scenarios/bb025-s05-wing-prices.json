@@ -1,0 +1,1814 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb025-s05-wing-prices",
+  "slug": "bb025-s05-wing-prices",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB025",
+  "scenarioId": "BB025-S05",
+  "title": "Wing Prices",
+  "subtitle": "2018 to 2021: delivery, a new parent and record wing costs.",
+  "industry": "Chicken wing restaurants",
+  "era": "2018-2021",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "wingstop",
+      "name": "Wingstop",
+      "tagline": "A Texas takeout wing shop with an aviation theme.",
+      "playable": true,
+      "color": "#00594F",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8200,
+        "distribution": 8200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "buffalo-wild-wings",
+      "name": "Buffalo Wild Wings",
+      "tagline": "An Ohio wing joint that became America's sports bar.",
+      "playable": true,
+      "color": "#FFB81C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 7400,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other restaurants",
+      "tagline": "Pizza, chicken and every other game-day option.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "game-night",
+      "name": "Game-night crowds",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "takeout",
+      "name": "Takeout and delivery",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "flavor",
+      "name": "Flavor chasers",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2500000,
+      "target": 4800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10950,
+      "target": 11950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb025s5-r1",
+      "title": "Digital",
+      "date": "2018",
+      "brief": "2018. Wingstop's systemwide sales pass $1.2 billion. Delivery is spreading.",
+      "sideBriefs": {
+        "wingstop": "2018. Sales rose 16% to $1.26 billion. Delivery could be national.",
+        "buffalo-wild-wings": "2018. You have a new parent. Dining rooms are slowing."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb025s5-r1-win-1",
+          "title": "Delivery with DoorDash",
+          "text": "National rollout.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "doordash",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Convenience. Fees.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-win-2",
+          "title": "Digital everything",
+          "text": "Apps.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Data.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-win-3",
+          "title": "National ads",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Brand.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-win-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-buf-1",
+          "title": "Delivery",
+          "text": "Takeout.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bww-delivery",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Convenience.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-buf-2",
+          "title": "Sports bars",
+          "text": "Experience.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-buf-3",
+          "title": "New menu",
+          "text": "Traffic.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Menu.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r1-buf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb025s5-r2",
+      "title": "The Shortage",
+      "date": "Spring 2021",
+      "brief": "Spring 2021. Wing prices hit records. Some restaurants run out.",
+      "sideBriefs": {
+        "wingstop": "2021. Bone-in wing costs are at records.",
+        "buffalo-wild-wings": "2021. Some of your bars ran out of bone-in wings."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb025s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb025s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb025s5-r2-win-1",
+          "title": "Raise menu prices",
+          "text": "Pass costs on.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "prices",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin. Traffic risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-win-2",
+          "title": "Supplier contracts",
+          "text": "Lock prices.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stability.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-win-3",
+          "title": "Other cuts",
+          "text": "Thighs.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Hedge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-win-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-buf-1",
+          "title": "Raise prices",
+          "text": "Pass costs on.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-buf-2",
+          "title": "Push boneless and burgers",
+          "text": "Steer orders.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "steer",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Hedge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-buf-3",
+          "title": "Apologize and restock",
+          "text": "Customer care.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r2-buf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb025s5-r3",
+      "title": "Thighstop",
+      "date": "June 2021",
+      "brief": "June 2021. Wingstop launches a delivery-only brand selling chicken thighs.",
+      "sideBriefs": {
+        "wingstop": "2021. Thighs cost about half as much as wings. A virtual brand could sell them.",
+        "buffalo-wild-wings": "2021. Your rival is selling thighs."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb025s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb025s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb025s5-r3-win-1",
+          "title": "Launch Thighstop",
+          "text": "A virtual thigh brand.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -5
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "thighstop",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost hedge. Novelty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-win-2",
+          "title": "Raise prices again",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-win-3",
+          "title": "Wings only",
+          "text": "Identity.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-win-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wingstop"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-buf-1",
+          "title": "New menu items",
+          "text": "Hedge.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-buf-2",
+          "title": "Raise prices",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-buf-3",
+          "title": "Game-day experience",
+          "text": "Loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        },
+        {
+          "id": "bb025s5-r3-buf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "buffalo-wild-wings"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "wingstop-ads",
+      "label": "Runs a big campaign",
+      "headline": "Wingstop launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wingstop"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wingstop-launch",
+      "label": "Launches something new",
+      "headline": "Wingstop launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wingstop"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wingstop-reach",
+      "label": "Expands its reach",
+      "headline": "Wingstop expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wingstop"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wingstop-price",
+      "label": "Cuts prices",
+      "headline": "Wingstop cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wingstop"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wingstop-cut",
+      "label": "Trims costs",
+      "headline": "Wingstop trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wingstop"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "buffalo-wild-wings-ads",
+      "label": "Runs a big campaign",
+      "headline": "Buffalo Wild Wings launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "buffalo-wild-wings"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "buffalo-wild-wings-launch",
+      "label": "Launches something new",
+      "headline": "Buffalo Wild Wings launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "buffalo-wild-wings"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "buffalo-wild-wings-reach",
+      "label": "Expands its reach",
+      "headline": "Buffalo Wild Wings expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "buffalo-wild-wings"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "buffalo-wild-wings-price",
+      "label": "Cuts prices",
+      "headline": "Buffalo Wild Wings cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "buffalo-wild-wings"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "buffalo-wild-wings-cut",
+      "label": "Trims costs",
+      "headline": "Buffalo Wild Wings trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "buffalo-wild-wings"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Wingstop x1.65, Buffalo Wild Wings x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "wingstop": 16500,
+        "buffalo-wild-wings": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-wingstop",
+      "title": "Wingstop",
+      "url": "https://en.wikipedia.org/wiki/Wingstop",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Wingstop was founded in 1994 in Garland, Texas, began franchising in 1997, added boneless wings in 2009, opened in Mexico in 2010, was bought by Gemini Investors in 2003 and by Roark Capital in 2010, went public in 2015, and launched Thighstop in June 2021."
+    },
+    {
+      "id": "nrn-wingstop-25",
+      "title": "At 25, Wingstop has no plans to slow down",
+      "url": "https://www.nrn.com/fast-casual/at-25-wingstop-has-no-plans-to-slow-down",
+      "publisher": "Nation's Restaurant News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Wingstop's June 2015 IPO helped spur expansion; its growth drivers include fortressing key markets, national advertising, delivery and digitizing every transaction; delivery with DoorDash reached just over half of U.S. restaurants.",
+      "publishedDate": "2019"
+    },
+    {
+      "id": "nrn-wingstop-2018",
+      "title": "Wingstop fiscal 2018 results",
+      "url": "https://nrn.com/node/387019",
+      "publisher": "Nation's Restaurant News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In fiscal 2018 Wingstop posted systemwide sales of $1.26 billion, up 16%; locations rose to 1,252 from 1,133; it reported 15 consecutive years of same-store sales growth.",
+      "publishedDate": "2019-02"
+    },
+    {
+      "id": "yahoo-shortage",
+      "title": "Wing night specials scarce as restaurants face tight supply",
+      "url": "https://news.yahoo.com/wing-night-specials-scarce-restaurants-093000282.html",
+      "publisher": "Associated Press (via Yahoo News)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Buffalo Wild Wings apologized when some locations ran out of bone-in wings; Wingstop said a supplier agreement let it pay below market prices.",
+      "publishedDate": "2021-05"
+    },
+    {
+      "id": "bloomberg-thighstop",
+      "title": "Wingstop, pressured by chicken crunch, starts Thighstop brand",
+      "url": "https://www.wealthmanagement.com/real-estate/wingstop-pressured-by-chicken-crunch-starts-thighstop-brand",
+      "publisher": "Bloomberg (via WealthManagement.com)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Wingstop launched Thighstop as a virtual brand from its 1,400 U.S. restaurants, calling it a strategic supply-chain move as bone-in wing prices hit records.",
+      "publishedDate": "2021-06-21"
+    },
+    {
+      "id": "bi-wingstop-2021",
+      "title": "Wingstop says the cost of chicken wings soared 40% in the past year",
+      "url": "https://businessinsider.nl/wingstop-says-the-cost-of-chicken-wings-soared-40-in-the-past-year/",
+      "publisher": "Business Insider",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Wingstop said its bone-in wing costs rose 40.9% in 2021; it raised menu prices several times; wings were about 65% of its sales.",
+      "publishedDate": "2022-02"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Wingstop launched Thighstop in June 2021.",
+      "sourceIds": [
+        "bloomberg-thighstop"
+      ],
+      "asOf": "2021"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Buffalo Wild Wings was much larger by sales for most of this history; the game keeps them close.",
+    "Before 1994 the Wingstop side plays its founders' plan.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Wingstop x1.65, Buffalo Wild Wings x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2018",
+    "periodEnd": "2021",
+    "summary": "Wingstop reached $1.26 billion in sales and added DoorDash; in 2021 wing prices hit records, Buffalo Wild Wings ran short and Wingstop launched Thighstop.",
+    "rounds": {
+      "bb025s5-r1": {
+        "date": "2018",
+        "actual": "In fiscal 2018 Wingstop's systemwide sales rose 16% to $1.26 billion and its locations grew to 1,252; by 2019 DoorDash delivery covered just over half its U.S. restaurants.",
+        "sourceIds": [
+          "nrn-wingstop-2018",
+          "nrn-wingstop-25"
+        ]
+      },
+      "bb025s5-r2": {
+        "date": "Spring 2021",
+        "actual": "In spring 2021 Buffalo Wild Wings apologized after some locations ran out of bone-in wings; Wingstop said a supplier agreement let it buy below market prices.",
+        "sourceIds": [
+          "yahoo-shortage"
+        ]
+      },
+      "bb025s5-r3": {
+        "date": "June 2021",
+        "actual": "Wingstop launched Thighstop, a delivery and carryout virtual brand, in June 2021 as bone-in wing prices hit records. It later said its wing costs rose 40.9% in 2021 and that it had raised menu prices several times.",
+        "sourceIds": [
+          "bloomberg-thighstop",
+          "wiki-wingstop",
+          "bi-wingstop-2021"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2018",
+        "event": "Wingstop at $1.26 billion.",
+        "sourceIds": [
+          "nrn-wingstop-2018"
+        ]
+      },
+      {
+        "date": "2021-05",
+        "event": "Wing shortage.",
+        "sourceIds": [
+          "yahoo-shortage"
+        ]
+      },
+      {
+        "date": "2021-06",
+        "event": "Thighstop.",
+        "sourceIds": [
+          "bloomberg-thighstop"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Both chains faced record wing costs; the one built for takeout adapted faster.",
+      "sourceIds": [
+        "yahoo-shortage",
+        "bloomberg-thighstop"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "How should a restaurant handle a commodity spike?",
+      "Is a virtual brand a real brand?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2018 delivery is changing restaurants. Then the pandemic sends takeout soaring and wing prices to records.",
+    "challenges": [
+      "Wing prices swing with the chicken market",
+      "Big dining rooms cost money",
+      "Investors want growth every quarter"
+    ],
+    "opportunities": [
+      "Game days fill restaurants",
+      "Takeout and delivery",
+      "Flavors people crave"
+    ],
+    "companyNotes": {
+      "wingstop": [
+        "Small stores, mostly takeout",
+        "Almost entirely franchised"
+      ],
+      "buffalo-wild-wings": [
+        "Big sports bars",
+        "Beer, TVs and wings"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare a light takeout model with a heavy dine-in model",
+      "Explain how commodity prices affect a menu",
+      "Describe how activist investors change companies"
+    ],
+    "vocabulary": {
+      "Same-store sales": "Sales growth at restaurants open at least a year.",
+      "Refranchising": "Selling company-owned restaurants to franchisees.",
+      "Activist investor": "A shareholder who pushes for changes in strategy or leadership.",
+      "Virtual brand": "A delivery-only brand cooked in an existing kitchen."
+    }
+  },
+  "skills": [
+    "Supply chain",
+    "Pricing"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Fortressing",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fortress",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Digital ordering",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "digital",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Delivery tests",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "delivery",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Refranchised bars",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "refranchise",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      },
+      {
+        "note": "Arby's parent",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "arbys",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Resisted change",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "resist",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "risk",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

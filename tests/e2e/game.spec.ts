@@ -334,7 +334,7 @@ test('Phase 1: BB004 to BB010 campaign pages are playable and accessible', async
 });
 
 test('Phase 2: Battle for the Consumer campaign pages are playable and accessible', async ({ page }) => {
-  for (const id of ['BB011', 'BB012', 'BB013', 'BB014', 'BB015']) {
+  for (const id of Array.from({ length: 15 }, (_, i) => `BB0${11 + i}`)) {
     await page.goto(`/campaigns/${id}`);
     await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
     await expect(page.getByText(/not playable yet/)).toHaveCount(0);
@@ -343,4 +343,8 @@ test('Phase 2: Battle for the Consumer campaign pages are playable and accessibl
   await page.goto('/campaigns/BB012');
   await page.getByRole('button', { name: 'Start full campaign' }).click();
   await expect(page.getByText('Monster').first()).toBeVisible();
+  // Three-way battles offer all three companies.
+  await page.goto('/campaigns/BB020');
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  for (const name of ["Kellogg's", 'General Mills', 'Post']) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
 });

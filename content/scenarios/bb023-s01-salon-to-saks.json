@@ -1,0 +1,1622 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb023-s01-salon-to-saks",
+  "slug": "bb023-s01-salon-to-saks",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB023",
+  "scenarioId": "BB023-S01",
+  "title": "Salon to Saks",
+  "subtitle": "1946 to 1953: a skin cream, a department store order and a perfume women buy themselves.",
+  "industry": "Beauty",
+  "era": "1946-1953",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "estee-lauder",
+      "name": "Estée Lauder",
+      "tagline": "A New York family company built at department store counters.",
+      "playable": true,
+      "color": "#1B2A4A",
+      "initial": {
+        "cashCents": 18000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1080000,
+        "capacity": 60000,
+        "awareness": 4800,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 4200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "estee-lauder-companies/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "loreal",
+      "name": "L'Oréal",
+      "tagline": "A Paris hair dye company that became a collector of beauty brands.",
+      "playable": true,
+      "color": "#000000",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1300000,
+        "capacity": 60000,
+        "awareness": 6400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7800,
+        "distribution": 5600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "l-oreal/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other beauty companies",
+      "tagline": "Every other cosmetics and skincare maker.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "prestige",
+      "name": "Department store prestige",
+      "weightBp": 3500,
+      "referencePriceCents": 230,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "mass",
+      "name": "Drugstore and mass",
+      "weightBp": 4000,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "trend",
+      "name": "Trend-driven makeup fans",
+      "weightBp": 2500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 400,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1700000,
+      "target": 4700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10900,
+      "target": 12200,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb023s1-r1",
+      "title": "The Company",
+      "date": "1946",
+      "brief": "1946. Estée and Joseph Lauder found a cosmetics company.",
+      "sideBriefs": {
+        "estee-lauder": "1946. You have a few products and a gift for demonstrating them.",
+        "loreal": "1946. Your hair color business is strong in Europe."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb023s1-r1-est-1",
+          "title": "Demonstrate in person",
+          "text": "Show women the results.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "touch",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-est-2",
+          "title": "Advertise",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-est-3",
+          "title": "Drugstores",
+          "text": "Wide reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-est-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-lor-1",
+          "title": "Research",
+          "text": "New formulas.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "research",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Innovation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-lor-2",
+          "title": "Salons",
+          "text": "Professional channel.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-lor-3",
+          "title": "Advertise",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r1-lor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb023s1-r2",
+      "title": "The Saks Order",
+      "date": "Late 1940s",
+      "brief": "Late 1940s. Saks Fifth Avenue places a small order.",
+      "sideBriefs": {
+        "estee-lauder": "Saks wants $800 of your products. Make it count.",
+        "loreal": "Late 1940s. You are planning a U.S. agent."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb023s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb023s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb023s1-r2-est-1",
+          "title": "Department stores only",
+          "text": "Elegant counters.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "saks",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Status.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-est-2",
+          "title": "Gift with purchase",
+          "text": "Free samples with each sale.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "gwp",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trial. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-est-3",
+          "title": "Everywhere",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-est-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-lor-1",
+          "title": "Find a U.S. agent",
+          "text": "Enter America.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cosmair",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-lor-2",
+          "title": "Research",
+          "text": "Innovation.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-lor-3",
+          "title": "Advertise",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r2-lor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb023s1-r3",
+      "title": "Youth-Dew",
+      "date": "1953",
+      "brief": "1953. Estée Lauder has a bath oil that doubles as perfume. L'Oréal names an American agent.",
+      "sideBriefs": {
+        "estee-lauder": "1953. Women usually receive perfume as a gift. A bath oil could let them buy their own.",
+        "loreal": "1953. Cosmair will sell your products in America."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb023s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb023s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb023s1-r3-est-1",
+          "title": "Launch Youth-Dew",
+          "text": "A bath oil that is also a perfume.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "youthdew",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A hit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-est-2",
+          "title": "Stay in skincare",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Narrow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-est-3",
+          "title": "Advertise",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-est-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "estee-lauder"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-lor-1",
+          "title": "Enter the U.S.",
+          "text": "Through Cosmair.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "us",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-lor-2",
+          "title": "Award-winning ads",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-lor-3",
+          "title": "Research",
+          "text": "Innovation.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        },
+        {
+          "id": "bb023s1-r3-lor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "loreal"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "estee-lauder-ads",
+      "label": "Runs a big campaign",
+      "headline": "Estée Lauder launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "estee-lauder"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "estee-lauder-launch",
+      "label": "Launches something new",
+      "headline": "Estée Lauder launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "estee-lauder"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "estee-lauder-reach",
+      "label": "Expands its reach",
+      "headline": "Estée Lauder expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "estee-lauder"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "estee-lauder-price",
+      "label": "Cuts prices",
+      "headline": "Estée Lauder cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "estee-lauder"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "estee-lauder-cut",
+      "label": "Trims costs",
+      "headline": "Estée Lauder trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "estee-lauder"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "loreal-ads",
+      "label": "Runs a big campaign",
+      "headline": "L'Oréal launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "loreal"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "loreal-launch",
+      "label": "Launches something new",
+      "headline": "L'Oréal launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "loreal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "loreal-reach",
+      "label": "Expands its reach",
+      "headline": "L'Oréal expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "loreal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "loreal-price",
+      "label": "Cuts prices",
+      "headline": "L'Oréal cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "loreal"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "loreal-cut",
+      "label": "Trims costs",
+      "headline": "L'Oréal trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "loreal"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Estée Lauder x1.35, L'Oréal x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 14250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "estee-lauder": 13500,
+        "loreal": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "el-heritage",
+      "title": "Our heritage",
+      "url": "https://www.elcompanies.com/en/who-we-are/our-heritage",
+      "publisher": "The Estée Lauder Companies",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Estoderme Youth-Dew Cream launched in 1951; Youth-Dew bath oil that doubles as perfume was introduced in 1953 so women could buy their own scent; Clinique launched in 1968 with 117 products."
+    },
+    {
+      "id": "brit-el",
+      "title": "Estée Lauder (biography)",
+      "url": "https://www.britannica.com/money/Estee-Lauder",
+      "publisher": "Britannica Money",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Estée Lauder cofounded Estée Lauder, Inc., in 1946; products included Youth-Dew (1953), Aramis men's products (1964), Clinique (1968) and Prescriptives (1979)."
+    },
+    {
+      "id": "bio-el",
+      "title": "Estée Lauder",
+      "url": "https://www.biography.com/business-figure/estee-lauder",
+      "publisher": "Biography.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Saks Fifth Avenue ordered $800 of her products, which sold out in two days; Lauder originated the free gift with purchase."
+    },
+    {
+      "id": "loreal-urd",
+      "title": "2024 universal registration document (history)",
+      "url": "https://www.loreal-finance.com/eng/2024-universal-registration-document/en/article/16/",
+      "publisher": "L'Oréal",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "1953: Cosmair becomes L'Oréal's agent in the United States; 1963: listed in Paris; 1964: Lancôme; 1965: Garnier; 1970: Biotherm; 1994: acquires Cosmair; 1996: Maybelline; 2000: Matrix and Kiehl's."
+    },
+    {
+      "id": "brit-loreal",
+      "title": "L'Oréal",
+      "url": "https://britannica.com/topic/LOreal",
+      "publisher": "Britannica Money",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "L'Oréal was established in Paris in 1909 and entered the U.S. in 1953; Schueller died in 1957 and François Dalle became CEO; in 1974 Liliane Bettencourt sold almost half her stock to Nestlé."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Youth-Dew was introduced in 1953.",
+      "sourceIds": [
+        "el-heritage"
+      ],
+      "asOf": "1953"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. L'Oréal was much larger worldwide; the game focuses on the U.S. and keeps them close.",
+    "Before 1946 the Estée Lauder side plays its founders selling in beauty salons.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Estée Lauder x1.35, L'Oréal x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1946",
+    "periodEnd": "1953",
+    "summary": "Estée Lauder won a Saks order and launched Youth-Dew; L'Oréal entered the U.S. through an agent.",
+    "rounds": {
+      "bb023s1-r1": {
+        "date": "1946",
+        "actual": "Estée Lauder and her husband Joseph founded Estée Lauder, Inc., in 1946.",
+        "sourceIds": [
+          "brit-el"
+        ]
+      },
+      "bb023s1-r2": {
+        "date": "Late 1940s",
+        "actual": "Saks Fifth Avenue ordered $800 of Estée Lauder's products, which sold out in two days; she also originated the free gift with purchase.",
+        "sourceIds": [
+          "bio-el"
+        ]
+      },
+      "bb023s1-r3": {
+        "date": "1953",
+        "actual": "Estée Lauder introduced Youth-Dew, a bath oil that doubles as perfume, in 1953 so women could buy their own scent. That year Cosmair became L'Oréal's U.S. agent.",
+        "sourceIds": [
+          "el-heritage",
+          "loreal-urd",
+          "brit-loreal"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1946",
+        "event": "Estée Lauder founded.",
+        "sourceIds": [
+          "brit-el"
+        ]
+      },
+      {
+        "date": "1953",
+        "event": "Youth-Dew; L'Oréal enters the U.S.",
+        "sourceIds": [
+          "el-heritage",
+          "loreal-urd"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Estée Lauder built a prestige brand at the counter; L'Oréal arrived in America with research behind it.",
+      "sourceIds": [
+        "el-heritage",
+        "brit-loreal"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did a department store order matter so much?",
+      "How does a gift with purchase change buying?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1946 a New York couple start a cosmetics company with a handful of products. In Paris, a hair dye company is planning to enter America.",
+    "challenges": [
+      "Trends change every season",
+      "Counters, drugstores and the internet need different brands",
+      "Founders of hot brands want high prices"
+    ],
+    "opportunities": [
+      "Women buying for themselves",
+      "Science-backed skincare",
+      "Young brands with loyal fans"
+    ],
+    "companyNotes": {
+      "estee-lauder": [
+        "Prestige counters and family control",
+        "Gift with purchase"
+      ],
+      "loreal": [
+        "Research and acquisitions",
+        "From salons to supermarkets"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare building a brand with buying one",
+      "Explain how a slogan can define a brand",
+      "Describe why big companies buy young brands"
+    ],
+    "vocabulary": {
+      "Prestige": "Higher-priced beauty sold at department stores and specialty shops.",
+      "Mass": "Beauty sold in drugstores and supermarkets.",
+      "Gift with purchase": "A free item given when a customer buys a product.",
+      "House of brands": "A company that owns many separately marketed brands."
+    }
+  },
+  "skills": [
+    "Starting up",
+    "Distribution"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

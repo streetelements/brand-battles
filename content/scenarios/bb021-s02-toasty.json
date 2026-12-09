@@ -1,0 +1,1753 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb021-s02-toasty",
+  "slug": "bb021-s02-toasty",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB021",
+  "scenarioId": "BB021-S02",
+  "title": "Toasty",
+  "subtitle": "1991 to 2000: new owners in Denver, and a weight-loss story in Indiana.",
+  "industry": "Sandwich chains",
+  "era": "1991-2000",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "subway",
+      "name": "Subway",
+      "tagline": "A Connecticut sub shop that franchised everywhere.",
+      "playable": true,
+      "color": "#008C15",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8200,
+        "loyalty": 6200,
+        "trust": 7600,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "subway/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "quiznos",
+      "name": "Quiznos",
+      "tagline": "A Denver sub shop built on the toasted sandwich.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 5200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7800,
+        "distribution": 5000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "quiznos/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other sandwich chains",
+      "tagline": "Every other sandwich and fast-food option.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "lunch",
+      "name": "Weekday lunch crowd",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "health",
+      "name": "Calorie counters",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "cravers",
+      "name": "Hot-sandwich cravers",
+      "weightBp": 3000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1300000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10500,
+      "target": 12150,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 7900,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb021s2-r1",
+      "title": "New Owners",
+      "date": "January 1991",
+      "brief": "January 1991. A franchisee and his father buy Quiznos and its 18 restaurants.",
+      "sideBriefs": {
+        "subway": "1991. You are the giant of subs.",
+        "quiznos": "1991. You own 18 restaurants and want to be national."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb021s2-r1-sub-1",
+          "title": "Keep opening",
+          "text": "More stores.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-sub-2",
+          "title": "Cheap franchise fees",
+          "text": "Easy entry.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-sub-3",
+          "title": "New subs",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Menu.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-sub-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-qui-1",
+          "title": "Franchise aggressively",
+          "text": "Sell territories nationwide.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fast-growth",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-qui-2",
+          "title": "Standardize operations",
+          "text": "Training and buying.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "standards",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-qui-3",
+          "title": "Premium positioning",
+          "text": "Toasted, better bread.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r1-qui-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb021s2-r2",
+      "title": "Strange Ads",
+      "date": "2000",
+      "brief": "2000. Quiznos has 1,000 restaurants and needs people to remember its name.",
+      "sideBriefs": {
+        "subway": "2000. A college student lost 245 pounds eating your subs.",
+        "quiznos": "2000. You are No. 3 in subs. Odd ads could get noticed."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb021s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb021s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb021s2-r2-sub-1",
+          "title": "Tell Jared's story",
+          "text": "A $75 million campaign.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "jared",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Health image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-sub-2",
+          "title": "Value",
+          "text": "Price.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Traffic.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-sub-3",
+          "title": "New breads",
+          "text": "Menu.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "breads",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-sub-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-qui-1",
+          "title": "Quirky ads",
+          "text": "Get noticed.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "quirky",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Polarizing.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-qui-2",
+          "title": "Classic food ads",
+          "text": "Safe.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Forgettable.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-qui-3",
+          "title": "More stores",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r2-qui-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb021s2-r3",
+      "title": "Gourmet Breads",
+      "date": "2000",
+      "brief": "2000. Subway adds new breads and sauces, its biggest menu change ever.",
+      "sideBriefs": {
+        "subway": "2000. New breads could answer the premium challengers.",
+        "quiznos": "2000. Subway is upgrading its menu."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb021s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb021s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb021s2-r3-sub-1",
+          "title": "New breads and sauces",
+          "text": "Gourmet upgrade.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "breads2",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Menu.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-sub-2",
+          "title": "More Jared",
+          "text": "Health.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-sub-3",
+          "title": "Hold costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-sub-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "subway"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-qui-1",
+          "title": "Stay premium",
+          "text": "Toasted, better.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-qui-2",
+          "title": "Discount",
+          "text": "Traffic.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-qui-3",
+          "title": "Grow",
+          "text": "Stores.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        },
+        {
+          "id": "bb021s2-r3-qui-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "quiznos"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "subway-ads",
+      "label": "Runs a big campaign",
+      "headline": "Subway launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "subway"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "subway-launch",
+      "label": "Launches something new",
+      "headline": "Subway launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "subway"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "subway-reach",
+      "label": "Expands its reach",
+      "headline": "Subway expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "subway"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "subway-price",
+      "label": "Cuts prices",
+      "headline": "Subway cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "subway"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "subway-cut",
+      "label": "Trims costs",
+      "headline": "Subway trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "subway"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "quiznos-ads",
+      "label": "Runs a big campaign",
+      "headline": "Quiznos launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "quiznos"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "quiznos-launch",
+      "label": "Launches something new",
+      "headline": "Quiznos launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "quiznos"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "quiznos-reach",
+      "label": "Expands its reach",
+      "headline": "Quiznos expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "quiznos"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "quiznos-price",
+      "label": "Cuts prices",
+      "headline": "Quiznos cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "quiznos"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "quiznos-cut",
+      "label": "Trims costs",
+      "headline": "Quiznos trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "quiznos"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Subway x2.10, Quiznos x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "subway": 21000,
+        "quiznos": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "enc-quiznos",
+      "title": "The Quizno's Corporation",
+      "url": "https://www.encyclopedia.com/books/politics-and-business-magazines/quiznos-corporation",
+      "publisher": "Encyclopedia.com (International Directory of Company Histories)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The founders sold the company in 1991 to franchisee Rick Schaden and his father; Rick Schaden organized volume purchasing and standardized procedures."
+    },
+    {
+      "id": "enc-quiznos-ads",
+      "title": "The Quiznos Master LLC (advertising history)",
+      "url": "https://encyclopedia.com/marketing/encyclopedias-almanacs-transcripts-and-maps/quiznos-master-llc",
+      "publisher": "Encyclopedia.com (Encyclopedia of Major Marketing Campaigns)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Quiznos began as a single Denver restaurant in 1981 and had 1,000 restaurants by 2000; from 2000 it ran quirky campaigns, and in 2004 the 'Spongmonkeys' drew 30,000 e-mails, calls and letters."
+    },
+    {
+      "id": "deseret-quiznos",
+      "title": "Some facts and figures about Quiznos chain",
+      "url": "https://www.deseret.com/2007/7/29/20031902/some-facts-and-figures-about-quiznos-chain/",
+      "publisher": "Deseret News",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1991 Rick and Dick Schaden bought the company and its 18 restaurants; they later took it public and then private again in 2001.",
+      "publishedDate": "2007-07-29"
+    },
+    {
+      "id": "vlex-jared",
+      "title": "Doctor's Associates Inc. (company history)",
+      "url": "https://law-journals-books.vlex.com/vid/doctor-s-associates-inc-51759425",
+      "publisher": "International Directory of Company Histories (via vLex)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Subway launched a $75 million advertising campaign in 2000 built on customer Jared Fogle's weight loss."
+    },
+    {
+      "id": "pr-subway-2004",
+      "title": "Subway restaurants now feature fresh toasted subs",
+      "url": "https://www.pr.com/press-release/1118",
+      "publisher": "Subway (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Subway announced it was offering fresh toasted subs nationwide.",
+      "publishedDate": "2004-11-16"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Quiznos had 1,000 restaurants by 2000.",
+      "sourceIds": [
+        "enc-quiznos-ads"
+      ],
+      "asOf": "2000"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Subway was always far larger; the game keeps them close so both sides are playable.",
+    "Before 1981 the Quiznos side plays its Denver founders' plan, not an operating chain.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Subway x2.10, Quiznos x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1991",
+    "periodEnd": "2000",
+    "summary": "The Schadens bought Quiznos and grew it to 1,000 stores; Subway launched a $75 million campaign around Jared Fogle.",
+    "rounds": {
+      "bb021s2-r1": {
+        "date": "January 1991",
+        "actual": "In January 1991 Rick and Dick Schaden bought Quiznos and its 18 restaurants; Rick Schaden standardized procedures and organized volume purchasing.",
+        "sourceIds": [
+          "deseret-quiznos",
+          "enc-quiznos"
+        ]
+      },
+      "bb021s2-r2": {
+        "date": "2000",
+        "actual": "By 2000 Quiznos had 1,000 restaurants, third behind Subway and Blimpie, and began running deliberately strange ads. That year Subway launched a $75 million campaign built on customer Jared Fogle's weight loss.",
+        "sourceIds": [
+          "enc-quiznos-ads",
+          "vlex-jared"
+        ]
+      },
+      "bb021s2-r3": {
+        "date": "2000",
+        "actual": "Subway introduced gourmet seasoned breads and sauces in 2000, calling it the largest change to its menu ever.",
+        "sourceIds": [
+          "pr-subway-2004"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1991-01",
+        "event": "The Schadens buy Quiznos.",
+        "sourceIds": [
+          "deseret-quiznos"
+        ]
+      },
+      {
+        "date": "2000",
+        "event": "Jared campaign; Quiznos at 1,000 stores.",
+        "sourceIds": [
+          "vlex-jared",
+          "enc-quiznos-ads"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Quiznos became a fast-growing challenger; Subway found a health message.",
+      "sourceIds": [
+        "enc-quiznos-ads",
+        "vlex-jared"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Can a strange ad help a brand?",
+      "Why did a customer story work better than a slogan?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1991 Quiznos has 18 restaurants and new owners who want to grow fast. Subway is everywhere and looking for a new message.",
+    "challenges": [
+      "Franchisees must make money too",
+      "Rivals can copy a product feature",
+      "Price promotions train customers to wait for deals"
+    ],
+    "opportunities": [
+      "Lunch is a daily habit",
+      "Health and value both sell",
+      "Advertising that people talk about"
+    ],
+    "companyNotes": {
+      "subway": [
+        "The giant",
+        "Low-cost franchises everywhere"
+      ],
+      "quiznos": [
+        "The challenger",
+        "Toasted subs and odd ads"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why franchisee profits matter to a franchise brand",
+      "Describe how a leader can copy a challenger's feature",
+      "Weigh growth funded by debt"
+    ],
+    "vocabulary": {
+      "Franchisee": "An owner who runs a store under a brand's name and rules.",
+      "Royalty": "A share of sales a franchisee pays the brand.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money.",
+      "Comparative ad": "An ad that names a competitor."
+    }
+  },
+  "skills": [
+    "Scaling",
+    "Advertising"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Subway is a clear brand",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "subway",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Franchising built Subway",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "franchise",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Low-cost stores",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "lowcost",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      },
+      {
+        "note": "Toasted bread is Quiznos's edge",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "toasted",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Denver loves Quiznos",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "denver",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

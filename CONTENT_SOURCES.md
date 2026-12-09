@@ -405,3 +405,388 @@ Researched and built by Claude in one session; Business Wars used for discovery 
 - BB009: Quidsi price reported as $540 million and $545 million.
 - BB010: the October 2011 outage is applied to BlackBerry whichever side the player runs.
 - Rejected during research: a claim that Walmart's DVD-by-mail service closed within a year (BB003); BlackBerry Storm reception (no adequate source found, not used).
+
+## Phase 2 campaigns BB011 to BB025: Battle for the Consumer (2026-12-09)
+
+Each campaign is five 3-round scenarios. Every round's historical record cites sources listed in that scenario. Reliability is the builder's rating (high: primary filings, company records, major news; medium: reference works and trade press; low: secondary blogs and aggregators, used only for minor details). Business Wars is a discovery source only. Human fact-check is still pending for all fifteen.
+
+### BB011 Pizza Hut vs. Domino's
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Pizza Hut Museum: Northeast Corner | Wichita State University |  | https://wichita.edu/museums/pizzahutmuseum/signs/pizza-hut-museum-northeast-corner.html |
+| Pizza Hut (Encyclopedia of the Great Plains) | University of Nebraska-Lincoln |  | https://plainshumanities.unl.edu/encyclopedia/doc/egp.ind.049.html |
+| Pizza Hut Inc. | Encyclopedia.com |  | https://www.encyclopedia.com/economics/economics-magazines/pizza-hut-inc |
+| Domino's Pizza Inc. Form 10-K, fiscal 2019 | Domino's Pizza Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/1286681/000119312520042675/d796357d10k.htm |
+| The failure of the Domino's 30-minute delivery guarantee | The Hustle |  | https://thehustle.co/originals/the-failure-of-the-dominos-30-minute-delivery-guarantee |
+| No guarantee in sight, but Domino's returns to 30-minute delivery | Nation's Restaurant News |  | https://www.nrn.com/delivery-takeout-solutions/no-guarantee-in-sight-but-new-domino-s-campaign-returns-the-chain-to-the-days-of-30-minute-delivery |
+| Domino's scraps 30-minute guarantee | The Roanoke Times (AP) |  | https://scholar-dev.cloud.lib.vt.edu/VA-news/ROA-Times/issues/1993/rt9312/931222/12220134.htm |
+| The storied history of Domino's | The Daily Meal |  | https://www.thedailymeal.com/1140755/the-storied-history-of-dominos |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Domino's puts the brakes on 30-minute deliveries | Deseret News (AP) |  | https://www.deseret.com/1993/12/22/19083018/domino-s-puts-the-brakes-on-30-minute-deliveries/ |
+| The rise and fall of the Noid | Tasting Table |  | https://www.tastingtable.com/1845302/dominos-noid-mascot-explained |
+| Domino's, Inc. history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/domino-s-inc-history/ |
+| Stuffed crust pizza | Wikipedia |  | https://en.wikipedia.org/wiki/Stuffed_crust_pizza |
+| How a celebrity ad turned stuffed crust into a multibillion-dollar business | Business Insider |  | https://businessinsider.in/how-donald-trump-and-ivana-trump-transformed-pizza-huts-stuffed-crust-pizza-into-a-multibillion-dollar-business/amp_articleshow/65230091.cms |
+| PepsiCo's restaurant history | Nation's Restaurant News |  | https://nrn.com/node/391702/gallery |
+| Domino's Inc. Form S-4/A, 1999 | Domino's Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001079458/000092701699001907/0000927016-99-001907.txt |
+| With new fund, Cove Hill looks to find the next Domino's | Nation's Restaurant News |  | https://nrn.com/node/344513 |
+| Domino's Inc. annual report, fiscal 2003 | Domino's Inc. (SEC filing) |  | https://ir.dominos.com/static-files/27a7a375-cade-44a5-83cb-ebdbfd3b6c65 |
+| Domino's Pizza Inc. proxy statement, 2007 | Domino's Pizza Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001286681/000119312507062708/ddef14a.htm |
+| How Domino's became a tech company | Nation's Restaurant News |  | https://www.nrn.com/technology/how-domino-s-became-tech-company |
+| Domino's launches Pizza Tracker | Domino's Pizza (PR Newswire) |  | https://www.franchising.com/news/20080130_dominos_launches_revolutionary_customer_tool_pizza.html |
+| Domino's to deliver more than 19.1 million slices on New Year's | Domino's Pizza (press release) |  | https://ir.dominos.com/node/9831 |
+| Patrick Doyle: pizza relaunch could have been the end of Domino's | AnnArbor.com |  | https://www.annarbor.com/business-review/patrick-doyle-pizza-relaunch-could-have-been-the-end-of-dominos/ |
+| Domino's new pizza delivers sales surge | Nation's Restaurant News |  | https://www.nrn.com/restaurant-finance/domino-s-new-pizza-delivers-sales-surge-2010 |
+| Ad campaign spurs Domino's sales growth | Pizza Marketplace |  | https://www.pizzamarketplace.com/news/ad-campaign-spurs-dominos-sales-growth |
+| Domino's ranks No. 1 in online ordering | Domino's Pizza (press release) |  | https://ir.dominos.com/node/9691 |
+| Domino's: writing the recipe for digital mastery | Capgemini |  | https://de.slideshare.net/capgemini/dominos-recipe-for-digital-mastery |
+| Domino's now No. 1, it says | Detroit Free Press (via The Gazette) |  | https://www.thegazette.com/?p=182832 |
+| Domino's Pizza Inc. Form 10-K, fiscal 2018 | Domino's Pizza Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm |
+| Battle for a piece of the food service pie intensifies | Food Business News |  | https://foodbusinessnews.net/articles/12148-battle-for-piece-of-the-food-service-pie-intensifies |
+
+### BB012 Red Bull vs. Monster
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Red Bull | Wikipedia |  | https://en.wikipedia.org/wiki/Red_Bull |
+| Red Bull GmbH history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/red-bull-gmbh-history/ |
+| Red Bull at 20 | BevNET |  | https://www.bevnet.com/magazine/issue/2017/red-bull-20 |
+| Monster Energy logo and can design history | History Oasis |  | https://www.historyoasis.com/post/monster-energy-can-design-history |
+| 2011 Executive of the Year: Rodney Sacks | Beverage Industry |  | https://www.bevindustry.com/articles/85000-2011-executive-of-the-year-rodney-sacks |
+| Monster Beverage's extensive line of energy drinks | Market Realist |  | https://marketrealist.com/2015/01/monster-beverages-extensive-line-energy-drinks |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Monster Energy brand case study | McLean Design (case study) |  | https://www.designdirectory.com/user_files/company_files/related_documents/3260_e_lIH_7RqN8CAiR250MFz5edl.pdf |
+| The 100m drop: how one big leap can launch a company's profits | The Scotsman |  | https://www.scotsman.com/news/ps100m-drop-how-one-big-leap-man-can-launch-companys-profits-stratosphere-1603129 |
+| Hansen Natural Form 10-Q, first quarter 2006 | Hansen Natural Corp. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0000865752/000086575206000117/q033106.htm |
+| Hansen Natural Form 10-K, fiscal 2006 | Hansen Natural Corp. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0000865752/000110465907045794/a07-15843_110k.htm |
+| Hansen Natural Form 10-Q, third quarter 2008 | Hansen Natural Corp. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0000865752/000110465908069824/a08-25817_110q.htm |
+| Hansen Natural announces corporate name, ticker symbol change | Monster Beverage Corp. (press release) |  | https://investors.monsterbevcorp.com/node/8011 |
+| Hansen gets green light to turn into a Monster | FoodNavigator-USA |  | https://www.foodnavigator-usa.com/Article/2012/01/06/Hansen-gets-green-light-to-turn-into-a-Monster |
+| Red Bull Stratos | Wikipedia |  | https://en.wikipedia.org/wiki/Red_Bull_Stratos |
+| Mission complete: Red Bull Stratos lands safely back on Earth | YouTube Official Blog |  | https://youtube.googleblog.com/search/label/red%20bull |
+| Red Bull settles lawsuit over false advertising claims | SBS News |  | https://www.sbs.com.au/news/article/red-bull-does-not-give-you-wings-company-settles-us13mil-lawsuit-over-false-advertising-claims/8rsoh6zi2 |
+| Red Bull settlement | Truth in Advertising |  | https://truthinadvertising.org/class-action/red-bull/ |
+| Red Bull settles class-action suit over false advertising | The Washington Times |  | https://m.washingtontimes.com/news/2014/oct/9/red-bull-settles-class-action-suit-over-false-adve/ |
+| The Coca-Cola Company and Monster Beverage enter into long-term strategic partnership | The Coca-Cola Company (press release) |  | https://investors.coca-colacompany.com/_assets/_58ca73310d2ced796ebc757917b74f04/cocacolacompany/news/2014-08-14_The_Coca_Cola_Company_and_Monster_Beverage_695.pdf |
+| The Coca-Cola Company and Monster Beverage close on strategic partnership | The Coca-Cola Company (press release) |  | https://investors.coca-colacompany.com/news-events/press-releases/detail/766/the-coca-cola-company-and-monster-beverage-corporation-close-on-previously-announced-strategic-partnership |
+| The Coca-Cola Company Form 10-K, fiscal 2015 | The Coca-Cola Company (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0000021344/000002134416000050/a2015123110-k.htm |
+
+### BB013 Target vs. Walmart
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Cheers to 60 years: the opening of Target's first store | Target Corporation |  | https://corporate.target.com/article/2022/05/60th-anniversary |
+| Fifty, fun and friendly: a look back at Target firsts | Target Corporation |  | https://corporate.target.com/article/2012/05/look-back-at-target-firsts-50-anniversary |
+| The history of Walmart: company timeline and facts | Yahoo Finance |  | https://finance.yahoo.com/markets/stocks/articles/history-walmart-company-timeline-facts-163700296.html |
+| Walmart history | Walmart Inc. |  | https://corporate.walmart.com/about/history |
+| Wal-Mart's 50 years: from Rogers, Ark., to global behemoth | Supermarket News |  | https://www.supermarketnews.com/independents-regional-grocers/wal-mart-s-50-years-from-rogers-ark-to-global-behemoth |
+| History of Target Corporation | Wikipedia |  | https://en.wikipedia.org/wiki/History_of_Target_Corporation |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Dayton's | MNopedia (Minnesota Historical Society) |  | https://www.mnhs.org/mnopedia/search/index/place/dayton-s |
+| Wal-Mart timeline | PBS NewsHour |  | https://www.pbs.org/newshour/updates/business-july-dec04-timeline_08-20/ |
+| Sam Walton | Encyclopaedia Britannica |  | https://kids.britannica.com/students/article/Sam-Walton/314068 |
+| Michael Graves Design: Target products | Michael Graves Design |  | https://michaelgraves.com/product/target-products/ |
+| Target celebrating 20 years of design collaborations | Star Tribune |  | https://www.startribune.com/target-celebrating-20-years-of-design-collaborations-by-reissuing-some-favorites/513458062 |
+| Target shutting Canada after two years | PBS NewsHour |  | https://www.pbs.org/newshour/economy/target-shutting-canada-two-years |
+| Target Corporation announces plans to discontinue Canadian operations | Target Corporation (press release) |  | https://corporate.target.com/press/release/2015/01/target-corporation-announces-plans-to-discontinue-canadian-operations |
+| Meet the guy Walmart is betting $3.3 billion on | CNNMoney |  | https://money.cnn.com/2016/08/08/technology/jet-walmart-marc-lore/index.html |
+| Target to acquire same-day delivery platform Shipt | Target Corporation (press release) |  | https://corporate.target.com/press/release/2017/12/target-to-acquire-same-day-delivery-platform-shipt,-inc-to-bolster-fulfillment-capabilities |
+
+### BB014 KFC vs. Chick-fil-A
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| History of KFC | Wikipedia |  | https://en.wikipedia.org/wiki/History_of_KFC |
+| Harland 'Colonel' Sanders | University of New Hampshire Paul College |  | https://paulcollege.unh.edu/rosenberg/pioneers/harland-colonel-sanders |
+| Colonel Harland Sanders | Biography.com |  | https://www.biography.com/business-figure/colonel-harland-sanders |
+| Chick-fil-A | Wikipedia |  | https://en.wikipedia.org/wiki/Chick-fil-A |
+| Chick-fil-A | New Georgia Encyclopedia |  | https://www.georgiaencyclopedia.org/articles/business-economy/chick-fil |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| NRN 50: Poultry perseverance | Nation's Restaurant News |  | https://www.nrn.com/archive/nrn-50-poultry-perseverance |
+| Chick-fil-A: a profile in Georgia's business history | Georgia Historical Society |  | https://www.georgiahistory.com/wp-content/uploads/2023/10/Chick-fil-A-Profile-Case-Study-6-29-23.pdf |
+| Fast food: Pepsi bags Kentucky Fried | TIME |  | https://content.time.com/time/subscriber/article/0,33009,961900,00.html |
+| Kentucky Fried Chicken | Encyclopedia.com |  | https://www.encyclopedia.com:443/media/encyclopedias-almanacs-transcripts-and-maps/kentucky-fried-chicken |
+| PepsiCo's restaurant history | Nation's Restaurant News |  | https://nrn.com/node/391702/gallery |
+| KFC stops honoring Oprah coupon, apologizes with rain checks | QSR Web |  | https://www.qsrweb.com/news/kfc-stops-honoring-oprah-coupon-apologizes-with-rain-checks/ |
+| KFC apologizes over Oprah coupon | Nation's Restaurant News |  | https://nrn.com/node/2602 |
+| Chick-fil-A again tops KFC as top chicken chain | CBS News (AP) |  | https://www.cbsnews.com/amp/news/chick-fil-a-again-tops-kfc-as-top-chicken-chain |
+| KFC brings back Colonel Sanders | Fortune |  | https://fortune.com/2015/05/19/kfc-colonel-sanders-darrell-hammond/ |
+| KFC launches brand overhaul | Nation's Restaurant News |  | https://www.nrn.com/marketing/kfc-launches-brand-overhaul |
+| Popeyes has sold out of its chicken sandwich in less than a month | CNBC |  | https://www.cnbc.com/2019/08/27/popeyes-has-sold-out-of-its-chicken-sandwich-in-less-than-a-month.html |
+| Popeyes runs out of new chicken sandwiches nationwide | FOX19 |  | https://www.fox19.com/2019/08/27/popeyes-runs-out-new-chicken-sandwiches-nationwide/ |
+
+### BB015 Hershey vs. Mars
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| A history of goodness | The Hershey Company |  | https://www.thehersheycompany.com/en_us/home/about-us/the-company/history.html |
+| The Hershey Company | Wikipedia |  | https://en.wikipedia.org/wiki/The_Hershey_Company |
+| Frank C. Mars | Wikipedia |  | https://en.wikipedia.org/wiki/Frank_C._Mars |
+| The oldest candy bar by the Mars company | Tasting Table |  | https://www.tastingtable.com/2321003/oldest-candy-bar-mars-company-not-snickers-twix/ |
+| Forrest Mars | Lemelson-MIT |  | https://lemelson.mit.edu/resources/forrest-mars |
+| M&M's | Wikipedia |  | https://en.wikipedia.org/wiki/M%26M%27s |
+| How WWII made Hershey and Mars Halloween candy kings | Popular Science |  | https://www.popsci.com/health/hershey-mars-wwii/ |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| The wartime origins of the M&M | History.com |  | https://www.history.com/news/the-wartime-origins-of-the-mm |
+| There's more than one way to a consumer's heart | Hershey Community Archives |  | https://hersheyarchives.org/?p=7402 |
+| Hershey's chocolate takes flight | The Hershey Story museum |  | https://hersheystory.org/?p=1 |
+| The Hershey Company 2020 fact book | The Hershey Company |  | https://investors.thehersheycompany.com/content/dam/hershey-corporate/documents/investors/2020-factbook.pdf |
+| The Hershey Company | Encyclopedia.com |  | https://www.encyclopedia.com/marketing/encyclopedias-almanacs-transcripts-and-maps/hershey-company |
+| Reese's Pieces | Wikipedia |  | https://en.wikipedia.org/wiki/Reese%27s_Pieces |
+| Dividends: How sweet it is | TIME |  | https://content.time.com/time/subscriber/article/0,33009,922960,00.html |
+| Did M&Ms turn down 'E.T.'? | Snopes |  | https://www.snopes.com/fact-check/say-no-to-et/ |
+| Hershey Foods Corporation history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/hershey-foods-corporation-history |
+| Hershey kisses off deal | CBS News (AP) |  | https://www.cbsnews.com/news/hershey-kisses-off-deal |
+| Mars' Wrigley purchase should reshape the candy industry | Food Processing |  | https://www.foodprocessing.com/industrynews/2008/037/ |
+| Mars-Wrigley deal may force Hershey, Cadbury merger | Daily Herald (Bloomberg) |  | https://www.dailyherald.com/?p=984926 |
+| Mondelez's bid may find gaps in Hershey's armor | Fortune (Reuters) |  | https://fortune.com/2016/07/03/mondelezs-bid-gaps-in-hershey/ |
+| Hershey rejects Mondelez's $23 billion takeover bid | Fortune |  | https://fortune.com/2016/06/30/mondelez-hershey-deal-report/ |
+| Hershey enters into agreement to acquire Amplify Snack Brands | The Hershey Company and Amplify (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001640313/000119312517371246/d465455dex991.htm |
+| Hershey to buy Amplify Snack in $1.6 billion bet on healthy snacks | Business Standard (Reuters) |  | https://www.business-standard.com/article/reuters/candy-maker-hershey-to-buy-amplify-snack-in-1-6-bn-bet-on-healthy-snacks-117121801119_1.html |
+
+### BB016 Hasbro vs. Mattel
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| How G.I. Joe jump-started the action figure craze | History.com |  | https://www.history.com/news/action-figures-g-i-joe-star-wars |
+| Toy history: Barbie and G.I. Joe | Sideshow |  | https://www.sideshow.com/blog/toy-history-barbie-gi-joe |
+| G.I. Joe | PBS American Experience |  | https://www.pbs.org/wgbh/americanexperience/features/gi-joe |
+| Mattel (2013 archive) | Wikipedia (archived by UNT Libraries) |  | https://webarchive.library.unt.edu/web/20130115050003/http://en.wikipedia.org/wiki/Mattel |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| How Star Wars toys changed everything | Den of Geek |  | https://www.denofgeek.com/us/culture/shopping/285124/how-star-wars-toys-changed-everything |
+| Action figures | PGPedia |  | https://pgpedia.com/a/action-figures |
+| Mattel, Inc. | Encyclopaedia Britannica |  | https://www.britannica.com/money/Mattel-Inc |
+| Milton Bradley purchase, hot toys put Pawtucket firm near industry's top | Providence Journal (via Seibertron) |  | https://www.seibertron.com/transformers/news/milton-bradley-purchase-hot-toys-put-pawtucket-firm-near-industrys-top/18243/ |
+| Hasbro (2022 archive) | Wikipedia (archived) |  | https://webcf.waybackmachine.org/web/20221210171408/https://en.wikipedia.org/wiki/Hasbro |
+| Hasbro rejects unsolicited proposal | Hasbro, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0000046080/000004608096000001/0000046080-96-000001.txt/seq-2 |
+| Mattel letter on proposed combination with Hasbro | Mattel, Inc. (SEC filing) |  | https://capedge.com/filing/s3-content/0000063276-96-000001/2 |
+| Toy makers bicker over failed deal | The Spokesman-Review (AP) |  | https://www.spokesman.com/stories/1996/jan/27/toy-makers-bicker-over-failed-deal-mattel-hasbro |
+| Mattel snaps up Tyco Toys for $775 million | NJBIZ |  | https://njbiz.com/mattel-snaps-up-tyco-toys-for-775-million/ |
+| Deals from Hell: Mattel's acquisition of The Learning Company | Wiley (Deals from Hell) |  | https://oreilly.com/library/view/deals-from-hell/9780470452592/levi_9780470527740_oeb_c11_r1.html |
+| Mattel restated financial statements, 2000 | Mattel, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/63276/000089843000001984/0000898430-00-001984.txt |
+| Mattel litigation disclosure (MGA) | Mattel, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/63276/000162828019004744/R29.htm |
+| Barbie's maker wins $100 million in Bratz lawsuit | NPR |  | https://www.npr.org/2008/08/27/94011845/barbies-maker-wins-100-m-in-bratz-lawsuit |
+| Mattel weighing options after $309 million judgment | Fox News (AP) |  | https://www.foxnews.com/us/mattel-weighing-options-after-309m-judgment.amp |
+| Hasbro and Mattel earnings: a tale of two toy companies | The Motley Fool |  | https://www.fool.com/investing/2017/02/21/hasbro-and-mattel-earnings-a-tale-of-two-toy-compa.aspx |
+| Can Mattel fill the hole left by losing Disney Princesses? | Fortune |  | https://fortune.com/2016/02/02/mattel-disney-princesses-sales/ |
+| Hasbro's girl power helped 2016 sales top US$5 billion | Kidscreen |  | https://kidscreen.com/?p=96338 |
+| Hasbro reportedly offers to buy Mattel | Los Angeles Times (via inkl) |  | https://www.inkl.com/news/hasbro-reportedly-offers-to-buy-mattel |
+
+### BB017 Taco Bell vs. Chipotle
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Yum! Brands, Inc. | Encyclopedia.com |  | https://encyclopedia.com/books/politics-and-business-magazines/yum-brands-inc |
+| 15 facts you might not know about Taco Bell | Mental Floss |  | https://mentalfloss.com/article/74135/15-facts-you-might-not-know-about-taco-bell |
+| Secrets Taco Bell doesn't want you to know | Mashed |  | https://mashed.com/40193/secrets-taco-bell-doesnt-want-know |
+| Chipotle Mexican Grill | Wikipedia |  | https://en.wikipedia.org/wiki/Chipotle_Mexican_Grill |
+| Chipotle company profile | Nation's Restaurant News |  | https://www.nrn.com/companies/chipotle |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Taco Bell chihuahua | Wikipedia |  | https://en.wikipedia.org/wiki/Taco_Bell_chihuahua |
+| Steve Ells on Chipotle's 20th anniversary | HuffPost |  | https://www.huffingtonpost.com/entry/steve-ells-chipotle-20th-anniversary_n_3583927.html |
+| Chipotle Mexican Grill, Inc. history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/chipotle-mexican-grill-inc-history |
+| Chipotle's ten most significant milestones | Westword |  | https://westword.com/restaurants/chipotles-ten-most-significant-milestones-as-the-company-prepares-for-new-leadership-9753129 |
+| Chipotle Mexican Grill Form 10-K, fiscal 2005 | Chipotle Mexican Grill (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/1058090/000104746906003640/a2168474z10-k.htm |
+| Chipotle shares soar on first trading day | Fox News (AP) |  | https://www.foxnews.com/story/chipotle-shares-soar-on-first-trading-day.amp |
+| McDonald's in $743.6 million tax-free split-off of Chipotle | Cleary Gottlieb |  | https://www.clearygottlieb.com/news-and-insights/news-listing/mcdonalds-in-%247436-million-tax-free-split-off-of-chipotle40 |
+| Taco Bell bans green onions after E. coli outbreak | CIDRAP, University of Minnesota |  | https://www.cidrap.umn.edu/e-coli/taco-bell-bans-green-onions-after-e-coli-outbreak |
+| Multi-state outbreak of E. coli O157 infections, November-December 2006 | Centers for Disease Control and Prevention |  | https://stacks.cdc.gov/view/cdc/25166/cdc_25166_DS1.pdf |
+| MenuMasters 2013: Taco Bell | Nation's Restaurant News |  | https://www.nrn.com/food-trends/menumasters-2013-taco-bell |
+| The taco that built 15,000 jobs | ABC News |  | https://abcnews.go.com/blogs/business/2013/03/the-taco-that-built-15000-jobs/ |
+| Consumers to #WakeUpLiveMas as Taco Bell breakfast now available nationwide | Taco Bell (press release) |  | https://www.tacobell.com/news/consumers-to-wakeuplivemas-as-taco-bell-breakfast-now-available-nationwide |
+| Chipotle turns to Taco Bell's 'Doritos Locos' chief as new CEO | Reuters (via Business Standard) |  | https://www.business-standard.com/article/reuters/chipotle-turns-to-taco-bell-s-doritos-locos-chief-as-new-ceo-118021400116_1.html |
+| Chipotle looks to Taco Bell for next CEO | CBS News (AP) |  | https://www.cbsnews.com/colorado/news/chipotle-taco-bell-ceo |
+| Chipotle poaches Taco Bell boss to be its new CEO | Fortune |  | https://fortune.com/2018/02/13/chipotle-ceo-taco-bell/ |
+
+### BB018 Häagen-Dazs vs. Ben & Jerry's
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Häagen-Dazs | Wikipedia |  | https://en.wikipedia.org/wiki/H%C3%A4agen-Dazs |
+| Reuben and Rose Mattus | Wikipedia |  | https://en.wikipedia.org/wiki/Reuben_and_Rose_Mattus |
+| Häagen-Dazs doesn't come from where you think | HuffPost |  | https://www.huffpost.com/entry/haagen-dazs-comes-from_n_7266208 |
+| Ben & Jerry's opens its first ice cream shop | History.com |  | https://www.history.com/this-day-in-history/may-5/ben-jerry-open-their-first-ice-cream-shop |
+| Ben and Jerry's founders started out by taking a $5 ice cream class | CNBC |  | https://www.cnbc.com/2019/08/01/ben-and-jerrys-founders-started-out-by-taking-a-5-dollar-ice-cream-class.html |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| We all scream | Core77 (quoting The New York Times) |  | https://www.core77.com/posts/5097/We-All-Scream |
+| Ben & Jerry's | Wikipedia |  | https://en.wikipedia.org/wiki/Ben_%26_Jerry%27s |
+| 6 (almost) scandals from Ben & Jerry's history | Ben & Jerry's |  | https://www.benjerry.com/whats-new/2016/6-almost-scandals |
+| How Ben & Jerry's iced an early rival to survive | Edward Lowe Foundation (citing Ben & Jerry's: The Inside Scoop) |  | https://edwardlowe.org/?p=10464 |
+| Ben & Jerry's at 40 | TIME |  | https://time.com/5252406/ben-jerry-ice-cream-40/ |
+| Ben & Jerry's board approves Unilever offer | Unilever PLC (regulatory announcement) |  | https://www.investegate.co.uk/announcement/rns/unilever--ulvr/offer-for-ben-jerry-s-/170607 |
+| Unilever feasts on deals | CNNMoney |  | https://money.cnn.com/2000/04/12/europe/unilever/ |
+| Häagen-Dazs sounds fancy; what does it really mean? | Mental Floss |  | https://www.mentalfloss.com/food/ice-cream/haagen-dazs-sounds-fancy-what-does-it-really-mean |
+| It's Fairtrade Fortnight | Ben & Jerry's |  | https://www.benjerry.co.uk/whats-new/its-fairtrade-fortnight |
+| Ben & Jerry's is going vegan | Fortune |  | https://fortune.com/2016/02/03/ben-jerrys-vegan/ |
+| Halo Top Creamery is now the best-selling pint of ice cream in the U.S. | Dairy Foods |  | https://www.dairyfoods.com/articles/92387-halo-top-creamery-is-now-the-best-selling-pint-of-ice-cream-in-the-us |
+| Nestlé sells U.S. ice cream business to joint venture in $4B deal | Food Dive |  | https://www.fooddive.com/news/nestle-sells-us-ice-cream-business-to-joint-venture-in-4b-deal/568904/ |
+
+### BB019 The North Face vs. Patagonia
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The North Face | Wikipedia |  | https://en.wikipedia.org/wiki/The_North_Face |
+| The North Face (history) | Wikiwand (Wikipedia) |  | https://www.wikiwand.com/en/articles/The_North_Face |
+| The North Face, Inc. | Encyclopedia.com |  | https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/north-face-inc |
+| Patagonia, Inc. | Wikipedia |  | https://en.wikipedia.org/wiki/Patagonia,_Inc. |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| A brief history of Patagonia | Grailed |  | https://www.grailed.com/drycleanonly/patagonia-history |
+| Our history | Patagonia |  | https://www.patagonia.com.hk/pages/our-history |
+| How we got here: organic cotton | Patagonia |  | https://www.patagonia.com/stories/planet/our-footprint/how-we-got-here-organic-cotton/story-97024.html |
+| The North Face | Highsnobiety |  | https://highsnobiety.com/tag/the-north-face |
+| The North Face Form S-1, 1996 | The North Face, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001013749/000091205796023876/0000912057-96-023876.txt |
+| The North Face completes investigation by audit committee | The North Face, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001013749/000092962499000617/0000929624-99-000617.txt/seq-4 |
+| VF completes acquisition of The North Face | VF Corporation (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001013749/000095010300000651/0000950103-00-000651.txt/seq-2 |
+| Scaling the peaks of profitability at The North Face | Marketplace |  | https://marketplace.org/2016/10/14/scaling-peaks-profitability-north-face |
+| Don't Buy This Jacket, Black Friday and the New York Times | Patagonia |  | https://patagonia.com/stories/recycled-down/story-18615.html |
+| Should you buy Patagonia's Black Friday ad? | Outside |  | https://www.outsideonline.com/outdoor-gear/gear-news/not-buyin-it/ |
+| Patagonia's sustainability strategy: don't buy our products | IMD |  | https://www.imd.org/research-knowledge/sustainability/case-studies/patagonia-s-sustainability-strategy-don-t-buy-our-products/ |
+
+### BB020 Kellogg's vs. General Mills vs. Post
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Post Cereal (The Early Years of American Ready to Eat Breakfast Cereal) | University of Southern California (Scalar project) |  | https://scalar.usc.edu/works/early-years-of-ready-to-eat-breakfast-cereal/post-cereal.11 |
+| Grape-Nuts advertisement | University of Southern California (Scalar project) |  | https://scalar.usc.edu/works/early-years-of-ready-to-eat-breakfast-cereal/grape-nuts-advertisement |
+| Kellogg's Granola and the Battle Creek Toasted Corn Flake Company | University of Southern California (Scalar project) |  | https://scalar.usc.edu/works/early-years-of-ready-to-eat-breakfast-cereal/media/kelloggs-granola |
+| A better breakfast | National Geographic |  | https://www.nationalgeographic.com/culture/article/a-better-breakfast |
+| Kellogg Company history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/kellogg-company-history/ |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Wheaties | MNopedia (Minnesota Historical Society) |  | https://www.mnhs.org/mnopedia/search/index/thing/wheaties |
+| 10 cereal facts that made breakfast history | General Mills |  | https://www.generalmills.com/news/stories/ten-cereal-facts-that-made-breakfast-history |
+| General Mills | Wikipedia |  | https://en.wikipedia.org/wiki/General_Mills |
+| General Mills, Inc. history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/general-mills-inc-history |
+| Frosted Flakes | Wikipedia |  | https://en.wikipedia.org/wiki/Frosted_Flakes |
+| Look who's turning the big 5-0 | Supermarket News |  | https://supermarketnews.com/grocery-operations/look-who-s-turning-the-big-5-0 |
+| Cereal producers counterattack | The Christian Science Monitor |  | https://csmonitor.com/1980/0415/041506.html |
+| Cereal companies move to kill 'shared monopoly' antitrust suit | Multinational Monitor |  | https://www.multinationalmonitor.org/hyper/issues/1981/08/cereal.html |
+| US drops monopoly case against big cerealmakers | The Christian Science Monitor |  | https://m.csmonitor.com/1981/0911/091121.html |
+| Cereal war escalates as General Mills trims prices | Associated Press (via The Spokesman-Review) |  | https://www.spokesman.com/stories/1996/jun/20/cereal-war-escalates-as-general-mills-trims/ |
+| Honey, I cut the price | The Christian Science Monitor |  | https://csmonitor.com/1996/0418/18082.html |
+| Kellogg follows Post with price cut | Associated Press (via The Spokesman-Review) |  | https://www.spokesman.com/stories/1996/jun/11/kellogg-follows-post-with-price-cut/ |
+| Cereal siege | TIME |  | https://content.time.com/time/magazine/article/0,9171,984752,00.html |
+| Box top bingo | Chief Marketer |  | https://www.chiefmarketer.com/box-top-bingo/ |
+| Kellogg admitted second position on US cereal market behind General Mills | FoodNavigator |  | https://www.foodnavigator.com/Article/2001/02/22/Kellogg-admitted-second-position-on-US-cereal-market-behind-General-Mills |
+| Kellogg Company Form 10-K for 2001 | Kellogg Company (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/55067/000095012402000980/k67850e10-k.htm |
+| Kellogg's turnaround | TIME |  | https://content.time.com/time/magazine/article/0,9171,1018099,00.html |
+
+### BB021 Subway vs. Quiznos
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The Subway story | Subway |  | https://www.subway.com/en-gb/aboutus/history/ |
+| Subway (restaurant chain) | Britannica Money |  | https://www.britannica.com/money/Subway-restaurant-chain |
+| The Quiznos Master LLC (advertising history) | Encyclopedia.com (Encyclopedia of Major Marketing Campaigns) |  | https://encyclopedia.com/marketing/encyclopedias-almanacs-transcripts-and-maps/quiznos-master-llc |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| The Quizno's Corporation | Encyclopedia.com (International Directory of Company Histories) |  | https://www.encyclopedia.com/books/politics-and-business-magazines/quiznos-corporation |
+| Some facts and figures about Quiznos chain | Deseret News |  | https://www.deseret.com/2007/7/29/20031902/some-facts-and-figures-about-quiznos-chain/ |
+| Doctor's Associates Inc. (company history) | International Directory of Company Histories (via vLex) |  | https://law-journals-books.vlex.com/vid/doctor-s-associates-inc-51759425 |
+| Subway restaurants now feature fresh toasted subs | Subway (press release) |  | https://www.pr.com/press-release/1118 |
+| Sandwich market continues on hot roll | NBC News (Associated Press) |  | https://www.nbcnews.com/news/amp/wbna8789466 |
+| Heat | Convenience Store News |  | https://csnews.com/heat |
+| Subway history timeline | Subway |  | https://subway.com/en-ca/aboutus/history |
+| Doctor's Associates Inc. v. QIP Holders LLC (ruling) | U.S. District Court, District of Connecticut |  | https://docs.justia.com/cases/federal/district-courts/connecticut/ctdce/3:2006cv01710/75766/271 |
+| Parties settle Subway v. Quiznos litigation | Loeb & Loeb |  | https://www.loeb.com/en/insights/publications/2010/04/false-advertising-and-privacy-settlements |
+| Quiznos aims 'Torpedo' ads at Subway market | Nation's Restaurant News |  | https://nrn.com/node/19200 |
+| A brief history of Quiznos' collapse | Restaurant Business |  | https://www.restaurantbusinessonline.com/financing/brief-history-quiznos-collapse |
+| Judge upholds settlement in Quiznos class action | Nation's Restaurant News |  | https://nrn.com/restaurant-franchising/judge-upholds-settlement-in-quiznos-class-action |
+| Quiznos | Wikipedia |  | https://en.wikipedia.org/wiki/Quiznos |
+
+### BB022 Levi's vs. Wrangler vs. Lee
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Levi's | Wikipedia |  | https://en.wikipedia.org/wiki/Levi%27s |
+| Durable and enduring, blue jeans turn 150 | NPR |  | https://www.npr.org/2023/05/21/1177391804/blue-jeans-150-years-old |
+| Levi Strauss & Co. | Encyclopedia.com (International Directory of Company Histories) |  | https://www.encyclopedia.com/books/politics-and-business-magazines/levi-strauss-co |
+| Lee (brand) | Wikipedia |  | https://en.wikipedia.org/wiki/Lee_(jeans) |
+| Harry David Lee | Wikipedia |  | https://en.wikipedia.org/wiki/Harry_David_Lee |
+| Lee legendary fashion firsts | Lee |  | https://www.lee.com/legendary-firsts.html |
+| Wrangler history timeline | Apparel Search |  | https://www.apparelsearch.com/names/w/wrangler/wrangler-history.html |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Lee Apparel Company, Inc. history | FundingUniverse (International Directory of Company Histories) |  | https://www.fundinguniverse.com/company-histories/lee-apparel-company-inc-history/ |
+| Lee celebrates 130 years | Textile World |  | https://www.textileworld.com/textile-world/knitting-apparel/2019/11/lee-celebrates-130-years/ |
+| Our history | Wrangler |  | https://www.wrangler.com/history.html |
+| Wrangler (brand) | Wikipedia |  | https://en.wikipedia.org/wiki/Wrangler_(brand) |
+| From the archives: the story of Wrangler | Cowboys & Indians |  | https://www.cowboysindians.com/2022/09/from-the-archives-the-story-of-wrangler/ |
+| Lee Apparel Company, Inc. | Encyclopedia.com (International Directory of Company Histories) |  | https://www.encyclopedia.com/books/politics-and-business-magazines/lee-apparel-company-inc |
+| Lee Jeans history | Heddels |  | https://www.heddels.com/?p=7352 |
+| 501 Blues: a look back at the Levi's ad campaign | Levi Strauss & Co. |  | https://www.levistrauss.com/2021/08/10/501-blues-a-look-back-at-the-levis-ad-campaign/ |
+| History of Levi's 501 jeans | Levi Strauss & Co. |  | https://www.levistrauss.com/wp-content/uploads/2014/01/History-of-Levis-501-Jeans.pdf |
+| The birth of Dockers khakis | Levi Strauss & Co. |  | https://www.levistrauss.com/2016/09/08/throwback-thursday-the-birth-of-dockers-khakis/ |
+| Levi Strauss & Co. (marketing campaigns) | Encyclopedia.com (Encyclopedia of Major Marketing Campaigns) |  | https://encyclopedia.com/economics/economics-magazines/levi-strauss-co |
+| Levi Strauss & Co. | The Motley Fool |  | https://g.foolcdn.com/specials/1999/sp990623ipo5.htm |
+| Levi plants | NPR |  | https://www.npr.org/1997/11/03/1037631/levi-plants |
+| News in brief | The Christian Science Monitor |  | https://csmonitor.com/1999/0223/p24s4.html |
+| All in the jeans | Slate (The Motley Fool) |  | https://slate.com/business/1997/12/all-in-the-jeans.html |
+| Buddy Lee | Wikipedia |  | https://en.wikipedia.org/wiki/Buddy_Lee |
+| Looking back at Buddy Lee's 'Man of Action' campaign | Advertising Week 360 |  | https://advertisingweek.com/aw360/news/looking-back-at-buddy-lees-blockbuster-man-of-action-ad-campaign/20424/ |
+
+### BB023 Estée Lauder vs. L'Oréal
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Our heritage | The Estée Lauder Companies |  | https://www.elcompanies.com/en/who-we-are/our-heritage |
+| Estée Lauder (biography) | Britannica Money |  | https://www.britannica.com/money/Estee-Lauder |
+| Estée Lauder | Biography.com |  | https://www.biography.com/business-figure/estee-lauder |
+| 2024 universal registration document (history) | L'Oréal |  | https://www.loreal-finance.com/eng/2024-universal-registration-document/en/article/16/ |
+| L'Oréal | Britannica Money |  | https://britannica.com/topic/LOreal |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| L'Oréal SA | Encyclopedia.com (International Directory of Company Histories) |  | https://encyclopedia.com/books/politics-and-business-magazines/loreal-sa |
+| L'Oréal | Wikipedia |  | https://en.wikipedia.org/wiki/L%27Or%C3%A9al |
+| Our history | L'Oréal Paris |  | https://www.loreal-paris.co.uk/our-history |
+| The Estée Lauder Companies | Wikipedia |  | https://en.wikipedia.org/wiki/Est%C3%A9e_Lauder_Companies |
+| Estée Lauder: a brand-building playbook | The Fashion Law |  | https://www.thefashionlaw.com/?p=104553 |
+| L'Oréal's beauty secret: buying other brands | Fortune |  | https://fortune.com/2017/03/15/loreal-mergers-acquisitions/ |
+| Active M&A in the beauty space | Coresight Research |  | https://research-stg.coresight.com/research/deep-dive-active-ma-in-the-beauty-space-fuels-future-growth |
+| Estée Lauder vs. L'Oréal: who's winning beauty's arms race? | The Business of Fashion |  | https://www.businessoffashion.com/articles/beauty/estee-lauder-vs-loreal-whos-winning-beautys-arms-race |
+| Why Estée Lauder is buying this cosmetics brand for $1.45 billion | Fortune (Reuters) |  | https://fortune.com/2016/11/15/estee-lauder-too-faced-deal/ |
+| Estée Lauder Form 10-Q, quarter ended December 2016 | The Estée Lauder Companies (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001001250/000110465917006054/Financial_Report.xlsx |
+
+### BB024 Louis Vuitton vs. Gucci
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Louis Vuitton (biography) | Britannica |  | https://www.britannica.com/biography/Louis-Vuitton-designer |
+| Louis Vuitton | Wikipedia |  | https://en.wikipedia.org/wiki/Louis_Vuitton |
+| Louis Vuitton: brand history | Umbrex |  | https://umbrex.com/resources/fashion-brand-profiles/louis-vuitton/ |
+| Gucci | Wikipedia |  | https://en.wikipedia.org/wiki/Gucci |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Gucci | Britannica |  | https://www.britannica.com/topic/Gucci |
+| What is the history of Gucci? | 1stDibs |  | https://www.1stdibs.com/answers/what-is-the-history-of-gucci |
+| Gucci | The Museum at FIT |  | https://fashionmuseum.fitnyc.edu/people/3100/gucci |
+| Louis Vuitton | Highsnobiety |  | https://www.highsnobiety.com/p/louis-vuitton-sneaker-trunk |
+| The House of Gucci: a complete history and timeline | Yahoo News (W magazine) |  | https://news.yahoo.com/house-gucci-complete-history-timeline-153009308.html |
+| The battle for Gucci: a corporate war like no other | The Fashion Law |  | https://www.thefashionlaw.com/case-study-the-battle-for-the-gucci-group-page/ |
+| Kering's rise to power: the epic battle for Gucci | Quartr |  | https://quartr.com/insights/company-research/kerings-rise-to-power-the-epic-battle-for-gucci |
+| The battle for the Gucci Group: a hostile takeover and a poison pill | The Fashion Law |  | https://www.thefashionlaw.com/the-battle-for-the-gucci-group-a-hostile-takeover-and-a-poison-pill/ |
+| Gucci war comes to an end | CNNMoney |  | https://money.cnn.com/2001/09/10/europe/gucci/ |
+| Court renews Gucci tussle | CNNMoney |  | https://money.cnn.com/2000/09/27/europe/gucci/ |
+| LVMH settles bitter Gucci dispute with rival | The Irish Times |  | https://www.irishtimes.com/news/lvmh-settles-bitter-gucci-dispute-with-rival-1.396058 |
+
+### BB025 Wingstop vs. Buffalo Wild Wings
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Buffalo Wild Wings | Wikipedia |  | https://en.wikipedia.org/wiki/Buffalo_Wild_Wings |
+| Buffalo Wild Wings through the years | Star Tribune |  | https://www.startribune.com/buffalo-wild-wings-through-the-years/460690703 |
+| Buffalo Wild Wings ends dramatic year with $2.9 billion sale to Arby's owner | Star Tribune |  | https://www.startribune.com/buffalo-wild-wings-ends-dramatic-year-with-2-9-billion-sale-to-arby-s-owner/460505133 |
+| Wingstop | Wikipedia |  | https://en.wikipedia.org/wiki/Wingstop |
+| Business Wars (podcast) | Wondery |  | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Arby's to buy Buffalo Wild Wings in $2.9B deal | QSR Magazine |  | https://www.qsrmagazine.com/uncategorized/arbys-buy-buffalo-wild-wings-29b-deal/ |
+| At 25, Wingstop has no plans to slow down | Nation's Restaurant News |  | https://www.nrn.com/fast-casual/at-25-wingstop-has-no-plans-to-slow-down |
+| Arby's and Buffalo Wild Wings announce definitive merger agreement | Buffalo Wild Wings, Inc. (SEC filing) |  | https://www.sec.gov/Archives/edgar/data/0001062449/000119312517353676/d501057dex991.htm |
+| Wingstop fiscal 2018 results | Nation's Restaurant News |  | https://nrn.com/node/387019 |
+| Wing night specials scarce as restaurants face tight supply | Associated Press (via Yahoo News) |  | https://news.yahoo.com/wing-night-specials-scarce-restaurants-093000282.html |
+| Wingstop, pressured by chicken crunch, starts Thighstop brand | Bloomberg (via WealthManagement.com) |  | https://www.wealthmanagement.com/real-estate/wingstop-pressured-by-chicken-crunch-starts-thighstop-brand |
+| Wingstop says the cost of chicken wings soared 40% in the past year | Business Insider |  | https://businessinsider.nl/wingstop-says-the-cost-of-chicken-wings-soared-40-in-the-past-year/ |
+
+### Phase 2 caveats
+
+- Starting sizes are calibrated so both sides are playable; true relative sizes are in the round records and scenario notes.
+- Founding-era scenarios (Wrangler before 1947, Gucci before 1921, Wingstop before 1994, Quiznos before 1981, Ben & Jerry's before 1978, Patagonia before 1973, General Mills before 1924, Estée Lauder before 1946) play the founders' plans or a parent company, labeled in each scenario.
+- After 1986 Wrangler and Lee shared an owner (VF Corporation) but competed as separate brands; BB022 treats them as separate companies.
+- In BB024-S05 the Louis Vuitton side plays its parent group, LVMH.
+- Low-reliability sources are used only for minor details: Wrangler's 1904 roots (Apparel Search), James Dean and Lee Riders (Heddels), Gucci's New York opening (1stDibs), Vuitton's 1858 trunk date (Umbrex), Patagonia's 1985 fabrics and 1991 layoffs (Grailed, corroborated by Patagonia for the layoffs).
+- Contested points are shown to players in each scenario: Halo Top's ranking was its own announcement; Quiznos denied franchisee claims; analysts disagreed on the 1996 cereal cuts; LVMH denied a creeping takeover of Gucci.

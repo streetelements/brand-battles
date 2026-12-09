@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb024-s01-trunks",
+  "slug": "bb024-s01-trunks",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB024",
+  "scenarioId": "BB024-S01",
+  "title": "Trunks",
+  "subtitle": "1854 to 1921: a flat trunk, a monogram against copies, and a leather shop in Florence.",
+  "industry": "Luxury fashion",
+  "era": "1854-1921",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "louis-vuitton",
+      "name": "Louis Vuitton",
+      "tagline": "A Paris trunk maker that became the center of a luxury group.",
+      "playable": true,
+      "color": "#5C3A21",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1440000,
+        "capacity": 60000,
+        "awareness": 6000,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 5000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "louis-vuitton/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "gucci",
+      "name": "Gucci",
+      "tagline": "A Florence leather shop that became a fashion house.",
+      "playable": true,
+      "color": "#0B6623",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 4400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7600,
+        "distribution": 4000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "gucci/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other luxury houses",
+      "tagline": "Every other luxury and fashion brand.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "heritage",
+      "name": "Heritage collectors",
+      "weightBp": 3000,
+      "referencePriceCents": 240,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion followers",
+      "weightBp": 4000,
+      "referencePriceCents": 225,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "aspire",
+      "name": "Aspirational buyers",
+      "weightBp": 3000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1700000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10800,
+      "target": 12800,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7100,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9500,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb024s1-r1",
+      "title": "The Workshop",
+      "date": "1854-1858",
+      "brief": "1854. Louis Vuitton opens a workshop. Rounded trunk lids don't stack.",
+      "sideBriefs": {
+        "louis-vuitton": "1858. A flat-topped canvas trunk would stack on trains and ships.",
+        "gucci": "1858. Your founder is not born yet. Plan your craft."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb024s1-r1-lou-1",
+          "title": "The flat trunk",
+          "text": "Lightweight, stackable canvas.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "flat",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A new standard.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-lou-2",
+          "title": "Royal clients",
+          "text": "Status.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Narrow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-lou-3",
+          "title": "Grow",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-lou-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-guc-1",
+          "title": "Study leather",
+          "text": "Craft.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "craft",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-guc-2",
+          "title": "Save",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-guc-3",
+          "title": "Learn from the best",
+          "text": "Apprenticeship.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Knowledge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r1-guc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb024s1-r2",
+      "title": "The Monogram",
+      "date": "1896",
+      "brief": "1896. Copies of Vuitton trunks are everywhere.",
+      "sideBriefs": {
+        "louis-vuitton": "1896. A pattern of initials and flowers would be hard to copy.",
+        "gucci": "1896. Still planning."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb024s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb024s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb024s1-r2-lou-1",
+          "title": "Create the Monogram canvas",
+          "text": "Initials and flowers.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "monogram",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protection and identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-lou-2",
+          "title": "Sue copiers",
+          "text": "Legal.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-lou-3",
+          "title": "Cheaper trunks",
+          "text": "Undercut copies.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Image.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-lou-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-guc-1",
+          "title": "Study luxury",
+          "text": "Craft.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-guc-2",
+          "title": "Save",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-guc-3",
+          "title": "Learn",
+          "text": "Knowledge.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Knowledge.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r2-guc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb024s1-r3",
+      "title": "Florence",
+      "date": "1921",
+      "brief": "1921. Guccio Gucci, who worked in fine luggage, opens his own shop in Florence.",
+      "sideBriefs": {
+        "louis-vuitton": "1921. You are a world-famous luggage maker.",
+        "gucci": "1921. You are opening a shop selling leather luggage."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb024s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb024s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb024s1-r3-lou-1",
+          "title": "International stores",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-lou-2",
+          "title": "Stay exclusive",
+          "text": "Status.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-lou-3",
+          "title": "Smaller bags",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Menu.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-lou-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "louis-vuitton"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-guc-1",
+          "title": "Open in Florence",
+          "text": "Imported and Florentine leather.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "florence",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A start.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-guc-2",
+          "title": "Italian craftsmen",
+          "text": "Quality.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "artisans",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-guc-3",
+          "title": "Riders and travelers",
+          "text": "Equestrian goods.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Niche.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        },
+        {
+          "id": "bb024s1-r3-guc-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "gucci"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "louis-vuitton-ads",
+      "label": "Runs a big campaign",
+      "headline": "Louis Vuitton launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "louis-vuitton"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "louis-vuitton-launch",
+      "label": "Launches something new",
+      "headline": "Louis Vuitton launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "louis-vuitton"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "louis-vuitton-reach",
+      "label": "Expands its reach",
+      "headline": "Louis Vuitton expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "louis-vuitton"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "louis-vuitton-price",
+      "label": "Cuts prices",
+      "headline": "Louis Vuitton cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "louis-vuitton"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "louis-vuitton-cut",
+      "label": "Trims costs",
+      "headline": "Louis Vuitton trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "louis-vuitton"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "gucci-ads",
+      "label": "Runs a big campaign",
+      "headline": "Gucci launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "gucci"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "gucci-launch",
+      "label": "Launches something new",
+      "headline": "Gucci launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "gucci"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "gucci-reach",
+      "label": "Expands its reach",
+      "headline": "Gucci expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "gucci"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "gucci-price",
+      "label": "Cuts prices",
+      "headline": "Gucci cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "gucci"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "gucci-cut",
+      "label": "Trims costs",
+      "headline": "Gucci trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "gucci"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Louis Vuitton x1.50, Gucci x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "louis-vuitton": 15000,
+        "gucci": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "brit-lv",
+      "title": "Louis Vuitton (biography)",
+      "url": "https://www.britannica.com/biography/Louis-Vuitton-designer",
+      "publisher": "Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Louis Vuitton founded his luxury trunk business in 1854; his son created the LV monogram in 1896 to deter imitators; in 1987 the company merged with Moët-Hennessy."
+    },
+    {
+      "id": "wiki-lv",
+      "title": "Louis Vuitton",
+      "url": "https://en.wikipedia.org/wiki/Louis_Vuitton",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The company launched the Monogram canvas in 1896 and revamped it in 1959 to make it supple enough for purses and bags; LVMH was created in 1987; 1988 profits were reported up 49%."
+    },
+    {
+      "id": "umbrex-lv",
+      "title": "Louis Vuitton: brand history",
+      "url": "https://umbrex.com/resources/fashion-brand-profiles/louis-vuitton/",
+      "publisher": "Umbrex",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Vuitton opened his workshop in 1854 and introduced his flat-topped Trianon canvas trunk in 1858."
+    },
+    {
+      "id": "wiki-gucci",
+      "title": "Gucci",
+      "url": "https://en.wikipedia.org/wiki/Gucci",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Guccio Gucci, who had worked for luggage maker Franzi, opened his own shop in Florence in 1921; the Bamboo bag launched in 1947; the loafer in 1952; Guccio Gucci died in January 1953; Investcorp bought Maurizio Gucci's remaining 50% in 1993."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The LV Monogram was created in 1896.",
+      "sourceIds": [
+        "brit-lv"
+      ],
+      "asOf": "1896"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Louis Vuitton was much older; the game keeps them close.",
+    "Before 1921 the Gucci side plays its founder's plans. In the takeover scenario, the Louis Vuitton side plays its parent group, LVMH.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Louis Vuitton x1.50, Gucci x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1854",
+    "periodEnd": "1921",
+    "summary": "Louis Vuitton built stackable trunks and a monogram to stop copies; Guccio Gucci opened his Florence shop.",
+    "rounds": {
+      "bb024s1-r1": {
+        "date": "1854-1858",
+        "actual": "Louis Vuitton opened his workshop in Paris in 1854 and introduced a flat-topped canvas trunk in 1858.",
+        "sourceIds": [
+          "brit-lv",
+          "umbrex-lv"
+        ]
+      },
+      "bb024s1-r2": {
+        "date": "1896",
+        "actual": "In 1896 Louis Vuitton's son Georges created the LV Monogram canvas, in part to deter imitators.",
+        "sourceIds": [
+          "brit-lv",
+          "wiki-lv"
+        ]
+      },
+      "bb024s1-r3": {
+        "date": "1921",
+        "actual": "In 1921 Guccio Gucci, who had worked for luggage maker Franzi, opened his own shop in Florence.",
+        "sourceIds": [
+          "wiki-gucci"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1854",
+        "event": "Louis Vuitton's workshop.",
+        "sourceIds": [
+          "brit-lv"
+        ]
+      },
+      {
+        "date": "1896",
+        "event": "Monogram canvas.",
+        "sourceIds": [
+          "brit-lv"
+        ]
+      },
+      {
+        "date": "1921",
+        "event": "Gucci opens in Florence.",
+        "sourceIds": [
+          "wiki-gucci"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Louis Vuitton built a signature that copiers could not easily fake; Gucci started as a small shop.",
+      "sourceIds": [
+        "brit-lv",
+        "wiki-gucci"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "How does a pattern protect a brand?",
+      "Why do luxury brands start with luggage?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1854 a trunk maker opens a workshop in Paris. Decades later, an Italian who worked in luxury luggage opens his own shop.",
+    "challenges": [
+      "Counterfeits copy every success",
+      "Families and owners fight over control",
+      "Fashion can make a brand hot, then cold"
+    ],
+    "opportunities": [
+      "Signature designs that last for decades",
+      "Designers who reinvent a house",
+      "Travelers and new wealth around the world"
+    ],
+    "companyNotes": {
+      "louis-vuitton": [
+        "Monogram heritage",
+        "Part of LVMH from 1987"
+      ],
+      "gucci": [
+        "Italian craft and glamour",
+        "Family feuds, then a comeback"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a signature design protects a brand",
+      "Describe how a designer can revive a house",
+      "Explain the tactics of a takeover fight"
+    ],
+    "vocabulary": {
+      "Monogram": "A design of interlocking initials used as a signature pattern.",
+      "Creative director": "The designer in charge of a house's look.",
+      "Poison pill": "A move that makes a hostile takeover harder.",
+      "White knight": "A friendly buyer invited in to block a hostile one."
+    }
+  },
+  "skills": [
+    "Product design",
+    "Brand protection"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}
