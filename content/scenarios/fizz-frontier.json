@@ -15,6 +15,7 @@
   "estimatedMinutes": 8,
   "formats": [
     "quick",
+    "campaign",
     "daily"
   ],
   "companies": [
@@ -1050,6 +1051,1648 @@
           }
         }
       ]
+    },
+    {
+      "id": "summer-showdown",
+      "title": "Summer Showdown",
+      "brief": "Peak soda season. A music festival wants a drink partner, convenience stores are rearranging their coolers, and creators are hunting for the flavor of the summer.",
+      "quietWeight": 3500,
+      "events": [
+        {
+          "id": "heat-dome",
+          "headline": "Record heat wave hits the region",
+          "body": "Fictional: cold-drink demand jumps for weeks.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 1200
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "festival-rain",
+          "headline": "Festival weekend washed out by storms",
+          "body": "Fictional: outdoor events are canceled across the region.",
+          "weight": 1500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": -500
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "festival-partner",
+          "title": "Become the festival's official drink",
+          "text": "Pour-rights, sampling tents and stage branding for three days.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 2800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 2000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Huge exposure with young drinkers. Weather can wreck it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Long lines and warm cans go viral for the wrong reasons",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -800
+              }
+            ]
+          }
+        },
+        {
+          "id": "summer-flavor",
+          "title": "Drop a limited summer flavor",
+          "text": "A seasonal flavor sold for eight weeks only.",
+          "tags": [
+            "innovation",
+            "brand"
+          ],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Buzz and trial. Limited runs can strain the line.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "cooler-placement",
+          "title": "Pay for eye-level cooler placement",
+          "text": "Buy the best cooler shelf in 400 convenience stores.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 2200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1400
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "distribution",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Grabs impulse buyers. Placement fees recur next season.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "summer-discount",
+          "title": "Run a two-for-one summer deal",
+          "text": "Bundle pricing at every convenience store.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -15
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "price-cut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Moves volume fast. Trains shoppers to wait for deals.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-summer",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "shelf-wars",
+      "title": "Shelf Wars",
+      "brief": "Two grocery chains just merged, and the new buyer is cutting the soda aisle by a third. Someone is losing shelf space. The merged chain is also launching its own store-brand cola.",
+      "quietWeight": 2500,
+      "events": [
+        {
+          "id": "store-brand",
+          "headline": "Merged grocer launches a cheap store-brand cola",
+          "body": "Fictional: a low-price private label lands next to every brand.",
+          "weight": 4000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -400
+            },
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "pay-slotting",
+          "title": "Pay slotting fees to keep your shelf",
+          "text": "Pay the merged chain to keep every facing.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects reach. Expensive, and you pay again next year.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "co-pack-store-brand",
+          "title": "Make the store brand for them",
+          "text": "Run the private-label cola on your spare capacity.",
+          "tags": [
+            "capacity",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": -500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "co-packer",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady volume and lower costs. Your own brand looks less special.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "direct-delivery",
+          "title": "Build direct-to-store delivery",
+          "text": "Your own trucks to independent grocers and bodegas.",
+          "tags": [
+            "distribution",
+            "capacity"
+          ],
+          "costCents": 4500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Your delivery routes reach independent stores",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "distribution",
+                  "value": 1800
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 300
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital now for reach the chain cannot take away.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": false
+        },
+        {
+          "id": "shopper-loyalty",
+          "title": "Launch a shopper rewards app",
+          "text": "Points for every can, redeemable for merch and concert tickets.",
+          "tags": [
+            "loyalty",
+            "innovation"
+          ],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds habit. Slow to show up in sales.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-shelf",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "going-regional",
+      "title": "Going Regional",
+      "brief": "Your brand is winning at home. A neighboring state's distributor wants to talk, and online subscription boxes are suddenly selling soda.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "distributor-strike",
+          "headline": "Regional distributors strike for a week",
+          "body": "Fictional: deliveries stall across the region.",
+          "weight": 2000,
+          "requirements": [
+            {
+              "kind": "metricAtMost",
+              "field": "distribution",
+              "value": 7000
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "distribution",
+              "value": -700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "craft-soda-boom",
+          "headline": "Craft soda goes mainstream",
+          "body": "Fictional: shoppers across the region trade up from big-brand colas to independent sodas.",
+          "weight": 3500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 1000
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "new-state",
+          "title": "Expand into the neighboring state",
+          "text": "New distributor, new coolers, a launch campaign across the border.",
+          "tags": [
+            "expansion",
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 7000000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 20000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "minCash",
+              "cents": 7000000
+            }
+          ],
+          "tradeoff": "Big upside if you can fill the volume. Higher overhead for good.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        },
+        {
+          "id": "subscription-box",
+          "title": "Sell mixed packs online by subscription",
+          "text": "Monthly boxes shipped direct to fans.",
+          "tags": [
+            "innovation",
+            "loyalty"
+          ],
+          "costCents": 1800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 5
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Your biggest fans pay more and stay. Small volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "bottler-partner",
+          "title": "License a regional bottler",
+          "text": "Let an established bottler make and ship your cans for a fee.",
+          "tags": [
+            "distribution",
+            "efficiency"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": 6
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach without capital. Thinner margin per can.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "home-turf",
+          "title": "Double down at home",
+          "text": "Deepen marketing where you already win.",
+          "tags": [
+            "marketing",
+            "loyalty"
+          ],
+          "costCents": 1800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safer growth. Leaves the new market to your rival.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-regional",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "wc-loan-going-regional",
+          "title": "Take a working-capital loan",
+          "text": "Borrow $40,000 from the bank to keep investing. Interest is charged every round until the season ends, and the debt counts against your cash score.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 600
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "metricAtMost",
+              "field": "debtCents",
+              "value": 0
+            }
+          ],
+          "tradeoff": "Buys you runway. You pay interest every round and finish with less net cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        }
+      ]
+    },
+    {
+      "id": "supply-squeeze",
+      "title": "The Supply Squeeze",
+      "brief": "An aluminum shortage is pushing can prices up across the industry. Your margins are about to get tested.",
+      "quietWeight": 1500,
+      "events": [
+        {
+          "id": "can-shortage",
+          "headline": "Aluminum can prices spike",
+          "body": "Fictional: every soda brand pays more per can this season.",
+          "weight": 7000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 6
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "lock-supplier",
+          "title": "Sign a two-year can contract",
+          "text": "Prepay a supplier to lock price and supply.",
+          "tags": [
+            "efficiency",
+            "capacity"
+          ],
+          "costCents": 4000000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Contracted cans arrive at the locked price",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "unitCostCents",
+                  "value": -14
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive now. Cheaper and steadier from next round.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": false
+        },
+        {
+          "id": "glass-premium",
+          "title": "Launch a premium glass-bottle line",
+          "text": "Glass bottles at a higher price for restaurants and bars.",
+          "tags": [
+            "brand",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 15
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Sidesteps cans and lifts price. Fewer value shoppers.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "raise-price-cans",
+          "title": "Raise prices to cover the cans",
+          "text": "Add 20 cents and say why on social.",
+          "tags": [
+            "price",
+            "margin"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 20
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects margin. Some shoppers switch.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "absorb-costs",
+          "title": "Absorb it and tell fans",
+          "text": "Hold price and own the story.",
+          "tags": [
+            "trust",
+            "marketing"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Wins goodwill while margins shrink.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-supply",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "wc-loan-supply-squeeze",
+          "title": "Take a working-capital loan",
+          "text": "Borrow $40,000 from the bank to keep investing. Interest is charged every round until the season ends, and the debt counts against your cash score.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 600
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "metricAtMost",
+              "field": "debtCents",
+              "value": 0
+            }
+          ],
+          "tradeoff": "Buys you runway. You pay interest every round and finish with less net cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        }
+      ]
+    },
+    {
+      "id": "the-copycat",
+      "title": "The Copycat",
+      "brief": "A national soda giant just launched a lookalike of your category with a massive ad budget. It is not after your rival. It is after both of you.",
+      "quietWeight": 2000,
+      "events": [
+        {
+          "id": "giant-ads",
+          "headline": "The giant's lookalike floods TV and feeds",
+          "body": "Fictional: a national brand outspends everyone in the region.",
+          "weight": 6000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": -600
+            },
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "origin-story",
+          "title": "Tell your origin story everywhere",
+          "text": "Founders, hometown, real recipe: make the giant look generic.",
+          "tags": [
+            "marketing",
+            "trust",
+            "brand"
+          ],
+          "costCents": 2400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Authenticity is your edge. Costs a big round of profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "creator-army",
+          "title": "Pay a hundred local creators",
+          "text": "Micro-creators in every neighborhood you sell.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast reach. Fades without follow-through.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 2000,
+            "label": "A creator's old posts resurface and drag you into it",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -700
+              }
+            ]
+          }
+        },
+        {
+          "id": "defend-price",
+          "title": "Undercut the giant on price",
+          "text": "Drop price to keep value shoppers.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -15
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "price-cut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps volume. You cannot outlast a giant on price.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "innovation-sprint",
+          "title": "Ship two new flavors in a month",
+          "text": "Out-innovate a company that moves slowly.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 2500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Plays to your speed. Product risk is real.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 1500,
+            "label": "One flavor misses badly",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "hold-copycat",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "wc-loan-the-copycat",
+          "title": "Take a working-capital loan",
+          "text": "Borrow $40,000 from the bank to keep investing. Interest is charged every round until the season ends, and the debt counts against your cash score.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 600
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "metricAtMost",
+              "field": "debtCents",
+              "value": 0
+            }
+          ],
+          "tradeoff": "Buys you runway. You pay interest every round and finish with less net cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        }
+      ]
+    },
+    {
+      "id": "healthy-turn",
+      "title": "The Healthy Turn",
+      "brief": "The city council is debating a sugar tax, and shoppers are reading labels like never before. Your recipe is now a strategy question.",
+      "quietWeight": 2500,
+      "events": [
+        {
+          "id": "sugar-tax",
+          "headline": "City passes a soda sugar tax",
+          "body": "Fictional: sugary drinks cost more on every shelf.",
+          "weight": 4000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 4
+            },
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "reformulate",
+          "title": "Cut sugar across the whole line",
+          "text": "Rework every flavor with less sugar.",
+          "tags": [
+            "innovation",
+            "trust"
+          ],
+          "costCents": 2500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 600
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Lower-sugar recipes win label readers",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 500
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future-proofs the brand. Loyal fans may miss the old taste.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 3000,
+            "label": "Longtime fans say it tastes different",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "loyalty",
+                "value": -900
+              }
+            ]
+          }
+        },
+        {
+          "id": "zero-expansion",
+          "title": "Expand the zero-sugar range",
+          "text": "Three more zero-sugar flavors.",
+          "tags": [
+            "innovation",
+            "brand"
+          ],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "new-line",
+              "present": true
+            }
+          ],
+          "tradeoff": "Builds on what already works.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "treat-positioning",
+          "title": "Own the 'real treat' position",
+          "text": "Market full sugar as an honest weekend treat.",
+          "tags": [
+            "brand",
+            "marketing"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Clear identity and a higher price. Narrower audience.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "community-fund",
+          "title": "Fund youth sports with a share of sales",
+          "text": "Put money and your name behind local leagues.",
+          "tags": [
+            "trust",
+            "loyalty"
+          ],
+          "costCents": 1600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Earns trust with families and the council.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-healthy",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "season-finale",
+      "title": "Season Finale",
+      "brief": "The season ends with one big call. A national retailer is watching, investors are calling, and your fans are waiting to see what you become.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "retailer-feature",
+          "headline": "National retailer features the season's breakout soda",
+          "body": "Fictional: a national chain spotlights the most trusted brand.",
+          "weight": 2500,
+          "requirements": [
+            {
+              "kind": "metricAtLeast",
+              "field": "trust",
+              "value": 7000
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "holiday-rush",
+          "headline": "Holiday party season lifts drink sales",
+          "body": "Fictional: demand jumps for the holidays.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 800
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "national-pitch",
+          "title": "Win a national retail test",
+          "text": "Ship to 500 stores in a national chain on thin terms.",
+          "tags": [
+            "distribution",
+            "expansion"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach and prestige at a thinner margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "fan-finale",
+          "title": "Throw a fan appreciation finale",
+          "text": "Free concert, limited cans, a thank-you to your best customers.",
+          "tags": [
+            "loyalty",
+            "trust",
+            "marketing"
+          ],
+          "costCents": 2000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Ends the season with your fans closer than ever.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "premium-finale",
+          "title": "Release a collector's edition",
+          "text": "Numbered premium cans at a collector price.",
+          "tags": [
+            "brand",
+            "innovation"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 15
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "High margin, small audience.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "harvest-finale",
+          "title": "Harvest: cut spending and bank cash",
+          "text": "Trim overhead 8% and pause discretionary spending.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": -900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects this round's profit. Awareness fades.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-finale",
+          "title": "Steady course: keep the basics running",
+          "text": "Word of mouth and store visits only, and trim overhead 3%.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 450
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your brand alive for little money. Your rival gets the bigger headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
     }
   ],
   "rivalPolicy": [
@@ -1283,7 +2926,8 @@
     "Interest is 1.5% of outstanding debt per round. Starting debt is zero.",
     "Awareness fades 4% per round without reinforcement. Loyalty drifts 8% per round toward trust.",
     "Results are a simplified teaching simulation, not a forecast or business advice.",
-    "Executive difficulty only: the player starts with a $50,000 loan, repaid in full at the end of round 3, and 20% higher overhead. Repayment is a financing cash flow, not an operating expense."
+    "Executive difficulty only: the player starts with a $50,000 loan, repaid in full at the end of round 3, and 20% higher overhead. Repayment is a financing cash flow, not an operating expense.",
+    "Campaign format plays a 10-round season; quick and daily play the original 3 rounds unchanged."
   ],
   "lessonMetadata": {
     "objectives": [
@@ -1332,6 +2976,81 @@
         "Wide but generic distribution",
         "Little brand loyalty"
       ]
+    }
+  },
+  "formatConfig": {
+    "quick": {
+      "rounds": [
+        "opening-bell",
+        "the-counterpunch",
+        "make-or-break"
+      ],
+      "label": "Quick battle"
+    },
+    "daily": {
+      "rounds": [
+        "opening-bell",
+        "the-counterpunch",
+        "make-or-break"
+      ],
+      "label": "Daily challenge"
+    },
+    "campaign": {
+      "rounds": [
+        "opening-bell",
+        "the-counterpunch",
+        "summer-showdown",
+        "shelf-wars",
+        "make-or-break",
+        "going-regional",
+        "supply-squeeze",
+        "the-copycat",
+        "healthy-turn",
+        "season-finale"
+      ],
+      "objectives": [
+        {
+          "metric": "cumulativeOperatingProfitCents",
+          "label": "Operating profit (10 rounds)",
+          "baseline": -5000000,
+          "target": 14000000,
+          "direction": "higher",
+          "weight": 30
+        },
+        {
+          "metric": "finalShareBp",
+          "label": "Final market share",
+          "baseline": 3000,
+          "target": 4600,
+          "direction": "higher",
+          "weight": 25
+        },
+        {
+          "metric": "cashRetainedBp",
+          "label": "Cash resilience (vs. starting cash)",
+          "baseline": 6000,
+          "target": 14000,
+          "direction": "higher",
+          "weight": 20
+        },
+        {
+          "metric": "finalTrust",
+          "label": "Customer trust",
+          "baseline": 5500,
+          "target": 8300,
+          "direction": "higher",
+          "weight": 15
+        },
+        {
+          "metric": "finalInnovation",
+          "label": "Innovation",
+          "baseline": 5000,
+          "target": 9200,
+          "direction": "higher",
+          "weight": 10
+        }
+      ],
+      "label": "Season campaign"
     }
   }
 }

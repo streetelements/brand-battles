@@ -253,3 +253,14 @@ test('BB001 historic: side-specific brief, sourced record after each decision, n
   await expect(page.getByText(/What actually happened:/)).toHaveCount(1);
   await axe(page, 'historic history');
 });
+
+test('Campaign format: Fizz Frontier offers a 10-round season', async ({ page }) => {
+  await page.goto('/battles/fizz-frontier/setup');
+  await page.getByRole('button', { name: /^Campaign/ }).click();
+  await expect(page.getByText('Campaign, 10 rounds')).toBeVisible();
+  await axe(page, 'campaign setup');
+  await page.getByRole('button', { name: 'Launch battle' }).click();
+  await page.goto(page.url().replace(/brief$/, 'decision'));
+  await expect(page.getByText(/Round 1 of 10/).first()).toBeVisible();
+  await noOverflow(page);
+});

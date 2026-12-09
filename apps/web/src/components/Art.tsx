@@ -7,17 +7,19 @@ import { useId } from 'react';
 
 /* ------------------------------------------------------------------ cans */
 
-export type HeroObject = 'can' | 'bottle' | 'washer';
+export type HeroObject = 'can' | 'bottle' | 'washer' | 'sneaker';
 /** Original product art per industry. Never a company's real logo or packaging. */
 export function heroObjectFor(industry: string): HeroObject {
   const i = industry.toLowerCase();
   if (i.includes('food') || i.includes('sauce')) return 'bottle';
   if (i.includes('laund') || i.includes('local services')) return 'washer';
+  if (i.includes('footwear') || i.includes('shoe')) return 'sneaker';
   return 'can';
 }
 export function Can({ color, name, className, kind = 'can' }: { color: string; name: string; className?: string; kind?: HeroObject }) {
   if (kind === 'bottle') return <SauceBottle color={color} name={name} className={className} />;
   if (kind === 'washer') return <Washer color={color} name={name} className={className} />;
+  if (kind === 'sneaker') return <Sneaker color={color} name={name} className={className} />;
   const id = useId().replace(/:/g, '');
   const short = name.split(' ')[0]!.toUpperCase();
   return (
@@ -75,6 +77,28 @@ function SauceBottle({ color, name, className }: { color: string; name: string; 
       <path d="M60 132 Q70 146 64 156 Q72 152 70 142 Q80 156 70 170 Q60 178 50 170 Q42 160 52 148 Q52 156 58 156 Q52 144 60 132 Z" fill={color} />
       <text x="60" y="186" textAnchor="middle" fontFamily="Barlow, sans-serif" fontWeight="900" fontStyle="italic" fontSize={name.length > 11 ? 8 : name.length > 8 ? 9.5 : 12} fill="#0b0412">{words.join(' ')}</text>
       <path d="M36 92 L42 88 L40 200 L34 200 Z" fill="#fff" opacity="0.25" />
+    </svg>
+  );
+}
+
+function Sneaker({ color, name, className }: { color: string; name: string; className?: string }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} sneaker, illustration`}>
+      <defs>
+        <linearGradient id={`up-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity="0.85" /><stop offset="0.35" stopColor={color} /><stop offset="1" stopColor="#0d0517" /></linearGradient>
+        <radialGradient id={`kglow-${id}`} cx="0.5" cy="0.55" r="0.5"><stop offset="0" stopColor={color} stopOpacity="0.5" /><stop offset="1" stopColor={color} stopOpacity="0" /></radialGradient>
+      </defs>
+      <ellipse cx="60" cy="128" rx="64" ry="80" fill={`url(#kglow-${id})`} />
+      <ellipse cx="60" cy="170" rx="46" ry="6" fill="#000" opacity="0.55" />
+      <g transform="translate(60 128) rotate(-16) scale(0.66) translate(-61 -110)">
+        <path d="M-20 140 L-20 112 Q-18 96 0 92 L28 88 Q40 70 58 66 L78 64 Q90 64 92 76 L96 104 Q130 108 140 124 L140 140 Z" fill={`url(#up-${id})`} />
+        <path d="M-24 140 L144 140 Q146 152 134 154 L-14 154 Q-26 152 -24 140 Z" fill="#f5f2fa" />
+        <path d="M-24 150 L144 150" stroke="#1a0a2b" strokeWidth="3" opacity="0.5" />
+        <g stroke="#f5f2fa" strokeWidth="3" strokeLinecap="round" opacity="0.9">{[0, 1, 2, 3].map((i) => <line key={i} x1={34 + i * 12} y1={86 - i * 3} x2={44 + i * 12} y2={96 - i * 3} />)}</g>
+        <circle cx="96" cy="120" r="7" fill="#f5f2fa" opacity="0.85" />
+        <text x="40" y="128" textAnchor="middle" fontFamily="Barlow, sans-serif" fontWeight="900" fontStyle="italic" fontSize={name.length > 8 ? 13 : 17} fill="#0b0412" opacity="0.9">{name.toUpperCase()}</text>
+      </g>
     </svg>
   );
 }

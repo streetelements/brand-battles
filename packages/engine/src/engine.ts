@@ -4,6 +4,7 @@ import { clamp, clampIndex, largestRemainder, mulDivFloor, mulExact } from './ma
 import { makeRng, shuffle, weightedPick } from './prng';
 import { fingerprint } from './hash';
 import {
+  type Format,
   ENGINE_VERSION, EngineError,
   type CompanySnapshot, type CompanyState, type GameState, type Ledger, type SessionSetup, type TurnResult,
 } from './types';
@@ -13,7 +14,35 @@ const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 /* ------------------------------------------------------------------ setup */
 
-export function createSession(scenario: Scenario, setup: SessionSetup): GameState {
+const projected = new WeakMap<Scenario, Map<string, Scenario>>();
+/**
+ * The scenario as played in one format: the format's rounds in order and its scoring targets.
+ * Idempotent and cached, so every engine entry point can call it safely.
+ */
+export function forFormat(scenario: Scenario, format: Format): Scenario {
+  const cfg = scenario.formatConfig?.[format];
+  if (!cfg) return scenario;
+  let byFormat = projected.get(scenario);
+  if (!byFormat) { byFormat = new Map(); projected.set(scenario, byFormat); }
+  const hit = byFormat.get(format);
+  if (hit) return hit;
+  const out: Scenario = {
+    ...scenario,
+    rounds: cfg.rounds.map((id) => scenario.rounds.find((r) => r.id === id)!),
+    objectives: cfg.objectives ?? scenario.objectives,
+    formatConfig: undefined,
+  };
+  byFormat.set(format, out);
+  projected.set(out, new Map([[format, out]]));
+  return out;
+}
+/** Number of rounds a format plays. */
+export function roundCount(scenario: Scenario, format: Format): number {
+  return scenario.formatConfig?.[format]?.rounds.length ?? scenario.rounds.length;
+}
+
+export function createSession(baseScenario: Scenario, setup: SessionSetup): GameState {
+  const scenario = forFormat(baseScenario, setup.format);
   const side = scenario.companies.find((c) => c.id === setup.side && c.playable);
   if (!side) throw new EngineError('invalid_setup', `side ${setup.side} is not a playable company`);
   if (!scenario.difficultyProfiles[setup.difficulty]) throw new EngineError('invalid_setup', 'unknown difficulty');
@@ -203,7 +232,7 @@ function toggle(list: string[], flag: string, on: boolean) {
 /* ------------------------------------------------------------- queries */
 
 export function currentRound(scenario: Scenario, state: GameState) {
-  return scenario.rounds[state.round];
+  return forFormat(scenario, state.format).rounds[state.round];
 }
 
 export interface OptionView {
@@ -335,7 +364,8 @@ export interface ResolveOptions {
   preview?: boolean;
 }
 
-export function applyTurn(scenario: Scenario, prev: GameState, optionId: string, opts: ResolveOptions = {}): { state: GameState; result: TurnResult } {
+export function applyTurn(baseScenario: Scenario, prev: GameState, optionId: string, opts: ResolveOptions = {}): { state: GameState; result: TurnResult } {
+  const scenario = forFormat(baseScenario, prev.format);
   if (prev.status !== 'active') throw new EngineError('game_over', 'session is finished');
   if (prev.scenarioId !== scenario.id || prev.scenarioVersion !== scenario.version) throw new EngineError('invalid_state', 'scenario version mismatch');
   const round = scenario.rounds[prev.round];

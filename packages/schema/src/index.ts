@@ -250,6 +250,16 @@ export const Scenario = z.object({
   }),
   objectives: z.array(Objective).min(1).max(6),
   rounds: z.array(Round).min(1).max(12),
+  /**
+   * Optional per-format cut of the rounds (by id, in play order) and scoring targets.
+   * A format without an entry plays every round with the base objectives.
+   * Campaign format must play 8 to 12 rounds.
+   */
+  formatConfig: z.record(z.enum(['quick', 'campaign', 'daily']), z.object({
+    rounds: z.array(Id).min(1).max(12),
+    objectives: z.array(Objective).min(1).max(6).optional(),
+    label: z.string().max(40).optional(),
+  })).optional(),
   rivalPolicy: z.array(RivalAction).min(1).max(16),
   difficultyProfiles: z.record(Difficulty, DifficultyProfile),
   sources: z.array(Source).default([]),
@@ -277,6 +287,17 @@ export const Scenario = z.object({
   authorId: z.string(),
   visibility: z.enum(['public', 'private', 'class']),
 }).superRefine((s, ctx) => {
+  const roundIds = new Set(s.rounds.map((r) => r.id));
+  for (const f of s.formats) {
+    const cfg = s.formatConfig?.[f];
+    const n = cfg ? cfg.rounds.length : s.rounds.length;
+    if (f === 'campaign' && (n < 8 || n > 12)) ctx.addIssue({ code: 'custom', message: `campaign format must play 8 to 12 rounds (got ${n})` });
+    if (cfg) {
+      for (const id of cfg.rounds) if (!roundIds.has(id)) ctx.addIssue({ code: 'custom', message: `formatConfig.${f} references unknown round ${id}` });
+      if (new Set(cfg.rounds).size !== cfg.rounds.length) ctx.addIssue({ code: 'custom', message: `formatConfig.${f} repeats a round` });
+      if (cfg.objectives && cfg.objectives.reduce((a, o) => a + o.weight, 0) !== 100) ctx.addIssue({ code: 'custom', message: `formatConfig.${f} objective weights must total 100` });
+    }
+  }
   const total = s.objectives.reduce((a, o) => a + o.weight, 0);
   if (total !== 100) ctx.addIssue({ code: 'custom', message: `objective weights must total 100 (got ${total})` });
   const segTotal = s.segments.reduce((a, g) => a + g.weightBp, 0);

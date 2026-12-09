@@ -7,6 +7,7 @@ import { PoweredBy } from '../components/Layout';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
 import { money, units } from '../lib/format';
+import { forFormat, roundCount } from '@bb/engine';
 import { dailySeed, isPractice, officialAttempt, timeLeft, utcDate } from '../lib/daily';
 
 export function useSessions(): SavedSession[] {
@@ -145,7 +146,7 @@ export function Play() {
         <ModeCard icon="hourglass" title="Historic" text="Real rivalries at documented decision points, with every historical fact cited. Start with Coca-Cola vs. Pepsi, 1975 to 1985." to="/battles?kind=real" status="Play now" />
         <ModeCard icon="person" title="Personal" text="Model your own business with your own numbers, private by default. Arrives with the scenario creator." status="Planned" />
       </div>
-      <p className="muted">Formats: Quick battles run 3 to 5 rounds in about 10 minutes and the daily runs 3 rounds. Campaigns (8 to 12 rounds) are in development.</p>
+      <p className="muted">Formats: Quick battles run 3 to 5 rounds in about 10 minutes and the daily runs 3 rounds. Campaigns play a full season of 8 to 12 rounds; pick Campaign on the battle setup screen where a battle offers one.</p>
     </div>
   );
 }
@@ -175,6 +176,10 @@ export function BattleSelect() {
   const [sideRaw, setSide] = useState(playable[0]!.id);
   const side = playable.some((c) => c.id === sideRaw) ? sideRaw : playable[0]!.id;
   const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
+  const [formatRaw, setFormat] = useState<'quick' | 'campaign'>('quick');
+  const format = formatRaw === 'campaign' && s.formats.includes('campaign') ? 'campaign' : 'quick';
+  const played = forFormat(s, format);
+  const minutes = Math.round(s.estimatedMinutes * played.rounds.length / roundCount(s, 'quick'));
   const [error, setError] = useState<string | null>(null);
 
   const list = all.filter((x) => (kind === 'all' || (kind === 'real') === !x.fictional) && (industry === 'all' || x.industry === industry)
@@ -183,7 +188,7 @@ export function BattleSelect() {
   useEffect(() => { if (list.length && !list.some((x) => x.slug === picked)) setPicked(list[0]!.slug); }, [kind, industry, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const launch = () => {
-    const created = startSession(s, { side, difficulty, format: 'quick' });
+    const created = startSession(s, { side, difficulty, format });
     if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
     nav(`/session/${created.id}/brief`);
   };
@@ -251,6 +256,13 @@ export function BattleSelect() {
             <fieldset className="panel stack" style={{ ['--s' as string]: '12px' }}>
               <legend className="sr-only">Set battle options</legend>
               <div className="panel-head" aria-hidden="true"><span className="badge">4</span><span className="title">Set battle options</span></div>
+              {s.formats.includes('campaign') && <>
+                <div className="label" id="fmt-l" style={{ fontWeight: 800, fontSize: 14 }}>Format</div>
+                <div className="diff-grid fmt-grid" role="group" aria-labelledby="fmt-l">
+                  <button className="diff-btn" aria-pressed={format === 'quick'} onClick={() => setFormat('quick')}><Icon name="bolt" /><strong>Quick battle</strong><span>{roundCount(s, 'quick')} rounds, about {s.estimatedMinutes} min</span></button>
+                  <button className="diff-btn" aria-pressed={format === 'campaign'} onClick={() => setFormat('campaign')}><Icon name="calendar" /><strong>Campaign</strong><span>{roundCount(s, 'campaign')} rounds, a full season</span></button>
+                </div>
+              </>}
               <div className="label" id="diff-l" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
               <div className="diff-grid" role="group" aria-labelledby="diff-l">
                 {(['explorer', 'competitor', 'executive'] as const).map((d) => (
@@ -262,8 +274,8 @@ export function BattleSelect() {
               <p className="tiny muted" style={{ margin: 0 }}>{s.difficultyProfiles[difficulty]!.description}</p>
               <dl className="kv">
                 {!s.fictional && <><dt><Icon name="hourglass" />Era</dt><dd>{s.era}</dd></>}
-                <dt><Icon name="calendar" />Format</dt><dd>Quick, {s.rounds.length} rounds</dd>
-                <dt><Icon name="hourglass" />Time</dt><dd>About {s.estimatedMinutes} min</dd>
+                <dt><Icon name="calendar" />Format</dt><dd>{format === 'campaign' ? 'Campaign' : 'Quick'}, {played.rounds.length} rounds</dd>
+                <dt><Icon name="hourglass" />Time</dt><dd>About {minutes} min</dd>
                 <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
                 {s.difficultyProfiles[difficulty]!.loan && <><dt><Icon name="scales" />Loan</dt><dd>{money(s.difficultyProfiles[difficulty]!.loan!.principalCents)} due R{s.difficultyProfiles[difficulty]!.loan!.dueRound}</dd></>}
                 <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
@@ -271,7 +283,7 @@ export function BattleSelect() {
               </dl>
               <details>
                 <summary>How you are scored</summary>
-                <ul className="bullets small">{s.objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}</ul>
+                <ul className="bullets small">{played.objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}</ul>
               </details>
             </fieldset>
             {error && <p className="notice notice-warn" role="alert">{error}</p>}
@@ -298,7 +310,7 @@ function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean
         <p className="title" style={{ fontSize: 22, margin: 0 }}>{s.fictional ? <>{a!.name} <span className="magenta">vs</span> {b!.name}</> : <>{s.campaignId ? `${s.campaignId} · ` : ''}{s.era}</>}</p>
         <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}>{s.fictional ? <><span className="l1">{s.title.split(' ')[0]}</span><span className="l2">{s.title.split(' ').slice(1).join(' ')}</span></> : <><span className="l1">{a!.name}</span><span className="l2">vs. {b!.name}</span></>}</p>
         <p className="small" style={{ margin: '0 auto', color: 'var(--text)' }}>{s.subtitle}</p>
-        <div className="facts"><span>{s.industry}</span><span>{s.rounds.length} rounds</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sources.length} sources</span>}</div>
+        <div className="facts"><span>{s.industry}</span><span>{roundCount(s, 'quick')} rounds{s.formats.includes('campaign') ? ` or ${roundCount(s, 'campaign')}-round campaign` : ''}</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sources.length} sources</span>}</div>
       </div>
       <Can className="can-art" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} />
     </button>
@@ -385,7 +397,7 @@ export function RunList({ sessions }: { sessions: SavedSession[] }) {
           <li key={x.id} className="panel-quiet row between">
             <span>
               <strong>{sc?.title ?? x.scenarioId}</strong> as {sc ? companyName(sc, x.setup.side) : x.setup.side} · {x.setup.difficulty}{x.dailyDate ? ` · daily ${x.dailyDate}` : ''}
-              <span className="muted small"> · {x.status === 'active' ? `round ${x.choices.length + 1} of ${sc?.rounds.length ?? '?'}` : x.status === 'insolvent' ? 'ran out of cash' : `score ${x.score}`}</span>
+              <span className="muted small"> · {x.status === 'active' ? `round ${x.choices.length + 1} of ${sc ? roundCount(sc, x.setup.format) : '?'}` : x.status === 'insolvent' ? 'ran out of cash' : `score ${x.score}`}</span>
             </span>
             <Link to={href}>{x.status === 'active' ? 'Resume' : 'View report'}</Link>
           </li>

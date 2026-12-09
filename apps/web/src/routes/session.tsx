@@ -119,7 +119,9 @@ export function Brief() {
           </section>
           <section className="panel" aria-labelledby="as-h">
             <div className="panel-head"><Icon name="book" /><h2 id="as-h" className="title">Sources and assumptions</h2></div>
-            <p className="small" style={{ margin: '0 0 8px' }}><strong>No historical record.</strong> This battle is fully fictional and makes no real-world claims.</p>
+            {s.fictional
+              ? <p className="small" style={{ margin: '0 0 8px' }}><strong>No historical record.</strong> This battle is fully fictional and makes no real-world claims.</p>
+              : <p className="small" style={{ margin: '0 0 8px' }}><strong>{s.sources.length} cited sources, {s.history?.contested.length ?? 0} documented disagreements.</strong> The record for each round appears after you decide it; the full source list unlocks in the history view. Research beta, awaiting editorial review. Company names are used for reference only; no affiliation or endorsement is implied.</p>}
             <details><summary>Simulation assumptions</summary><ul className="bullets tiny">{s.assumptionNotes.map((n) => <li key={n}>{n}</li>)}</ul></details>
           </section>
         </div>
@@ -178,7 +180,7 @@ export function WarRoom() {
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
         {last && (
-          <p className="notice small">Last round: you chose <strong>{last.optionTitle}</strong>{last.rivalAction ? <>; {companyName(g.scenario, g.state.rivalId)} <strong>{last.rivalAction.label.toLowerCase()}</strong></> : ''}{last.event ? <>; market news: {last.event.headline}</> : ''}.</p>
+          <p className="notice small">Last round: you chose <strong>{last.optionTitle}</strong>{last.rivalAction ? <>; {companyName(g.scenario, g.state.rivalId)} <strong>{last.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}</strong></> : ''}{last.event ? <>; market news: {last.event.headline}</> : ''}.</p>
         )}
         <div className="section-banner"><span>Your executive team</span><span className="magenta">They will not all agree</span></div>
         <ul className="advisors">
@@ -361,7 +363,7 @@ export function Results() {
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
           <div style={{ textAlign: 'center' }}><span className="round-pill">Round {r.round} of {g.state.totalRounds} results</span></div>
-          <HeroTitle line1={g.state.status === 'insolvent' ? 'Out of' : 'The market'} line2={g.state.status === 'insolvent' ? 'cash' : 'moved'} sub={`You chose ${r.optionTitle}. ${r.rivalAction ? `${rivalName} ${r.rivalAction.label.toLowerCase()}.` : `${rivalName} made no move.`} ${r.event ? `Market news: ${r.event.headline}.` : 'No major market event this round.'}`} />
+          <HeroTitle line1={g.state.status === 'insolvent' ? 'Out of' : 'The market'} line2={g.state.status === 'insolvent' ? 'cash' : 'moved'} sub={`You chose ${r.optionTitle}. ${r.rivalAction ? `${rivalName} ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}.` : `${rivalName} made no move.`} ${r.event ? `Market news: ${r.event.headline}.` : 'No major market event this round.'}`} />
         </div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
@@ -518,13 +520,13 @@ export function News() {
     const a = r.after.find((c) => c.id === g.state.side)!;
     const bf = r.before.find((c) => c.id === g.state.side)!;
     if (r.event) out.push({ h: r.event.headline, b: r.event.body, round: r.round });
-    if (r.rivalAction) out.push({ h: r.rivalAction.headline.replace('Rival', rivalName), b: `${rivalName} ${r.rivalAction.label.toLowerCase()} in round ${r.round}.`, round: r.round });
+    if (r.rivalAction) out.push({ h: r.rivalAction.headline.replace('Rival', rivalName), b: `${rivalName} ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())} in round ${r.round}.`, round: r.round });
     const d = bf.shareBp === null ? null : (a.shareBp ?? 0) - bf.shareBp;
     out.push({
       h: d === null ? `${myName} opens the season with ${share(a.shareBp)} of the cooler` : d >= 0 ? `${myName} gains ground, now ${share(a.shareBp)} of sales` : `${myName} slips to ${share(a.shareBp)} as rivals press`,
       b: `After choosing to ${r.optionTitle.charAt(0).toLowerCase() + r.optionTitle.slice(1)}, ${myName} sold ${units(a.unitsSold)} cans this round.`, round: r.round,
     });
-    if (r.riskTriggered) out.push({ h: `${myName} faces fallout: ${r.riskTriggered.label.toLowerCase()}`, b: 'A risk attached to the chosen strategy materialized this round.', round: r.round });
+    if (r.riskTriggered) out.push({ h: `${myName} faces fallout: ${r.riskTriggered.label.replace(/^./, (c) => c.toLowerCase())}`, b: 'A risk attached to the chosen strategy materialized this round.', round: r.round });
     return out;
   });
   return (
@@ -623,7 +625,7 @@ export function Final() {
           <ol style={{ margin: 0, paddingLeft: 20 }}>
             {g.results.map((r) => {
               const L = r.ledgers.find((l) => l.companyId === me.id)!;
-              return <li key={r.round}><strong>{r.optionTitle}</strong>: {money(L.operatingProfitCents, { sign: true })} operating profit, {share(r.after.find((c) => c.id === me.id)!.shareBp)} share{r.rivalAction ? `; rival ${r.rivalAction.label.toLowerCase()}` : ''}{r.event ? `; ${r.event.headline.toLowerCase()}` : ''}{r.riskTriggered ? `; risk hit` : ''}.</li>;
+              return <li key={r.round}><strong>{r.optionTitle}</strong>: {money(L.operatingProfitCents, { sign: true })} operating profit, {share(r.after.find((c) => c.id === me.id)!.shareBp)} share{r.rivalAction ? `; rival ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}` : ''}{r.event ? `; ${r.event.headline.replace(/^./, (c) => c.toLowerCase())}` : ''}{r.riskTriggered ? `; risk hit` : ''}.</li>;
             })}
           </ol>
         </div>

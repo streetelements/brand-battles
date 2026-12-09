@@ -1,4 +1,5 @@
 import type { Scenario } from '@bb/schema';
+import { forFormat } from './engine';
 import type { GameState } from './types';
 import { clamp, mulDivFloor } from './math';
 
@@ -30,7 +31,8 @@ export function metricValue(state: GameState, metric: string): number {
     case 'finalShareBp': return p.shareBp ?? 0;
     case 'finalCashCents': return p.cashCents;
     case 'shareGainBp': return (p.shareBp ?? 0) - state.playerStartShareBp;
-    case 'cashRetainedBp': return state.playerStartCashCents > 0 ? mulDivFloor(p.cashCents, 10000, state.playerStartCashCents) : 0;
+    // Net of any debt still owed, so borrowing can never pad the score.
+    case 'cashRetainedBp': return state.playerStartCashCents > 0 ? mulDivFloor(Math.max(0, p.cashCents - p.debtCents), 10000, state.playerStartCashCents) : 0;
     case 'finalTrust': return p.trust;
     case 'finalInnovation': return p.innovation;
     case 'finalAwareness': return p.awareness;
@@ -44,7 +46,8 @@ export function metricValue(state: GameState, metric: string): number {
  * Integer math throughout: attainment in basis points, points floored per component.
  * Insolvency caps the total at 250.
  */
-export function scoreSession(scenario: Scenario, state: GameState): ScoreReport {
+export function scoreSession(baseScenario: Scenario, state: GameState): ScoreReport {
+  const scenario = forFormat(baseScenario, state.format);
   const components: ScoreComponent[] = scenario.objectives.map((o) => {
     const value = metricValue(state, o.metric);
     const span = o.target - o.baseline;

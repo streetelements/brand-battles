@@ -1,14 +1,14 @@
 # Test report
 
-Latest run: 2026-12-08 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
+Latest run: 2026-12-08 late night (campaign format, BB002, BB001 fact-check). Earlier: Dec 8 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
 
 ## Summary
 | Suite | Result |
 |---|---|
 | TypeScript typecheck (schema, engine, content, worker, web) | 5/5 pass |
 | Production build (`apps/web`) | Pass. JS 128 KB gzip (budget 300 KB) |
-| Vitest (engine, schema, API, catalog) | 36/36 pass. New: 300 seeded runs per scenario for all 4 scenarios (ledger reconciles, shares sum to 100%, every side sees 3+ options of its own), BB001 record completeness, start shares 23-26% Coke and 16-19% Pepsi, wrong-side options rejected, registry validation and publish gate. Golden snapshot hashes updated deliberately for engine 1.1.0; ledger values unchanged. |
-| Playwright e2e at 360, 768, 1440 px | 27/27 pass (9 tests x 3 viewports), zero axe violations. New: BB001 historic flow (side brief, record hidden before the decision, record shown after, history page with sources). |
+| Vitest (engine, schema, API, catalog) | 43/43 pass. Added: 300 seeded 10-round seasons (ledger reconciles, always an affordable move), campaign replay determinism, format projection, borrowing cannot pad cash score, BB002 record completeness, buyout-plus-IPO not free money. Earlier: New: 300 seeded runs per scenario for all 4 scenarios (ledger reconciles, shares sum to 100%, every side sees 3+ options of its own), BB001 record completeness, start shares 23-26% Coke and 16-19% Pepsi, wrong-side options rejected, registry validation and publish gate. Golden snapshot hashes updated deliberately for engine 1.1.0; ledger values unchanged. |
+| Playwright e2e at 360, 768, 1440 px | 30/30 pass (10 tests x 3 viewports), including campaign setup and launch. Earlier: 27/27 (9 tests x 3 viewports), zero axe violations. New: BB001 historic flow (side brief, record hidden before the decision, record shown after, history page with sources). |
 | Preview build smoke (memory router) | Pass: full game to final report, no console errors |
 
 ## Acceptance tests (spec section 11)
@@ -69,3 +69,12 @@ Screenshots: `docs/screenshots/{mobile-360,tablet-768,desktop-1440}-NN-*.png` (1
 
 Unit tests lock this in: big spender insolvent above 90%, a careful policy below 5% on both sides. G05 on Executive: first-shown 297-299, informed 402-419.
 Fixed during this pass: the new nav endorsement overrode the mobile hide rule and caused 13px overflow at 360px; caught by e2e and fixed.
+
+## Claude playtest, 2026-12-08 (scripted full games, then screenshots reviewed by Claude)
+| Battle | Side | Viewport | Result |
+|---|---|---|---|
+| BB001 | Pepsi | 1440 | 5 rounds to final; record shown after each round; history lists all 5 records and sources; no console errors |
+| BB001 | Coca-Cola | 360 | Same; no overflow, no console errors |
+| BB002 | Nike | 1440 | Same; found briefing "fully fictional" bug and soda-can art (both fixed) |
+| BB002 | Adidas | 360 | Same; found lowercased rival names in sentences (fixed) |
+This is not a substitute for the human playtest required before ready_for_approval.

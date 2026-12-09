@@ -5,6 +5,7 @@ import type { Difficulty, Scenario } from '@bb/schema';
 const s = getScenario(process.env.SLUG ?? 'fizz-frontier')!;
 const diff = (process.argv[2] ?? 'executive') as Difficulty;
 const N = Number(process.argv[3] ?? 200);
+const FORMAT = (process.env.FORMAT ?? 'quick') as 'quick' | 'campaign';
 type P = (s: Scenario, st: GameState, i: number) => string;
 const aff = (st: GameState) => availableOptions(s, st).filter((v) => v.affordable);
 const random: P = (_s, st, i) => { const o = aff(st); return o[makeRng(`r${i}`, 'seedgen', st.round + 1).nextInt(o.length)]!.option.id; };
@@ -27,7 +28,7 @@ for (const [name, pol] of [['random', random], ['big spender', spender], ['infor
   for (const side of s.companies.filter((c) => c.playable).map((c) => c.id)) {
     let ins = 0, tot = 0;
     for (let i = 0; i < N; i++) {
-      let st = createSession(s, { seed: `ex-${i}`, side, difficulty: diff, format: 'quick' });
+      let st = createSession(s, { seed: `ex-${i}`, side, difficulty: diff, format: FORMAT });
       while (st.status === 'active') st = applyTurn(s, st, pol(s, st, i)).state;
       if (st.status === 'insolvent') ins++;
       tot += scoreSession(s, st).score;

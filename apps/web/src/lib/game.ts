@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getScenario, SCENARIOS } from '@bb/content';
-import { applyTurn, createSession, hashState, replay, scoreSession, type GameState, type SessionSetup, type TurnResult } from '@bb/engine';
+import { applyTurn, createSession, hashState, replay, scoreSession, type GameState, type SessionSetup, type TurnResult, forFormat } from '@bb/engine';
 import type { Scenario } from '@bb/schema';
 import { commitTurn, getSession, newId, putSession, type CommitOutcome, type SavedSession } from './storage';
 
@@ -37,7 +37,7 @@ export function loadGame(id: string): LoadResult {
   try {
     const { state, results } = replay(scenario, saved.setup, saved.choices);
     if (hashState(state) !== saved.stateHash) return { ok: false, reason: 'corrupt' };
-    return { ok: true, game: { saved, scenario, state, results } };
+    return { ok: true, game: { saved, scenario: forFormat(scenario, saved.setup.format), state, results } };
   } catch {
     return { ok: false, reason: 'corrupt' };
   }
