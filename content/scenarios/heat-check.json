@@ -1,0 +1,1431 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "heat-check",
+  "slug": "heat-check",
+  "version": 1,
+  "status": "published",
+  "mode": "imagined",
+  "fictional": true,
+  "title": "Heat Check",
+  "subtitle": "Two cult hot sauce makers, one region full of fans and a pepper supply that can turn on you. Five rounds to become the sauce everyone reaches for.",
+  "industry": "Specialty foods",
+  "era": "Fictional present day",
+  "jurisdiction": "Fictional city",
+  "currency": "USD",
+  "estimatedMinutes": 12,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "blaze-theory",
+      "name": "Blaze Theory",
+      "tagline": "Big flavors, bold branding and a loud online following.",
+      "playable": true,
+      "color": "#FF4D2E",
+      "initial": {
+        "cashCents": 62500000,
+        "debtCents": 0,
+        "priceCents": 500,
+        "unitCostCents": 225,
+        "fixedCostCents": 6250000,
+        "capacity": 65000,
+        "awareness": 6000,
+        "loyalty": 5000,
+        "trust": 5600,
+        "innovation": 5600,
+        "distribution": 4600,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "saint-scorch",
+      "name": "Saint Scorch",
+      "tagline": "Slow-fermented, chef-favorite sauce with fierce loyalty and limited reach.",
+      "playable": true,
+      "color": "#FFC233",
+      "initial": {
+        "cashCents": 62500000,
+        "debtCents": 0,
+        "priceCents": 500,
+        "unitCostCents": 225,
+        "fixedCostCents": 6250000,
+        "capacity": 65000,
+        "awareness": 5000,
+        "loyalty": 5600,
+        "trust": 6600,
+        "innovation": 5200,
+        "distribution": 4800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "shelf-staples",
+      "name": "Mass-market and imported sauces",
+      "tagline": "Big-brand and imported hot sauces already on every shelf.",
+      "playable": false,
+      "color": "#8E8A99",
+      "initial": {
+        "cashCents": 250000000,
+        "debtCents": 0,
+        "priceCents": 400,
+        "unitCostCents": 175,
+        "fixedCostCents": 3750000,
+        "capacity": 70000,
+        "awareness": 6000,
+        "loyalty": 3800,
+        "trust": 5800,
+        "innovation": 2400,
+        "distribution": 7800,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "grocery",
+      "name": "Grocery shoppers",
+      "weightBp": 5000,
+      "referencePriceCents": 475,
+      "priceSensitivityBp": 18000
+    },
+    {
+      "id": "restaurants",
+      "name": "Restaurants and chefs",
+      "weightBp": 2500,
+      "referencePriceCents": 500,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "superfans",
+      "name": "Hot sauce superfans",
+      "weightBp": 2500,
+      "referencePriceCents": 600,
+      "priceSensitivityBp": 3000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 150,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit (5 rounds)",
+      "baseline": -5000000,
+      "target": 15000000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -300,
+      "target": 600,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (vs. starting cash)",
+      "baseline": 8000,
+      "target": 12000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Customer trust",
+      "baseline": 5500,
+      "target": 7500,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Innovation",
+      "baseline": 4500,
+      "target": 7000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "market-to-shelf",
+      "title": "Farmers Market to Shelf",
+      "brief": "Two small-batch hot sauce makers have built cult followings at farmers markets. A regional grocery buyer is now tasting samples from both, and food creators are starting to pay attention.",
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "grocery-trial",
+          "title": "Win a regional grocery trial",
+          "text": "Accept a 40-store trial with slotting fees and in-store demos.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 5000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "grocery",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shelf presence fast. Slotting fees and demos eat this round's profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "creator-tasting",
+          "title": "Send sauce to food creators",
+          "text": "Ship tasting kits to a hundred food creators and chefs.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap reach with the right fans. Results vary wildly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "new-pepper",
+          "title": "Develop a signature pepper blend",
+          "text": "Work with growers on a blend nobody else has.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 4000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "signature-blend",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "The signature blend wins over hot-sauce fans",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 500
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 300
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A real product edge that takes a round to show.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true
+        },
+        {
+          "id": "price-bottle",
+          "title": "Price below craft rivals",
+          "text": "Drop the shelf price to win trial purchases.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "priceCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "price-cut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More bottles in carts, less money per bottle.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r1",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "viral-moment",
+      "title": "The Viral Moment",
+      "brief": "A spicy-food challenge is trending online, and the restaurants downtown want house sauces with a story. Attention is cheap right now, and it can turn on you fast.",
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "trend-spike",
+          "headline": "Spicy food challenges explode online",
+          "body": "Fictional: demand for hot sauce jumps across the region.",
+          "weight": 3500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 1500
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "glass-costs",
+          "headline": "Glass bottle prices jump",
+          "body": "Fictional: packaging costs rise for every sauce maker.",
+          "weight": 2000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 12
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "ride-trend",
+          "title": "Ride the viral challenge",
+          "text": "Sponsor the trending challenge with an extreme limited bottle.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 3750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 2000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Huge reach overnight. Viral attention can backfire.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 3000,
+            "label": "A challenge video goes wrong and your name is attached",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -1100
+              }
+            ]
+          }
+        },
+        {
+          "id": "restaurant-partners",
+          "title": "Partner with downtown restaurants",
+          "text": "Become the house sauce at a dozen popular restaurants.",
+          "tags": [
+            "distribution",
+            "loyalty"
+          ],
+          "costCents": 4000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady exposure with people who eat out. Restaurants want volume discounts.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "limited-drop",
+          "title": "Release a numbered limited batch",
+          "text": "A small-run reserve bottle sold online only.",
+          "tags": [
+            "innovation",
+            "brand"
+          ],
+          "costCents": 2500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 25
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Raises your average price and builds collector buzz.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "quality-control",
+          "title": "Invest in batch consistency",
+          "text": "Lab testing and better heat consistency on every batch.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Unglamorous. Protects you when volume grows.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r2",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "pepper-shortage",
+      "title": "The Pepper Shortage",
+      "brief": "A bad harvest has made hot peppers scarce and expensive. Every sauce maker is scrambling for supply, and your recipe depends on it.",
+      "quietWeight": 1500,
+      "events": [
+        {
+          "id": "harvest-fail",
+          "headline": "Pepper harvest comes in short",
+          "body": "Fictional: pepper costs surge for every sauce maker in the region.",
+          "weight": 7000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 30
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "farm-contracts",
+          "title": "Sign multi-year grower contracts",
+          "text": "Lock in supply with prepayments to two farms.",
+          "tags": [
+            "capacity",
+            "efficiency"
+          ],
+          "costCents": 8750000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Contracted peppers arrive at locked-in prices",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "unitCostCents",
+                  "value": -40
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "capacity",
+                  "value": 5000
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big prepayment now. Lower and steadier costs next round.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": false
+        },
+        {
+          "id": "substitute-peppers",
+          "title": "Substitute cheaper peppers",
+          "text": "Quietly change the blend to cheaper peppers.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -20
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Saves money on every bottle. Fans may notice.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 4000,
+            "label": "Fans notice the recipe change and say so online",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -1300
+              },
+              {
+                "op": "add",
+                "target": "self",
+                "field": "loyalty",
+                "value": -600
+              },
+              {
+                "op": "setFlag",
+                "target": "self",
+                "flag": "recipe-changed",
+                "on": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "raise-price",
+          "title": "Raise the bottle price",
+          "text": "Pass the pepper cost on with a 40-cent price increase.",
+          "tags": [
+            "price",
+            "margin"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 40
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -150
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects margin. Some shoppers switch to cheaper bottles.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "transparency",
+          "title": "Tell fans the truth and hold price",
+          "text": "Explain the shortage openly and hold your price.",
+          "tags": [
+            "trust",
+            "marketing"
+          ],
+          "costCents": 2500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Earns loyalty while margins take the hit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r3",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "national-buyer",
+      "title": "The National Buyer",
+      "brief": "A national big-box chain wants one craft hot sauce in every store. The volume is enormous. So are the terms.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "food-festival",
+          "headline": "Your sauce wins a regional food festival award",
+          "body": "Fictional: judges name the most loved sauce of the year.",
+          "weight": 2500,
+          "requirements": [
+            {
+              "kind": "metricAtLeast",
+              "field": "loyalty",
+              "value": 6000
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "big-box-deal",
+          "title": "Take the big-box deal",
+          "text": "Accept national placement at a steep wholesale discount and add a co-packer.",
+          "tags": [
+            "distribution",
+            "capacity",
+            "expansion"
+          ],
+          "costCents": 7500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 2200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 30000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -37
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 1500000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Massive reach at thin margins. Hard to undo.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        },
+        {
+          "id": "sauce-club",
+          "title": "Launch a monthly sauce club",
+          "text": "Direct-to-fan subscription with new flavors every month.",
+          "tags": [
+            "loyalty",
+            "innovation"
+          ],
+          "costCents": 4500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Your best fans become recurring revenue. Grows slowly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "regional-depth",
+          "title": "Go deeper in regional grocery",
+          "text": "Add stores and demos in the region you already own.",
+          "tags": [
+            "distribution",
+            "marketing"
+          ],
+          "costCents": 3750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "grocery",
+              "present": true
+            }
+          ],
+          "tradeoff": "Lower risk growth where you are already known.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "ad-campaign",
+          "title": "Run a regional TV and streaming campaign",
+          "text": "Your first real ad campaign.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 5500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast awareness. Expensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r4",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "legacy-sauce",
+      "title": "Legacy Sauce",
+      "brief": "The season is ending. Food writers are ranking the year's best sauces, and investors are calling both founders. How you finish decides what kind of company you built.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "best-of",
+          "headline": "Food writers name the sauce of the year",
+          "body": "Fictional: a widely read ranking crowns the most trusted craft sauce.",
+          "weight": 2500,
+          "requirements": [
+            {
+              "kind": "metricAtLeast",
+              "field": "trust",
+              "value": 6800
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "reserve-line",
+          "title": "Launch a premium reserve line",
+          "text": "An aged, small-batch sauce at a collector price.",
+          "tags": [
+            "brand",
+            "innovation"
+          ],
+          "costCents": 3750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 37
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Higher margins and prestige. Fewer buyers.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "fan-rewards",
+          "title": "Reward your best fans",
+          "text": "Free bottles, early access and a fan council.",
+          "tags": [
+            "loyalty",
+            "trust"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Locks in loyalty. Modest immediate return.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "discount-blitz",
+          "title": "Run a holiday discount blitz",
+          "text": "Deep holiday discounts everywhere you sell.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -50
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Maximum bottles moved at the thinnest margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "harvest-sauce",
+          "title": "Harvest: cut spending and bank cash",
+          "text": "Trim overhead 8% and pause discretionary spending.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": -900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects profit this round. Awareness fades.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r5",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival keeps its plan steady",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "price-match",
+      "label": "Matches your price",
+      "headline": "Rival drops its bottle price to match yours",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "priceCents",
+          "factorBp": 9000
+        },
+        {
+          "op": "setFlag",
+          "target": "self",
+          "flag": "price-cut",
+          "on": true
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "flag",
+          "flag": "price-cut",
+          "present": false
+        }
+      ],
+      "baseWeight": 300,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 7000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "promo",
+      "label": "Launches a promotion blitz",
+      "headline": "Rival floods social feeds with spicy challenge videos",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 5000000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1800
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 2000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "territory",
+      "label": "Grabs territory",
+      "headline": "Rival wins your best grocery shelf placements",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 3750000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "rival",
+          "field": "distribution",
+          "value": -600
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 2500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "upgrade",
+      "label": "Upgrades its offer",
+      "headline": "Rival launches a new limited-edition flavor",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 6250000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 500
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": false
+    },
+    {
+      "id": "cost-cut",
+      "label": "Cuts costs",
+      "headline": "Rival quietly trims its recipe costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "unitCostCents",
+          "value": -10
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "trust",
+          "value": -200
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "when": [
+            {
+              "kind": "metricAtMost",
+              "field": "cashCents",
+              "value": 37500000
+            }
+          ],
+          "addWeight": 4000
+        }
+      ],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: less of your own cash plus a loan due at the end of round 4, higher overhead, a sharper rival and no estimates.",
+      "startingCashBp": 2400,
+      "fixedCostBp": 12500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 20000000,
+        "dueRound": 4
+      }
+    }
+  },
+  "sources": [],
+  "factualClaims": [],
+  "assumptionNotes": [
+    "Fully fictional companies, city and market. Any resemblance to real businesses is unintended.",
+    "Prices, costs, bottles and cash are normalized game values. A bottle sells for about $5 at the start.",
+    "Each round settles in cash immediately. No taxes or depreciation.",
+    "Results are a simplified teaching simulation, not a forecast or business advice."
+  ],
+  "briefing": {
+    "situation": "Blaze Theory and Saint Scorch both started at farmers markets and now sell in a handful of shops. Mass-market and imported sauces own most of the shelf and most of the price-conscious shoppers. A single season could turn one of these brands into a regional name, or burn through its savings.",
+    "challenges": [
+      "Mass-market sauces own the shelf and the low prices",
+      "Pepper and glass costs swing without warning",
+      "Viral attention can help or hurt overnight",
+      "Big retail deals squeeze margins hard"
+    ],
+    "opportunities": [
+      "Superfans pay for flavor and story",
+      "Restaurants want house sauces with personality",
+      "Subscriptions turn fans into recurring revenue",
+      "A signature pepper blend is hard to copy"
+    ],
+    "companyNotes": {
+      "blaze-theory": [
+        "Loudest brand online",
+        "Strong new-product energy",
+        "Trust still being built"
+      ],
+      "saint-scorch": [
+        "Most trusted by chefs and fans",
+        "Strong loyalty",
+        "Limited distribution"
+      ],
+      "shelf-staples": [
+        "Lowest prices",
+        "Everywhere already",
+        "Little loyalty"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Distinguish revenue from profit",
+      "Explain opportunity cost",
+      "Justify a strategy using evidence from the ledger"
+    ],
+    "vocabulary": {
+      "Slotting fee": "A payment some grocery stores charge to put a new product on the shelf.",
+      "Co-packer": "An outside manufacturer that produces your product under contract.",
+      "Gross margin": "The share of each sale left after the cost of making the product.",
+      "Subscription": "A recurring plan where customers pay regularly for regular deliveries.",
+      "Market share": "Your bottles sold divided by all hot sauce bottles sold."
+    }
+  },
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

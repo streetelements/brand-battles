@@ -7,12 +7,12 @@ import { getScenario } from '@bb/content';
 import { createSession, availableOptions, applyTurn, scoreSession, metricValue, type GameState } from '@bb/engine';
 import type { Difficulty } from '@bb/schema';
 
-const s = getScenario('fizz-frontier')!;
+const s = getScenario(process.env.SLUG ?? 'fizz-frontier')!;
 const N = Number(process.argv[2] ?? 40);
 const pct = (a: number[], p: number) => { const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; };
 
 for (const diff of ['explorer', 'competitor', 'executive'] as Difficulty[]) {
-  for (const side of ['lumen', 'torque']) {
+  for (const side of s.companies.filter((c) => c.playable).map((c) => c.id)) {
     const scores: number[] = [];
     const pathScores = new Map<string, number[]>();
     const metrics: Record<string, number[]> = {};

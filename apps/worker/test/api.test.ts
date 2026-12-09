@@ -12,7 +12,7 @@ describe('worker API', () => {
     const r = await app.request('/api/scenarios');
     expect(r.status).toBe(200);
     const j = await r.json() as { scenarios: { slug: string }[] };
-    expect(j.scenarios.map((s) => s.slug)).toEqual(['fizz-frontier']);
+    expect(j.scenarios.map((s) => s.slug)).toEqual(['fizz-frontier', 'coca-cola-vs-pepsi', 'spin-cycle', 'heat-check']);
   });
   it('G03/G12: server replay matches local engine and flags forged scores', async () => {
     const s = getScenario('fizz-frontier')!;

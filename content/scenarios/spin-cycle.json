@@ -1,0 +1,1420 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spin-cycle",
+  "slug": "spin-cycle",
+  "version": 1,
+  "status": "published",
+  "mode": "imagined",
+  "fictional": true,
+  "title": "Spin Cycle",
+  "subtitle": "Two new laundromat brands, one busy avenue and a neighborhood full of independents. Five rounds to win the wash.",
+  "industry": "Local services",
+  "era": "Fictional present day",
+  "jurisdiction": "Fictional city",
+  "currency": "USD",
+  "estimatedMinutes": 12,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "suds-city",
+      "name": "Suds City",
+      "tagline": "Bright, fast and tech-forward, with tap-to-pay ready to roll out.",
+      "playable": true,
+      "color": "#2EE6D6",
+      "initial": {
+        "cashCents": 37500000,
+        "debtCents": 0,
+        "priceCents": 300,
+        "unitCostCents": 135,
+        "fixedCostCents": 3750000,
+        "capacity": 65000,
+        "awareness": 5800,
+        "loyalty": 5000,
+        "trust": 6000,
+        "innovation": 5600,
+        "distribution": 4800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "foldhaus",
+      "name": "FoldHaus",
+      "tagline": "Spotless, friendly and community-minded, with deep neighborhood roots.",
+      "playable": true,
+      "color": "#FFB23F",
+      "initial": {
+        "cashCents": 37500000,
+        "debtCents": 0,
+        "priceCents": 300,
+        "unitCostCents": 135,
+        "fixedCostCents": 3750000,
+        "capacity": 65000,
+        "awareness": 5200,
+        "loyalty": 5400,
+        "trust": 6600,
+        "innovation": 4400,
+        "distribution": 5200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "independents",
+      "name": "Independent laundromats",
+      "tagline": "Long-time neighborhood laundromats with coin machines and loyal regulars.",
+      "playable": false,
+      "color": "#8E8A99",
+      "initial": {
+        "cashCents": 150000000,
+        "debtCents": 0,
+        "priceCents": 240,
+        "unitCostCents": 120,
+        "fixedCostCents": 2250000,
+        "capacity": 60000,
+        "awareness": 3200,
+        "loyalty": 4000,
+        "trust": 5800,
+        "innovation": 2200,
+        "distribution": 6200,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families",
+      "weightBp": 4500,
+      "referencePriceCents": 270,
+      "priceSensitivityBp": 22000
+    },
+    {
+      "id": "renters",
+      "name": "Students and renters",
+      "weightBp": 3500,
+      "referencePriceCents": 300,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "drop-off",
+      "name": "Drop-off customers",
+      "weightBp": 2000,
+      "referencePriceCents": 375,
+      "priceSensitivityBp": 4000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 150,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit (5 rounds)",
+      "baseline": -3000000,
+      "target": 9000000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -300,
+      "target": 600,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (vs. starting cash)",
+      "baseline": 8000,
+      "target": 12000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Customer trust",
+      "baseline": 5500,
+      "target": 7500,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Innovation",
+      "baseline": 4500,
+      "target": 7000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "grand-openings",
+      "title": "Grand Openings",
+      "brief": "Two new laundromat brands just opened on the same busy avenue. Independent laundromats have served this neighborhood for decades with coin machines and long waits. The first round decides who the neighborhood tries first.",
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "card-readers",
+          "title": "Install tap-to-pay machines",
+          "text": "Replace coin slots with card and phone payments on every machine.",
+          "tags": [
+            "innovation",
+            "capacity"
+          ],
+          "costCents": 4500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 6000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Modern and fast, which matters to younger customers. Capital spending, so cash drops but operating profit does not.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        },
+        {
+          "id": "price-per-load",
+          "title": "Cut the price per load",
+          "text": "Drop the wash price to undercut the independents.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "priceCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "price-cut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fills machines fast. Every load earns less and the rival can match it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "block-party",
+          "title": "Host a neighborhood open house",
+          "text": "Free first wash, music, coffee and a raffle for local families.",
+          "tags": [
+            "marketing",
+            "trust",
+            "loyalty"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds goodwill and word of mouth. Costs a round of profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "open-24",
+          "title": "Stay open 24 hours",
+          "text": "Add overnight staff so night-shift workers and students can wash anytime.",
+          "tags": [
+            "distribution",
+            "capacity"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 600000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reaches customers nobody else serves, with permanently higher overhead.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r1",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "the-app-era",
+      "title": "The App Era",
+      "brief": "Customers now expect to check machine availability from their phones and get laundry picked up. Meanwhile the water utility has warned about rate changes.",
+      "quietWeight": 3500,
+      "events": [
+        {
+          "id": "water-rates",
+          "headline": "City raises water rates for businesses",
+          "body": "A fictional rate increase raises the cost of every load this season.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 9
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "apartment-boom",
+          "headline": "New apartment towers open nearby",
+          "body": "Hundreds of new renters without in-unit washers move into the area.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 1200
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "laundry-app",
+          "title": "Launch a machine-finder app",
+          "text": "Show live machine availability and send done-washing alerts.",
+          "tags": [
+            "innovation",
+            "loyalty"
+          ],
+          "costCents": 3000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "app-live",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Customers love it once they use it. Adoption takes time.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true
+        },
+        {
+          "id": "wash-fold-delivery",
+          "title": "Start pickup and delivery",
+          "text": "Collect, wash, fold and return laundry for a premium price.",
+          "tags": [
+            "innovation",
+            "brand"
+          ],
+          "costCents": 3600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 22
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "delivery",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Opens the premium segment with a higher average price. Price-sensitive families may drift away.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "risk": {
+            "chanceBp": 2500,
+            "label": "Late deliveries draw online complaints",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -700
+              }
+            ]
+          }
+        },
+        {
+          "id": "radio-ads",
+          "title": "Run local radio and bus-stop ads",
+          "text": "Put the brand everywhere commuters look.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 2700000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast awareness. Fades without follow-through.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "deep-clean",
+          "title": "Refurbish and deep-clean everything",
+          "text": "New folding tables, brighter lights, spotless machines.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 1800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Customers notice clean stores. A quiet, steady advantage.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r2",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "second-location",
+      "title": "Second Location",
+      "brief": "A storefront near the community college just became available. Landlords are also pitching laundry-room contracts in apartment buildings.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "machine-breakdowns",
+          "headline": "A heat wave strains older machines",
+          "body": "Fictional: breakdowns spike across the neighborhood. Brands with newer equipment handle it better.",
+          "weight": 2500,
+          "requirements": [
+            {
+              "kind": "metricAtMost",
+              "field": "innovation",
+              "value": 5500
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -500
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "open-second",
+          "title": "Open a second laundromat",
+          "text": "Lease the storefront near the college and fit it out.",
+          "tags": [
+            "capacity",
+            "expansion",
+            "distribution"
+          ],
+          "costCents": 7500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 25000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 1200000
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "minCash",
+              "cents": 7500000
+            }
+          ],
+          "tradeoff": "Doubles your footprint, with permanently higher rent and payroll. Only pays if you can fill it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false
+        },
+        {
+          "id": "apartment-contracts",
+          "title": "Sign apartment laundry-room contracts",
+          "text": "Run machines inside nearby apartment buildings for a revenue share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 2250000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1800
+            },
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "distribution",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Locks in renters before they ever walk to a laundromat. Landlords take a cut.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "student-plan",
+          "title": "Launch a student wash plan",
+          "text": "Monthly flat-rate plan for college students.",
+          "tags": [
+            "loyalty",
+            "price"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -9
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds a loyal base at a slightly lower average price.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "delivery-scale",
+          "title": "Scale up pickup and delivery",
+          "text": "Add vans and drivers to the delivery service.",
+          "tags": [
+            "innovation",
+            "capacity"
+          ],
+          "costCents": 3750000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "delivery",
+              "present": true
+            }
+          ],
+          "tradeoff": "Grows the premium side of the business.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r3",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "utility-shock",
+      "title": "The Utility Shock",
+      "brief": "Gas and electricity prices for commercial dryers have jumped. Every laundromat in town faces the same question: absorb it, pass it on or invest your way out.",
+      "quietWeight": 2000,
+      "events": [
+        {
+          "id": "energy-spike",
+          "headline": "Commercial energy prices spike",
+          "body": "Fictional: drying costs rise for every laundromat in the city.",
+          "weight": 6000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 12
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "efficient-machines",
+          "title": "Install high-efficiency washers and dryers",
+          "text": "Replace older equipment with machines that use less water and energy.",
+          "tags": [
+            "innovation",
+            "efficiency"
+          ],
+          "costCents": 6000000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Efficient machines cut utility costs",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "unitCostCents",
+                  "value": -21
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big capital spend with a payoff next round and beyond.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": false
+        },
+        {
+          "id": "pass-through",
+          "title": "Raise prices to cover costs",
+          "text": "Add 20 cents per load and explain why on signs in every store.",
+          "tags": [
+            "price",
+            "margin"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 30
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects margins. Price-sensitive families may try the competition.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "membership",
+          "title": "Launch a membership plan",
+          "text": "Members pay monthly for discounted washes and free drying.",
+          "tags": [
+            "loyalty",
+            "innovation"
+          ],
+          "costCents": 2250000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Recurring revenue and loyalty. Discounts cut into margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "absorb",
+          "title": "Absorb the increase and advertise it",
+          "text": "Hold prices and tell the neighborhood you did.",
+          "tags": [
+            "marketing",
+            "trust"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Wins goodwill while margins shrink.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r4",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    },
+    {
+      "id": "neighborhood-champion",
+      "title": "Neighborhood Champion",
+      "brief": "The neighborhood association is choosing a business partner for its youth programs, and a local news crew is profiling the laundromat rivalry. This is the round that decides how you are remembered.",
+      "quietWeight": 4000,
+      "events": [
+        {
+          "id": "news-feature",
+          "headline": "Local news features the cleanest laundromat in town",
+          "body": "Fictional: a news segment spotlights the best-kept store.",
+          "weight": 2500,
+          "requirements": [
+            {
+              "kind": "metricAtLeast",
+              "field": "trust",
+              "value": 6800
+            }
+          ],
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "youth-league",
+          "title": "Sponsor the youth sports league",
+          "text": "Wash every team's uniforms free all season and put your name on the jerseys.",
+          "tags": [
+            "trust",
+            "loyalty",
+            "marketing"
+          ],
+          "costCents": 2400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Deep community goodwill. Modest immediate return.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "premium-push",
+          "title": "Push premium wash-and-fold",
+          "text": "Market the delivery service to busy professionals.",
+          "tags": [
+            "brand",
+            "innovation"
+          ],
+          "costCents": 2250000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 18
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Higher average price, a narrower audience.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "price-war-final",
+          "title": "Start a price war",
+          "text": "Cut 25 cents per load to grab every family in the area.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -30
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Maximum volume at the thinnest margin. Regulars read it as desperation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "harvest",
+          "title": "Harvest: cut spending and bank cash",
+          "text": "Trim overhead 8% and pause discretionary spending.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": -900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects this round's profit. Awareness fades.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        },
+        {
+          "id": "hold-r5",
+          "title": "Hold course and bank cash",
+          "text": "Trim overhead 4% and bank cash.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free round to make the next move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival keeps its plan steady",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "price-match",
+      "label": "Matches your price",
+      "headline": "Rival slashes its price per load to match yours",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "priceCents",
+          "factorBp": 9000
+        },
+        {
+          "op": "setFlag",
+          "target": "self",
+          "flag": "price-cut",
+          "on": true
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "flag",
+          "flag": "price-cut",
+          "present": false
+        }
+      ],
+      "baseWeight": 300,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 7000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "promo",
+      "label": "Launches a promotion blitz",
+      "headline": "Rival blankets the neighborhood with free-wash coupons",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 3000000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1800
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 2000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "territory",
+      "label": "Grabs territory",
+      "headline": "Rival signs laundry-room deals in apartment buildings near you",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 2250000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1000
+        },
+        {
+          "op": "add",
+          "target": "rival",
+          "field": "distribution",
+          "value": -600
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 2500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "upgrade",
+      "label": "Upgrades its offer",
+      "headline": "Rival rolls out new machines and a shiny app",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 3750000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 500
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": false
+    },
+    {
+      "id": "cost-cut",
+      "label": "Cuts costs",
+      "headline": "Rival quietly cuts staff hours to save money",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "unitCostCents",
+          "value": -6
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "trust",
+          "value": -200
+        }
+      ],
+      "requirements": [],
+      "baseWeight": 1500,
+      "modifiers": [
+        {
+          "when": [
+            {
+              "kind": "metricAtMost",
+              "field": "cashCents",
+              "value": 22500000
+            }
+          ],
+          "addWeight": 4000
+        }
+      ],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: less of your own cash plus a loan due at the end of round 4, higher overhead, a sharper rival and no estimates.",
+      "startingCashBp": 3600,
+      "fixedCostBp": 12000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 7500000,
+        "dueRound": 4
+      }
+    }
+  },
+  "sources": [],
+  "factualClaims": [],
+  "assumptionNotes": [
+    "Fully fictional companies, city and market. Any resemblance to real businesses is unintended.",
+    "Prices, costs, loads and cash are normalized game values. A load costs about $3 at the start.",
+    "Each round settles in cash immediately. No taxes or depreciation.",
+    "Results are a simplified teaching simulation, not a forecast or business advice."
+  ],
+  "briefing": {
+    "situation": "Suds City and FoldHaus opened within a block of each other on the busiest avenue in the neighborhood. Independent laundromats still wash about a third of the loads in the area with older machines and lower prices. Renters are moving in, utility costs are climbing and customers want to check machines from their phones.",
+    "challenges": [
+      "Independents undercut you on price",
+      "Water and energy costs can jump without warning",
+      "Machines and storefronts tie up capital",
+      "Customers leave fast after one bad experience"
+    ],
+    "opportunities": [
+      "New renters without in-unit washers",
+      "Pickup and delivery for busy professionals",
+      "Memberships that turn trips into habits",
+      "Community partnerships that build trust"
+    ],
+    "companyNotes": {
+      "suds-city": [
+        "Newest equipment and tech story",
+        "Strong awareness",
+        "Less community history"
+      ],
+      "foldhaus": [
+        "Most trusted brand on the avenue",
+        "Strong local relationships",
+        "Slower to adopt new technology"
+      ],
+      "independents": [
+        "Lowest prices",
+        "Long-time regulars",
+        "Old machines"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Distinguish revenue from profit",
+      "Explain opportunity cost",
+      "Justify a strategy using evidence from the ledger"
+    ],
+    "vocabulary": {
+      "Revenue": "Money from loads washed: loads times price.",
+      "Utility costs": "Water, gas and electricity used per load, part of the cost of each load.",
+      "Capital spending": "Money spent on machines or storefronts. It reduces cash but is not an operating expense.",
+      "Membership": "A recurring monthly plan that trades a discount for loyalty.",
+      "Market share": "Your loads washed divided by all loads washed in the neighborhood."
+    }
+  },
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

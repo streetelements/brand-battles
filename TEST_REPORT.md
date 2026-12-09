@@ -1,21 +1,21 @@
 # Test report
 
-Latest run: 2026-12-08 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
+Latest run: 2026-12-08 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
 
 ## Summary
 | Suite | Result |
 |---|---|
 | TypeScript typecheck (schema, engine, content, worker, web) | 5/5 pass |
 | Production build (`apps/web`) | Pass. JS 128 KB gzip (budget 300 KB) |
-| Vitest (engine, schema, API) | 25/25 pass, 2 golden snapshots (hashes updated deliberately for scenario v3; ledger values unchanged) |
-| Playwright e2e at 360, 768, 1440 px | 24/24 pass (8 tests x 3 viewports), zero axe violations |
+| Vitest (engine, schema, API, catalog) | 36/36 pass. New: 300 seeded runs per scenario for all 4 scenarios (ledger reconciles, shares sum to 100%, every side sees 3+ options of its own), BB001 record completeness, start shares 23-26% Coke and 16-19% Pepsi, wrong-side options rejected, registry validation and publish gate. Golden snapshot hashes updated deliberately for engine 1.1.0; ledger values unchanged. |
+| Playwright e2e at 360, 768, 1440 px | 27/27 pass (9 tests x 3 viewports), zero axe violations. New: BB001 historic flow (side brief, record hidden before the decision, record shown after, history page with sources). |
 | Preview build smoke (memory router) | Pass: full game to final report, no console errors |
 
 ## Acceptance tests (spec section 11)
 | ID | Status | Evidence |
 |---|---|---|
 | G01 | Pass | e2e: guest plays all 3 rounds to final at 3 viewports without login; every screen has a forward action. |
-| G02 | N/A | No historic Cola scenario exists yet. |
+| G02 | Partial | BB001 historic flow runs end to end at 3 viewports; record appears only after each decision. Editorial review of claims not yet done (human task). |
 | G03 | Pass | e2e rebuilds the browser's saved run in Node and compares state hashes (equal); worker test confirms server replay hash equals engine hash. |
 | G04 | Pass | 1,000 seeded runs (3,000 turns) across all difficulties and sides: ledger reconciles exactly, gross/operating profit identities hold, revenue = units x price, units <= capacity, sold + unmet = demand, shares sum to 10,000 bp, indices in range, no NaN/Infinity. Insolvency path tested with a forced low-cash variant (ends session, score capped at 250). |
 | G05 | Pass, calibration documented | 120 seeds per difficulty/side. Mean scores: first-shown 418-462, random 412-453, advisor-majority 443-476, informed rollout 491-564. First-shown is within 40 points of random (order behaves like chance) and the informed policy beats it by 71-104 points in every cohort. No 50% win-rate enforced. |

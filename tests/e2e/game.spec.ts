@@ -231,3 +231,25 @@ test('Executive shows the loan everywhere it matters', async ({ page }) => {
   await expect(page.getByText(/including \$50,000 you owe at the end of round 3/)).toBeVisible();
   await axe(page, 'executive decision');
 });
+
+test('BB001 historic: side-specific brief, sourced record after each decision, no hindsight', async ({ page }) => {
+  await page.goto('/battles?kind=real');
+  await expect(page.getByText(/Coca-Cola/).first()).toBeVisible();
+  await page.goto('/battles/coca-cola-vs-pepsi/setup');
+  await page.getByRole('button', { name: /^PepsiCo|^Pepsi/ }).first().click();
+  await page.getByRole('button', { name: 'Launch battle' }).click();
+  await expect(page.getByText(/Historic, /).first()).toBeVisible();
+  await noOverflow(page); await axe(page, 'historic brief');
+  await page.goto(page.url().replace(/brief$/, 'history'));
+  await expect(page.getByText('What actually happened')).toHaveCount(0);
+  await page.goto(page.url().replace(/history$/, 'decision'));
+  await expect(page.getByText(/1975/).first()).toBeVisible();
+  await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+  await page.getByRole('button', { name: /Lock decision/ }).click();
+  await expect(page).toHaveURL(/results/);
+  await expect(page.getByRole('heading', { name: /What actually happened/ })).toBeVisible();
+  await noOverflow(page); await axe(page, 'historic results');
+  await page.getByRole('link', { name: 'See sources and the full comparison' }).click();
+  await expect(page.getByText(/What actually happened:/)).toHaveCount(1);
+  await axe(page, 'historic history');
+});

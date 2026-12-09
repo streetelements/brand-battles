@@ -7,11 +7,21 @@ import { useId } from 'react';
 
 /* ------------------------------------------------------------------ cans */
 
-export function Can({ color, name, className }: { color: string; name: string; className?: string }) {
+export type HeroObject = 'can' | 'bottle' | 'washer';
+/** Original product art per industry. Never a company's real logo or packaging. */
+export function heroObjectFor(industry: string): HeroObject {
+  const i = industry.toLowerCase();
+  if (i.includes('food') || i.includes('sauce')) return 'bottle';
+  if (i.includes('laund') || i.includes('local services')) return 'washer';
+  return 'can';
+}
+export function Can({ color, name, className, kind = 'can' }: { color: string; name: string; className?: string; kind?: HeroObject }) {
+  if (kind === 'bottle') return <SauceBottle color={color} name={name} className={className} />;
+  if (kind === 'washer') return <Washer color={color} name={name} className={className} />;
   const id = useId().replace(/:/g, '');
   const short = name.split(' ')[0]!.toUpperCase();
   return (
-    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} can (fictional brand artwork)`}>
+    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} can, illustration`}>
       <defs>
         <linearGradient id={`body-${id}`} x1="0" x2="1">
           <stop offset="0" stopColor="#1a0a2b" />
@@ -41,6 +51,53 @@ export function Can({ color, name, className }: { color: string; name: string; c
         <text x="60" y="128" textAnchor="middle" fontFamily="Barlow, sans-serif" fontWeight="900" fontStyle="italic" fontSize="34" fill="#0b0412" opacity="0.9">{short}</text>
       </g>
       <path d="M30 60 L38 60 L34 180 L28 180 Z" fill="#fff" opacity="0.28" />
+    </svg>
+  );
+}
+
+function SauceBottle({ color, name, className }: { color: string; name: string; className?: string }) {
+  const id = useId().replace(/:/g, '');
+  const words = name.toUpperCase().split(' ');
+  return (
+    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} hot sauce bottle, illustration`}>
+      <defs>
+        <linearGradient id={`sauce-${id}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#1a0a2b" /><stop offset="0.2" stopColor={color} /><stop offset="0.42" stopColor="#ffffff" stopOpacity="0.75" />
+          <stop offset="0.55" stopColor={color} /><stop offset="1" stopColor="#0d0517" />
+        </linearGradient>
+        <radialGradient id={`sglow-${id}`} cx="0.5" cy="0.55" r="0.5"><stop offset="0" stopColor={color} stopOpacity="0.5" /><stop offset="1" stopColor={color} stopOpacity="0" /></radialGradient>
+      </defs>
+      <ellipse cx="60" cy="125" rx="66" ry="108" fill={`url(#sglow-${id})`} />
+      <ellipse cx="60" cy="222" rx="36" ry="5" fill="#000" opacity="0.55" />
+      <rect x="48" y="4" width="24" height="22" rx="4" fill="#0b0412" stroke={color} strokeWidth="2" />
+      <path d="M50 26 L70 26 L72 70 Q94 84 94 112 L94 206 Q94 218 82 218 L38 218 Q26 218 26 206 L26 112 Q26 84 48 70 Z" fill={`url(#sauce-${id})`} />
+      <rect x="30" y="122" width="60" height="70" rx="6" fill="#f5f2fa" opacity="0.94" />
+      <path d="M60 132 Q70 146 64 156 Q72 152 70 142 Q80 156 70 170 Q60 178 50 170 Q42 160 52 148 Q52 156 58 156 Q52 144 60 132 Z" fill={color} />
+      <text x="60" y="186" textAnchor="middle" fontFamily="Barlow, sans-serif" fontWeight="900" fontStyle="italic" fontSize={name.length > 11 ? 8 : name.length > 8 ? 9.5 : 12} fill="#0b0412">{words.join(' ')}</text>
+      <path d="M36 92 L42 88 L40 200 L34 200 Z" fill="#fff" opacity="0.25" />
+    </svg>
+  );
+}
+
+function Washer({ color, name, className }: { color: string; name: string; className?: string }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} washing machine, illustration`}>
+      <defs>
+        <linearGradient id={`wbody-${id}`} x1="0" x2="1"><stop offset="0" stopColor="#3a3346" /><stop offset="0.45" stopColor="#f2f1f5" /><stop offset="1" stopColor="#4a4552" /></linearGradient>
+        <radialGradient id={`wdoor-${id}`} cx="0.42" cy="0.4" r="0.6"><stop offset="0" stopColor="#ffffff" stopOpacity="0.8" /><stop offset="0.35" stopColor={color} /><stop offset="1" stopColor="#0d0517" /></radialGradient>
+        <radialGradient id={`wglow-${id}`} cx="0.5" cy="0.55" r="0.5"><stop offset="0" stopColor={color} stopOpacity="0.5" /><stop offset="1" stopColor={color} stopOpacity="0" /></radialGradient>
+      </defs>
+      <ellipse cx="60" cy="130" rx="70" ry="100" fill={`url(#wglow-${id})`} />
+      <ellipse cx="60" cy="222" rx="50" ry="6" fill="#000" opacity="0.55" />
+      <rect x="10" y="54" width="100" height="164" rx="10" fill={`url(#wbody-${id})`} />
+      <rect x="10" y="54" width="100" height="30" rx="10" fill={color} />
+      <text x="60" y="75" textAnchor="middle" fontFamily="Barlow, sans-serif" fontWeight="900" fontStyle="italic" fontSize={name.length > 10 ? 11 : 14} fill="#0b0412">{name.toUpperCase()}</text>
+      <circle cx="60" cy="146" r="42" fill="#1a0a2b" />
+      <circle cx="60" cy="146" r="35" fill={`url(#wdoor-${id})`} />
+      <path d="M36 152 Q48 140 60 152 Q72 164 84 152 L84 170 Q60 186 36 170 Z" fill="#fff" opacity="0.28" />
+      <circle cx="60" cy="146" r="35" fill="none" stroke="#f5f2fa" strokeOpacity="0.6" strokeWidth="2" />
+      <rect x="20" y="200" width="80" height="6" rx="3" fill="#0b0412" opacity="0.35" />
     </svg>
   );
 }
@@ -327,4 +384,14 @@ export function tagIcon(tags: string[]): string {
     ['trust', 'shield'], ['quality', 'shield'], ['loyalty', 'heart'], ['conserve', 'piggy'], ['efficiency', 'piggy'], ['brand', 'star']];
   for (const [t, i] of map) if (tags.includes(t)) return i;
   return 'target';
+}
+
+/**
+ * Real-company logo slot. Renders the owner-supplied file from /public/logos when the scenario
+ * names one; otherwise renders nothing, so the company name in text is the identifier.
+ * Logos are not redrawn in code.
+ */
+export function CompanyLogo({ logo, name, height = 40 }: { logo?: { file?: string; rights: string }; name: string; height?: number }) {
+  if (!logo?.file) return null;
+  return <img src={`${import.meta.env.BASE_URL}logos/${logo.file}`} alt={`${name} logo`} style={{ height, width: 'auto' }} />;
 }
