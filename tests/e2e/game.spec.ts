@@ -220,3 +220,14 @@ test('profile wizard saves and HQ reflects it', async ({ page }) => {
   await page.goto('/battles');
   await expect(page.getByRole('button', { name: /^Executive/ })).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('Executive shows the loan everywhere it matters', async ({ page }) => {
+  await page.goto('/battles');
+  await page.getByRole('button', { name: /^Executive/ }).click();
+  await expect(page.getByText('$50,000 due R3')).toBeVisible();
+  await page.getByRole('button', { name: 'Launch battle' }).click();
+  await expect(page.getByText('You are leveraged.')).toBeVisible();
+  await page.goto(page.url().replace(/brief$/, 'decision'));
+  await expect(page.getByText(/including \$50,000 you owe at the end of round 3/)).toBeVisible();
+  await axe(page, 'executive decision');
+});

@@ -48,6 +48,7 @@ export function SessionShell() {
             </span>
           </div>
           <div className="hud-item"><span className="k">Cash</span><span className="v">{money(me.cashCents)}</span></div>
+          {me.debtCents > 0 && <div className="hud-item"><span className="k">Debt{g.state.loan ? ` (due R${g.state.loan.dueRound})` : ''}</span><span className="v">{money(me.debtCents)}</span></div>}
           <div className="hud-item"><span className="k">Share</span><span className="v">{share(me.shareBp)}</span></div>
           <div className="hud-item"><span className="k">Trust</span><span className="v">{Math.round(me.trust / 100)}</span></div>
           <nav className="session-tabs" aria-label="Battle sections">

@@ -25,15 +25,22 @@ export function createSession(scenario: Scenario, setup: SessionSetup): GameStat
 
   const companies: CompanyState[] = scenario.companies.map((c) => {
     const i = c.initial;
-    const cash = c.id === side.id ? mulDivFloor(i.cashCents, profile.startingCashBp, 10000) : i.cashCents;
+    const isPlayer = c.id === side.id;
+    const cash = isPlayer ? mulDivFloor(i.cashCents, profile.startingCashBp, 10000) : i.cashCents;
+    const fixed = isPlayer ? mulDivFloor(i.fixedCostCents, profile.fixedCostBp, 10000) : i.fixedCostCents;
     return {
       id: c.id, cashCents: cash, debtCents: i.debtCents, priceCents: i.priceCents, unitCostCents: i.unitCostCents,
-      fixedCostCents: i.fixedCostCents, capacity: i.capacity, awareness: i.awareness, loyalty: i.loyalty,
+      fixedCostCents: fixed, capacity: i.capacity, awareness: i.awareness, loyalty: i.loyalty,
       trust: i.trust, innovation: i.innovation, distribution: i.distribution, risk: i.risk, flags: [],
       unitsSold: 0, shareBp: null, operatingProfitCents: 0, cumulativeOperatingProfitCents: 0,
     };
   });
 
+  if (profile.loan) {
+    const p = companies.find((c) => c.id === side.id)!;
+    p.cashCents += profile.loan.principalCents;
+    p.debtCents += profile.loan.principalCents;
+  }
   return {
     engineVersion: ENGINE_VERSION,
     scenarioId: scenario.id,
@@ -45,7 +52,8 @@ export function createSession(scenario: Scenario, setup: SessionSetup): GameStat
     format: setup.format,
     round: 0,
     totalRounds: scenario.rounds.length,
-    playerStartCashCents: companies.find((c) => c.id === side.id)!.cashCents,
+    playerStartCashCents: companies.find((c) => c.id === side.id)!.cashCents - (profile.loan?.principalCents ?? 0),
+    loan: profile.loan ? { principalCents: profile.loan.principalCents, dueRound: profile.loan.dueRound } : null,
     status: 'active',
     companies,
     market: { demandModifierBp: 10000 },
@@ -426,7 +434,10 @@ export function applyTurn(scenario: Scenario, prev: GameState, optionId: string,
     const opex = actionOpex.get(c.id) ?? 0;
     const other = ctx.other.get(c.id) ?? 0;
     const operating = gross - c.fixedCostCents - opex - interest + other;
-    c.cashCents = c.cashCents + revenue - cogs - c.fixedCostCents - interest;
+    // Scheduled loan repayment: a financing cash flow, not an operating expense.
+    const repayment = state.loan && c.id === state.side && state.loan.dueRound === n ? Math.min(c.debtCents, state.loan.principalCents) : 0;
+    c.debtCents -= repayment;
+    c.cashCents = c.cashCents + revenue - cogs - c.fixedCostCents - interest - repayment;
     normalizeCompany(c);
     c.unitsSold = units;
     c.shareBp = shares ? (shares[ci] as number) : null;
@@ -445,6 +456,7 @@ export function applyTurn(scenario: Scenario, prev: GameState, optionId: string,
       otherItemsCents: other,
       operatingProfitCents: operating,
       borrowingCents: ctx.borrow.get(c.id) ?? 0,
+      debtRepaymentCents: repayment,
       cashEndCents: c.cashCents,
       unitsSold: units,
       capacity: c.capacity,
@@ -510,6 +522,8 @@ function explain(scenario: Scenario, state: GameState, option: Option, ledgers: 
   }
   if (L.actionOpexCents > 0) out.push('One-time spending was booked as an operating expense this round, so profit dips now even if the benefit lands later.');
   if (L.capexCents > 0 && !option.tradeoff.includes('not an operating expense')) out.push('Capital spending reduced cash but is not an operating expense, so it does not reduce operating profit.');
+  if (L.debtRepaymentCents > 0) out.push(`Your loan came due: ${'$'}${(L.debtRepaymentCents / 100).toLocaleString('en-US')} left your cash this round. Repaying debt is a financing cash flow, so it reduces cash but not operating profit.`);
+  if (state.loan && state.loan.dueRound > state.round && state.status === 'active') out.push(`Your loan of ${'$'}${(state.loan.principalCents / 100).toLocaleString('en-US')} is due at the end of round ${state.loan.dueRound}. Keep enough cash to pay it.`);
   if (state.pending.some((x) => x.actorId === state.side)) out.push('You have effects still in motion. Watch for them in future rounds.');
   void scenario;
   return out;

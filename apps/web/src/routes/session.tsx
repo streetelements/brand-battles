@@ -122,6 +122,9 @@ export function Brief() {
             <details><summary>Simulation assumptions</summary><ul className="bullets tiny">{s.assumptionNotes.map((n) => <li key={n}>{n}</li>)}</ul></details>
           </section>
         </div>
+        {g.state.loan && (
+          <p className="notice notice-warn" role="note"><strong>You are leveraged.</strong> {companyName(s, me)} starts with {money(g.state.loan.principalCents)} of borrowed money already in its cash. The full amount is due at the end of round {g.state.loan.dueRound}, plus interest each round. If you cannot pay it, the company is insolvent.</p>
+        )}
         <section className="panel" aria-labelledby="obj-h">
           <div className="panel-head"><Icon name="trophy" /><h2 id="obj-h" className="title">Your objectives</h2><span className="aside">Score up to 1,000</span></div>
           <div className="row" style={{ gap: 10 }}>{s.objectives.map((o) => <span key={o.metric} className="badge">{o.label}: {o.weight}%</span>)}</div>
@@ -211,6 +214,7 @@ function CompanyCard({ s, id, round }: { s: Scenario; id: string; round: number 
       </div>
       <dl>
         <dt>Cash</dt><dd>{money(c.cashCents, { compact: true })}</dd>
+        {c.debtCents > 0 && <><dt>Debt</dt><dd>{money(c.debtCents, { compact: true })}</dd></>}
         <dt>Last round profit</dt><dd>{last ? money(last.operatingProfitCents, { compact: true }) : 'N/A'}</dd>
         <dt>Price</dt><dd>{price(c.priceCents)}</dd>
         <dt>Awareness</dt><dd>{index(c.awareness)}/100</dd>
@@ -264,7 +268,7 @@ export function Decision() {
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner stack" style={{ ['--s' as string]: '18px', paddingBottom: 20 }}>
           <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}</span></div>
-          <HeroTitle line1={`${g.scenario.title}:`} line2={round.title} sub={`You're the CEO of ${companyName(g.scenario, me.id)}. Budget available: ${money(me.cashCents)}.`} />
+          <HeroTitle line1={`${g.scenario.title}:`} line2={round.title} sub={`You're the CEO of ${companyName(g.scenario, me.id)}. Cash on hand: ${money(me.cashCents)}${g.state.loan && me.debtCents > 0 ? `, including ${money(me.debtCents)} you owe at the end of round ${g.state.loan.dueRound}` : ''}.`} />
           <div className="vs-row">
             <CompanyCard s={g.scenario} id={g.state.side} round={g.state.round} />
             <span className="vs-word" aria-hidden="true">VS</span>
@@ -290,6 +294,7 @@ export function Decision() {
           <div className="stat"><span className="k">Cash</span><span className="v">{money(me.cashCents, { compact: true })}</span></div>
           <div className="stat"><span className="k">Share</span><span className="v">{share(me.shareBp)}</span></div>
           <div className="stat"><span className="k">Trust</span><span className="v">{index(me.trust)}/100</span></div>
+          {g.state.loan && me.debtCents > 0 && <div className="stat"><span className="k">Loan due R{g.state.loan.dueRound}</span><span className="v loss">{money(me.debtCents, { compact: true })}</span></div>}
           <span className="small" aria-live="polite" style={{ flex: '1 1 160px' }}>{selected ? <>Selected: <strong>{round.options.find((o) => o.id === selected)?.title}</strong></> : 'Select a strategy to continue.'}</span>
           <button className="btn btn-primary" onClick={lock} disabled={!selected || locking}>Lock decision<Icon name="arrow" /></button>
         </div>
@@ -472,6 +477,7 @@ function LedgerTable({ s, ledgers, me }: { s: Scenario; ledgers: Ledger[]; me: s
     ['Other one-time items', (l) => money(l.otherItemsCents)],
     ['Operating profit', (l) => money(l.operatingProfitCents), true],
     ['Capital spending (cash only)', (l) => money(-l.capexCents)],
+    ['Loan repayment (cash only)', (l) => money(-l.debtRepaymentCents)],
     ['Cash at start', (l) => money(l.cashStartCents)],
     ['Cash at end', (l) => money(l.cashEndCents), true],
   ];

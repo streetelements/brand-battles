@@ -2,12 +2,24 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { publishedScenarios } from '@bb/content';
 import { Icon } from './Art';
+import bbbMark from '../assets/bbb-mark.svg';
+
+/** Official Better Brand Bureau mark (owner-supplied) with typeset name. */
+export function PoweredBy({ className = '' }: { className?: string }) {
+  return (
+    <span className={`powered ${className}`}>
+      <span className="powered-k">Powered by</span>
+      <img src={bbbMark} alt="" width={38} height={36} className="bbb-mark" />
+      <span className="powered-name">Better Brand Bureau</span>
+    </span>
+  );
+}
 
 export function Wordmark() {
   return (
     <NavLink to="/" className="brand" aria-label="Brand Battles home">
       <span className="wordmark" aria-hidden="true"><span className="w1">Brand</span><span className="w2">Battles</span></span>
-      <span className="endorse">Powered by<b>Better Brand Bureau</b></span>
+      <PoweredBy className="endorse" />
     </NavLink>
   );
 }
@@ -47,7 +59,7 @@ export function Layout() {
       </main>
       <footer className="footer">
         <div className="wrap">
-          <span>Brand Battles. Powered by Better Brand Bureau. A strategy game with simulated outcomes, not business advice.</span>
+          <span className="row" style={{ gap: 14 }}><PoweredBy /><span>A strategy game with simulated outcomes, not business advice.</span></span>
           <nav aria-label="Footer">
             <NavLink to="/play">Game modes</NavLink>
             <NavLink to="/help">How to play</NavLink>

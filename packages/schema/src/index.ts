@@ -192,6 +192,10 @@ export const DifficultyProfile = z.object({
   label: z.string(),
   description: z.string(),
   startingCashBp: z.number().int().min(1000).max(30000),
+  /** Scales the player's overhead (fixed cost per round). 10000 = unchanged. */
+  fixedCostBp: z.number().int().min(5000).max(20000).default(10000),
+  /** Optional starting loan for the player: cash and debt rise at start, full principal is repaid at the end of dueRound. */
+  loan: z.object({ principalCents: NonNegCents, dueRound: z.number().int().min(1).max(12) }).optional(),
   rivalAggressionBp: z.number().int().min(0).max(30000),
   eventSeverityBp: z.number().int().min(0).max(30000),
   estimates: z.enum(['numeric', 'directional', 'hidden']),
@@ -262,7 +266,9 @@ export const Scenario = z.object({
     ids.add(key);
   }
   for (const d of ['explorer', 'competitor', 'executive'] as const) {
-    if (!s.difficultyProfiles[d]) ctx.addIssue({ code: 'custom', message: `missing difficulty profile ${d}` });
+    const prof = s.difficultyProfiles[d];
+    if (!prof) ctx.addIssue({ code: 'custom', message: `missing difficulty profile ${d}` });
+    else if (prof.loan && prof.loan.dueRound > s.rounds.length) ctx.addIssue({ code: 'custom', message: `${d} loan is due after the last round` });
   }
 });
 export type Scenario = z.infer<typeof Scenario>;

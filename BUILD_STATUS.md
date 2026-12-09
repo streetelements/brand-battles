@@ -1,6 +1,6 @@
 # Build status
 
-Last updated: 2026-12-08 by Claude (session 2: design alignment). Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
+Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liquidity). Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
 
 ## Milestones
 | Milestone | Status | Notes |
@@ -36,15 +36,18 @@ Last updated: 2026-12-08 by Claude (session 2: design alignment). Previous: 2026
 ## Blockers and owner decisions needed
 1. Resolved Dec 8: Brand Battles package received; spec identical to the one built from. Owner approval of the aligned screens is now the open item.
 2. Final BBB mark artwork (current wordmark is typeset text).
-3. GitHub: no authenticated GitHub access in this session, so no remote repository was created. Code exists as a local git repo and a zip handoff.
+3. GitHub: connected as `streetelements` with push to existing repos, but repo creation is not possible from this session. Waiting for David to create empty private `streetelements/brand-battles`; then push main and feature branches.
 4. Hosting, domain, auth provider, budget alerts: not needed until staging.
 5. Historical scenarios (Coca-Cola vs Pepsi, Apple vs Microsoft, Nike vs Adidas): research not started; trademark/rights review required before any real names or marks.
+
+## Executive difficulty (Dec 8 evening)
+Leveraged start: $90k own cash + $50k loan due end of round 3, overhead x1.2, sharper rival, harsher shocks, no estimates. Loan shown in setup, briefing warning, HUD, company card, decision status bar and ledger ("Loan repayment"). CFO advisor warns when cash after the loan falls below one round of overhead. Calibration in TEST_REPORT.md.
 
 ## Known issues
 See `TEST_REPORT.md` "Known issues".
 
 ## Commands and outcomes (Dec 8)
-- `pnpm test`: 21/21 pass.
+- `pnpm test`: 25/25 pass (evening).
 - `pnpm --filter @bb/web build`: pass, 128 KB gzip JS.
-- `pnpm test:e2e`: 21/21 pass (7 tests x 360/768/1440), zero axe violations.
+- `pnpm test:e2e`: 24/24 pass (8 tests x 360/768/1440), zero axe violations (evening).
 - Preview build: `VITE_PREVIEW=1 pnpm --filter @bb/web exec vite build` (memory routing, relative paths) to `apps/web/dist-preview`, smoke-tested end to end locally, then published as a private claude.ai artifact.

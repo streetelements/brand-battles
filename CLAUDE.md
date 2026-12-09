@@ -29,7 +29,11 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Market share = units sold / total units sold (largest-remainder to exactly 10000 bp). N/A when nothing sold.
 - Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest.
 - Scores compare only within identical scenario version, side, difficulty and format.
+- Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, eventSeverityBp, estimates). Executive is a leveraged start; re-run `npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender >90% insolvent, careful play <5%.
 - Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
+
+## Brand assets
+The official Better Brand Bureau master is `assets/brand/BBB_Primary_FullColor_RGB.svg`: never edit it. UI uses `apps/web/src/assets/bbb-mark.svg` (mark-only crop, same geometry) via `PoweredBy` in `components/Layout.tsx`.
 
 ## Design system
 Tokens live in `apps/web/src/styles.css`: obsidian #090510, deep purple #200A35, electric violet #7928CA, hot magenta #EC00C9, platinum white #F5F2FA, plus #C7C6CE for secondary text. Owner-approved working colors, not audited BBB values. Wordmark: Barlow 900 italic; display: Barlow Condensed 800 italic; body: Manrope (all OFL, self-hosted via @fontsource). Visual language from 01-08: glow-edged glass panels, CSS/SVG arena backdrops (`ArenaBackdrop`), crown + laurel `HeroTitle` with white/magenta two-tone headlines, magenta gamepad CTAs. All art is original SVG in `components/Art.tsx`. Interface chrome is never blue/yellow; company art may use its own colors. Green/red always paired with ▲/▼ glyphs. Magenta primary buttons, outlined violet secondary. Respect reduced motion. Target WCAG 2.2 AA (axe runs in e2e). Breakpoints verified at 360, 768, 1440.

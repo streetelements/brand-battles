@@ -18,24 +18,24 @@ describe('worker API', () => {
     const s = getScenario('fizz-frontier')!;
     const local = replay(s, setup, choices);
     const real = scoreSession(s, local.state).score;
-    const ok = await (await post({ scenarioId: 'fizz-frontier', version: 2, setup, choices, claimedStateHash: hashState(local.state), claimedScore: real })).json() as any;
+    const ok = await (await post({ scenarioId: 'fizz-frontier', version: 3, setup, choices, claimedStateHash: hashState(local.state), claimedScore: real })).json() as any;
     expect(ok.verified).toBe(true);
     expect(ok.stateHash).toBe(hashState(local.state));
     expect(ok.hashMatches).toBe(true);
     expect(ok.score).toBe(real);
-    const forged = await (await post({ scenarioId: 'fizz-frontier', version: 2, setup, choices, claimedScore: 999 })).json() as any;
+    const forged = await (await post({ scenarioId: 'fizz-frontier', version: 3, setup, choices, claimedScore: 999 })).json() as any;
     expect(forged.scoreMatches).toBe(false);
     expect(forged.score).toBe(real);
   });
   it('G12: tampered choices are rejected', async () => {
-    const r = await post({ scenarioId: 'fizz-frontier', version: 2, setup, choices: ['price-cut', 'retail-partnership', 'harvest-cash'] });
+    const r = await post({ scenarioId: 'fizz-frontier', version: 3, setup, choices: ['price-cut', 'retail-partnership', 'harvest-cash'] });
     expect(r.status).toBe(400);
     expect(((await r.json()) as any).error).toBe('ineligible');
   });
   it('rejects malformed, extra-field and stale-version requests', async () => {
     expect((await post({ scenarioId: 'fizz-frontier' })).status).toBe(400);
-    expect((await post({ scenarioId: 'fizz-frontier', version: 2, setup, choices, role: 'admin' })).status).toBe(400);
-    expect((await post({ scenarioId: 'fizz-frontier', version: 1, setup, choices })).status).toBe(409);
+    expect((await post({ scenarioId: 'fizz-frontier', version: 3, setup, choices, role: 'admin' })).status).toBe(400);
+    expect((await post({ scenarioId: 'fizz-frontier', version: 2, setup, choices })).status).toBe(409);
     const bad = await app.request('/api/verify', { method: 'POST', body: '{not json', headers: { 'content-type': 'application/json' } });
     expect(bad.status).toBe(400);
   });

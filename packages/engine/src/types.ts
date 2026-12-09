@@ -47,6 +47,8 @@ export interface GameState {
   totalRounds: number;
   /** Player cash at session start, after difficulty scaling. */
   playerStartCashCents: number;
+  /** Player loan from the difficulty profile, if any. Repaid in full at the end of dueRound. */
+  loan: { principalCents: number; dueRound: number } | null;
   status: 'active' | 'complete' | 'insolvent';
   companies: CompanyState[];
   market: { demandModifierBp: number };
@@ -78,6 +80,7 @@ export interface Ledger {
   otherItemsCents: number;
   operatingProfitCents: number;
   borrowingCents: number;
+  debtRepaymentCents: number;
   cashEndCents: number;
   unitsSold: number;
   capacity: number;

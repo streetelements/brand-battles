@@ -50,9 +50,14 @@ export function advisorBriefing(scenario: Scenario, state: GameState): AdvisorMe
   // CFO: runway and best estimated operating profit
   const burn = me.fixedCostCents + Math.max(0, -me.operatingProfitCents);
   const runwayRounds = burn > 0 ? Math.floor(me.cashCents / burn) : 99;
+  const loanDue = state.loan && state.loan.dueRound > state.round ? state.loan : null;
+  const freeCash = me.cashCents - (loanDue ? loanDue.principalCents : 0);
   let cfoPick: OptionView | null;
   let cfoHead: string;
-  if (runwayRounds < 3) {
+  if (loanDue && freeCash < me.fixedCostCents) {
+    cfoPick = pickTag(views, ['conserve', 'efficiency']) ?? views.filter((v) => v.affordable).sort((a, b) => a.option.costCents - b.option.costCents)[0] ?? null;
+    cfoHead = `We owe ${'$'}${Math.round(loanDue.principalCents / 100000)}k at the end of round ${loanDue.dueRound}. After that, we have ${freeCash < 0 ? 'less than nothing' : `about ${'$'}${Math.round(freeCash / 100000)}k`} to play with.`;
+  } else if (runwayRounds < 3) {
     cfoPick = pickTag(views, ['conserve', 'efficiency']) ?? views.filter((v) => v.affordable).sort((a, b) => a.option.costCents - b.option.costCents)[0] ?? null;
     cfoHead = `Cash covers about ${runwayRounds} rounds of fixed costs. Protect liquidity.`;
   } else {

@@ -118,3 +118,53 @@ describe('G05: option order does not reward blind play', () => {
     console.log('G05 calibration (mean score, 120 seeds each):', JSON.stringify(report));
   });
 });
+
+describe('Executive difficulty: leveraged start creates real liquidity pressure', () => {
+  const run = (policy: (s: Scenario, st: GameState) => string, seeds: number, side = 'lumen') => {
+    const s = fizz();
+    let insolvent = 0;
+    for (let i = 0; i < seeds; i++) {
+      let st = createSession(s, { seed: `exec-${i}`, side, difficulty: 'executive', format: 'quick' });
+      while (st.status === 'active') st = applyTurn(s, st, policy(s, st)).state;
+      if (st.status === 'insolvent') insolvent++;
+    }
+    return insolvent / seeds;
+  };
+  it('starts with the loan in cash and debt, scores cash against own money only', () => {
+    const s = fizz();
+    const st = createSession(s, { seed: 'loan', side: 'torque', difficulty: 'executive', format: 'quick' });
+    const p = st.companies.find((c) => c.id === 'torque')!;
+    expect(st.loan).toEqual({ principalCents: 5_000_000, dueRound: 3 });
+    expect(p.debtCents).toBe(5_000_000);
+    expect(p.cashCents).toBe(9_000_000 + 5_000_000);
+    expect(st.playerStartCashCents).toBe(9_000_000);
+    expect(p.fixedCostCents).toBe(3_000_000);
+    const rival = st.companies.find((c) => c.id === 'lumen')!;
+    expect(rival.debtCents).toBe(0);
+    expect(rival.fixedCostCents).toBe(2_500_000);
+  });
+  it('repays the principal in round 3 as a financing flow, not operating profit', () => {
+    const s = fizz();
+    const out = replay(s, { seed: 'loan-r3', side: 'lumen', difficulty: 'executive', format: 'quick' }, ['conserve', 'sustain-campaign', 'rewards-program']);
+    const r3 = out.results[2]!.ledgers.find((l) => l.companyId === 'lumen')!;
+    expect(r3.debtRepaymentCents).toBe(5_000_000);
+    expect(r3.operatingProfitCents).toBe(r3.grossProfitCents - r3.fixedCostCents - r3.actionOpexCents - r3.interestCents + r3.otherItemsCents);
+    expect(out.state.companies.find((c) => c.id === 'lumen')!.debtCents).toBe(0);
+    expect(out.state.status).toBe('complete');
+  });
+  it('reckless spending goes broke; careful play survives', () => {
+    const spender = (s: Scenario, st: GameState) => availableOptions(s, st).filter((v) => v.affordable)
+      .sort((a, b) => b.option.costCents - a.option.costCents || a.option.id.localeCompare(b.option.id))[0]!.option.id;
+    const careful = (s: Scenario, st: GameState) => {
+      const ids = availableOptions(s, st).filter((v) => v.affordable).map((v) => v.option.id);
+      return ['conserve', 'lean-suppliers', 'restore-price', 'harvest-cash', 'rewards-program', 'voluntary-recall'].find((x) => ids.includes(x)) ?? ids.sort()[0]!;
+    };
+    expect(run(spender, 60)).toBeGreaterThan(0.9);
+    expect(run(careful, 60)).toBeLessThan(0.05);
+    expect(run(careful, 60, 'torque')).toBeLessThan(0.05);
+  });
+  it('explorer and competitor have no loan', () => {
+    const s = fizz();
+    for (const d of ['explorer', 'competitor'] as const) expect(createSession(s, { seed: 'x', side: 'lumen', difficulty: d, format: 'quick' }).loan).toBeNull();
+  });
+});

@@ -1,14 +1,14 @@
 # Test report
 
-Latest run: 2026-12-08 (design alignment). First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
+Latest run: 2026-12-08 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
 
 ## Summary
 | Suite | Result |
 |---|---|
 | TypeScript typecheck (schema, engine, content, worker, web) | 5/5 pass |
 | Production build (`apps/web`) | Pass. JS 128 KB gzip (budget 300 KB) |
-| Vitest (engine, schema, API) | 21/21 pass, 2 golden snapshots (hashes updated deliberately for scenario v2; ledger values unchanged) |
-| Playwright e2e at 360, 768, 1440 px | 21/21 pass (7 tests x 3 viewports), zero axe violations |
+| Vitest (engine, schema, API) | 25/25 pass, 2 golden snapshots (hashes updated deliberately for scenario v3; ledger values unchanged) |
+| Playwright e2e at 360, 768, 1440 px | 24/24 pass (8 tests x 3 viewports), zero axe violations |
 | Preview build smoke (memory router) | Pass: full game to final report, no console errors |
 
 ## Acceptance tests (spec section 11)
@@ -51,7 +51,7 @@ Every legal path (64 per seed) x 30 seeds per cohort. Score p10/p50/p90: explore
 |---|---|---|
 | Medium | Visual alignment awaits owner approval. Not yet built from the mockups: HQ rotating globe, classroom & creator screen (07), rankings, domination map, skill tree. | See screenshots. |
 | Low | Preview artifact: data export download and Web Share are blocked by the viewer frame; share falls back to clipboard. Refreshing the preview returns to Home (in-memory routing) but saves persist. | Preview only. |
-| Medium | Insolvency never occurs in Fizz Frontier at any difficulty, so Executive lacks real failure pressure. | `pnpm balance` shows 0 insolvent runs. Consider tighter Executive cash or a larger capex option. |
+| Resolved | Executive lacked failure pressure. | Fixed Dec 8 with the leveraged start; see Executive calibration below. |
 | Low | "Build a second bottling line" is a trap in a 3-round game because capacity never binds. Intentional teaching moment, but it may read as a bad option rather than a tradeoff. | Revisit with campaign format. |
 | Low | Executive max scores slightly exceed Explorer max in some seeds because harsher shocks hit the rival too. Scores are only compared within cohort, so no fairness issue. | Calibration note. |
 | Low | Avatars and advisors are simple vector illustrations, less detailed than the mockups' rendered portraits. | Commission or approve higher-fidelity art later. |
@@ -59,3 +59,13 @@ Every legal path (64 per seed) x 30 seeds per cohort. Score p10/p50/p90: explore
 | Info | Full-page screenshots show sticky header/HUD mid-page; that is a capture artifact, not a layout bug. | |
 
 Screenshots: `docs/screenshots/{mobile-360,tablet-768,desktop-1440}-NN-*.png` (17 states each).
+
+## Executive calibration (Dec 8, `npx tsx scripts/exec-check.ts executive 120`)
+| Play style | Lumen insolvent | Torque insolvent | Mean score (Lumen / Torque) |
+|---|---|---|---|
+| Random | 5.0% | 9.2% | 297 / 292 |
+| Big spender (most expensive affordable move) | 98.3% | 100% | 255 / 250 |
+| Informed (imagines futures before choosing) | 0.0% | 4.2% | 393 / 358 |
+
+Unit tests lock this in: big spender insolvent above 90%, a careful policy below 5% on both sides. G05 on Executive: first-shown 297-299, informed 402-419.
+Fixed during this pass: the new nav endorsement overrode the mobile hide rule and caused 13px overflow at 360px; caught by e2e and fixed.

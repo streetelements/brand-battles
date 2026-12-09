@@ -9,7 +9,7 @@ function checkInvariants(r: TurnResult, prevState: GameState, next: GameState) {
   // Ledger reconciliation for every company
   for (const L of r.ledgers) {
     const expected = L.cashStartCents - L.actionOpexCents - L.capexCents + L.otherItemsCents + L.borrowingCents
-      + L.revenueCents - L.cogsCents - L.fixedCostCents - L.interestCents;
+      + L.revenueCents - L.cogsCents - L.fixedCostCents - L.interestCents - L.debtRepaymentCents;
     expect(L.cashEndCents).toBe(expected);
     expect(L.grossProfitCents).toBe(L.revenueCents - L.cogsCents);
     expect(L.operatingProfitCents).toBe(L.grossProfitCents - L.fixedCostCents - L.actionOpexCents - L.interestCents + L.otherItemsCents);

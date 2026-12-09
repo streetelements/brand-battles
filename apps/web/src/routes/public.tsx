@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { publishedScenarios, getScenario } from '@bb/content';
 import type { Difficulty, Scenario } from '@bb/schema';
 import { ArenaBackdrop, Can, HeroTitle, Icon } from '../components/Art';
+import { PoweredBy } from '../components/Layout';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
 import { money, units } from '../lib/format';
@@ -47,6 +48,7 @@ export function Home() {
             <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} />
             <div className="hero-center reveal-t">
               <HeroTitle id="hero-title" line1="Brand" line2="Battles" sub="Real companies. Real rivalries. Your decisions." />
+              <div className="row center" style={{ marginTop: 14 }}><PoweredBy className="powered-hero" /></div>
               <div className="hero-ctas">
                 <Link className="btn btn-primary btn-xl" to={`/battles/${s.slug}/setup`}><Icon name="gamepad" />Play free</Link>
                 {active
@@ -262,7 +264,8 @@ export function BattleSelect() {
               <dl className="kv">
                 <dt><Icon name="calendar" />Format</dt><dd>Quick, {s.rounds.length} rounds</dd>
                 <dt><Icon name="hourglass" />Time</dt><dd>About {s.estimatedMinutes} min</dd>
-                <dt><Icon name="piggy" />Starting cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
+                <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
+                {s.difficultyProfiles[difficulty]!.loan && <><dt><Icon name="scales" />Loan</dt><dd>{money(s.difficultyProfiles[difficulty]!.loan!.principalCents)} due R{s.difficultyProfiles[difficulty]!.loan!.dueRound}</dd></>}
                 <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
                 <dt><Icon name="book" />Sources</dt><dd>Fictional, no claims</dd>
               </dl>
