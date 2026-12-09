@@ -4,7 +4,7 @@ import { applyTurn, availableOptions, createSession, forFormat, hashState, metri
 import type { Difficulty } from '@bb/schema';
 import { randomPolicy } from './helpers';
 
-const DIFFS: Difficulty[] = ['explorer', 'competitor', 'executive'];
+const DIFFS: Difficulty[] = ['explorer', 'competitor', 'executive', 'legend'];
 
 describe('G04 across the catalog: 300 seeded runs per scenario', () => {
   for (const s of SCENARIOS) {

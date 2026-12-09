@@ -200,7 +200,7 @@ export const Objective = z.object({
   weight: z.number().int().min(0).max(100),
 });
 
-export const Difficulty = z.enum(['explorer', 'competitor', 'executive']);
+export const Difficulty = z.enum(['explorer', 'competitor', 'executive', 'legend']);
 export type Difficulty = z.infer<typeof Difficulty>;
 
 export const DifficultyProfile = z.object({
@@ -212,6 +212,10 @@ export const DifficultyProfile = z.object({
   /** Optional starting loan for the player: cash and debt rise at start, full principal is repaid at the end of dueRound. */
   loan: z.object({ principalCents: NonNegCents, dueRound: z.number().int().min(1).max(12) }).optional(),
   rivalAggressionBp: z.number().int().min(0).max(30000),
+  /** Scales how strongly the rival reacts to the player's last move (modifier weights). 10000 = unchanged. */
+  rivalCounterBp: z.number().int().min(0).max(50000).default(10000),
+  /** Scales the weight of the rival's "holds course" action. 0 = the rival never passes. */
+  rivalPassBp: z.number().int().min(0).max(10000).default(10000),
   eventSeverityBp: z.number().int().min(0).max(30000),
   estimates: z.enum(['numeric', 'directional', 'hidden']),
   definitions: z.boolean(),
@@ -428,8 +432,26 @@ export const CampaignRecord = z.object({
 });
 export type CampaignRecord = z.infer<typeof CampaignRecord>;
 
+/** Legend, the fourth difficulty: Executive's lean, leveraged start, plus a rival that never passes and
+ * counters the player's last move three times as hard, and harsher rival and events. Derived from the
+ * scenario's own Executive profile unless the scenario defines one. */
+export function legendProfile(exec: DifficultyProfile): DifficultyProfile {
+  return {
+    ...exec,
+    label: 'Legend',
+    description: 'Executive money, and a rival that never takes a round off and answers every move you make.',
+    rivalAggressionBp: Math.min(30000, Math.floor((exec.rivalAggressionBp * 5) / 4)),
+    eventSeverityBp: Math.min(30000, Math.floor((exec.eventSeverityBp * 5) / 4)),
+    rivalCounterBp: 30000,
+    rivalPassBp: 0,
+    estimates: 'hidden',
+    definitions: false,
+  };
+}
 export function parseScenario(input: unknown): Scenario {
-  return Scenario.parse(input);
+  const s = Scenario.parse(input);
+  if (!s.difficultyProfiles.legend) s.difficultyProfiles.legend = legendProfile(s.difficultyProfiles.executive!);
+  return s;
 }
 export function safeParseScenario(input: unknown) {
   return Scenario.safeParse(input);

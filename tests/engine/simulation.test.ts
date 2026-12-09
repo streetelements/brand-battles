@@ -3,7 +3,7 @@ import { applyTurn, createSession, availableOptions, hashState, replay, scoreSes
 import type { Difficulty } from '@bb/schema';
 import { fizz, randomPolicy } from './helpers';
 
-const DIFFS: Difficulty[] = ['explorer', 'competitor', 'executive'];
+const DIFFS: Difficulty[] = ['explorer', 'competitor', 'executive', 'legend'];
 
 function checkInvariants(r: TurnResult, prevState: GameState, next: GameState) {
   // Ledger reconciliation for every company

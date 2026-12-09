@@ -37,7 +37,7 @@ export interface Profile {
   title?: string;
   playStyle?: PlayStyle;
   goals?: string[];
-  defaultDifficulty: 'explorer' | 'competitor' | 'executive';
+  defaultDifficulty: 'explorer' | 'competitor' | 'executive' | 'legend';
   showDefinitions: boolean;
 }
 

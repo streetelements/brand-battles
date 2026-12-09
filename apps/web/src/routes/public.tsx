@@ -158,6 +158,7 @@ const DIFF_META: Record<Difficulty, { icon: string; hint: string }> = {
   explorer: { icon: 'star', hint: 'Learn the basics' },
   competitor: { icon: 'chart', hint: 'A real challenge' },
   executive: { icon: 'trophy', hint: 'High-stakes strategy' },
+  legend: { icon: 'crown', hint: 'A rival that never rests' },
 };
 
 export function BattleSelect() {
@@ -268,7 +269,7 @@ export function BattleSelect() {
               </>}
               <div className="label" id="diff-l" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
               <div className="diff-grid" role="group" aria-labelledby="diff-l">
-                {(['explorer', 'competitor', 'executive'] as const).map((d) => (
+                {(['explorer', 'competitor', 'executive', 'legend'] as const).map((d) => (
                   <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
                     <Icon name={DIFF_META[d].icon} /><strong>{s.difficultyProfiles[d]!.label}</strong><span>{DIFF_META[d].hint}</span>
                   </button>
@@ -367,7 +368,7 @@ export function Daily() {
             </div>
             <div className="label" id="ddiff" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
             <div className="diff-grid" role="group" aria-labelledby="ddiff">
-              {(['explorer', 'competitor', 'executive'] as const).map((d) => (
+              {(['explorer', 'competitor', 'executive', 'legend'] as const).map((d) => (
                 <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}><Icon name={DIFF_META[d].icon} /><strong>{s.difficultyProfiles[d]!.label}</strong></button>
               ))}
             </div>

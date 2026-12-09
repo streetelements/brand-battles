@@ -170,3 +170,25 @@ describe('Executive difficulty: leveraged start creates real liquidity pressure'
     for (const d of ['explorer', 'competitor'] as const) expect(createSession(s, { seed: 'x', side: 'lumen', difficulty: d, format: 'quick' }).loan).toBeNull();
   });
 });
+
+describe('Legend, the fourth difficulty', () => {
+  it('exists for every scenario, starts like Executive, and the rival never holds course', async () => {
+    const { SCENARIOS } = await import('@bb/content');
+    for (const s of SCENARIOS) {
+      const ex = s.difficultyProfiles.executive!, lg = s.difficultyProfiles.legend!;
+      expect(lg.label).toBe('Legend');
+      expect(lg.startingCashBp).toBe(ex.startingCashBp);
+      expect(lg.fixedCostBp).toBe(ex.fixedCostBp);
+      expect(lg.loan).toEqual(ex.loan);
+      expect(lg.rivalPassBp).toBe(0);
+      expect(lg.rivalAggressionBp).toBeGreaterThanOrEqual(ex.rivalAggressionBp);
+      const side = s.companies.find((c) => c.playable)!.id;
+      let st = createSession(s, { seed: 'legend', side, difficulty: 'legend', format: 'quick' });
+      while (st.status === 'active') {
+        const r = applyTurn(s, st, availableOptions(s, st).find((v) => v.affordable)!.option.id);
+        if (r.rivalAction) expect(r.rivalAction.id).not.toBe('hold');
+        st = r.state;
+      }
+    }
+  });
+});

@@ -37,7 +37,7 @@ export function computeProgress(sessions: SavedSession[]): Progress {
   const mastered = new Set<string>();
   const best = new Map<string, { label: string; score: number }>();
   const sides = new Map<string, Set<string>>();
-  let survivedCrisis = false, profitableExpansion = false, wonShare = false, executiveFinish = false;
+  let survivedCrisis = false, profitableExpansion = false, wonShare = false, executiveFinish = false, legendFinish = false;
 
   for (const s of finished) {
     const sc = getScenario(s.scenarioId);
@@ -57,7 +57,8 @@ export function computeProgress(sessions: SavedSession[]): Progress {
       if (n < COMPLETION_CAP_PER_SCENARIO) xp += COMPLETION_XP;
       completions.set(sc.id, n + 1);
       (sides.get(sc.id) ?? sides.set(sc.id, new Set()).get(sc.id)!).add(s.setup.side);
-      if (s.setup.difficulty === 'executive') executiveFinish = true;
+      if (s.setup.difficulty === 'executive' || s.setup.difficulty === 'legend') executiveFinish = true;
+      if (s.setup.difficulty === 'legend') legendFinish = true;
     }
     for (const c of report.components) {
       const key = `${sc.id}:${s.setup.side}:${s.setup.difficulty}:${c.metric}`;
@@ -86,7 +87,8 @@ export function computeProgress(sessions: SavedSession[]): Progress {
       { id: 'crisis', title: 'Survive a Crisis', requirement: 'Finish a battle after issuing a voluntary recall.', earned: survivedCrisis },
       { id: 'expansion', title: 'Profitable Expansion', requirement: 'Build new capacity and still finish with positive operating profit.', earned: profitableExpansion },
       { id: 'share-leader', title: 'Shelf Leader', requirement: 'Finish with more market share than your rival.', earned: wonShare },
-      { id: 'executive', title: 'Executive Floor', requirement: 'Finish a battle on Executive difficulty.', earned: executiveFinish },
+      { id: 'executive', title: 'Executive Floor', requirement: 'Finish a battle on Executive difficulty or harder.', earned: executiveFinish },
+      { id: 'legend', title: 'Legend', requirement: 'Finish a battle on Legend difficulty.', earned: legendFinish },
     ],
   };
 }

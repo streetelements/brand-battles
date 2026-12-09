@@ -16,7 +16,7 @@ export function HQ() {
   const finished = sessions.filter((s) => s.status !== 'active');
   const featured = publishedScenarios()[0]!;
   const date = utcDate();
-  const todaysOfficial = (['explorer', 'competitor', 'executive'] as const).map((d) => officialAttempt(sessions, date, d)).filter(Boolean);
+  const todaysOfficial = (['explorer', 'competitor', 'executive', 'legend'] as const).map((d) => officialAttempt(sessions, date, d)).filter(Boolean);
   const pct = progress.nextRank ? Math.min(100, Math.round((progress.xp / progress.nextRank.xp) * 100)) : 100;
   const earned = progress.achievements.filter((a) => a.earned).length;
   const rankIdx = RANKS.findIndex((r) => r.name === progress.rank);

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -10,6 +12,16 @@ const csp = (): Plugin => ({
 });
 
 const preview = process.env.VITE_PREVIEW === '1';
+/** Static hosts serve index.html for known files only; a copy as 404.html lets deep links load the app. */
+const spaFallback = (): Plugin => {
+  let outDir = 'dist';
+  return {
+    name: 'bb-spa-fallback',
+    apply: 'build',
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
+    closeBundle() { fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, '404.html')); },
+  };
+};
 const previewMeta = (): Plugin => ({
   name: 'bb-preview-meta',
   apply: 'build',
@@ -17,8 +29,8 @@ const previewMeta = (): Plugin => ({
 });
 
 export default defineConfig({
-  base: preview ? './' : '/',
-  plugins: preview ? [react(), previewMeta()] : [react(), csp()],
+  base: preview ? './' : (process.env.VITE_BASE ?? '/'),
+  plugins: preview ? [react(), previewMeta()] : [react(), csp(), spaFallback()],
   build: { target: 'es2022', sourcemap: !preview, chunkSizeWarningLimit: 300, outDir: preview ? 'dist-preview' : 'dist' },
   server: { port: 5173 },
   preview: { port: 4173, strictPort: true },

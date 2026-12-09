@@ -61,7 +61,7 @@ const router = makeRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-]);
+], import.meta.env.VITE_PREVIEW === '1' ? {} : { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' });
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

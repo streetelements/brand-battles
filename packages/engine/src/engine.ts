@@ -360,7 +360,7 @@ export function allocateMarket(scenario: Scenario, state: GameState): MarketAllo
 
 /* ------------------------------------------------------------- rival */
 
-export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: number, aggressionBp: number): { action: RivalAction; weight: number }[] {
+export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: number, aggressionBp: number, counterBp = 10000, passBp = 10000): { action: RivalAction; weight: number }[] {
   const rivalId = state.rivalId;
   const rival = company(state, rivalId);
   return scenario.rivalPolicy
@@ -370,9 +370,10 @@ export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: 
       for (const m of a.modifiers) {
         const tagOk = m.whenPlayerTag ? state.lastPlayerTags.includes(m.whenPlayerTag) : true;
         const condOk = m.when ? allConditions(state, rivalId, m.when, roundNumber) : true;
-        if (tagOk && condOk) w += m.addWeight;
+        if (tagOk && condOk) w += mulDivFloor(m.addWeight, counterBp, 10000);
       }
       if (a.aggressive) w = mulDivFloor(Math.max(0, w), aggressionBp, 10000);
+      if (a.id === 'hold') w = mulDivFloor(Math.max(0, w), passBp, 10000);
       return { action: a, weight: Math.max(0, w) };
     });
 }
@@ -439,7 +440,7 @@ export function applyTurn(baseScenario: Scenario, prev: GameState, optionId: str
   // 5. rival action
   let rivalAction: TurnResult['rivalAction'] = null;
   if (!opts.preview) {
-    const weighted = rivalWeights(scenario, state, n, profile.rivalAggressionBp);
+    const weighted = rivalWeights(scenario, state, n, profile.rivalAggressionBp, profile.rivalCounterBp, profile.rivalPassBp);
     const idx = weightedPick(makeRng(state.seed, 'rival', n), weighted.map((w) => w.weight));
     if (idx >= 0) {
       const a = weighted[idx]!.action;

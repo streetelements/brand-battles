@@ -160,9 +160,9 @@ export function CampaignPage() {
               </div>
               <div className="label" id="cd-l" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
               <div className="diff-grid" role="group" aria-labelledby="cd-l">
-                {(['explorer', 'competitor', 'executive'] as Difficulty[]).map((d) => (
+                {(['explorer', 'competitor', 'executive', 'legend'] as Difficulty[]).map((d) => (
                   <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
-                    <strong>{sample.difficultyProfiles[d]!.label}</strong><span>{d === 'executive' ? 'Starts lean with a loan in the first scenario.' : sample.difficultyProfiles[d]!.description}</span>
+                    <strong>{sample.difficultyProfiles[d]!.label}</strong><span>{d === 'executive' || d === 'legend' ? (d === 'legend' ? 'Executive money, and a rival that never takes a round off.' : 'Starts lean with a loan in the first scenario.') : sample.difficultyProfiles[d]!.description}</span>
                   </button>
                 ))}
               </div>
@@ -325,7 +325,7 @@ export function ScenarioLibrary() {
         {sel('company', 'Company', opts.company)}
         {sel('industry', 'Industry', opts.industry)}
         {sel('era', 'Era', opts.era)}
-        {sel('difficulty', 'Difficulty', ['explorer', 'competitor', 'executive'])}
+        {sel('difficulty', 'Difficulty', ['explorer', 'competitor', 'executive', 'legend'])}
         {sel('skill', 'Strategic skill', opts.skill)}
         {sel('time', 'Playing time', opts.time)}
       </section>

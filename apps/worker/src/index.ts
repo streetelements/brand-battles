@@ -41,7 +41,7 @@ const VerifyBody = z.object({
   setup: z.object({
     seed: z.string().min(1).max(64),
     side: z.string().max(64),
-    difficulty: z.enum(['explorer', 'competitor', 'executive']),
+    difficulty: z.enum(['explorer', 'competitor', 'executive', 'legend']),
     format: z.enum(['quick', 'campaign', 'daily']),
   }),
   choices: z.array(z.string().max(64)).max(12),
