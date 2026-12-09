@@ -1,6 +1,6 @@
 # Build status
 
-Last updated: 2026-12-09 by Claude (session 7: Milestone 6, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster as five-scenario campaigns). Earlier session 6: campaign and scenario architecture, 78-campaign registry, BB001 five-scenario campaign, logos. Earlier: session 5 campaign format, BB002, BB001 fact-check. Earlier: session 4 BB001, Spin Cycle, Heat Check, registry. Earlier Dec 8 evening: BBB logo, Executive liquidity. Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
+Last updated: 2026-12-09 by Claude (session 8: Legend difficulty, GitHub Pages deployment. Session 7: Milestone 6, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster as five-scenario campaigns). Earlier session 6: campaign and scenario architecture, 78-campaign registry, BB001 five-scenario campaign, logos. Earlier: session 5 campaign format, BB002, BB001 fact-check. Earlier: session 4 BB001, Spin Cycle, Heat Check, registry. Earlier Dec 8 evening: BBB logo, Executive liquidity. Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
 
 ## Milestones
 | Milestone | Status | Notes |
@@ -13,6 +13,8 @@ Last updated: 2026-12-09 by Claude (session 7: Milestone 6, BB002 Nike vs. Adida
 | Addendum Milestone 6 (BB002, BB003) | Done (local), pending human editorial review and playtest | BB002 Nike vs. Adidas (BB002-S01 to S05, 1984 to 1998) and BB003 Netflix vs. Blockbuster (BB003-S01 to S05, 1999 to 2011), each standalone and as a full campaign with carried state and cross-scenario consequences. Achievements are now per campaign. Generators in `content/generators/`. 3 campaigns and 15 historic scenarios playable; 75 campaigns in production. Next: Milestone 7 (rest of Phase 1, starting BB004 McDonald's vs. Burger King). |
 | Campaign library (earlier entry) | Superseded | Registry (`content/registry/campaigns.json`) with BB001 playtesting, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster planned. BB001 (19 sources, Claude fact-checked) and BB002 Nike vs. Adidas (27 sources, 1984 to 1998) playable as research betas, status playtesting. Campaign format built: Fizz Frontier 10-round season. |
 | More fictional battles | Done (local) | Spin Cycle (laundromats) and Heat Check (craft hot sauce), 5 rounds each, balanced. |
+| Fourth difficulty (Legend) | Done (local) | Executive's start plus a rival that never holds course and counters 3x harder, with harsher rival and events. Measured 2 to 15% lower scores than Executive with no rise in careful-play insolvency. |
+| Public deployment | Blocked on one setting | Approved by David Dec 9. Workflow builds, tests (passing in CI) and deploys to GitHub Pages at https://streetelements.github.io/brand-battles/ . The deploy step fails until GitHub Pages is enabled (Settings > Pages > Source: GitHub Actions); this sandbox cannot change repo settings. |
 | B1-B3, C | Not started | |
 
 ## Routes

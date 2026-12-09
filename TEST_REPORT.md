@@ -95,3 +95,12 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Executive, standalone (exec-check, 60 seeds) | Careful (informed) play 0% insolvent in all 20 scenario-side combinations. Reckless spending insolvent: BB002 S01 Nike 70% / Adidas 97%; S02 0% / 58%; S03 100% / 100%; S04 45% / 100%; S05 37% / 100%. BB003 S01 Netflix 100% / Blockbuster 0%; S02 100% / 0%; S03 7% / 0%; S04 100% / 0%; S05 0% / 45%. |
 | Executive, full campaign (`campaign-chain.ts`, 40 runs; careful 10) | BB002: careful 0% failed for Nike and Adidas; reckless 65% (Nike) and 97.5% (Adidas) failed. BB003: careful 0% failed for Netflix and Blockbuster; reckless 100% (Netflix) and 0% (Blockbuster) failed. Competitor: 0% failed for every policy and side. BB001 for reference: careful 0%, reckless Pepsi 100%, Coca-Cola 0%. |
 | Claude visual check | BB003 campaign page, brief and round 1 decision as Netflix at 1440: logos render on light chips, no console errors. Not a substitute for the human playtest. |
+
+## 2026-12-09 run (session 8, Legend and deployment)
+| Suite | Result |
+|---|---|
+| Vitest | 77/77 pass. New: Legend exists for every scenario with Executive's cash, overhead and loan, and the rival never holds course in a full Legend game. Catalog and 1,000-run simulation tests now include Legend. Golden snapshots unchanged. |
+| Playwright 360/768/1440 | 39/39 pass. |
+| Subpath build | `VITE_BASE=/brand-battles/` build served at /brand-battles/: deep link to /campaigns/BB003 loads, no console errors or failed requests; 404.html fallback emitted. |
+| GitHub Actions run 48376477121 | Build job passed (install, 77 unit tests, build). Deploy job failed because GitHub Pages is not enabled on the repository yet. |
+| Legend vs. Executive (exec-check, 40 seeds) | Fizz Frontier informed 402/361 to 346/355; BB001-S01 548/416 to 522/386; BB002-S03 341/362 to 326/348; BB003-S04 605/319 to 572/313. Careful insolvency 0 to 2.5% in both. |

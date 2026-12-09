@@ -34,7 +34,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Market share = units sold / total units sold (largest-remainder to exactly 10000 bp). N/A when nothing sold.
 - Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest - debtRepayment.
 - Scores compare only within identical scenario version, side, difficulty and format.
-- Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, eventSeverityBp, estimates). Executive is a leveraged start; re-run `SLUG=<slug> npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender mostly insolvent, careful (informed) play <5%. Current numbers per scenario are in `DECISIONS.md`.
+- Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, rivalCounterBp, rivalPassBp, eventSeverityBp, estimates). Four levels: Explorer, Competitor, Executive, Legend. Legend is derived from each scenario's Executive profile at parse time (`legendProfile`) unless a scenario defines its own. Executive is a leveraged start; re-run `SLUG=<slug> npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender mostly insolvent, careful (informed) play <5%. Current numbers per scenario are in `DECISIONS.md`.
 - Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
 
 ## Brand assets
@@ -44,11 +44,11 @@ The official Better Brand Bureau master is `assets/brand/BBB_Primary_FullColor_R
 Tokens live in `apps/web/src/styles.css`: obsidian #090510, deep purple #200A35, electric violet #7928CA, hot magenta #EC00C9, platinum white #F5F2FA, plus #C7C6CE for secondary text. Owner-approved working colors, not audited BBB values. Wordmark: Barlow 900 italic; display: Barlow Condensed 800 italic; body: Manrope (all OFL, self-hosted via @fontsource). Visual language from 01-08: glow-edged glass panels, CSS/SVG arena backdrops (`ArenaBackdrop`), crown + laurel `HeroTitle` with white/magenta two-tone headlines, magenta gamepad CTAs. All art is original SVG in `components/Art.tsx`. Interface chrome is never blue/yellow; company art may use its own colors. Green/red always paired with ▲/▼ glyphs. Magenta primary buttons, outlined violet secondary. Respect reduced motion. Target WCAG 2.2 AA (axe runs in e2e). Breakpoints verified at 360, 768, 1440.
 
 ## Preview
-`VITE_PREVIEW=1` builds `apps/web/dist-preview` with in-memory routing and relative paths for the private claude.ai artifact preview (https://claude.ai/artifact/94N5jGWGnzBBCkQffj5M3V). Republish it after meaningful UI changes. Never deploy publicly without David's approval.
+`VITE_PREVIEW=1` builds `apps/web/dist-preview` with in-memory routing and relative paths for the private claude.ai artifact preview (https://claude.ai/artifact/94N5jGWGnzBBCkQffj5M3V). Republish it after meaningful UI changes. Public deployment approved by David on Dec 9: GitHub Pages via `.github/workflows/pages.yml` (free; `VITE_BASE=/brand-battles/`), deployed on every push to main once Pages is enabled in the repo settings. Any other host, a custom domain or paid service still needs David's approval. Note: the GitHub repository is public.
 
 ## Workflow for every session
 1. Read `BUILD_STATUS.md` and recent `DECISIONS.md` entries.
-2. Work on a feature branch off main and push it to https://github.com/streetelements/brand-battles (private). Keep commits small and descriptive. Never force-push main.
+2. Work on a feature branch off main and push it to https://github.com/streetelements/brand-battles (public as of Dec 9; never commit secrets). Keep commits small and descriptive. Never force-push main.
 3. Run `pnpm test` and `pnpm test:e2e` (needs `pnpm --filter @bb/web build` first) before claiming anything works.
 4. Update `BUILD_STATUS.md`, `DECISIONS.md`, `TEST_REPORT.md` (observed results only) and, when relevant, `CONTENT_SOURCES.md` and `COST_MODEL.md`.
 5. Record assumptions and blockers. Stop at a gate when credentials, legal clearance or research are missing; continue unrelated tasks.
