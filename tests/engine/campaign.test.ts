@@ -1,0 +1,152 @@
+import { describe, expect, it } from 'vitest';
+import { CAMPAIGNS, COLLECTIONS, campaignScenarios, getCampaignDetail, getScenario, getScenarioByScenarioId } from '@bb/content';
+import { applyTurn, availableOptions, createSession, extractCarry, hashState, planNextScenario, replay, type CampaignCarry, type GameState } from '@bb/engine';
+import { CampaignDetail, type Scenario } from '@bb/schema';
+import { randomPolicy } from './helpers';
+
+const playThrough = (s: Scenario, setup: Parameters<typeof createSession>[1], pick: (st: GameState) => string, carry?: CampaignCarry) => {
+  let st = createSession(s, setup, carry);
+  while (st.status === 'active') st = applyTurn(s, st, pick(st)).state;
+  return st;
+};
+const first = (s: Scenario) => (st: GameState) => availableOptions(s, st).find((v) => v.eligible && v.affordable)!.option.id;
+
+describe('Registry (Milestone 2)', () => {
+  it('holds all 78 campaigns in 6 collections with stable, unique IDs', () => {
+    expect(CAMPAIGNS).toHaveLength(78);
+    expect(COLLECTIONS).toHaveLength(6);
+    expect(CAMPAIGNS.map((c) => c.id)).toEqual(Array.from({ length: 78 }, (_, i) => `BB${String(i + 1).padStart(3, '0')}`));
+    for (const c of CAMPAIGNS) {
+      const col = COLLECTIONS.find((x) => x.id === c.collection)!;
+      expect(c.id >= col.firstId && c.id <= col.lastId).toBe(true);
+      expect(c.phase).toBe(col.phase);
+    }
+  });
+});
+
+describe('BB001 campaign (Milestones 3 and 4)', () => {
+  const detail = getCampaignDetail('BB001')!;
+  const scen = campaignScenarios('BB001');
+  it('has five independently playable scenarios with stable IDs, each fully sourced', () => {
+    expect(scen.map((x) => x.entry.scenarioId)).toEqual(['BB001-S01', 'BB001-S02', 'BB001-S03', 'BB001-S04', 'BB001-S05']);
+    for (const { scenario } of scen) {
+      expect(scenario.campaignId).toBe('BB001');
+      expect(scenario.fictional).toBe(false);
+      for (const r of scenario.rounds) expect(scenario.history!.rounds[r.id]!.sourceIds.length).toBeGreaterThan(0);
+      for (const side of ['coca-cola', 'pepsi']) {
+        const st = createSession(scenario, { seed: 'x', side, difficulty: 'competitor', format: 'quick' });
+        expect(availableOptions(scenario, st).filter((v) => v.eligible).length).toBeGreaterThanOrEqual(3);
+      }
+      expect(scenario.estimatedMinutes).toBeGreaterThanOrEqual(10);
+    }
+    expect(getScenarioByScenarioId('BB001-S04')!.slug).toBe('bb001-s04-new-coke-decision');
+  });
+
+  it('carries the business forward instead of resetting to history', () => {
+    const s1 = getScenario('bb001-s01-pepsi-challenge')!, s2 = getScenario('bb001-s02-diet-cola-battle')!;
+    const end = playThrough(s1, { seed: 'c1', side: 'pepsi', difficulty: 'competitor', format: 'quick' }, first(s1));
+    const carry = extractCarry(end);
+    const next = createSession(s2, { seed: 'c2', side: 'pepsi', difficulty: 'competitor', format: 'quick' }, carry);
+    const was = end.companies.find((c) => c.id === 'pepsi')!, now = next.companies.find((c) => c.id === 'pepsi')!;
+    expect(now.cashCents).toBe(was.cashCents);
+    expect(now.debtCents).toBe(was.debtCents);
+    expect(now.priceCents).toBe(was.priceCents);
+    expect(now.flags).toEqual(was.flags);
+    expect(next.carriedFrom).toBe(s1.id);
+    const standalone = createSession(s2, { seed: 'c2', side: 'pepsi', difficulty: 'competitor', format: 'quick' });
+    expect(standalone.companies.find((c) => c.id === 'pepsi')!.cashCents).not.toBe(now.cashCents);
+    expect(carry.history).toEqual([{ scenarioId: s1.id, choices: end.choices }]);
+  });
+
+  it('consequences cross scenario boundaries: keeping a rejected formula costs trust abroad', () => {
+    const s4 = getScenario('bb001-s04-new-coke-decision')!, s5 = getScenario('bb001-s05-global-domination')!;
+    const kept = playThrough(s4, { seed: 'k', side: 'coca-cola', difficulty: 'competitor', format: 'quick' },
+      (st) => (st.round === 0 ? 's04-c-replace' : st.round === 1 ? 's04-c-stay' : 's04-c-hold-r3'));
+    const restored = playThrough(s4, { seed: 'k', side: 'coca-cola', difficulty: 'competitor', format: 'quick' },
+      (st) => (st.round === 0 ? 's04-c-replace' : st.round === 1 ? 's04-c-restore' : 's04-c-hold-r3'));
+    expect(kept.companies.find((c) => c.id === 'coca-cola')!.flags).toContain('new-formula');
+    const trustIn = (end: GameState) => {
+      const before = end.companies.find((c) => c.id === 'coca-cola')!.trust;
+      const st = createSession(s5, { seed: 'g', side: 'coca-cola', difficulty: 'competitor', format: 'quick' }, extractCarry(end));
+      return st.companies.find((c) => c.id === 'coca-cola')!.trust - before;
+    };
+    expect(trustIn(kept)).toBe(-1200);
+    expect(trustIn(restored)).toBe(0);
+  });
+
+  it('a full five-scenario campaign replays to identical hashes', () => {
+    const run = () => {
+      let carry: CampaignCarry | undefined;
+      const hashes: string[] = [];
+      for (const { scenario } of scen) {
+        const setup = { seed: `run:${scenario.scenarioId}`, side: 'coca-cola', difficulty: 'competitor' as const, format: 'quick' as const };
+        const pol = randomPolicy(`p-${scenario.scenarioId}`);
+        let st = createSession(scenario, setup, carry);
+        const choices: string[] = [];
+        while (st.status === 'active') { const id = pol(scenario, st); choices.push(id); st = applyTurn(scenario, st, id).state; }
+        expect(hashState(replay(scenario, setup, choices, carry).state)).toBe(hashState(st));
+        hashes.push(hashState(st));
+        if (st.status !== 'complete') break;
+        carry = extractCarry(st, carry);
+      }
+      return hashes;
+    };
+    expect(run()).toEqual(run());
+  });
+
+  it('Executive loan applies once, in the first scenario; an unpaid loan carries over with its remaining term', () => {
+    const s1 = getScenario('bb001-s01-pepsi-challenge')!, s2 = getScenario('bb001-s02-diet-cola-battle')!;
+    const end = playThrough(s1, { seed: 'e', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, first(s1));
+    expect(end.status).toBe('complete');
+    const carry = extractCarry(end);
+    expect(carry.loan).toBeNull();
+    const next = createSession(s2, { seed: 'e2', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, carry);
+    expect(next.loan).toBeNull();
+    expect(next.companies.find((c) => c.id === 'coca-cola')!.cashCents).toBe(carry.companies['coca-cola']!.cashCents);
+    const owed: CampaignCarry = { ...carry, loan: { principalCents: 5000000, roundsFromNow: 2 }, pending: [{ roundsFromNow: 1, actorId: 'coca-cola', label: 'test', effects: [] }] };
+    const st = createSession(s2, { seed: 'e3', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, owed);
+    expect(st.loan).toEqual({ principalCents: 5000000, dueRound: 2 });
+    expect(st.pending).toEqual([{ dueRound: 1, actorId: 'coca-cola', label: 'test', effects: [] }]);
+  });
+
+  it('an insolvent company cannot continue a campaign', () => {
+    const s1 = getScenario('bb001-s01-pepsi-challenge')!;
+    const st = createSession(s1, { seed: 'x', side: 'pepsi', difficulty: 'competitor', format: 'quick' });
+    expect(() => extractCarry(st)).toThrow();
+  });
+
+  it('plans scenarios in order, then stops', () => {
+    const resolve = (slug: string) => getScenario(slug);
+    expect(planNextScenario(detail, resolve, [], null, 'pepsi')!.scenarioId).toBe('BB001-S01');
+    expect(planNextScenario(detail, resolve, ['BB001-S01', 'BB001-S02'], null, 'pepsi')!.scenarioId).toBe('BB001-S03');
+    expect(planNextScenario(detail, resolve, scen.map((x) => x.entry.scenarioId), null, 'pepsi')).toBeNull();
+  });
+});
+
+describe('Branching and conditional scenarios (Milestone 5)', () => {
+  const base = getCampaignDetail('BB001')!;
+  const resolve = (slug: string) => getScenario(slug);
+  const s4 = getScenario('bb001-s04-new-coke-decision')!;
+  const kept = extractCarry(playThrough(s4, { seed: 'k', side: 'coca-cola', difficulty: 'competitor', format: 'quick' },
+    (st) => (st.round === 0 ? 's04-c-replace' : st.round === 1 ? 's04-c-stay' : 's04-c-hold-r3')));
+  const restored = extractCarry(playThrough(s4, { seed: 'k', side: 'coca-cola', difficulty: 'competitor', format: 'quick' },
+    (st) => (st.round === 0 ? 's04-c-replace' : st.round === 1 ? 's04-c-restore' : 's04-c-hold-r3')));
+  const played = ['BB001-S01', 'BB001-S02', 'BB001-S03', 'BB001-S04'];
+  // A test-only branch: an alternative S05 that only exists if the new formula was kept.
+  const branched = CampaignDetail.parse({ ...base, scenarios: [...base.scenarios,
+    { scenarioId: 'BB001-S06', slug: 'bb001-s05-global-domination', order: 5, title: 'Alt', prerequisites: ['BB001-S04'], branchOf: 'BB001-S05',
+      when: [{ kind: 'flag', flag: 'new-formula', present: true }, { kind: 'flag', flag: 'formula-restored', present: false }] }] });
+  it('takes the branch only when its conditions pass against the carried state', () => {
+    expect(planNextScenario(branched, resolve, played, kept, 'coca-cola')!.scenarioId).toBe('BB001-S06');
+    expect(planNextScenario(branched, resolve, played, restored, 'coca-cola')!.scenarioId).toBe('BB001-S05');
+  });
+  it('skips a conditional scenario whose conditions fail, and a branch satisfies later prerequisites', () => {
+    const cond = CampaignDetail.parse({ ...base, scenarios: base.scenarios.map((x) => x.scenarioId === 'BB001-S05' ? { ...x, when: [{ kind: 'flag', flag: 'never-set', present: true }] } : x) });
+    expect(planNextScenario(cond, resolve, played, kept, 'coca-cola')).toBeNull();
+    expect(planNextScenario(branched, resolve, [...played, 'BB001-S06'], kept, 'coca-cola')).toBeNull();
+  });
+  it('rejects broken campaign graphs', () => {
+    expect(() => CampaignDetail.parse({ ...base, scenarios: [...base.scenarios, { ...base.scenarios[0]!, scenarioId: 'BB002-S01' }] })).toThrow();
+    expect(() => CampaignDetail.parse({ ...base, scenarios: [{ ...base.scenarios[1]!, prerequisites: ['BB001-S99'] }] })).toThrow();
+  });
+});

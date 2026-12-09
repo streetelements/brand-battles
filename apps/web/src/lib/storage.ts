@@ -23,6 +23,8 @@ export interface SavedSession {
   score: number | null;
   /** UTC date (YYYY-MM-DD) when this is a daily challenge run. */
   dailyDate?: string;
+  /** Set when this session is one stage of a full campaign run. */
+  campaign?: { runId: string; campaignId: string; stageIndex: number; prevSessionId: string | null };
   createdAt: string;
   updatedAt: string;
 }
@@ -43,14 +45,29 @@ export interface Settings {
   motion: 'system' | 'reduced' | 'full';
 }
 
+/** A full campaign played as one company: an ordered chain of linked sessions. */
+export interface CampaignRun {
+  id: string;
+  campaignId: string;
+  campaignVersion: number;
+  side: string;
+  difficulty: SessionSetup['difficulty'];
+  seed: string;
+  sessionIds: string[];
+  status: 'active' | 'complete' | 'failed';
+  createdAt: string;
+  updatedAt: string;
+}
+
 interface Store {
   version: 1;
   profile: Profile | null;
   settings: Settings;
   sessions: Record<string, SavedSession>;
+  runs: Record<string, CampaignRun>;
 }
 
-const empty = (): Store => ({ version: 1, profile: null, settings: { motion: 'system' }, sessions: {} });
+const empty = (): Store => ({ version: 1, profile: null, settings: { motion: 'system' }, sessions: {}, runs: {} });
 
 export function readStore(): Store {
   try {
@@ -106,6 +123,25 @@ export function commitTurn(id: string, expectedRevision: number, submissionId: s
   const saved: SavedSession = { ...next, revision: cur.revision + 1, lastSubmissionId: submissionId, updatedAt: new Date().toISOString() };
   store.sessions[id] = saved;
   return writeStore(store) ? { ok: true, session: saved } : { ok: false, reason: 'storage' };
+}
+
+export function getRun(id: string): CampaignRun | null {
+  return readStore().runs[id] ?? null;
+}
+export function listRuns(): CampaignRun[] {
+  return Object.values(readStore().runs).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+export function putRun(r: CampaignRun): boolean {
+  const s = readStore();
+  s.runs[r.id] = { ...r, updatedAt: new Date().toISOString() };
+  return writeStore(s);
+}
+/** Writes a new stage session and its run in one store write, so they can never disagree. */
+export function putStage(session: SavedSession, run: CampaignRun): boolean {
+  const s = readStore();
+  s.sessions[session.id] = session;
+  s.runs[run.id] = { ...run, updatedAt: new Date().toISOString() };
+  return writeStore(s);
 }
 
 export function getProfile(): Profile | null { return readStore().profile; }

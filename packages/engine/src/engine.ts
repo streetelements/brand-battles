@@ -1,9 +1,10 @@
-import type { ConditionT, EffectT, Option, Scenario, RivalAction, ScenarioEvent, Difficulty } from '@bb/schema';
+import type { CampaignDetail, ConditionT, EffectT, Option, Scenario, RivalAction, ScenarioEvent, Difficulty } from '@bb/schema';
 import { MAX_MONEY_CENTS } from '@bb/schema';
 import { clamp, clampIndex, largestRemainder, mulDivFloor, mulExact } from './math';
 import { makeRng, shuffle, weightedPick } from './prng';
 import { fingerprint } from './hash';
 import {
+  type CampaignCarry, type CarriedCompany,
   type Format,
   ENGINE_VERSION, EngineError,
   type CompanySnapshot, type CompanyState, type GameState, type Ledger, type SessionSetup, type TurnResult,
@@ -41,7 +42,7 @@ export function roundCount(scenario: Scenario, format: Format): number {
   return scenario.formatConfig?.[format]?.rounds.length ?? scenario.rounds.length;
 }
 
-export function createSession(baseScenario: Scenario, setup: SessionSetup): GameState {
+export function createSession(baseScenario: Scenario, setup: SessionSetup, carry?: CampaignCarry): GameState {
   const scenario = forFormat(baseScenario, setup.format);
   const side = scenario.companies.find((c) => c.id === setup.side && c.playable);
   if (!side) throw new EngineError('invalid_setup', `side ${setup.side} is not a playable company`);
@@ -52,7 +53,14 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup): Game
   if (!rival) throw new EngineError('invalid_setup', 'no rival');
   const profile = scenario.difficultyProfiles[setup.difficulty]!;
 
+  if (carry && !carry.companies[side.id]) throw new EngineError('invalid_setup', 'campaign carry has no state for the player company');
   const companies: CompanyState[] = scenario.companies.map((c) => {
+    const carried = carry?.companies[c.id];
+    if (carried) {
+      const k = { id: c.id, ...carried, flags: [...carried.flags], unitsSold: 0, shareBp: null, operatingProfitCents: 0, cumulativeOperatingProfitCents: 0 } as CompanyState;
+      normalizeCompany(k);
+      return k;
+    }
     const i = c.initial;
     const isPlayer = c.id === side.id;
     const cash = isPlayer ? mulDivFloor(i.cashCents, profile.startingCashBp, 10000) : i.cashCents;
@@ -65,11 +73,28 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup): Game
     };
   });
 
+  if (carry && scenario.campaignEntry) {
+    // Era changes and consequences of earlier choices, applied once before the opening position is measured.
+    const tmp = { companies, market: { demandModifierBp: 10000 }, globalFlags: [...carry.globalFlags], side: side.id, rivalId: rival.id, round: 0 } as unknown as GameState;
+    const ctx: Ctx = { state: tmp, round: 1, other: new Map(), borrow: new Map(), negativeScaleBp: 10000 };
+    for (const a of scenario.campaignEntry.adjust) {
+      const actors = a.target === 'both' ? [side.id, rival.id] : [a.target === 'player' ? side.id : rival.id];
+      for (const actor of actors) {
+        if (a.companyId && a.companyId !== actor) continue;
+        if (a.when && !allConditions(tmp, actor, a.when, 1)) continue;
+        applyEffects(ctx, actor, a.effects);
+      }
+    }
+  }
   const startAlloc = allocateMarket(scenario, { companies, market: { demandModifierBp: 10000 } } as unknown as GameState);
   const startSold = startAlloc.unitsByCompany.reduce((a, b) => a + b, 0);
   const startShares = startSold > 0 ? largestRemainder(10000, startAlloc.unitsByCompany) : companies.map(() => 0);
   const playerStartShareBp = startShares[companies.findIndex((c) => c.id === side.id)] ?? 0;
-  if (profile.loan) {
+  // A standalone start takes the difficulty loan. A campaign start inherits whatever loan is still outstanding.
+  const loan = carry
+    ? (carry.loan ? { principalCents: carry.loan.principalCents, dueRound: Math.min(carry.loan.roundsFromNow, scenario.rounds.length) } : null)
+    : (profile.loan ? { principalCents: profile.loan.principalCents, dueRound: profile.loan.dueRound } : null);
+  if (profile.loan && !carry) {
     const p = companies.find((c) => c.id === side.id)!;
     p.cashCents += profile.loan.principalCents;
     p.debtCents += profile.loan.principalCents;
@@ -85,14 +110,15 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup): Game
     format: setup.format,
     round: 0,
     totalRounds: scenario.rounds.length,
-    playerStartCashCents: companies.find((c) => c.id === side.id)!.cashCents - (profile.loan?.principalCents ?? 0),
+    playerStartCashCents: companies.find((c) => c.id === side.id)!.cashCents - (loan?.principalCents ?? 0),
     playerStartShareBp,
-    loan: profile.loan ? { principalCents: profile.loan.principalCents, dueRound: profile.loan.dueRound } : null,
+    loan,
     status: 'active',
+    ...(carry ? { carriedFrom: carry.fromScenarioId } : {}),
     companies,
     market: { demandModifierBp: 10000 },
-    globalFlags: [],
-    pending: [],
+    globalFlags: carry ? [...carry.globalFlags] : [],
+    pending: carry ? carry.pending.map((p) => ({ dueRound: Math.max(1, p.roundsFromNow), actorId: p.actorId, label: p.label, effects: p.effects })) : [],
     firedEvents: [],
     choices: [],
     lastPlayerTags: [],
@@ -574,8 +600,8 @@ export interface ReplayOutput {
 }
 
 /** Rebuild a session from its setup and choices. Throws on any invalid or tampered choice. */
-export function replay(scenario: Scenario, setup: SessionSetup, choices: string[]): ReplayOutput {
-  let state = createSession(scenario, setup);
+export function replay(scenario: Scenario, setup: SessionSetup, choices: string[], carry?: CampaignCarry): ReplayOutput {
+  let state = createSession(scenario, setup, carry);
   const results: TurnResult[] = [];
   for (const id of choices) {
     const r = applyTurn(scenario, state, id);
@@ -598,4 +624,58 @@ export function previewOption(scenario: Scenario, state: GameState, optionId: st
 
 export function difficultyOf(state: GameState): Difficulty {
   return state.difficulty;
+}
+
+/**
+ * The business state a finished scenario hands to the next one in a campaign run.
+ * Only a completed (not insolvent, not active) session can be carried.
+ */
+export function extractCarry(state: GameState, previous?: CampaignCarry): CampaignCarry {
+  if (state.status !== 'complete') throw new EngineError('invalid_state', 'only a completed scenario can continue a campaign');
+  const playable = [state.side, state.rivalId];
+  const companies: Record<string, CarriedCompany> = {};
+  for (const c of state.companies) {
+    if (!playable.includes(c.id)) continue;
+    companies[c.id] = {
+      cashCents: c.cashCents, debtCents: c.debtCents, priceCents: c.priceCents, unitCostCents: c.unitCostCents,
+      fixedCostCents: c.fixedCostCents, capacity: c.capacity, awareness: c.awareness, loyalty: c.loyalty, trust: c.trust,
+      innovation: c.innovation, distribution: c.distribution, risk: c.risk, flags: [...c.flags],
+    };
+  }
+  return {
+    fromScenarioId: state.scenarioId,
+    companies,
+    pending: state.pending.filter((p) => p.dueRound > state.round).map((p) => ({ roundsFromNow: p.dueRound - state.round, actorId: p.actorId, label: p.label, effects: p.effects })),
+    loan: state.loan && state.loan.dueRound > state.round ? { principalCents: state.loan.principalCents, roundsFromNow: state.loan.dueRound - state.round } : null,
+    globalFlags: [...state.globalFlags],
+    history: [...(previous?.history ?? []), { scenarioId: state.scenarioId, choices: [...state.choices] }],
+  };
+}
+
+/**
+ * Chooses the next scenario of a campaign run. Walks main scenarios in order, skipping ones already
+ * played and ones whose prerequisites are unmet. A branch replaces its main scenario when the branch's
+ * conditions pass against the carried state; a scenario whose own conditions fail is skipped.
+ */
+export function planNextScenario(
+  detail: CampaignDetail, resolve: (slug: string) => Scenario | undefined, played: string[], carry: CampaignCarry | null, side: string,
+): CampaignDetail['scenarios'][number] | null {
+  const passes = (entry: CampaignDetail['scenarios'][number]) => {
+    const sc = resolve(entry.slug);
+    if (!sc) return false;
+    if (!entry.when || !carry) return true;
+    const probe = createSession(sc, { seed: 'probe', side, difficulty: 'competitor', format: 'quick' }, carry);
+    return entry.when.every((c) => checkCondition(probe, side, c, 1));
+  };
+  const done = new Set(played);
+  const satisfied = (id: string) => done.has(id) || detail.scenarios.some((b) => b.branchOf === id && done.has(b.scenarioId));
+  for (const main of detail.scenarios.filter((x) => !x.branchOf).sort((a, b) => a.order - b.order)) {
+    if (satisfied(main.scenarioId)) continue;
+    if (!main.prerequisites.every(satisfied)) continue;
+    const branch = detail.scenarios.find((b) => b.branchOf === main.scenarioId && passes(b));
+    if (branch) return branch;
+    if (passes(main)) return main;
+    done.add(main.scenarioId);
+  }
+  return null;
 }

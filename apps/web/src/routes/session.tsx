@@ -1,11 +1,13 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult } from '@bb/engine';
+import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult, checkCondition } from '@bb/engine';
 import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
 import { AdvisorPortrait, ArenaBackdrop, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
+import { AdSlot } from '../components/Campaign';
+import { getCampaign, campaignScenarios } from '@bb/content';
 import { Counter } from '../components/Counter';
-import { companyColor, companyName, lockDecision, startSession, type LoadedGame } from '../lib/game';
+import { companyColor, companyName, lockDecision, startSession, type LoadedGame, continueCampaignRun } from '../lib/game';
 import { delta, index, money, price, share, units } from '../lib/format';
 import { getProfile, newId } from '../lib/storage';
 import { prefersReducedMotion } from '../lib/motion';
@@ -69,6 +71,7 @@ export function Brief() {
             <div className="hero-center">
               <HeroTitle kicker="Intelligence briefing" line1={`${s.title}:`} line2="Executive briefing" sub={`You run ${meC.name}. Your rival is ${rivalC.name}. ${s.subtitle}`} />
               <p className="featured-caption"><span className="badge badge-quiet">{s.fictional ? 'Fictional scenario' : `Historic, ${s.era}`}</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
+              {g.saved.campaign && <CampaignBanner g={g} />}
               {!s.fictional && <p className="tiny muted" style={{ margin: 0 }}>Research beta: sources cited, awaiting editorial review. Your choices and the results are simulated; the record of what really happened appears after each decision.</p>}
             </div>
             <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} kind={heroObjectFor(s.industry)} />
@@ -630,8 +633,9 @@ export function Final() {
           </ol>
         </div>
       </section>
+      {g.run && <CampaignNext g={g} />}
       <div className="row">
-        <button className="btn btn-primary" onClick={replaySame}>Play again</button>
+        <button className={g.run ? 'btn btn-secondary' : 'btn btn-primary'} onClick={replaySame}>{g.run ? 'Replay this scenario standalone' : 'Play again'}</button>
         <button className="btn btn-secondary" onClick={switchSides}>Switch sides</button>
         <Link className="btn btn-secondary" to={`${base(g)}/history`}>Rewrite history</Link>
         <button className="btn btn-ghost" onClick={share_}>Share score</button>
@@ -737,5 +741,45 @@ export function History() {
       )}
       <div className="row"><Link className="btn btn-primary" to={finished ? `${base(g)}/final` : `${base(g)}/war-room`}>Back</Link></div>
     </div>
+  );
+}
+
+/* ---------------- campaign stage banner ---------------- */
+function CampaignBanner({ g }: { g: LoadedGame }) {
+  const link = g.saved.campaign!;
+  const total = campaignScenarios(link.campaignId).length;
+  const notes = g.carry && g.scenario.campaignEntry ? g.scenario.campaignEntry.adjust.filter((a) =>
+    (a.target !== 'rival') && (!a.companyId || a.companyId === g.state.side) && (!a.when || a.when.every((c) => checkCondition(g.state, g.state.side, c, 1)))).map((a) => a.note) : [];
+  return (
+    <div className="notice" style={{ textAlign: 'left' }}>
+      <p style={{ margin: 0 }}><strong>{getCampaign(link.campaignId)?.title} campaign, scenario {link.stageIndex + 1} of {total}.</strong> {g.carry ? 'Your company starts exactly where your last scenario ended: cash, debt, prices, costs, brand strength and past decisions all carry over.' : 'Your choices here carry into every scenario that follows.'}</p>
+      {g.carry && g.scenario.campaignEntry && <p className="small" style={{ margin: '6px 0 0' }}>{g.scenario.campaignEntry.notes}</p>}
+      {notes.length > 0 && <ul className="carry-list small">{notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+    </div>
+  );
+}
+
+function CampaignNext({ g }: { g: LoadedGame }) {
+  const nav = useNavigate();
+  const [err, setErr] = useState<string | null>(null);
+  const run = g.run!;
+  const summary = `/campaigns/${run.campaignId}/run/${run.id}`;
+  if (g.state.status === 'insolvent') {
+    return <section className="panel stack"><h2 className="title">Campaign over</h2><p style={{ margin: 0 }}>A company that runs out of cash cannot continue into the next scenario. <Link to={summary}>See the campaign summary</Link>, or start a new run from the campaign page.</p></section>;
+  }
+  const go = () => {
+    const out = continueCampaignRun(g);
+    if (!out) { setErr('Could not save the next scenario. Your browser storage may be full or blocked.'); return; }
+    nav(out.next ? `/session/${out.next.id}/brief` : summary);
+  };
+  const last = run.sessionIds.indexOf(g.saved.id) === campaignScenarios(run.campaignId).length - 1;
+  return (
+    <section className="panel stack" aria-labelledby="cn-h">
+      <h2 id="cn-h" className="title">{last ? 'Campaign finished' : 'Your story continues'}</h2>
+      <p style={{ margin: 0 }}>{last ? 'That was the last scenario. See how your whole campaign went.' : 'The next scenario starts from the business you built here, including every decision you made.'}</p>
+      <AdSlot placement="between-scenarios" />
+      <div className="row"><button className="btn btn-primary btn-xl" onClick={go}><Icon name="play" />{last ? 'See campaign summary' : 'Continue to the next scenario'}</button><Link className="btn btn-ghost" to={summary}>Campaign summary</Link></div>
+      {err && <p role="alert" className="notice notice-warn">{err}</p>}
+    </section>
   );
 }

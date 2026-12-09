@@ -1,6 +1,6 @@
 # Build status
 
-Last updated: 2026-12-08 late night by Claude (session 5: campaign format, BB002 Nike vs. Adidas, BB001 fact-check and playtest). Earlier: session 4 BB001, Spin Cycle, Heat Check, registry. Earlier Dec 8 evening: BBB logo, Executive liquidity. Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
+Last updated: 2026-12-09 by Claude (session 6: campaign and scenario architecture, 78-campaign registry, BB001 five-scenario campaign, logos). Earlier: session 5 campaign format, BB002, BB001 fact-check. Earlier: session 4 BB001, Spin Cycle, Heat Check, registry. Earlier Dec 8 evening: BBB logo, Executive liquidity. Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
 
 ## Milestones
 | Milestone | Status | Notes |
@@ -9,7 +9,8 @@ Last updated: 2026-12-08 late night by Claude (session 5: campaign format, BB002
 | A1 Vertical slice | Done (local) | Fictional beverage battle "Fizz Frontier", guest start to final, ledger tests, save/resume, replay verification. Not deployed. |
 | A1+ Daily challenge | Done (local) | `/daily`: UTC date seed per difficulty, local reset countdown, first finished run official, replays marked practice. No public rankings (needs server verification). |
 | A2 Core beta | Not started | Profile/HQ exist in local-only form. Personal mode, scenario publishing pipeline, admin, staging, auth not started. |
-| Campaign library | Started | Registry (`content/registry/campaigns.json`) with BB001 playtesting, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster planned. BB001 (19 sources, Claude fact-checked) and BB002 Nike vs. Adidas (27 sources, 1984 to 1998) playable as research betas, status playtesting. Campaign format built: Fizz Frontier 10-round season. |
+| Campaign architecture (addendum Milestones 1-5) | Done for BB001 | Collections, campaigns and scenarios are separate entities. BB001 has five standalone scenarios and a full campaign with carried state. Pages: /campaigns, /campaigns/:id, /campaigns/:id/run/:runId, /scenarios, /credits, /studio (read-only tracker). Milestone 6 (BB002, BB003 in scenario format) next. |
+| Campaign library (earlier entry) | Superseded | Registry (`content/registry/campaigns.json`) with BB001 playtesting, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster planned. BB001 (19 sources, Claude fact-checked) and BB002 Nike vs. Adidas (27 sources, 1984 to 1998) playable as research betas, status playtesting. Campaign format built: Fizz Frontier 10-round season. |
 | More fictional battles | Done (local) | Spin Cycle (laundromats) and Heat Check (craft hot sauce), 5 rounds each, balanced. |
 | B1-B3, C | Not started | |
 
@@ -36,7 +37,7 @@ Last updated: 2026-12-08 late night by Claude (session 5: campaign format, BB002
 `GET /api/health`, `GET /api/scenarios`, `GET /api/scenarios/:id/version/:v`, `POST /api/verify` (server replay; rejects tampered choices, reports forged score/hash). Sessions, turns, rankings, duels, creator, classroom endpoints and D1 persistence not built.
 
 ## Blockers and owner decisions needed
-0. BB001 and BB002 need a human editorial sign-off and human playtest before the registry can say published (Claude's fact-check and scripted playtest are done). Logo files (if wanted) must come from David; trademark use is noted, not cleared. The 78-campaign ranked list was not attached.
+0. Owner decisions: define the fourth difficulty level; approve accounts and a database (admin editing, leaderboards); approve an ad network. BB001 and BB002 need a human editorial sign-off and human playtest before the registry can say published (Claude's fact-check and scripted playtest are done). Logo files (if wanted) must come from David; trademark use is noted, not cleared. The 78-campaign ranked list was not attached.
 1. Resolved Dec 8: Brand Battles package received; spec identical to the one built from. Owner approval of the aligned screens is now the open item.
 2. Final BBB mark artwork (current wordmark is typeset text).
 3. Resolved Dec 8: code is on GitHub at https://github.com/streetelements/brand-battles (private). Branches: main, feature/design-alignment, feature/bbb-logo-executive.

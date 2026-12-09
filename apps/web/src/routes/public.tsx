@@ -4,6 +4,7 @@ import { publishedScenarios, getScenario } from '@bb/content';
 import type { Difficulty, Scenario } from '@bb/schema';
 import { ArenaBackdrop, Can, heroObjectFor, HeroTitle, Icon } from '../components/Art';
 import { PoweredBy } from '../components/Layout';
+import { LogoChip } from '../components/Campaign';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
 import { money, units } from '../lib/format';
@@ -183,7 +184,9 @@ export function BattleSelect() {
   const [error, setError] = useState<string | null>(null);
 
   const list = all.filter((x) => (kind === 'all' || (kind === 'real') === !x.fictional) && (industry === 'all' || x.industry === industry)
-    && (q.trim() === '' || `${x.title} ${x.subtitle} ${x.industry} ${x.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())));
+    && (q.trim() === '' || `${x.title} ${x.subtitle} ${x.industry} ${x.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())))
+    // Arriving from a link to one scenario: list it first.
+    .sort((a, b) => (a.slug === slug ? -1 : b.slug === slug ? 1 : 0));
   // Keep the picked battle inside the visible list, so the company picker always matches what is shown.
   useEffect(() => { if (list.length && !list.some((x) => x.slug === picked)) setPicked(list[0]!.slug); }, [kind, industry, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -302,17 +305,24 @@ function InfoTile({ icon, title, text }: { icon: string; title: string; text: st
 
 function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean; onSelect: () => void }) {
   const [a, b] = s.companies.filter((c) => c.playable);
+  const words = s.title.split(' ');
+  const side = (c: typeof a) => (
+    <div className="stack" style={{ ['--s' as string]: '10px', justifyItems: 'center' }}>
+      {!s.fictional && c!.logo?.file && <LogoChip logoKey={c!.logo.file.split('/')[0]} name={c!.name} height={30} />}
+      <Can className="can-art" color={c!.color} name={c!.name} kind={heroObjectFor(s.industry)} />
+    </div>
+  );
   return (
     <button className="panel rivalry-hero" aria-pressed={selected} onClick={onSelect} aria-label={`${s.title}: ${a!.name} versus ${b!.name}${selected ? ', selected' : ''}`}>
       <ArenaBackdrop variant="short" />
-      <Can className="can-art" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} />
+      {side(a)}
       <div className="rivalry-center">
-        <p className="title" style={{ fontSize: 22, margin: 0 }}>{s.fictional ? <>{a!.name} <span className="magenta">vs</span> {b!.name}</> : <>{s.campaignId ? `${s.campaignId} · ` : ''}{s.era}</>}</p>
-        <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}>{s.fictional ? <><span className="l1">{s.title.split(' ')[0]}</span><span className="l2">{s.title.split(' ').slice(1).join(' ')}</span></> : <><span className="l1">{a!.name}</span><span className="l2">vs. {b!.name}</span></>}</p>
+        <p className="title" style={{ fontSize: 22, margin: 0 }}>{s.fictional ? <>{a!.name} <span className="magenta">vs</span> {b!.name}</> : <>{s.scenarioId ?? s.campaignId ?? 'Historic'}, {s.era}</>}</p>
+        <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}>{s.fictional || s.scenarioId ? <><span className="l1">{words.length > 1 ? words.slice(0, -1).join(' ') : s.title}</span>{words.length > 1 && <span className="l2">{words[words.length - 1]}</span>}</> : <><span className="l1">{a!.name}</span><span className="l2">vs. {b!.name}</span></>}</p>
         <p className="small" style={{ margin: '0 auto', color: 'var(--text)' }}>{s.subtitle}</p>
         <div className="facts"><span>{s.industry}</span><span>{roundCount(s, 'quick')} rounds{s.formats.includes('campaign') ? ` or ${roundCount(s, 'campaign')}-round campaign` : ''}</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sources.length} sources</span>}</div>
       </div>
-      <Can className="can-art" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} />
+      {side(b)}
     </button>
   );
 }

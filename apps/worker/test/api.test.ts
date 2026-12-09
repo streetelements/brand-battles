@@ -12,7 +12,7 @@ describe('worker API', () => {
     const r = await app.request('/api/scenarios');
     expect(r.status).toBe(200);
     const j = await r.json() as { scenarios: { slug: string }[] };
-    expect(j.scenarios.map((s) => s.slug)).toEqual(['fizz-frontier', 'coca-cola-vs-pepsi', 'nike-vs-adidas', 'spin-cycle', 'heat-check']);
+    expect(j.scenarios.map((s) => s.slug)).toEqual(expect.arrayContaining(['fizz-frontier', 'coca-cola-vs-pepsi', 'nike-vs-adidas', 'spin-cycle', 'heat-check', 'bb001-s01-pepsi-challenge', 'bb001-s05-global-domination']));
   });
   it('G03/G12: server replay matches local engine and flags forged scores', async () => {
     const s = getScenario('fizz-frontier')!;

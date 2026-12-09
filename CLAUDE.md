@@ -20,9 +20,14 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 ## Architecture (see README for commands)
 - `packages/schema`: Zod scenario schema. Effects are an allowlisted typed vocabulary (add, multiply, setFlag, schedule, conditional, borrow). Never execute user code or formulas.
 - `packages/engine`: pure deterministic TypeScript engine. No network, Date, Math.random, Math.pow or other transcendental math in the simulation path. Money is integer cents (BigInt for products), shares in basis points, indices 0 to 10000. Seeded PRNG (xmur3 + sfc32) with namespaces `options`, `rival`, `event`, `risk`, so UI ordering cannot change outcomes.
-- `packages/content`: bundles and validates published scenario JSON from `content/scenarios/` and the campaign registry `content/registry/campaigns.json`. Check a new scenario with `npx tsx scripts/validate-scenario.ts <file>`; balance with `SLUG=<slug> npx tsx scripts/balance-report.ts N` and `SLUG=<slug> npx tsx scripts/exec-check.ts executive N`.
-- `apps/web`: React 18 + Vite + React Router. Guest saves in localStorage store only setup + choices; state is always rebuilt by replay and verified against the stored hash.
+- `packages/content`: bundles and validates scenarios (`content/scenarios/`), the 78-campaign registry and 6 collections (`content/registry/`), campaign details with scenario graphs (`content/campaigns/BBxxx.json`) and the logo manifest (`content/logos.json`). Scenario IDs (BBxxx-Snn) never change once assigned. New scenarios: validate, calibrate objectives with `SLUG=<slug> npx tsx scripts/calibrate-objectives.ts 600 --write`, then balance. Check a new scenario with `npx tsx scripts/validate-scenario.ts <file>`; balance with `SLUG=<slug> npx tsx scripts/balance-report.ts N` and `SLUG=<slug> npx tsx scripts/exec-check.ts executive N`.
+- `apps/web`: React 18 + Vite + React Router. Guest saves in localStorage store only setup + choices; state is always rebuilt by replay and verified against the stored hash. Campaign stages link to the previous stage and are rebuilt by replaying the whole chain (`extractCarry` then `createSession(..., carry)`); never store a carried state directly.
 - `apps/worker`: Hono app (Cloudflare Workers compatible, NOT deployed). Scenario catalog and authoritative replay verification. No D1/auth yet.
+
+## Campaign rules
+- Campaigns, scenarios and collections are separate entities. A campaign run never resets to historical conditions: each scenario starts from the carried state plus that scenario's `campaignEntry` rules. Historical external events stay fixed (quietWeight 0); company decisions and outcomes stay dynamic. Never force the historical winner.
+- Label four kinds of content distinctly: documented facts (cited), estimated historical conditions (calibration), normalized gameplay values, player-generated alternative history.
+- Ads: only via `AdSlot` at transitions, never inside a decision; inert until an approved network is configured; classroom and premium are ad-free.
 
 ## Engine rules that must not drift
 - Resolution order: eligibility/affordability, one-time costs, due scheduled effects, player effects, rival action, event, option risk, market allocation, financials, persistence (awareness fade, loyalty drift), status checks, immutable result + state hash.
