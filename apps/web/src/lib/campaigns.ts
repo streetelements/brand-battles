@@ -67,16 +67,30 @@ export function collectionProgress(collectionId: string, runs: CampaignRun[]) {
 
 export interface CampaignAchievement { id: string; title: string; requirement: string; earned: boolean }
 
-/** Deterministic achievements from verified saves and runs. No streaks, no purchases, no randomness. */
-export function campaignAchievements(v: Verified[], runs: CampaignRun[]): CampaignAchievement[] {
-  const s04CokeKept = v.some((x) => x.scenario.scenarioId === 'BB001-S04' && x.complete && x.saved.setup.side === 'coca-cola' && !x.saved.choices.includes('s04-c-replace'));
-  const s04CokeRecovered = v.some((x) => x.scenario.scenarioId === 'BB001-S04' && x.complete && x.saved.setup.side === 'coca-cola' && x.saved.choices.includes('s04-c-replace') && x.score >= 600);
-  return [
-    { id: 'first-scenario', title: 'Opening move', requirement: 'Finish any historic scenario.', earned: v.some((x) => x.complete && !!x.scenario.scenarioId) },
-    { id: 'both-sides', title: 'Both sides of history', requirement: 'Finish the same historic scenario as each company.', earned: SCENARIOS.some((sc) => sc.scenarioId && new Set(v.filter((x) => x.scenario.slug === sc.slug && x.complete).map((x) => x.saved.setup.side)).size >= 2) },
-    { id: 'campaign-complete', title: 'The long game', requirement: 'Finish every scenario of a full campaign in one run.', earned: runs.some((r) => r.status === 'complete') },
-    { id: 'executive-campaign', title: 'Leveraged decade', requirement: 'Finish a full campaign on Executive.', earned: runs.some((r) => r.status === 'complete' && r.difficulty === 'executive') },
-    { id: 'rewrite-new-coke', title: 'Rewrite history', requirement: 'Finish The New Coke Decision as Coca-Cola without replacing the formula.', earned: s04CokeKept },
-    { id: 'recover-new-coke', title: 'Comeback', requirement: 'Replace the formula as Coca-Cola and still score 600 or more.', earned: s04CokeRecovered },
+/** Deterministic achievements from verified saves and runs, scoped to one campaign. No streaks, no purchases, no randomness. */
+export function campaignAchievements(campaignId: string, v: Verified[], runs: CampaignRun[]): CampaignAchievement[] {
+  const inC = v.filter((x) => x.scenario.campaignId === campaignId && x.complete);
+  const myRuns = runs.filter((r) => r.campaignId === campaignId);
+  const played = (sid: string, side: string, test: (x: Verified) => boolean) => inC.some((x) => x.scenario.scenarioId === sid && x.saved.setup.side === side && test(x));
+  const common: CampaignAchievement[] = [
+    { id: 'first-scenario', title: 'Opening move', requirement: 'Finish any scenario of this campaign.', earned: inC.length > 0 },
+    { id: 'both-sides', title: 'Both sides of history', requirement: 'Finish the same scenario as each company.', earned: SCENARIOS.some((sc) => sc.campaignId === campaignId && new Set(inC.filter((x) => x.scenario.slug === sc.slug).map((x) => x.saved.setup.side)).size >= 2) },
+    { id: 'campaign-complete', title: 'The long game', requirement: 'Finish every scenario of this campaign in one run.', earned: myRuns.some((r) => r.status === 'complete') },
+    { id: 'executive-campaign', title: 'Leveraged decade', requirement: 'Finish this full campaign on Executive.', earned: myRuns.some((r) => r.status === 'complete' && r.difficulty === 'executive') },
   ];
+  const specific: Record<string, CampaignAchievement[]> = {
+    BB001: [
+      { id: 'rewrite-new-coke', title: 'Rewrite history', requirement: 'Finish The New Coke Decision as Coca-Cola without replacing the formula.', earned: played('BB001-S04', 'coca-cola', (x) => !x.saved.choices.includes('s04-c-replace')) },
+      { id: 'recover-new-coke', title: 'Comeback', requirement: 'Replace the formula as Coca-Cola and still score 600 or more.', earned: played('BB001-S04', 'coca-cola', (x) => x.saved.choices.includes('s04-c-replace') && x.score >= 600) },
+    ],
+    BB002: [
+      { id: 'adidas-rookie', title: 'Rewrite history', requirement: 'Finish The Rookie as Adidas after giving the rookie his own line.', earned: played('BB002-S01', 'adidas', (x) => x.saved.choices.includes('b2s1-a-signature')) },
+      { id: 'nike-reform', title: 'Fix the factories', requirement: 'Finish The World Game as Nike after raising factory standards, scoring 600 or more.', earned: played('BB002-S05', 'nike', (x) => x.saved.choices.includes('b2s5-n-reform') && x.score >= 600) },
+    ],
+    BB003: [
+      { id: 'buy-netflix', title: 'Rewrite history', requirement: 'Finish The Subscription Bet as Blockbuster after buying Netflix.', earned: played('BB003-S01', 'blockbuster', (x) => x.saved.choices.includes('b3s1-b-buy')) },
+      { id: 'no-split', title: 'Keep the customers', requirement: 'Finish Streams and Kiosks as Netflix without splitting your plans, scoring 600 or more.', earned: played('BB003-S05', 'netflix', (x) => !x.saved.choices.includes('b3s5-n-split') && x.score >= 600) },
+    ],
+  };
+  return [...common, ...(specific[campaignId] ?? [])];
 }

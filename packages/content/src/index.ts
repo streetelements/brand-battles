@@ -3,6 +3,8 @@ import registry from '../../../content/registry/campaigns.json';
 import collections from '../../../content/registry/collections.json';
 import logoManifest from '../../../content/logos.json';
 import bb001Detail from '../../../content/campaigns/BB001.json';
+import bb002Detail from '../../../content/campaigns/BB002.json';
+import bb003Detail from '../../../content/campaigns/BB003.json';
 import fizzFrontier from '../../../content/scenarios/fizz-frontier.json';
 import colaWars from '../../../content/scenarios/coca-cola-vs-pepsi.json';
 import spinCycle from '../../../content/scenarios/spin-cycle.json';
@@ -13,11 +15,22 @@ import bb001s02 from '../../../content/scenarios/bb001-s02-diet-cola-battle.json
 import bb001s03 from '../../../content/scenarios/bb001-s03-celebrity-advantage.json';
 import bb001s04 from '../../../content/scenarios/bb001-s04-new-coke-decision.json';
 import bb001s05 from '../../../content/scenarios/bb001-s05-global-domination.json';
+import bb002s01 from '../../../content/scenarios/bb002-s01-the-rookie.json';
+import bb002s02 from '../../../content/scenarios/bb002-s02-aerobics-and-air.json';
+import bb002s03 from '../../../content/scenarios/bb002-s03-just-do-it.json';
+import bb002s04 from '../../../content/scenarios/bb002-s04-the-turnaround.json';
+import bb002s05 from '../../../content/scenarios/bb002-s05-the-world-game.json';
+import bb003s01 from '../../../content/scenarios/bb003-s01-subscription-bet.json';
+import bb003s02 from '../../../content/scenarios/bb003-s02-mailbox-vs-megastore.json';
+import bb003s03 from '../../../content/scenarios/bb003-s03-late-fee-war.json';
+import bb003s04 from '../../../content/scenarios/bb003-s04-total-access.json';
+import bb003s05 from '../../../content/scenarios/bb003-s05-streams-and-kiosks.json';
 
 /** Published, schema-validated scenarios bundled with the app. Validation runs at import. */
 export const SCENARIOS: Scenario[] = [
   parseScenario(fizzFrontier), parseScenario(colaWars), parseScenario(sneakerWars), parseScenario(spinCycle), parseScenario(heatCheck),
   parseScenario(bb001s01), parseScenario(bb001s02), parseScenario(bb001s03), parseScenario(bb001s04), parseScenario(bb001s05),
+  parseScenario(bb002s01), parseScenario(bb002s02), parseScenario(bb002s03), parseScenario(bb002s04), parseScenario(bb002s05), parseScenario(bb003s01), parseScenario(bb003s02), parseScenario(bb003s03), parseScenario(bb003s04), parseScenario(bb003s05),
 ];
 
 export function getScenario(slug: string): Scenario | undefined {
@@ -35,7 +48,7 @@ export const COLLECTIONS: Collection[] = Collection.array().parse(collections);
 /** Master Campaign Library registry (BB001 to BB078). Validated at import. */
 export const CAMPAIGNS: CampaignRecord[] = CampaignRecord.array().parse(registry);
 /** Campaign details (scenario graph, overview, timeline) for campaigns that have playable scenarios. */
-export const CAMPAIGN_DETAILS: CampaignDetail[] = [CampaignDetail.parse(bb001Detail)];
+export const CAMPAIGN_DETAILS: CampaignDetail[] = [bb001Detail, bb002Detail, bb003Detail].map((d) => CampaignDetail.parse(d));
 
 export function getCampaign(id: string): CampaignRecord | undefined {
   return CAMPAIGNS.find((c) => c.id === id);

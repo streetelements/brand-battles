@@ -229,7 +229,7 @@ export function CampaignPage() {
             <section className="grid-2">
               <div className="panel-quiet stack">
                 <h2 className="title">Achievements</h2>
-                <ul className="quick-list">{campaignAchievements(verified, myRuns).map((a) => <li key={a.id}><strong>{a.earned ? '★ ' : '☆ '}{a.title}</strong>: <span className="small">{a.requirement}</span> <span className="sr-only">{a.earned ? 'Earned' : 'Not earned yet'}</span></li>)}</ul>
+                <ul className="quick-list">{campaignAchievements(id, verified, myRuns).map((a) => <li key={a.id}><strong>{a.earned ? '★ ' : '☆ '}{a.title}</strong>: <span className="small">{a.requirement}</span> <span className="sr-only">{a.earned ? 'Earned' : 'Not earned yet'}</span></li>)}</ul>
               </div>
               <div className="panel-quiet stack">
                 <h2 className="title">Leaderboards</h2>

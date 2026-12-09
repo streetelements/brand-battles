@@ -1,0 +1,1555 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb002-s03-just-do-it",
+  "slug": "bb002-s03-just-do-it",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB002",
+  "scenarioId": "BB002-S03",
+  "title": "Just Do It",
+  "subtitle": "1987 to 1990: a slowdown, a slogan and a family sale.",
+  "industry": "Athletic footwear",
+  "era": "1987-1990",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "nike",
+      "name": "Nike",
+      "tagline": "America's biggest athletic shoe company, built on running, now looking for its next act.",
+      "playable": true,
+      "color": "#FF6A13",
+      "logo": {
+        "file": "nike/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 28000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 105,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7400,
+        "distribution": 7800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "adidas",
+      "name": "Adidas",
+      "tagline": "The most famous name in world sport, strongest in soccer and track, losing ground in America.",
+      "playable": true,
+      "color": "#2F6FD6",
+      "logo": {
+        "file": "adidas-ag/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 205,
+        "unitCostCents": 102,
+        "fixedCostCents": 1500000,
+        "capacity": 55000,
+        "awareness": 7600,
+        "loyalty": 6200,
+        "trust": 7500,
+        "innovation": 4800,
+        "distribution": 6000,
+        "risk": 6000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Reebok, Converse and others",
+      "tagline": "Every other athletic shoe brand, including a fast-rising aerobics specialist.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 178,
+        "unitCostCents": 80,
+        "fixedCostCents": 1200000,
+        "capacity": 120000,
+        "awareness": 8600,
+        "loyalty": 6400,
+        "trust": 6500,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "performance",
+      "name": "Athletes and runners",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "street",
+      "name": "Fashion and street",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "family",
+      "name": "Families and value",
+      "weightBp": 3000,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 20000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1400000,
+      "target": 5200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10550,
+      "target": 11850,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 4400,
+      "target": 8300,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "b2s3-contraction",
+      "title": "The Slowdown",
+      "date": "1987",
+      "brief": "1987. Nike has had its first sales contraction and layoffs. At Adidas, Horst Dassler, the son who built its modern business, has died.",
+      "sideBriefs": {
+        "nike": "1987. Sales have shrunk for the first time and you have laid people off. The board wants a plan.",
+        "adidas": "1987. Horst Dassler, who ran the business, has died. The family owners disagree about the future and profits are falling."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "b2s3-n-trim",
+          "title": "Trim the company",
+          "text": "Cut overhead and slow product launches.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Saves money. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-cross",
+          "title": "Launch cross-training shoes",
+          "text": "One shoe for the gym, the court and the road.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A new category. Needs a big launch to explain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-agency",
+          "title": "Hire an agency for a brand campaign",
+          "text": "Commission a campaign meant for everyone, not just athletes.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 450000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "agency-brief",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Sets up something bigger next round.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-a-manager",
+          "title": "Hire an outside chief executive",
+          "text": "Bring in professional management to replace family control.",
+          "tags": [
+            "trust"
+          ],
+          "costCents": 800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steadier leadership. The family loses grip.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-invest",
+          "title": "Keep investing in product",
+          "text": "Fund new lines despite losses.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps the brand fresh. Losses deepen.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-cut",
+          "title": "Close factories",
+          "text": "Shrink to what still makes money.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 8800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": -300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower costs. Smaller brand.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s3-jdi",
+      "title": "Just Do It",
+      "date": "1988",
+      "brief": "1988. Nike's agency pitches a three-word line aimed at everybody who exercises, not just athletes.",
+      "sideBriefs": {
+        "nike": "1988. Your agency has a line for everyone: \"Just Do It.\" It would run across every sport and every kind of buyer.",
+        "adidas": "1988. Nike is preparing a huge campaign. Your losses are mounting, but your name still opens doors around the world."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "mall-stores",
+          "headline": "Sneaker chains open in every mall (simulated event)",
+          "body": "Simulated: retail reach grows.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "distribution",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s3-n-jdi",
+          "title": "Launch the everybody campaign",
+          "text": "Run one slogan across every sport and every kind of buyer.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 700
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "jdi",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "The biggest campaign you have ever run. Pays back over years.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-agency-jdi",
+          "title": "Launch the agency's campaign",
+          "text": "Run the campaign you commissioned last round.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "jdi",
+              "on": true
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "agency-brief",
+              "present": true
+            }
+          ],
+          "tradeoff": "Cheaper because the groundwork is done.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-apparel",
+          "title": "Grow apparel",
+          "text": "Add clothing across your sports.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More shelf space. Lower margin than shoes.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-a-europe",
+          "title": "Defend Europe",
+          "text": "Spend where you still lead.",
+          "tags": [
+            "loyalty",
+            "distribution"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps your strongest market. America slips further.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-us",
+          "title": "Take on Nike in America",
+          "text": "Launch a big U.S. campaign.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A direct fight with a richer opponent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-license",
+          "title": "License the name to other makers",
+          "text": "Let partners make apparel under your name.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast cash. Less control over quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s3-sale",
+      "title": "The Sale",
+      "date": "1990",
+      "brief": "1990. Adidas's owners are tired of losses and its lenders are pressing. A French businessman offers to buy the company with borrowed money.",
+      "sideBriefs": {
+        "nike": "1990. Adidas may be sold. Your campaign is working. Do you press the advantage or protect your margins?",
+        "adidas": "1990. A buyer offers to take the family out, financed with debt that the company would carry. Lenders want a decision."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "recession",
+          "headline": "Recession cools spending (simulated event)",
+          "body": "Simulated: demand slips.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s3-n-press",
+          "title": "Press the advantage",
+          "text": "Outspend Adidas while it is distracted.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Grabs share while the rival is in turmoil.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-international",
+          "title": "Expand overseas",
+          "text": "Open offices and distribution in Europe and Asia.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 6000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 150000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Opens new markets. Slow to pay back.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-margins",
+          "title": "Raise prices",
+          "text": "Use your brand strength to lift margins.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More profit per pair. Some buyers trade down.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-n-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s3-a-sell",
+          "title": "Sell to the debt-financed buyer",
+          "text": "Accept the offer; the company carries the buyer's debt.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 4000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": -400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "buyout",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash now, debt and turmoil later.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-family",
+          "title": "Stay family-owned and restructure",
+          "text": "Refuse the offer and cut costs yourselves.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 8800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps control. The cuts are painful.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s3-a-invest",
+          "title": "Raise a loan and invest",
+          "text": "Borrow to fund a product comeback.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "borrow",
+              "cents": 2500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Bets on product. Adds debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Lenders tighten terms",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "risk",
+                "value": 600
+              }
+            ]
+          }
+        },
+        {
+          "id": "b2s3-a-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "n-campaign",
+      "label": "Runs a huge campaign",
+      "headline": "Nike runs a huge ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1200
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 300
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "n-apparel",
+      "label": "Grows apparel",
+      "headline": "Nike expands clothing lines",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1000000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "n-tech",
+      "label": "Launches new tech",
+      "headline": "Nike launches cross-training shoes",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 2000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "a-europe",
+      "label": "Defends Europe",
+      "headline": "Adidas spends to defend Europe",
+      "tags": [
+        "loyalty"
+      ],
+      "costCents": 900000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 600
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "a-cut",
+      "label": "Cuts costs",
+      "headline": "Adidas closes plants",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 600000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "a-price",
+      "label": "Discounts",
+      "headline": "Adidas discounts to keep shelf space",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x2.00, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 20000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "bsi-jdi",
+      "title": "The Brand Brief Behind Nike's Just Do It Campaign",
+      "url": "https://brandingstrategyinsider.com/behind-nikes-campaign/",
+      "publisher": "Branding Strategy Insider",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "Nike was struggling with the first sales contraction in its history and had laid off 20% of its workforce."
+    },
+    {
+      "id": "aaaa-jdi",
+      "title": "Connecting aspiration to action: Nike challenges the world to Just Do It",
+      "url": "https://www.aaaa.org/timeline-event/connecting-aspiration-action-nike-challenges-world-just/",
+      "publisher": "American Association of Advertising Agencies",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "eventDate": "1988",
+      "excerpt": "Created in 1988 by Dan Wieden of Wieden+Kennedy to expand the Nike brand beyond hardcore male athletes."
+    },
+    {
+      "id": "jdi-share",
+      "title": "Brand | Nike: The Rise and Rise of Sportswear Giant",
+      "url": "https://thebrandhopper.com/2020/09/24/brand-nike-the-rise-and-rise-of-sportswear-giant/",
+      "publisher": "The Brand Hopper",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "Worldwide sales rose from $877 million to $9.2 billion from 1988 to 1998; North American sports shoe share rose from 18% to 43%."
+    },
+    {
+      "id": "adidassler-timeline",
+      "title": "Adi Dassler: Life and work timeline",
+      "url": "https://www.adidassler.org/en/life-and-work/timeline",
+      "publisher": "Adi & Käthe Dassler Memorial Foundation",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "excerpt": "1987: son Horst dies. 07.07.1990: the family sells their shares to Bernard Tapie."
+    },
+    {
+      "id": "strategy-business",
+      "title": "How Adidas rediscovered its past",
+      "url": "https://www.strategy-business.com/article/00352",
+      "publisher": "strategy+business",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "excerpt": "After Horst Dassler's death in 1987, with mounting losses and lenders threatening to cut credit, the family decided to sell."
+    },
+    {
+      "id": "wiki-adidas",
+      "title": "Adidas",
+      "url": "https://en.wikipedia.org/wiki/Adidas",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "eventDate": "1990",
+      "excerpt": "Bought in 1990 by Bernard Tapie for FF1.6 billion, which Tapie borrowed."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-08",
+      "confidence": "low",
+      "excerpt": "Used only to discover topics. No script, narration or storytelling was used."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Nike launched \"Just Do It\" in 1988.",
+      "sourceIds": [
+        "aaaa-jdi"
+      ],
+      "asOf": "1988"
+    },
+    {
+      "text": "The Dassler family sold Adidas to Bernard Tapie in July 1990.",
+      "sourceIds": [
+        "adidassler-timeline"
+      ],
+      "asOf": "1990"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 2.00."
+  ],
+  "history": {
+    "periodStart": "1987",
+    "periodEnd": "1990",
+    "summary": "Nike recovered with a campaign for everyone. Adidas, leaderless and losing money, was sold to a buyer who financed the deal with debt.",
+    "rounds": {
+      "b2s3-contraction": {
+        "date": "1987",
+        "actual": "Nike went through its first sales contraction and layoffs. Horst Dassler died in 1987.",
+        "sourceIds": [
+          "bsi-jdi",
+          "adidassler-timeline"
+        ]
+      },
+      "b2s3-jdi": {
+        "date": "1988",
+        "actual": "Nike launched \"Just Do It\" in 1988, created by Wieden+Kennedy to reach far beyond hardcore athletes.",
+        "sourceIds": [
+          "aaaa-jdi",
+          "bsi-jdi"
+        ]
+      },
+      "b2s3-sale": {
+        "date": "1990",
+        "actual": "With losses mounting and lenders pressing, the Dassler family sold Adidas in July 1990 to French businessman Bernard Tapie, who financed the deal with borrowed money.",
+        "sourceIds": [
+          "adidassler-timeline",
+          "strategy-business",
+          "wiki-adidas"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1987",
+        "event": "Horst Dassler dies.",
+        "sourceIds": [
+          "adidassler-timeline"
+        ]
+      },
+      {
+        "date": "1988",
+        "event": "Nike launches \"Just Do It\".",
+        "sourceIds": [
+          "aaaa-jdi"
+        ]
+      },
+      {
+        "date": "1990-07-07",
+        "event": "The Dassler family sells Adidas to Bernard Tapie.",
+        "sourceIds": [
+          "adidassler-timeline",
+          "wiki-adidas"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Nike's worldwide sales climbed from about $877 million in 1988 into the billions. Adidas entered the 1990s with new owners, heavy debt and a weakened brand.",
+      "sourceIds": [
+        "jdi-share",
+        "strategy-business"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did a slogan with no product in it work so well?",
+      "What does debt-financed ownership do to a struggling brand?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1987 both companies are in trouble. Nike's sales have shrunk for the first time. Adidas has lost the man who ran it. The next three years decide which brand defines the 1990s.",
+    "challenges": [
+      "Every big bet takes a season or more to pay off",
+      "Retailers and athletes both play the brands off each other",
+      "Fashion can turn faster than factories"
+    ],
+    "opportunities": [
+      "Athletes and stars who define a look",
+      "New technology people can see",
+      "Markets and sports the rival has neglected"
+    ],
+    "companyNotes": {
+      "nike": [
+        "American, marketing-led, built on running",
+        "Fast to bet on people and ideas"
+      ],
+      "adidas": [
+        "German, the most famous name in world sport",
+        "Strongest in soccer and track, owned by a family"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how athlete and cultural endorsements build brands",
+      "Compare concentrated bets with diversified ones",
+      "Describe how a company recovers from a crisis"
+    ],
+    "vocabulary": {
+      "Signature line": "A product range built around one athlete's name and image.",
+      "Endorsement": "A paid agreement for a person to use and promote a brand.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money, often loading the debt onto the company.",
+      "IPO": "An initial public offering: selling shares to the public for the first time.",
+      "Ambush marketing": "Advertising around an event without being an official sponsor.",
+      "Market share": "Your pairs sold divided by all pairs sold in the market."
+    }
+  },
+  "skills": [
+    "Brand campaigns",
+    "Ownership and debt"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the aerobics years.",
+    "adjust": [
+      {
+        "note": "Visible air became a signature look",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "visible-air",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "You own a piece of street culture",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "street-culture",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          },
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

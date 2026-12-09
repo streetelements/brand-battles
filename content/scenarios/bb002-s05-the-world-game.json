@@ -1,0 +1,1635 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb002-s05-the-world-game",
+  "slug": "bb002-s05-the-world-game",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB002",
+  "scenarioId": "BB002-S05",
+  "title": "The World Game",
+  "subtitle": "1996 to 1998: Brazil, a factory backlash and a World Cup final.",
+  "industry": "Athletic footwear",
+  "era": "1996-1998",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "nike",
+      "name": "Nike",
+      "tagline": "America's biggest athletic shoe company, built on running, now looking for its next act.",
+      "playable": true,
+      "color": "#FF6A13",
+      "logo": {
+        "file": "nike/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 28000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 105,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 7000,
+        "trust": 7000,
+        "innovation": 7400,
+        "distribution": 8800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "adidas",
+      "name": "Adidas",
+      "tagline": "The most famous name in world sport, strongest in soccer and track, losing ground in America.",
+      "playable": true,
+      "color": "#2F6FD6",
+      "logo": {
+        "file": "adidas-ag/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 205,
+        "unitCostCents": 102,
+        "fixedCostCents": 1500000,
+        "capacity": 55000,
+        "awareness": 8000,
+        "loyalty": 6400,
+        "trust": 7500,
+        "innovation": 6000,
+        "distribution": 6800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Reebok, Converse and others",
+      "tagline": "Every other athletic shoe brand, including a fast-rising aerobics specialist.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 178,
+        "unitCostCents": 80,
+        "fixedCostCents": 1200000,
+        "capacity": 120000,
+        "awareness": 8600,
+        "loyalty": 6400,
+        "trust": 6500,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "performance",
+      "name": "Athletes and runners",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "street",
+      "name": "Fashion and street",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "family",
+      "name": "Families and value",
+      "weightBp": 3000,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 20000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1500000,
+      "target": 4900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10150,
+      "target": 11750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6300,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8300,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "b2s5-brazil",
+      "title": "Brazil",
+      "date": "1996",
+      "brief": "1996. Nike wants to become a soccer brand. Brazil, the most famous team in the sport, has worn the same supplier for 28 years.",
+      "sideBriefs": {
+        "nike": "1996. You can offer Brazil a huge long-term deal to outfit every national team. Nobody has paid this much for a team.",
+        "adidas": "1996. Nike is chasing the biggest teams in your sport. You can defend your federations, sign stars or let the price war go."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "b2s5-n-brazil",
+          "title": "Sign Brazil's national teams",
+          "text": "A 10-year deal to outfit every Brazilian national team.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "brazil",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Brazil in your kit lifts soccer sales",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 700
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 400
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "The biggest team deal ever. Years to pay back.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "nike"
+          ],
+          "risk": {
+            "chanceBp": 1500,
+            "label": "Questions are raised about the deal's terms",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "b2s5-n-stars",
+          "title": "Sign individual stars",
+          "text": "Back players, not federations.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Flexible. Players change teams.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-home",
+          "title": "Stay focused on America",
+          "text": "Spend in your home market.",
+          "tags": [
+            "loyalty"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Strong core. Leaves soccer to Adidas.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-a-federations",
+          "title": "Lock in your federations",
+          "text": "Renew and extend deals with the big national teams.",
+          "tags": [
+            "loyalty",
+            "marketing"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects your heartland. Expensive renewals.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-host",
+          "title": "Sponsor the 1998 host nation",
+          "text": "Back France, which will host the next World Cup.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "host-kit",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A home team on home soil. Nobody knows if they will win.",
+          "advisorNotes": {},
+          "timeToImpact": "two_rounds",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-buy",
+          "title": "Buy a winter sports company",
+          "text": "Diversify into skiing and outdoor gear.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1800000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 5000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 180000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New markets. A big bill and integration work.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s5-labor",
+      "title": "The Factory Question",
+      "date": "1997-1998",
+      "brief": "1997. Reports of low pay and abuse in the factories that make sneakers spark campus protests. The biggest brand is the biggest target.",
+      "sideBriefs": {
+        "nike": "1997. Activists, journalists and students are targeting the factories that make your shoes. Your stock has fallen sharply. You can defend your record or change how factories are run.",
+        "adidas": "1997. The factory protests are aimed mostly at Nike, but every brand uses contract factories in Asia."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "asia-crisis",
+          "headline": "Asian financial crisis (simulated event)",
+          "body": "Simulated: demand in Asia collapses.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s5-n-reform",
+          "title": "Raise factory standards publicly",
+          "text": "Raise minimum worker ages, improve conditions and allow outside monitors.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 1400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": 4
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "labor-reform",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costs more per pair. Starts to rebuild trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-deny",
+          "title": "Defend your record",
+          "text": "Say the factories are good and keep costs where they are.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheapest today. Protests continue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-softer",
+          "title": "Soften the advertising",
+          "text": "Replace the attitude ads with something gentler.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 675000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Changes the tone, not the factories.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-a-audit",
+          "title": "Audit your own factories",
+          "text": "Inspect suppliers before activists do.",
+          "tags": [
+            "trust"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": 3
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Gets ahead of the issue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-capitalize",
+          "title": "Grab share while Nike is distracted",
+          "text": "Run aggressive ads in America.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes advantage. Your factories face the same questions.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Reporters turn to your factories too",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "b2s5-a-price",
+          "title": "Undercut Nike on price",
+          "text": "Cut prices on popular models.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume now. Margin later.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s5-final",
+      "title": "The Final",
+      "date": "1998",
+      "brief": "July 1998. The World Cup final in Paris: host France against Brazil. One team wears Adidas, the other Nike.",
+      "sideBriefs": {
+        "nike": "July 1998. Brazil, in your kit, is in the World Cup final against the host nation. Whatever happens, the world is watching your logo.",
+        "adidas": "July 1998. France, in your kit, is in the World Cup final on home soil against Nike's Brazil."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "final-result",
+          "headline": "France beats Brazil 3-0 in the final",
+          "body": "Historical: on July 12, 1998, host France beats Brazil 3-0. Simulated effect: World Cup buzz lifts soccer sales.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s5-n-final-ads",
+          "title": "Run a global ad blitz",
+          "text": "Spend big around the final.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Maximum exposure, win or lose.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-cuts",
+          "title": "Cut staff and costs",
+          "text": "Lay off staff as sales slow.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects profit. Morale suffers.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-product",
+          "title": "Launch new soccer boots",
+          "text": "Ride the World Cup with new products.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds credibility in soccer.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-n-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s5-a-final-ads",
+          "title": "Celebrate the host team",
+          "text": "Spend around the final in France and Europe.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "conditional",
+              "if": [
+                {
+                  "kind": "flag",
+                  "flag": "host-kit",
+                  "present": true
+                }
+              ],
+              "then": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "loyalty",
+                  "value": 700
+                },
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "awareness",
+                  "value": 500
+                }
+              ],
+              "else": []
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Strongest if France wins.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-us",
+          "title": "Push into American basketball",
+          "text": "Use the momentum to fight Nike in the U.S.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes the fight to Nike's home.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-integrate",
+          "title": "Integrate the businesses you bought",
+          "text": "Cut overlap and share distribution.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Savings for good. No headlines.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s5-a-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "n-soccer",
+      "label": "Signs soccer teams",
+      "headline": "Nike signs national teams",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1600000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1100
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "n-ads",
+      "label": "Runs attitude ads",
+      "headline": "Nike runs a global ad blitz",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1400000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1100
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "n-cuts",
+      "label": "Cuts costs",
+      "headline": "Nike lays off staff",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 600000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9200
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 1500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "a-fed",
+      "label": "Defends federations",
+      "headline": "Adidas renews national team deals",
+      "tags": [
+        "loyalty"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "a-us",
+      "label": "Attacks in America",
+      "headline": "Adidas pushes into the U.S.",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "a-price",
+      "label": "Undercuts",
+      "headline": "Adidas cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.70, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "nike-brazil",
+      "title": "I want Brazil: the four years that launched Nike Football",
+      "url": "https://about.nike.com/en/magazine/i-want-brazil-the-four-years-that-launched-nike-football",
+      "publisher": "Nike, Inc.",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "excerpt": "In July 1996 Nike signed a contract to cover every Brazil national squad, ending a 28-year tenure with the previous sponsor."
+    },
+    {
+      "id": "ap-brazil-1996",
+      "title": "Nike signs Brazilian teams for $200 million",
+      "url": "https://www.spokesman.com/stories/1996/dec/07/nike-signs-brazilian-teams-for-200-million",
+      "publisher": "The Spokesman-Review / Associated Press",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "publishedDate": "1996-12-07",
+      "excerpt": "A 10-year contract; The Oregonian reported $200 million to outfit all Brazilian national teams."
+    },
+    {
+      "id": "ibt-brazil",
+      "title": "US probes Nike's 1996 sponsorship of Brazilian football team",
+      "url": "https://www.ibtimes.co.uk/us-probes-nikes-1996-sponsorship-brazilian-football-team-possible-corruption-1505946",
+      "publisher": "International Business Times UK",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "Nike entered a 10-year, $160 million agreement to sponsor Brazil's national team in 1996."
+    },
+    {
+      "id": "proquest-rld",
+      "title": "Robert Louis-Dreyfus profile",
+      "url": "https://www.proquest.com/docview/220789043",
+      "publisher": "ProQuest (magazine profile)",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "In 1992 the company lost $100 million. By 1995 Adidas was performing strongly enough for an IPO. In 1997 it bought Salomon for $1.4 billion; sales rose 23%."
+    },
+    {
+      "id": "encyc-nike-97",
+      "title": "Nike Inc.",
+      "url": "https://www.encyclopedia.com/index%2ephp/economics/economics-magazines/nike-inc",
+      "publisher": "Encyclopedia.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Nike's stock lost almost half its value in 1997; in 1998 it replaced Just Do It with the milder I Can campaign."
+    },
+    {
+      "id": "cnn-knight-1998",
+      "title": "Nike CEO: 'I can' change",
+      "url": "https://money.cnn.com/1998/05/12/companies/nike/",
+      "publisher": "CNNfn",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On May 12, 1998, amid criticism of labor practices, Nike said it would raise minimum worker ages in Asian plants and improve conditions.",
+      "publishedDate": "1998-05-12"
+    },
+    {
+      "id": "bof-nike",
+      "title": "Just fix it: Hannah Jones, Nike",
+      "url": "https://www.businessoffashion.com/articles/sustainability/just-fix-it-hannah-jones-nike",
+      "publisher": "Business of Fashion",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Store openings were picketed and revenue fell to $8.8 billion in fiscal 1999."
+    },
+    {
+      "id": "wiki-wc98",
+      "title": "1998 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "eventDate": "1998-07-12",
+      "excerpt": "Host France beat defending champions Brazil 3-0 in the final."
+    },
+    {
+      "id": "designweek-98",
+      "title": "Get your kit on",
+      "url": "https://designweek.co.uk/issues/23-april-1998/get-your-kit-on",
+      "publisher": "Design Week",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "publishedDate": "1998-04-23",
+      "excerpt": "Adidas supplying kits to Germany, France, Spain, Romania and Argentina for the 1998 World Cup."
+    },
+    {
+      "id": "adage-1998",
+      "title": "Athletic-shoe marketers look for new formulas (1997 U.S. share table)",
+      "url": "https://www.its.caltech.edu/~xiuqin/strategy/MarketShare.htm",
+      "publisher": "Advertising Age, Sept. 28, 1998 (reprint)",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "publishedDate": "1998-09-28",
+      "excerpt": "1997 U.S. athletic footwear share: Nike 47.0%, Reebok 15.2%, Adidas 6.1%."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-08",
+      "confidence": "low",
+      "excerpt": "Used only to discover topics. No script, narration or storytelling was used."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "On May 12, 1998, Nike said it would raise minimum worker ages in its Asian plants.",
+      "sourceIds": [
+        "cnn-knight-1998"
+      ],
+      "asOf": "1998"
+    },
+    {
+      "text": "France beat Brazil 3-0 in the 1998 World Cup final.",
+      "sourceIds": [
+        "wiki-wc98"
+      ],
+      "asOf": "1998"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.70."
+  ],
+  "history": {
+    "periodStart": "1996",
+    "periodEnd": "1998",
+    "summary": "Nike bought its way into world soccer and faced a backlash over its factories. Adidas, rebuilt, won the World Cup final in its own kit.",
+    "rounds": {
+      "b2s5-brazil": {
+        "date": "1996",
+        "actual": "In July 1996 Nike signed a 10-year deal to outfit every Brazilian national team, reported at $200 million (other reports say $160 million), ending Brazil's 28 years with its previous supplier. Adidas bought Salomon in 1997 for $1.4 billion.",
+        "sourceIds": [
+          "nike-brazil",
+          "ap-brazil-1996",
+          "ibt-brazil",
+          "proquest-rld"
+        ]
+      },
+      "b2s5-labor": {
+        "date": "1997-1998",
+        "actual": "Facing protests over factory conditions, Nike's stock lost almost half its value in 1997. On May 12, 1998, Phil Knight announced it would raise minimum worker ages in its Asian plants and improve conditions. Nike replaced \"Just Do It\" with the milder \"I Can\" campaign in 1998, and revenue fell to $8.8 billion in fiscal 1999.",
+        "sourceIds": [
+          "encyc-nike-97",
+          "cnn-knight-1998",
+          "bof-nike"
+        ]
+      },
+      "b2s5-final": {
+        "date": "1998-07-12",
+        "actual": "Host France, in Adidas kit, beat Nike's Brazil 3-0 in the World Cup final on July 12, 1998.",
+        "sourceIds": [
+          "wiki-wc98",
+          "designweek-98"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1996-07",
+        "event": "Nike signs Brazil's national teams.",
+        "sourceIds": [
+          "nike-brazil"
+        ]
+      },
+      {
+        "date": "1997",
+        "event": "Nike's stock loses almost half its value amid labor protests.",
+        "sourceIds": [
+          "encyc-nike-97"
+        ]
+      },
+      {
+        "date": "1998-05-12",
+        "event": "Phil Knight announces new factory standards.",
+        "sourceIds": [
+          "cnn-knight-1998"
+        ]
+      },
+      {
+        "date": "1998-07-12",
+        "event": "France beats Brazil 3-0 in the final.",
+        "sourceIds": [
+          "wiki-wc98"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Nike ended the decade as the clear world leader, with 47% of U.S. athletic footwear in 1997, but learned that its size made its factories its problem. Adidas, at about 6% of the U.S. market, became a strong global number two built on soccer.",
+      "sourceIds": [
+        "adage-1998",
+        "cnn-knight-1998",
+        "proquest-rld"
+      ]
+    },
+    "contested": [
+      "Reports of the Brazil deal's value range from $160 million to $200 million.",
+      "Nike said criticism of its labor practices had nothing to do with its late-1990s sales decline."
+    ],
+    "discussion": [
+      "Is a company responsible for conditions in factories it does not own?",
+      "Is it better to own a famous team or a famous player?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 1996 Nike is the clear leader and wants to win world soccer, Adidas's home sport. Its size also makes it the target when protests over factory conditions erupt.",
+    "challenges": [
+      "Every big bet takes a season or more to pay off",
+      "Retailers and athletes both play the brands off each other",
+      "Fashion can turn faster than factories"
+    ],
+    "opportunities": [
+      "Athletes and stars who define a look",
+      "New technology people can see",
+      "Markets and sports the rival has neglected"
+    ],
+    "companyNotes": {
+      "nike": [
+        "American, marketing-led, built on running",
+        "Fast to bet on people and ideas"
+      ],
+      "adidas": [
+        "German, the most famous name in world sport",
+        "Strongest in soccer and track, owned by a family"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how athlete and cultural endorsements build brands",
+      "Compare concentrated bets with diversified ones",
+      "Describe how a company recovers from a crisis"
+    ],
+    "vocabulary": {
+      "Signature line": "A product range built around one athlete's name and image.",
+      "Endorsement": "A paid agreement for a person to use and promote a brand.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money, often loading the debt onto the company.",
+      "IPO": "An initial public offering: selling shares to the public for the first time.",
+      "Ambush marketing": "Advertising around an event without being an official sponsor.",
+      "Market share": "Your pairs sold divided by all pairs sold in the market."
+    }
+  },
+  "skills": [
+    "Sponsorship",
+    "Corporate responsibility"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing into the global soccer fight.",
+    "adjust": [
+      {
+        "note": "The World Cup boot made you a soccer innovator",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "predator",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 400
+          },
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Going public lowered your risk",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ipo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "risk",
+            "value": -400
+          }
+        ]
+      },
+      {
+        "note": "Restructuring left a leaner company",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "restructured",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "multiply",
+            "target": "self",
+            "field": "fixedCostCents",
+            "factorBp": 9600
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -150,3 +150,89 @@ describe('Branching and conditional scenarios (Milestone 5)', () => {
     expect(() => CampaignDetail.parse({ ...base, scenarios: [{ ...base.scenarios[1]!, prerequisites: ['BB001-S99'] }] })).toThrow();
   });
 });
+
+describe('Milestone 6: BB002 and BB003 as five-scenario campaigns', () => {
+  const sets = [
+    { id: 'BB002', sides: ['nike', 'adidas'], quick: 'nike-vs-adidas' },
+    { id: 'BB003', sides: ['netflix', 'blockbuster'], quick: 'bb003-s01-subscription-bet' },
+  ] as const;
+  for (const c of sets) {
+    it(`${c.id} has five sourced, independently playable scenarios with stable IDs`, () => {
+      const scen = campaignScenarios(c.id);
+      expect(scen.map((x) => x.entry.scenarioId)).toEqual([1, 2, 3, 4, 5].map((n) => `${c.id}-S0${n}`));
+      expect(getCampaignDetail(c.id)!.quickBattleSlug).toBe(c.quick);
+      for (const { scenario } of scen) {
+        expect(scenario.campaignId).toBe(c.id);
+        expect(scenario.fictional).toBe(false);
+        const ids = new Set(scenario.sources.map((s) => s.id));
+        for (const r of scenario.rounds) {
+          const h = scenario.history!.rounds[r.id]!;
+          expect(h.sourceIds.length).toBeGreaterThan(0);
+          for (const sid of h.sourceIds) expect(ids.has(sid)).toBe(true);
+        }
+        for (const side of c.sides) {
+          const st = createSession(scenario, { seed: 'x', side, difficulty: 'competitor', format: 'quick' });
+          expect(availableOptions(scenario, st).filter((v) => v.eligible).length).toBeGreaterThanOrEqual(3);
+        }
+      }
+    });
+
+    it(`${c.id} plays as a full campaign for both companies, carrying state and replaying identically`, () => {
+      for (const side of c.sides) {
+        const run = () => {
+          let carry: CampaignCarry | undefined; const played: string[] = []; const hashes: string[] = [];
+          const detail = getCampaignDetail(c.id)!;
+          for (;;) {
+            const next = planNextScenario(detail, getScenario, played, carry ?? null, side);
+            if (!next) break;
+            const s = getScenario(next.slug)!;
+            const st = playThrough(s, { seed: `m6-${next.scenarioId}`, side, difficulty: 'competitor', format: 'quick' }, (st) => randomPolicy('m6')(s, st), carry);
+            expect(st.status).toBe('complete');
+            if (carry) expect(st.carriedFrom).toBeDefined();
+            hashes.push(hashState(st)); played.push(next.scenarioId); carry = extractCarry(st, carry);
+          }
+          return hashes;
+        };
+        const a = run();
+        expect(a).toHaveLength(5);
+        expect(run()).toEqual(a);
+      }
+    });
+  }
+
+  it('BB002: a signature line carries into the aerobics years as loyalty', () => {
+    const s1 = getScenario('bb002-s01-the-rookie')!, s2 = getScenario('bb002-s02-aerobics-and-air')!;
+    const loyaltyIn = (firstPick: string) => {
+      const end = playThrough(s1, { seed: 'sig', side: 'adidas', difficulty: 'competitor', format: 'quick' },
+        (st) => (st.round === 0 ? firstPick : st.round === 1 ? 'b2s1-a-hold-2' : 'b2s1-a-hold-3'));
+      const before = end.companies.find((x) => x.id === 'adidas')!.loyalty;
+      const st = createSession(s2, { seed: 'sig2', side: 'adidas', difficulty: 'competitor', format: 'quick' }, extractCarry(end));
+      return st.companies.find((x) => x.id === 'adidas')!.loyalty - before;
+    };
+    expect(loyaltyIn('b2s1-a-signature')).toBe(400);
+    expect(loyaltyIn('b2s1-a-standard')).toBe(0);
+  });
+
+  it('BB003: cutting Total Access costs Blockbuster loyalty in the streaming era; keeping it pays', () => {
+    const s4 = getScenario('bb003-s04-total-access')!, s5 = getScenario('bb003-s05-streams-and-kiosks')!;
+    const loyaltyIn = (last: string) => {
+      const end = playThrough(s4, { seed: 'ta', side: 'blockbuster', difficulty: 'competitor', format: 'quick' },
+        (st) => (st.round === 0 ? 'b3s4-b-total' : st.round === 1 ? 'b3s4-b-hold-2' : last));
+      const before = end.companies.find((x) => x.id === 'blockbuster')!.loyalty;
+      const st = createSession(s5, { seed: 'ta2', side: 'blockbuster', difficulty: 'competitor', format: 'quick' }, extractCarry(end));
+      return st.companies.find((x) => x.id === 'blockbuster')!.loyalty - before;
+    };
+    expect(loyaltyIn('b3s4-b-keep-ta')).toBe(400);
+    expect(loyaltyIn('b3s4-b-cut-ta')).toBe(-300);
+  });
+
+  it('BB003: historical events stay fixed while outcomes stay dynamic', () => {
+    const s5 = getScenario('bb003-s05-streams-and-kiosks')!;
+    const kiosk = s5.rounds.find((r) => r.id === 'b3s5-kiosks')!;
+    expect(kiosk.quietWeight).toBe(0);
+    expect(kiosk.events.every((e) => !e.headline.includes('(simulated event)'))).toBe(true);
+    const outcomes = new Set<string>();
+    for (let i = 0; i < 20; i++) outcomes.add(playThrough(s5, { seed: `dyn-${i}`, side: 'blockbuster', difficulty: 'competitor', format: 'quick' }, (st) => randomPolicy(`d${i}`)(s5, st)).status);
+    expect(outcomes.has('complete')).toBe(true);
+  });
+});

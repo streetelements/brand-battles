@@ -144,3 +144,87 @@ New sources added 2026-12-09 have not yet had the source-by-source re-check that
 
 ## Logos (2026-12-09)
 137 logo sets supplied by David, from Wikimedia Commons via Wikidata, stored in `apps/web/public/logos/<key>/` with `content/logos.json` recording source and licence (124 public domain, 4 trademark of owner, 3 fair use, 3 CC0 icon data, 2 CC BY-SA 4.0, 1 GPLv3). Six folders were excluded as wrong or empty matches: "Leeuwarden" (searched Lee), "Postcode data" (Post), "Universal Music Group" (Universal parks), "Disney+" (Disney), and placeholder-only Budweiser and Post. Campaigns BB045, BB048, BB067, BB076 and BB077 have no usable logo. All logos are current marks and are labeled as such; a credits page lists source and licence for each.
+
+## BB002 campaign scenarios S01 to S05 and BB003 Netflix vs. Blockbuster S01 to S05 (2026-12-09)
+Built by Claude from the sources below (Business Wars used for discovery only). Every round record cites at least one source listed in its own scenario (enforced by test). Primary sources preferred: Blockbuster and Netflix SEC filings, Netflix and Microsoft press releases, Nike's own archive pages. Contested points are shown to players as debated points. Awaiting human editorial review; registry stays `playtesting` / `sources_cited_pending_review`.
+
+### BB002 Nike vs. Adidas
+| ID | Source | Publisher | Confidence | Used in |
+|---|---|---|---|---|
+| espn-jordan | [How Nike landed Michael Jordan](https://www.espn.com/blog/playbook/dollars/post/_/id/2918/how-nike-landed-michael-jordan) | ESPN | high | S01 |
+| warc-jordan | [Nike, Inc.: Air Jordan campaign](https://www.warc.com/en/article/nike%2C-inc.%3A-air-jordan-campaign-4766032129cd4f4cacbf86a44c925f5d) | WARC / Encyclopedia of Major Marketing Campaigns | high | S01 |
+| bi-jordan | [Michael Jordan was close to signing with Adidas](https://www.businessinsider.nl/michael-jordan-nike-billions-wanted-adidas-deal-2020-5/) | Business Insider | medium | S01 |
+| cbs-lastdance | [The Last Dance: Story behind Michael Jordan nearly choosing Adidas](https://www.cbssports.com/nba/news/the-last-dance-story-behind-michael-jordan-nearly-choosing-adidas-over-nike-explained-in-doc/) | CBS Sports | medium | S01 |
+| nike-banned | [How the Air Jordan 1 banned colorway sparked a sneaker revolution](https://www.nike.com/a/air-jordan-banned-history) | Nike (Department of Nike Archives) | high | S01 |
+| yahoo-banned | [The true story of the 'banned' Air Jordans](https://sports.yahoo.com/news/nike-celebrating-banned-air-jordans-with-new-release-174631314.html) | Yahoo Sports | medium | S01 |
+| temple-aj1 | [How Michael Jordan revolutionized the sneaker industry](https://news.temple.edu/node/161131) | Temple University News | medium | S01 |
+| business-wars | [Business Wars (podcast)](https://podcasts.apple.com/us/podcast/business-wars/id1335814741) | Wondery | low | S01, S02, S03, S04, S05 |
+| encyc-nike | [Nike, Inc.](https://www.encyclopedia.com/reference/trade-magazines/nike-inc) | Encyclopedia.com | medium | S02 |
+| wiki-reebok | [Reebok](https://en.wikipedia.org/wiki/Reebok) | Wikipedia | medium | S02 |
+| wiki-myadidas | [My Adidas](https://en.wikipedia.org/wiki/My_Adidas) | Wikipedia | medium | S02 |
+| guinness-rundmc | [First non-sporting sneaker endorsement](https://guinnessworldrecords.com/world-records/776615-first-non-sporting-sneaker-endorsement) | Guinness World Records | high | S02 |
+| fortune-rundmc | [From Jay-Z the billionaire to Run-D.M.C.'s $1 million Adidas deal](https://fortune.com/2023/08/09/hip-hop-50th-anniversary-business-jay-z-billionaire-adidas-mcdonalds/) | Fortune / Associated Press | high | S02 |
+| nike-am1 | [Nike Air Max 1](https://www.nike.com/ie/w/air-max-1-shoes-8p4egzy7ok) | Nike | high | S02 |
+| complex-am1 | [A brief history of the Nike Air Max series](https://www.complex.com/sneakers/a/christopherturner/brief-history-nike-air-max-series) | Complex | medium | S02 |
+| bsi-jdi | [The Brand Brief Behind Nike's Just Do It Campaign](https://brandingstrategyinsider.com/behind-nikes-campaign/) | Branding Strategy Insider | medium | S03 |
+| aaaa-jdi | [Connecting aspiration to action: Nike challenges the world to Just Do It](https://www.aaaa.org/timeline-event/connecting-aspiration-action-nike-challenges-world-just/) | American Association of Advertising Agencies | high | S03 |
+| jdi-share | [Brand | Nike: The Rise and Rise of Sportswear Giant](https://thebrandhopper.com/2020/09/24/brand-nike-the-rise-and-rise-of-sportswear-giant/) | The Brand Hopper | medium | S03 |
+| adidassler-timeline | [Adi Dassler: Life and work timeline](https://www.adidassler.org/en/life-and-work/timeline) | Adi & Käthe Dassler Memorial Foundation | high | S03 |
+| strategy-business | [How Adidas rediscovered its past](https://www.strategy-business.com/article/00352) | strategy+business | high | S03 |
+| wiki-adidas | [Adidas](https://en.wikipedia.org/wiki/Adidas) | Wikipedia | medium | S03 |
+| end-eqt | [A brief history of adidas EQT](https://www.endclothing.com/en-tw/blogs/features/a-brief-history-of-adidas-eqt) | END. Clothing | medium | S04 |
+| spokesman-1998 | [Adidas bounces back; sneaker maker challenges Nike](https://www.spokesman.com/stories/1998/mar/22/adidas-bounces-back-sneaker-maker-challenges) | The Spokesman-Review / Associated Press | high | S04 |
+| proquest-rld | [Robert Louis-Dreyfus profile](https://www.proquest.com/docview/220789043) | ProQuest (magazine profile) | medium | S04, S05 |
+| nzherald-pitch | [How a Frenchman's charisma got Adidas back up and running (extract from Pitch Invasion)](https://nzherald.co.nz/business/ipitch-invasioni-how-a-frenchmans-charisma-got-adidas-back-up-and-running/TG4S3C5SNUMZU66VZPE43SB75U) | NZ Herald / Barbara Smit, Pitch Invasion | medium | S04 |
+| national-rld | [Dealmaker who saved Adidas from ruination](https://www.thenationalnews.com/uae/dealmaker-who-saved-adidas-from-ruination-1.549544) | The National | medium | S04 |
+| designboom-predator | [The World Cup: design, technology and innovation through football boots](https://www.designboom.com/design/history-world-cup-2018-football-boot-06-20-18/) | designboom | medium | S04 |
+| complex-predator | [Game changer: why the adidas Predator was so revolutionary](https://www.complex.com/sneakers/2012/09/game-changer-why-the-adidas-predator-was-so-revolutionary) | Complex | medium | S04 |
+| ebsco-adidas | [Adidas (company)](https://www.ebsco.com/research-starters/sports-and-leisure/adidas-company) | EBSCO Research Starters | high | S04 |
+| adage-1998 | [Athletic-shoe marketers look for new formulas (1997 U.S. share table)](https://www.its.caltech.edu/~xiuqin/strategy/MarketShare.htm) | Advertising Age, Sept. 28, 1998 (reprint) | medium | S04, S05 |
+| nike-brazil | [I want Brazil: the four years that launched Nike Football](https://about.nike.com/en/magazine/i-want-brazil-the-four-years-that-launched-nike-football) | Nike, Inc. | high | S05 |
+| ap-brazil-1996 | [Nike signs Brazilian teams for $200 million](https://www.spokesman.com/stories/1996/dec/07/nike-signs-brazilian-teams-for-200-million) | The Spokesman-Review / Associated Press | high | S05 |
+| ibt-brazil | [US probes Nike's 1996 sponsorship of Brazilian football team](https://www.ibtimes.co.uk/us-probes-nikes-1996-sponsorship-brazilian-football-team-possible-corruption-1505946) | International Business Times UK | medium | S05 |
+| encyc-nike-97 | [Nike Inc.](https://www.encyclopedia.com/index%2ephp/economics/economics-magazines/nike-inc) | Encyclopedia.com | medium | S05 |
+| cnn-knight-1998 | [Nike CEO: 'I can' change](https://money.cnn.com/1998/05/12/companies/nike/) | CNNfn | high | S05 |
+| bof-nike | [Just fix it: Hannah Jones, Nike](https://www.businessoffashion.com/articles/sustainability/just-fix-it-hannah-jones-nike) | Business of Fashion | medium | S05 |
+| wiki-wc98 | [1998 FIFA World Cup](https://en.wikipedia.org/wiki/1998_FIFA_World_Cup) | Wikipedia | high | S05 |
+| designweek-98 | [Get your kit on](https://designweek.co.uk/issues/23-april-1998/get-your-kit-on) | Design Week | medium | S05 |
+
+### BB003 Netflix vs. Blockbuster
+| ID | Source | Publisher | Confidence | Used in |
+|---|---|---|---|---|
+| netflix-marquee | [Netflix.com transforms DVD business eliminating late fees and due dates](https://about.netflix.com/en/news/netflix-com-transforms-dvd-business-eliminating-late-fees-and-due-dates-from) | Netflix press release | high | S01 |
+| chm-netflix | [Netflix](https://www.computerhistory.org/revolution/the-web/20/394/2353) | Computer History Museum | high | S01 |
+| wiki-netflix-timeline | [Timeline of Netflix](https://en.wikipedia.org/wiki/Timeline_of_Netflix) | Wikipedia | medium | S01, S02, S04 |
+| marketplace-hastings | [CEO Reed Hastings on how Netflix beat Blockbuster (book excerpt)](https://www.marketplace.org/story/2020/09/08/ceo-reed-hastings-on-how-netflix-beat-blockbuster) | Marketplace | high | S01 |
+| fortune-randolph | [Netflix cofounder recalls Blockbuster rejecting chance to buy it](https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/) | Fortune | high | S01 |
+| fool-enron | [How Blockbuster almost beat Netflix](https://www.fool.com/investing/general/2013/11/14/how-blockbuster-almost-beat-netfilx.aspx) | The Motley Fool | medium | S01 |
+| wiki-antioco | [John Antioco](https://en.wikipedia.org/wiki/John_Antioco) | Wikipedia | medium | S01 |
+| business-wars | [Business Wars (podcast)](https://podcasts.apple.com/us/podcast/business-wars/id1335814741) | Wondery | low | S01, S02, S03, S04, S05 |
+| fastco-decline | [Blockbuster bankruptcy: a decade of decline](https://www.fastcompany.com/1690654/blockbuster-bankruptcy-decade-decline) | Fast Company | medium | S02, S04 |
+| cnbc-almost-lost | [How Netflix almost lost the movie rental wars to Blockbuster](https://www.cnbc.com/2020/09/22/how-netflix-almost-lost-the-movie-rental-wars-to-blockbuster.html) | CNBC | high | S02, S04 |
+| bb-424b3-2006 | [Blockbuster Inc. prospectus supplement (Form 424B3)](https://www.sec.gov/Archives/edgar/data/0001085734/000119312506084528/d424b3.htm) | U.S. SEC | high | S03 |
+| dallas-2010 | [Blockbuster is trying to turn it around](https://dallasnews.com/business/2010/05/08/blockbuster-is-trying-to-turn-it-around) | The Dallas Morning News | medium | S03, S04 |
+| bb-10k-2004 | [Blockbuster Inc. Form 10-K for 2004](https://www.sec.gov/Archives/edgar/data/0001085734/000119312505063510/d10k.htm) | U.S. SEC | high | S03 |
+| bb-10k-2005 | [Blockbuster Inc. Form 10-K for 2005](https://www.sec.gov/Archives/edgar/data/0001085734/000119312506055023/d10k.htm) | U.S. SEC | high | S03 |
+| bb-s3a-2006 | [Blockbuster Inc. Form S-3/A](https://www.sec.gov/Archives/edgar/data/0001085734/000119312506083060/ds3a.htm) | U.S. SEC | high | S03 |
+| bb-10k-2006 | [Blockbuster Inc. Form 10-K for 2006](https://www.sec.gov/Archives/edgar/data/0001085734/000119312507044360/d10k.htm) | U.S. SEC | high | S04 |
+| globest-keyes | [Keyes of 7-Eleven takes Blockbuster helm](https://www.globest.com/2007/07/02/keyes-of-7-eleven-takes-blockbuster-helm) | GlobeSt | medium | S04 |
+| cnbc-keyes | [Blockbuster names James Keyes CEO](https://www.cnbc.com/id/19546675) | CNBC | high | S04 |
+| hm-icahn | [Icahn, Antioco opine on Blockbuster's fall](https://www.homemediamagazine.com/blockbuster/icahn-antioco-opine-blockbuster-fall-23394) | Home Media Magazine | medium | S04 |
+| netflix-10k-2011 | [Netflix Inc. Form 10-K for 2011](https://www.sec.gov/Archives/edgar/data/0001065280/000119312512053009/d260328d10k.htm) | U.S. SEC | high | S04, S05 |
+| netflix-10q-2008 | [Netflix Inc. Form 10-Q, 2008](https://www.sec.gov/Archives/edgar/data/0001065280/000119312508173275/d10q.htm) | U.S. SEC | high | S05 |
+| ms-xbox-2009 | [One million Xbox LIVE members activate Netflix](https://news.microsoft.com/2009/02/05/one-million-xbox-live-members-download-and-activate-netflix-on-xbox360/) | Microsoft | high | S05 |
+| movieweb-2009 | [DVD and Blu-ray rentals pick up the pace](https://movieweb.com/dvd-and-blu-ray-rentals-pick-up-the-pace/) | MovieWeb | medium | S05 |
+| inquirer-kiosks | [Movie kiosks](https://www.inquirer.com/philly/business/technology/102109_movie_kiosks.html) | Philadelphia Inquirer | medium | S05 |
+| phys-dish | [Dish Network buys Blockbuster for $320mn](https://phys.org/news/2011-04-dish-network-blockbuster-320mn.pdf) | AFP via Phys.org | medium | S05 |
+| dish-8k | [Dish Network agrees to acquire Blockbuster assets (Form 8-K exhibit)](https://www.sec.gov/Archives/edgar/data/0001001082/000100108211000002/exhibit99_1.htm) | U.S. SEC | high | S05 |
+| ap-netflix-2011 | [A look at Netflix since its stock plunged from its peak](https://news.yahoo.com/look-netflix-since-stock-plunged-222335750.html) | Associated Press via Yahoo News | high | S05 |
+
+### Known conflicts and caveats shown to players
+- BB002-S01: the $5,000-per-game fine for the Air Jordan 1 is disputed; Nike's own archive says the shoe that first drew the league's attention was the Air Ship, and Yahoo reports Jordan never wore the AJ1 in an official game.
+- BB002-S05: the Brazil deal is reported at $160 million or $200 million.
+- BB003-S01: accounts differ on whether Blockbuster executives laughed at the $50 million offer.
+- BB003-S02: the 2002 Blockbuster loss was largely a write-down; sources summarize it differently.
+- BB003 starting sizes are compressed calibration: Netflix was far smaller than Blockbuster in every year covered. Labeled in each scenario's assumptions.
+- Rejected: one search result claimed Walmart's DVD-by-mail service closed within a year of launch; not used because the timing could not be confirmed.

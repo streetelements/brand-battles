@@ -1,0 +1,1603 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb002-s04-the-turnaround",
+  "slug": "bb002-s04-the-turnaround",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB002",
+  "scenarioId": "BB002-S04",
+  "title": "The Turnaround",
+  "subtitle": "1990 to 1995: near-collapse, a new boss, a World Cup boot and a stock market listing.",
+  "industry": "Athletic footwear",
+  "era": "1990-1995",
+  "jurisdiction": "United States and world markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "nike",
+      "name": "Nike",
+      "tagline": "America's biggest athletic shoe company, built on running, now looking for its next act.",
+      "playable": true,
+      "color": "#FF6A13",
+      "logo": {
+        "file": "nike/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 28000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 105,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6800,
+        "trust": 7000,
+        "innovation": 7400,
+        "distribution": 8400,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "adidas",
+      "name": "Adidas",
+      "tagline": "The most famous name in world sport, strongest in soccer and track, losing ground in America.",
+      "playable": true,
+      "color": "#2F6FD6",
+      "logo": {
+        "file": "adidas-ag/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 205,
+        "unitCostCents": 102,
+        "fixedCostCents": 1500000,
+        "capacity": 55000,
+        "awareness": 7200,
+        "loyalty": 5600,
+        "trust": 7500,
+        "innovation": 4800,
+        "distribution": 5600,
+        "risk": 6500
+      }
+    },
+    {
+      "id": "others",
+      "name": "Reebok, Converse and others",
+      "tagline": "Every other athletic shoe brand, including a fast-rising aerobics specialist.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 178,
+        "unitCostCents": 80,
+        "fixedCostCents": 1200000,
+        "capacity": 120000,
+        "awareness": 8600,
+        "loyalty": 6400,
+        "trust": 6500,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "performance",
+      "name": "Athletes and runners",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "street",
+      "name": "Fashion and street",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "family",
+      "name": "Families and value",
+      "weightBp": 3000,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 20000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1000000,
+      "target": 5900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10400,
+      "target": 11950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 4800,
+      "target": 8300,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "b2s4-equipment",
+      "title": "Back to Basics",
+      "date": "1990-1992",
+      "brief": "1990. Adidas launches a stripped-back line of functional gear called Equipment. Losses keep growing anyway.",
+      "sideBriefs": {
+        "nike": "1990. You are the market leader. Adidas is weak and in debt. The question is how to keep growing.",
+        "adidas": "1990. Your new Equipment line strips the brand back to function. Losses are still growing and the owner's debts weigh on the company."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "recession-91",
+          "headline": "Recession squeezes sporting goods (simulated event)",
+          "body": "Simulated: demand falls.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s4-n-global",
+          "title": "Push into world markets",
+          "text": "Bring the American marketing machine to Europe and Asia.",
+          "tags": [
+            "distribution",
+            "marketing"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Opens Adidas's home turf. Slow payback.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-sports",
+          "title": "Enter new sports",
+          "text": "Move into soccer, golf and more.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1300000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New growth. Thin expertise.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-premium",
+          "title": "Raise prices",
+          "text": "Charge for the leading brand.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More margin. Some buyers trade down.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-a-eqt",
+          "title": "Back the Equipment line",
+          "text": "Spend behind functional, no-frills gear.",
+          "tags": [
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "eqt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A clear identity. Takes time to sell.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-asia",
+          "title": "Move production to Asia",
+          "text": "Shift factories to cut costs.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big savings. Short-term disruption.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-discount",
+          "title": "Discount to clear stock",
+          "text": "Sell old stock cheaply to raise cash.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -12
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 300000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash now. Brand damage.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s4-new-boss",
+      "title": "The New Boss",
+      "date": "1993",
+      "brief": "1993. Adidas lost heavily in 1992. A new chief executive with a marketing background is taking over and plans deep cuts.",
+      "sideBriefs": {
+        "nike": "1993. Adidas has a new leader with a reputation for turnarounds. You can attack now or keep building.",
+        "adidas": "1993. You are the new chief executive. The company lost heavily last year. You can cut jobs, sell side businesses and rebuild marketing."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "retro",
+          "headline": "Old-school sneakers come back into fashion (simulated event)",
+          "body": "Simulated: heritage brands benefit.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "rival",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s4-n-attack",
+          "title": "Attack in soccer",
+          "text": "Sign national teams and stars in Adidas's best sport.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Hits Adidas where it lives. Costly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-stores",
+          "title": "Open flagship stores",
+          "text": "Build showcase stores in big cities.",
+          "tags": [
+            "distribution",
+            "brand"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Brand theater. Big fixed cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-quality",
+          "title": "Tighten quality",
+          "text": "Raise factory standards.",
+          "tags": [
+            "quality",
+            "trust"
+          ],
+          "costCents": 800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects the brand. No growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-a-restructure",
+          "title": "Cut jobs and sell side businesses",
+          "text": "Shrink to what makes money.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 8500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "restructured",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower costs for good. A painful year.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-marketing",
+          "title": "Shift money to marketing",
+          "text": "Spend more on ads and athletes, less on factories.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Rebuilds the brand. Costs before it earns.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-retro",
+          "title": "Bring back classic styles",
+          "text": "Re-release the old shoes fashion buyers want.",
+          "tags": [
+            "brand",
+            "innovation"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap and nostalgic. Fashion can turn.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2s4-predator",
+      "title": "The World Cup and the Float",
+      "date": "1994-1995",
+      "brief": "1994. The World Cup comes to the United States for the first time. Adidas has a new boot with rubber ridges for control and plans to sell shares to the public.",
+      "sideBriefs": {
+        "nike": "1994. The World Cup is in your home country. Soccer is Adidas's sport, but American kids are starting to play.",
+        "adidas": "1994. Your new boot is ready for the World Cup. Bankers say you could go public next year and pay down debt."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "wc-fever",
+          "headline": "World Cup fever lifts soccer (simulated event)",
+          "body": "Simulated: soccer sales jump.",
+          "weight": 3500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b2s4-n-wc",
+          "title": "Ambush the World Cup",
+          "text": "Run big soccer ads without paying to be a sponsor.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Visibility at a discount. Organizers will complain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ],
+          "risk": {
+            "chanceBp": 2000,
+            "label": "Organizers call out ambush marketing",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -400
+              }
+            ]
+          }
+        },
+        {
+          "id": "b2s4-n-basketball",
+          "title": "Stick with basketball",
+          "text": "Spend where you lead.",
+          "tags": [
+            "loyalty"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Strong core. Misses soccer's moment.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-boot",
+          "title": "Design a soccer boot",
+          "text": "Build a real product for the sport.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Credibility in soccer. Takes years.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-n-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nike"
+          ]
+        },
+        {
+          "id": "b2s4-a-predator",
+          "title": "Launch the new boot at the World Cup",
+          "text": "Put the ridged boot on stars at the tournament.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "predator",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Product and stage together.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-ipo",
+          "title": "Go public and pay down debt",
+          "text": "Sell shares and retire debt. Bankers' fees first.",
+          "tags": [
+            "conserve",
+            "trust"
+          ],
+          "costCents": 700000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "debtCents",
+              "value": -3000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "metricAtLeast",
+              "field": "debtCents",
+              "value": 1
+            }
+          ],
+          "tradeoff": "Cuts interest and risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-raise",
+          "title": "Raise growth capital",
+          "text": "Sell shares to fund expansion.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Money for growth. Fees and scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "adidas"
+          ]
+        },
+        {
+          "id": "b2s4-a-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "adidas"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "n-global",
+      "label": "Pushes into Europe",
+      "headline": "Nike expands in Europe",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 900
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "n-soccer",
+      "label": "Signs soccer stars",
+      "headline": "Nike signs soccer stars",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1400000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1000
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "n-price",
+      "label": "Raises prices",
+      "headline": "Nike raises prices",
+      "tags": [
+        "brand"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": 6
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nike"
+      ],
+      "baseWeight": 1500,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "a-eqt",
+      "label": "Backs functional gear",
+      "headline": "Adidas launches functional new lines",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "a-retro",
+      "label": "Brings back classics",
+      "headline": "Adidas re-releases classic shoes",
+      "tags": [
+        "brand"
+      ],
+      "costCents": 800000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 500
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 400
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "a-cut",
+      "label": "Cuts costs",
+      "headline": "Adidas cuts jobs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 700000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9000
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "adidas"
+      ],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.80, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "end-eqt",
+      "title": "A brief history of adidas EQT",
+      "url": "https://www.endclothing.com/en-tw/blogs/features/a-brief-history-of-adidas-eqt",
+      "publisher": "END. Clothing",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Equipment line debuted in 1990, built around functional footwear and apparel."
+    },
+    {
+      "id": "spokesman-1998",
+      "title": "Adidas bounces back; sneaker maker challenges Nike",
+      "url": "https://www.spokesman.com/stories/1998/mar/22/adidas-bounces-back-sneaker-maker-challenges",
+      "publisher": "The Spokesman-Review / Associated Press",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "publishedDate": "1998-03-22",
+      "excerpt": "When Louis-Dreyfus took over in early 1993, the company had just reported an $82 million loss for 1992."
+    },
+    {
+      "id": "proquest-rld",
+      "title": "Robert Louis-Dreyfus profile",
+      "url": "https://www.proquest.com/docview/220789043",
+      "publisher": "ProQuest (magazine profile)",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "In 1992 the company lost $100 million. By 1995 Adidas was performing strongly enough for an IPO. In 1997 it bought Salomon for $1.4 billion; sales rose 23%."
+    },
+    {
+      "id": "nzherald-pitch",
+      "title": "How a Frenchman's charisma got Adidas back up and running (extract from Pitch Invasion)",
+      "url": "https://nzherald.co.nz/business/ipitch-invasioni-how-a-frenchmans-charisma-got-adidas-back-up-and-running/TG4S3C5SNUMZU66VZPE43SB75U",
+      "publisher": "NZ Herald / Barbara Smit, Pitch Invasion",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "Losses of about DM149 million (then about $170 million) for 1992; payroll fell from 14,600 to 6,400."
+    },
+    {
+      "id": "national-rld",
+      "title": "Dealmaker who saved Adidas from ruination",
+      "url": "https://www.thenationalnews.com/uae/dealmaker-who-saved-adidas-from-ruination-1.549544",
+      "publisher": "The National",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "excerpt": "Louis-Dreyfus sold off businesses, shed 4,000 jobs, reined in spending, and the company recorded a profit in 1993."
+    },
+    {
+      "id": "designboom-predator",
+      "title": "The World Cup: design, technology and innovation through football boots",
+      "url": "https://www.designboom.com/design/history-world-cup-2018-football-boot-06-20-18/",
+      "publisher": "designboom",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The first adidas Predator was released in time for the 1994 World Cup."
+    },
+    {
+      "id": "complex-predator",
+      "title": "Game changer: why the adidas Predator was so revolutionary",
+      "url": "https://www.complex.com/sneakers/2012/09/game-changer-why-the-adidas-predator-was-so-revolutionary",
+      "publisher": "Complex",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Predator was an immediate success; more than 60 percent of players at the 1994 World Cup wore adidas."
+    },
+    {
+      "id": "ebsco-adidas",
+      "title": "Adidas (company)",
+      "url": "https://www.ebsco.com/research-starters/sports-and-leisure/adidas-company",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-08",
+      "confidence": "high",
+      "excerpt": "Robert Louis-Dreyfus became CEO in 1993 and Adidas became a public corporation in 1995."
+    },
+    {
+      "id": "adage-1998",
+      "title": "Athletic-shoe marketers look for new formulas (1997 U.S. share table)",
+      "url": "https://www.its.caltech.edu/~xiuqin/strategy/MarketShare.htm",
+      "publisher": "Advertising Age, Sept. 28, 1998 (reprint)",
+      "accessDate": "2026-12-08",
+      "confidence": "medium",
+      "publishedDate": "1998-09-28",
+      "excerpt": "1997 U.S. athletic footwear share: Nike 47.0%, Reebok 15.2%, Adidas 6.1%."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-08",
+      "confidence": "low",
+      "excerpt": "Used only to discover topics. No script, narration or storytelling was used."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Adidas went public in 1995.",
+      "sourceIds": [
+        "ebsco-adidas"
+      ],
+      "asOf": "1995"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.80."
+  ],
+  "history": {
+    "periodStart": "1990",
+    "periodEnd": "1995",
+    "summary": "Adidas reached the edge of collapse, then recovered under new management, a World Cup boot and a stock market listing.",
+    "rounds": {
+      "b2s4-equipment": {
+        "date": "1990-1992",
+        "actual": "Adidas launched its Equipment line in 1990, focused on functional footwear and apparel. Adidas still lost heavily in 1992; reported figures range from $82 million to about $170 million.",
+        "sourceIds": [
+          "end-eqt",
+          "spokesman-1998",
+          "proquest-rld"
+        ]
+      },
+      "b2s4-new-boss": {
+        "date": "1993",
+        "actual": "Robert Louis-Dreyfus took charge in 1993, sold businesses, cut about 4,000 jobs, shifted money into marketing and returned the company to profit in 1993.",
+        "sourceIds": [
+          "proquest-rld",
+          "nzherald-pitch",
+          "national-rld"
+        ]
+      },
+      "b2s4-predator": {
+        "date": "1994-1995",
+        "actual": "The first Adidas Predator boot was released in time for the 1994 World Cup in the United States, where more than 60 percent of players wore Adidas. Adidas went public in 1995.",
+        "sourceIds": [
+          "designboom-predator",
+          "complex-predator",
+          "ebsco-adidas"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1990",
+        "event": "Adidas launches Equipment.",
+        "sourceIds": [
+          "end-eqt"
+        ]
+      },
+      {
+        "date": "1992",
+        "event": "Adidas posts heavy losses.",
+        "sourceIds": [
+          "spokesman-1998"
+        ]
+      },
+      {
+        "date": "1993",
+        "event": "Robert Louis-Dreyfus takes charge; Adidas returns to profit.",
+        "sourceIds": [
+          "national-rld"
+        ]
+      },
+      {
+        "date": "1994",
+        "event": "Predator boot debuts at the World Cup.",
+        "sourceIds": [
+          "designboom-predator"
+        ]
+      },
+      {
+        "date": "1995",
+        "event": "Adidas goes public.",
+        "sourceIds": [
+          "ebsco-adidas"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Adidas survived: new management, lower costs and stronger marketing returned it to profit, and the 1995 listing cut its debt. Nike stayed the clear leader in the U.S.",
+      "sourceIds": [
+        "national-rld",
+        "ebsco-adidas",
+        "adage-1998"
+      ]
+    },
+    "contested": [
+      "Reported 1992 losses range from $82 million to about $170 million."
+    ],
+    "discussion": [
+      "What should a turnaround cut first, and what should it never cut?",
+      "Why would a company sell shares to the public when it is recovering?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 1990 Nike leads and Adidas is in debt and losing money under a new owner. The question for Adidas is whether it can survive. The question for Nike is where to grow next.",
+    "challenges": [
+      "Every big bet takes a season or more to pay off",
+      "Retailers and athletes both play the brands off each other",
+      "Fashion can turn faster than factories"
+    ],
+    "opportunities": [
+      "Athletes and stars who define a look",
+      "New technology people can see",
+      "Markets and sports the rival has neglected"
+    ],
+    "companyNotes": {
+      "nike": [
+        "American, marketing-led, built on running",
+        "Fast to bet on people and ideas"
+      ],
+      "adidas": [
+        "German, the most famous name in world sport",
+        "Strongest in soccer and track, owned by a family"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how athlete and cultural endorsements build brands",
+      "Compare concentrated bets with diversified ones",
+      "Describe how a company recovers from a crisis"
+    ],
+    "vocabulary": {
+      "Signature line": "A product range built around one athlete's name and image.",
+      "Endorsement": "A paid agreement for a person to use and promote a brand.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money, often loading the debt onto the company.",
+      "IPO": "An initial public offering: selling shares to the public for the first time.",
+      "Ambush marketing": "Advertising around an event without being an official sponsor.",
+      "Market share": "Your pairs sold divided by all pairs sold in the market."
+    }
+  },
+  "skills": [
+    "Turnarounds",
+    "Capital markets"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing into the 1990s.",
+    "adjust": [
+      {
+        "note": "\"Just Do It\" keeps building loyalty",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "jdi",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "The debt-financed sale left turmoil behind",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "buyout",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "risk",
+            "value": 500
+          },
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -200
+          }
+        ]
+      }
+    ]
+  }
+}

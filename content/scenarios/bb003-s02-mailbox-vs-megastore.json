@@ -1,0 +1,1575 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb003-s02-mailbox-vs-megastore",
+  "slug": "bb003-s02-mailbox-vs-megastore",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB003",
+  "scenarioId": "BB003-S02",
+  "title": "Mailbox vs. Megastore",
+  "subtitle": "2002 to 2003: a huge write-down, a copycat and a million subscribers.",
+  "industry": "Home entertainment",
+  "era": "2002-2003",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "tagline": "DVDs by mail, ordered online, with no trip to the store.",
+      "playable": true,
+      "color": "#E50914",
+      "logo": {
+        "file": "netflix/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 12000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 110,
+        "fixedCostCents": 1300000,
+        "capacity": 40000,
+        "awareness": 5000,
+        "loyalty": 6800,
+        "trust": 7600,
+        "innovation": 8000,
+        "distribution": 5200,
+        "risk": 5500
+      }
+    },
+    {
+      "id": "blockbuster",
+      "name": "Blockbuster",
+      "tagline": "The biggest video rental chain in the world.",
+      "playable": true,
+      "color": "#1C4FA0",
+      "logo": {
+        "file": "blockbuster-llc/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 30000000,
+        "debtCents": 0,
+        "priceCents": 210,
+        "unitCostCents": 95,
+        "fixedCostCents": 1900000,
+        "capacity": 80000,
+        "awareness": 9300,
+        "loyalty": 6000,
+        "trust": 5000,
+        "innovation": 4500,
+        "distribution": 9300,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other rental stores, kiosks and cable",
+      "tagline": "Independent video stores, other chains, cable on-demand and later rental kiosks.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 190,
+        "unitCostCents": 90,
+        "fixedCostCents": 1800000,
+        "capacity": 90000,
+        "awareness": 8000,
+        "loyalty": 5500,
+        "trust": 6000,
+        "innovation": 5000,
+        "distribution": 8500,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "new-releases",
+      "name": "New-release renters",
+      "weightBp": 4000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "movie-fans",
+      "name": "Movie fans and collectors of choice",
+      "weightBp": 3000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "value",
+      "name": "Families and budget renters",
+      "weightBp": 3000,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 18000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 400,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2100000,
+      "target": 6500000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11200,
+      "target": 12850,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 5000,
+      "target": 8000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 4500,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "b3s2-loss",
+      "title": "The Write-Down",
+      "date": "2002",
+      "brief": "2002. Blockbuster posts a huge loss on paper and spends on a Super Bowl ad. Netflix is newly public. A kiosk company is testing $1 rentals in McDonald's restaurants.",
+      "sideBriefs": {
+        "netflix": "2002. You are public now and investors want growth. Your subscribers keep a few discs at home and never pay late fees.",
+        "blockbuster": "2002. You have taken a huge loss on paper but your stores still make money. Investors want to see a plan for the future."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "kiosks-test",
+          "headline": "$1 rental kiosks appear in fast-food restaurants (simulated event)",
+          "body": "Simulated: a cheap new rival tests the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "other",
+              "field": "awareness",
+              "value": 400
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b3s2-n-growth",
+          "title": "Spend for subscriber growth",
+          "text": "Advertise widely and offer free trials.",
+          "tags": [
+            "marketing",
+            "loyalty"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast growth. Trials cost money.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-recommend",
+          "title": "Build movie recommendations",
+          "text": "Suggest older films so customers do not all want new releases.",
+          "tags": [
+            "innovation",
+            "efficiency"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "recommendations",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Spreads demand to cheaper titles. Takes time to tune.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-hubs",
+          "title": "Add more shipping centers",
+          "text": "Get one-day delivery to more of the country.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 12000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 150000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Better service. More fixed costs.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-b-superbowl",
+          "title": "Run a Super Bowl campaign",
+          "text": "Spend on the biggest TV night of the year.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big moment. Does not change the late fee problem.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-trade",
+          "title": "Sell used DVDs and games",
+          "text": "Add trading and sales in stores.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More revenue per visit. More inventory.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-subscribe",
+          "title": "Test an in-store subscription",
+          "text": "Offer a monthly pass for store rentals.",
+          "tags": [
+            "innovation",
+            "loyalty"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Copies part of the idea. Cuts into late fees.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-hold-1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3s2-mail",
+      "title": "The Mailbox",
+      "date": "2003",
+      "brief": "2003. DVD-by-mail is no longer just for early adopters. A giant discount retailer has launched its own copycat service.",
+      "sideBriefs": {
+        "netflix": "2003. A giant retailer has copied your service and could start a price war. Your advantage is speed and the recommendations your customers trust.",
+        "blockbuster": "2003. DVD-by-mail is growing and even a big discount retailer is trying it. Your stores still bring in the money, but online is where the growth is."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "b3s2-n-price-cut",
+          "title": "Cut your monthly price",
+          "text": "Undercut the copycat before it can grow.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Protects growth. Thinner margins.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-service",
+          "title": "Compete on service, not price",
+          "text": "Faster delivery and better suggestions.",
+          "tags": [
+            "quality",
+            "loyalty"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps margins. Some shoppers want cheap.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-ads",
+          "title": "Advertise on television",
+          "text": "Go mainstream with national ads.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Big reach. Big bill.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-b-online-plan",
+          "title": "Plan your own mail service",
+          "text": "Start building a DVD-by-mail business.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 700
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "online-plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes a year to launch. Sets up a fight.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-stores",
+          "title": "Remodel stores",
+          "text": "Freshen stores and add more copies.",
+          "tags": [
+            "distribution",
+            "loyalty"
+          ],
+          "costCents": 1300000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Better stores. Does not stop the mailbox.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-ignore",
+          "title": "Let the copycats fight it out",
+          "text": "Watch while the retailer and Netflix fight.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 300000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Saves money. Time passes.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-hold-2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3s2-million",
+      "title": "A Million Members",
+      "date": "2003",
+      "brief": "2003. Netflix passes one million subscribers. Blockbuster still has tens of millions of members.",
+      "sideBriefs": {
+        "netflix": "Late 2003. You have passed one million subscribers. Profit is close. Do you keep spending for growth or show investors you can make money?",
+        "blockbuster": "Late 2003. A mail-order rival has a million subscribers. Your board is divided between investing online and protecting store profits."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "broadband",
+          "headline": "Broadband reaches more homes (simulated event)",
+          "body": "Simulated: online services look more attractive.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 400
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "b3s2-n-profit",
+          "title": "Show a profit",
+          "text": "Slow ad spending and prove the model works.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Investors relax. Growth slows.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-keep",
+          "title": "Keep spending for growth",
+          "text": "Grow as fast as you can before Blockbuster responds.",
+          "tags": [
+            "marketing",
+            "loyalty"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More subscribers. More losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-recs-push",
+          "title": "Make recommendations the product",
+          "text": "Market your suggestions as the reason to join.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 675000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [
+            {
+              "kind": "flag",
+              "flag": "recommendations",
+              "present": true
+            }
+          ],
+          "tradeoff": "A real edge. Only works if suggestions are good.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-catalog",
+          "title": "Buy more older titles",
+          "text": "Widen the catalog of cheaper back-catalog films.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -4
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheaper discs to rent. Not what new-release fans want.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-n-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netflix"
+          ]
+        },
+        {
+          "id": "b3s2-b-invest",
+          "title": "Commit to online",
+          "text": "Fund an online service at full speed.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "online-plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes on Netflix. Investors want store profits.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-protect",
+          "title": "Protect store profits",
+          "text": "Keep the money in stores and buybacks.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": -300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Profit now. The gap online grows.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-price",
+          "title": "Cut rental prices",
+          "text": "Make store rentals cheaper.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Brings people in. Lower profit per rental.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        },
+        {
+          "id": "b3s2-b-hold-3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blockbuster"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "bb-ads",
+      "label": "Runs big TV ads",
+      "headline": "Blockbuster runs national TV ads",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blockbuster"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "bb-pass",
+      "label": "Tests a rental pass",
+      "headline": "Blockbuster tests a monthly rental pass",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 900000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 500
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 400
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "blockbuster"
+      ],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "bb-price",
+      "label": "Cuts rental prices",
+      "headline": "Blockbuster discounts rentals",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blockbuster"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nf-ads",
+      "label": "Advertises on TV",
+      "headline": "Netflix goes national on TV",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1000
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netflix"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "nf-hubs",
+      "label": "Adds shipping centers",
+      "headline": "Netflix adds shipping centers",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1000000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 700
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "capacity",
+          "value": 6000
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netflix"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "nf-price",
+      "label": "Cuts its price",
+      "headline": "Netflix cuts its monthly price",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netflix"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x1.90, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 19000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fastco-decline",
+      "title": "Blockbuster bankruptcy: a decade of decline",
+      "url": "https://www.fastcompany.com/1690654/blockbuster-bankruptcy-decade-decline",
+      "publisher": "Fast Company",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "2002: Blockbuster posts a $1.6 billion loss. 2006: Blockbuster passes two million online subscribers; Netflix reaches 6.3 million."
+    },
+    {
+      "id": "wiki-netflix-timeline",
+      "title": "Timeline of Netflix",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_Netflix",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Monthly subscription launched September 1999; IPO May 29, 2002 at $15 a share raising $82.5 million; streaming announced January 15, 2007; Redbox founded 2002."
+    },
+    {
+      "id": "cnbc-almost-lost",
+      "title": "How Netflix almost lost the movie rental wars to Blockbuster",
+      "url": "https://www.cnbc.com/2020/09/22/how-netflix-almost-lost-the-movie-rental-wars-to-blockbuster.html",
+      "publisher": "CNBC",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Netflix topped 1 million subscribers within three years of being rebuffed and 6 million by the end of 2006; in one 2007 quarter it lost 55,000 subscribers.",
+      "publishedDate": "2020-09-22"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Blockbuster posted a $1.6 billion loss in 2002.",
+      "sourceIds": [
+        "fastco-decline"
+      ],
+      "asOf": "2002"
+    },
+    {
+      "text": "Netflix topped one million subscribers within three years of being rebuffed.",
+      "sourceIds": [
+        "cnbc-almost-lost"
+      ],
+      "asOf": "2003"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Netflix was far smaller than Blockbuster in every year covered. The game compresses that gap so both sides are playable; starting sizes, shares and indices are calibration, not company figures.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 1.90."
+  ],
+  "history": {
+    "periodStart": "2002",
+    "periodEnd": "2003",
+    "summary": "Netflix grew quietly to a million subscribers while Blockbuster absorbed a huge loss and debated what to do online.",
+    "rounds": {
+      "b3s2-loss": {
+        "date": "2002",
+        "actual": "Blockbuster posted a $1.6 billion loss in 2002, the year it ran a Super Bowl ad. Redbox, which would later put rental kiosks everywhere, was founded the same year.",
+        "sourceIds": [
+          "fastco-decline",
+          "wiki-netflix-timeline"
+        ]
+      },
+      "b3s2-mail": {
+        "date": "2003",
+        "actual": "Netflix's early growth came largely from Blockbuster customers tired of paying late fees.",
+        "sourceIds": [
+          "cnbc-almost-lost"
+        ]
+      },
+      "b3s2-million": {
+        "date": "2003",
+        "actual": "Netflix topped one million subscribers within three years of Blockbuster turning it down.",
+        "sourceIds": [
+          "cnbc-almost-lost"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2002",
+        "event": "Blockbuster posts a $1.6 billion loss.",
+        "sourceIds": [
+          "fastco-decline"
+        ]
+      },
+      {
+        "date": "2002",
+        "event": "Redbox is founded.",
+        "sourceIds": [
+          "wiki-netflix-timeline"
+        ]
+      },
+      {
+        "date": "2003",
+        "event": "Netflix passes one million subscribers.",
+        "sourceIds": [
+          "cnbc-almost-lost"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "By the end of 2003 Netflix had proved the mail model with a million subscribers. Blockbuster was still the giant, but it had not yet answered online.",
+      "sourceIds": [
+        "cnbc-almost-lost"
+      ]
+    },
+    "contested": [
+      "The 2002 loss was largely an accounting write-down rather than a cash loss; sources summarize it differently."
+    ],
+    "discussion": [
+      "When should an incumbent copy a challenger, and when should it wait?",
+      "Why might a recommendation engine matter to profit, not just to customers?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2002 Netflix has survived the dot-com bust and gone public. Blockbuster is still the giant, but its numbers are wobbling and its customers still hate late fees.",
+    "challenges": [
+      "The leader has the customers, the stores and the studio deals",
+      "The challenger has a better idea but little money",
+      "Technology keeps changing what customers expect"
+    ],
+    "opportunities": [
+      "Customers who hate late fees",
+      "Delivery methods the rival cannot copy quickly",
+      "Partners who already sit in the living room"
+    ],
+    "companyNotes": {
+      "netflix": [
+        "The challenger: movies by mail, then online",
+        "Small, unprofitable at first, fast to change"
+      ],
+      "blockbuster": [
+        "The leader: thousands of stores and millions of members",
+        "Big, profitable, built on new releases and late fees"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a new business model can beat a stronger incumbent",
+      "Weigh protecting today's profits against building tomorrow's business",
+      "Describe how pricing changes can damage customer trust"
+    ],
+    "vocabulary": {
+      "Subscription": "A fixed monthly fee for ongoing access instead of paying per item.",
+      "Late fees": "Charges for returning a rental after its due date.",
+      "Disruptive innovation": "A cheaper or more convenient offer that starts in a niche and grows to replace the leader.",
+      "Revenue sharing": "A deal where a store pays less up front for copies and shares rental income with the studio.",
+      "Chapter 11": "U.S. bankruptcy protection that lets a company keep operating while it reorganizes its debts.",
+      "Streaming": "Watching video delivered over the internet without downloading a full file first."
+    }
+  },
+  "skills": [
+    "Growth versus profit",
+    "Competitive response"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the subscription bet: your business carries forward.",
+    "adjust": [
+      {
+        "note": "The no-late-fee subscription keeps customers coming back",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "subscription",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "Owning Netflix gave Blockbuster an online head start",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "bought-netflix",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 500
+          },
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "The fiber streaming partnership collapsed",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fiber-vod",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -200
+          }
+        ]
+      }
+    ]
+  }
+}

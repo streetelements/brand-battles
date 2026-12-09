@@ -307,3 +307,17 @@ test('Full campaign: scenario 1 carries cash and choices into scenario 2', async
   await page.goto('/campaigns/BB001');
   await expect(page.getByText(/scenario 2 of 5/)).toBeVisible();
 });
+
+test('Milestone 6: Nike vs. Adidas and Netflix vs. Blockbuster are full campaigns', async ({ page }) => {
+  for (const [id, titles] of [['BB002', ['The Rookie', 'Aerobics and Air', 'Just Do It', 'The Turnaround', 'The World Game']], ['BB003', ['The Subscription Bet', 'Mailbox vs. Megastore', 'The Late Fee War', 'Total Access', 'Streams and Kiosks']]] as const) {
+    await page.goto(`/campaigns/${id}`);
+    for (const t of titles) await expect(page.getByRole('heading', { name: t, exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  await page.getByRole('button', { name: /Blockbuster/ }).first().click();
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  await expect(page.getByText(/campaign, scenario 1 of 5/)).toBeVisible();
+  await page.goto(page.url().replace(/[^/]+$/, 'decision'));
+  await expect(page.getByRole('group', { name: 'Strategy options' }).getByRole('button', { name: /Stock up on DVDs/ })).toBeVisible();
+});
