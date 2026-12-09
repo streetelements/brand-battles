@@ -24,7 +24,8 @@ export interface Rng {
   nextInt(n: number): number;
 }
 
-export type RngNamespace = 'options' | 'rival' | 'event' | 'risk' | 'seedgen';
+/** `rival:<companyId>` is the stream for each extra rival in a battle with three or more playable companies. */
+export type RngNamespace = 'options' | 'rival' | 'event' | 'risk' | 'seedgen' | `rival:${string}`;
 
 export function makeRng(seed: string, ns: RngNamespace, round: number): Rng {
   const h = xmur3(`${seed}|${ns}|${round}`);

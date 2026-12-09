@@ -56,6 +56,7 @@ GEN_EVENTS=[E("boom","Consumer spending rises","Simulated: demand grows across t
 def campaign(cid,camp):
     """camp: dict with A,B (id,name), companies(fn per scenario), segs, industry, juris, sources, vocab, lesson, scenarios[...], detail fields"""
     A_,B_=camp['A'],camp['B']; SRC=camp['sources']
+    PARTIES=[A_,B_]+([camp['C']] if camp.get('C') else [])
     pick=lambda ids:[copy.deepcopy(SRC[i]) for i in ids]
     specs=[]
     for si,sc in enumerate(camp['scenarios']):
@@ -64,7 +65,7 @@ def campaign(cid,camp):
         for ri,rd in enumerate(sc['rounds']):
             rid=f"{cid.lower()}s{n}-r{ri+1}"
             opts=[]
-            for side,(cname) in [(A_[0],A_[1]),(B_[0],B_[1])]:
+            for side,cname in [(X[0],X[1]) for X in PARTIES]:
                 for k,p in enumerate(rd['opts'][side]):
                     opts.append(build_opt(f"{rid}-{side[:3]}-{k+1}",side,p))
                 opts.append(hold(f"{rid}-{side[:3]}-hold",side))
@@ -86,13 +87,14 @@ def campaign(cid,camp):
         srcs=[s for s in SRC if s in used]+(['business-wars'] if 'business-wars' in SRC else [])
         hist=H(sc['era'].split('-')[0],sc['era'].split('-')[-1],sc['summary'],hist_rounds,sc['timeline'],{"text":sc['outcome'][0],"sourceIds":sc['outcome'][1]},sc.get('contested',[]),sc['discussion'])
         br={"situation":sc['situation'],"challenges":camp['challenges'],"opportunities":camp['opportunities'],"companyNotes":camp['notes']}
-        cos=[company(*A_[:2],A_[2],A_[3],A_[4],sc['stats'][0]),company(*B_[:2],B_[2],B_[3],B_[4],sc['stats'][1]),others(*camp['others'],sc['stats'][2] if len(sc['stats'])>2 else None)]
-        rival=rival_for(A_[0],A_[1])+rival_for(B_[0],B_[1])
+        np_=len(PARTIES)
+        cos=[company(*X[:2],X[2],X[3],X[4],sc['stats'][i]) for i,X in enumerate(PARTIES)]+[others(*camp['others'],sc['stats'][np_] if len(sc['stats'])>np_ else None)]
+        rival=[r for X in PARTIES for r in rival_for(X[0],X[1])]
         d=scenario(cid,sid,slug,sc['title'],sc['sub'],sc['era'],camp['industry'],sc.get('juris',camp['juris']),cos,camp['segs'],{"baseDemandUnits":100000,"interestRateBpPerRound":200,"attractionExponent":2},rounds,rival,hist,br,pick(srcs),sc['claims'],sc.get('entry') if n>1 else None,sc['skills'],sc.get('notes',[])+camp.get('notes_all',[]),camp['vocab'],camp['lesson'])
         if n==1: d.pop('campaignEntry',None)
         write(d); specs.append((sid,slug,sc['title']))
     write_detail({"id":cid,"version":1,"overview":camp['overview'],
-     "companies":[{k:v for k,v in {"id":X[0],"name":X[1],"color":X[3],"logo":X[4]}.items() if v} for X in (A_,B_)],
+     "companies":[{k:v for k,v in {"id":X[0],"name":X[1],"color":X[3],"logo":X[4]}.items() if v} for X in PARTIES],
      "scenarios":[{"scenarioId":s[0],"slug":s[1],"order":i+1,"title":s[2],"prerequisites":[specs[i-1][0]] if i else []} for i,s in enumerate(specs)],
      "timeline":camp['timeline'],"objectives":camp['objectives'],"outcome":camp['outcome'][0],"sources":pick(camp['outcome'][1]),"quickBattleSlug":specs[0][1]})
     return specs

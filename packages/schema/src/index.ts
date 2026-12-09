@@ -137,7 +137,7 @@ export const Round = z.object({
   sideBriefs: z.record(z.string(), z.string().max(800)).optional(),
   /** Historic campaigns: the in-world date of this decision point, e.g. "1975". */
   date: z.string().max(40).optional(),
-  options: z.array(Option).min(3).max(10),
+  options: z.array(Option).min(3).max(16),
   events: z.array(ScenarioEvent).max(12).default([]),
   /** Weight of "no event this round" in the event draw. */
   quietWeight: z.number().int().min(0).max(10000).default(0),

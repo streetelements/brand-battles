@@ -40,6 +40,8 @@ export interface GameState {
   seed: string;
   side: string;
   rivalId: string;
+  /** Other playable companies that also act each round (three-way battles). Absent in two-company scenarios. */
+  extraRivalIds?: string[];
   difficulty: Difficulty;
   format: Format;
   /** Number of rounds already resolved. The next round to play is round + 1. */
@@ -134,6 +136,8 @@ export interface TurnResult {
   optionId: string;
   optionTitle: string;
   rivalAction: { id: string; label: string; headline: string } | null;
+  /** Moves by the other rivals in a three-way battle, in company order. Absent in two-company scenarios. */
+  extraRivalActions?: { companyId: string; id: string; label: string; headline: string }[];
   event: { id: string; headline: string; body: string } | null;
   riskTriggered: { label: string } | null;
   dueEffects: { actorId: string; label: string }[];

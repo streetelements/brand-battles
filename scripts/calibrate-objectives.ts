@@ -11,7 +11,7 @@ const s = getScenario(slug)!;
 const N = Number(process.argv[2] ?? 600);
 const vals: Record<string, number[]> = {};
 for (let i = 0; i < N; i++) {
-  const side = s.companies.filter((c) => c.playable)[i % 2]!.id;
+  const pl = s.companies.filter((c) => c.playable); const side = pl[i % pl.length]!.id;
   let st: GameState = createSession(s, { seed: `cal-${i}`, side, difficulty: 'competitor', format: 'quick' });
   while (st.status === 'active') { const o = availableOptions(s, st).filter((v) => v.affordable); st = applyTurn(s, st, o[makeRng(`c${i}`, 'seedgen', st.round + 1).nextInt(o.length)]!.option.id).state; }
   for (const o of s.objectives) (vals[o.metric] ??= []).push(metricValue(st, o.metric));

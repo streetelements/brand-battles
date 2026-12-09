@@ -51,6 +51,7 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup, carry
   if (typeof setup.seed !== 'string' || setup.seed.length < 1 || setup.seed.length > 64) throw new EngineError('invalid_setup', 'seed must be 1-64 chars');
   const rival = scenario.companies.find((c) => c.playable && c.id !== side.id);
   if (!rival) throw new EngineError('invalid_setup', 'no rival');
+  const extras = scenario.companies.filter((c) => c.playable && c.id !== side.id && c.id !== rival.id).map((c) => c.id);
   const profile = scenario.difficultyProfiles[setup.difficulty]!;
 
   if (carry && !carry.companies[side.id]) throw new EngineError('invalid_setup', 'campaign carry has no state for the player company');
@@ -78,7 +79,7 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup, carry
     const tmp = { companies, market: { demandModifierBp: 10000 }, globalFlags: [...carry.globalFlags], side: side.id, rivalId: rival.id, round: 0 } as unknown as GameState;
     const ctx: Ctx = { state: tmp, round: 1, other: new Map(), borrow: new Map(), negativeScaleBp: 10000 };
     for (const a of scenario.campaignEntry.adjust) {
-      const actors = a.target === 'both' ? [side.id, rival.id] : [a.target === 'player' ? side.id : rival.id];
+      const actors = a.target === 'both' ? [side.id, rival.id, ...extras] : [a.target === 'player' ? side.id : rival.id];
       for (const actor of actors) {
         if (a.companyId && a.companyId !== actor) continue;
         if (a.when && !allConditions(tmp, actor, a.when, 1)) continue;
@@ -106,6 +107,7 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup, carry
     seed: setup.seed,
     side: side.id,
     rivalId: rival.id,
+    ...(extras.length ? { extraRivalIds: extras } : {}),
     difficulty: setup.difficulty,
     format: setup.format,
     round: 0,
@@ -360,8 +362,8 @@ export function allocateMarket(scenario: Scenario, state: GameState): MarketAllo
 
 /* ------------------------------------------------------------- rival */
 
-export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: number, aggressionBp: number, counterBp = 10000, passBp = 10000): { action: RivalAction; weight: number }[] {
-  const rivalId = state.rivalId;
+export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: number, aggressionBp: number, counterBp = 10000, passBp = 10000, actorId?: string): { action: RivalAction; weight: number }[] {
+  const rivalId = actorId ?? state.rivalId;
   const rival = company(state, rivalId);
   return scenario.rivalPolicy
     .filter((a) => (!a.sides || a.sides.includes(rivalId)) && allConditions(state, rivalId, a.requirements, roundNumber) && rival.cashCents >= a.costCents)
@@ -439,6 +441,7 @@ export function applyTurn(baseScenario: Scenario, prev: GameState, optionId: str
 
   // 5. rival action
   let rivalAction: TurnResult['rivalAction'] = null;
+  let extraRivalActions: TurnResult['extraRivalActions'];
   if (!opts.preview) {
     const weighted = rivalWeights(scenario, state, n, profile.rivalAggressionBp, profile.rivalCounterBp, profile.rivalPassBp);
     const idx = weightedPick(makeRng(state.seed, 'rival', n), weighted.map((w) => w.weight));
@@ -450,6 +453,17 @@ export function applyTurn(baseScenario: Scenario, prev: GameState, optionId: str
       state.lastRivalActionId = a.id;
     } else {
       state.lastRivalActionId = null;
+    }
+    // Three-way battles: every other playable company also moves, each from its own random stream.
+    for (const xid of state.extraRivalIds ?? []) {
+      if (company(state, xid).cashCents < 0) continue;
+      const xw = rivalWeights(scenario, state, n, profile.rivalAggressionBp, profile.rivalCounterBp, profile.rivalPassBp, xid);
+      const xi = weightedPick(makeRng(state.seed, `rival:${xid}`, n), xw.map((w) => w.weight));
+      if (xi < 0) continue;
+      const xa = xw[xi]!.action;
+      debit(xid, xa.costCents, xa.costKind);
+      applyEffects(ctx, xid, xa.effects);
+      (extraRivalActions ??= []).push({ companyId: xid, id: xa.id, label: xa.label, headline: xa.headline });
     }
   }
 
@@ -551,6 +565,7 @@ export function applyTurn(baseScenario: Scenario, prev: GameState, optionId: str
     optionId: option.id,
     optionTitle: option.title,
     rivalAction,
+    ...(extraRivalActions ? { extraRivalActions } : {}),
     event,
     riskTriggered,
     dueEffects,
@@ -633,7 +648,7 @@ export function difficultyOf(state: GameState): Difficulty {
  */
 export function extractCarry(state: GameState, previous?: CampaignCarry): CampaignCarry {
   if (state.status !== 'complete') throw new EngineError('invalid_state', 'only a completed scenario can continue a campaign');
-  const playable = [state.side, state.rivalId];
+  const playable = [state.side, state.rivalId, ...(state.extraRivalIds ?? [])];
   const companies: Record<string, CarriedCompany> = {};
   for (const c of state.companies) {
     if (!playable.includes(c.id)) continue;

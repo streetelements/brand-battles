@@ -83,6 +83,31 @@ import s_bb015_s02_the_brand_that_didnt_advertise from '../../../content/scenari
 import s_bb015_s03_ets_favorite_candy from '../../../content/scenarios/bb015-s03-ets-favorite-candy.json';
 import s_bb015_s04_not_for_sale from '../../../content/scenarios/bb015-s04-not-for-sale.json';
 import s_bb015_s05_snacking_powerhouse from '../../../content/scenarios/bb015-s05-snacking-powerhouse.json';
+import s_bb016_s01_dolls_and_soldiers from '../../../content/scenarios/bb016-s01-dolls-and-soldiers.json';
+import s_bb016_s02_small_figures from '../../../content/scenarios/bb016-s02-small-figures.json';
+import s_bb016_s03_the_merger_that_wasnt from '../../../content/scenarios/bb016-s03-the-merger-that-wasnt.json';
+import s_bb016_s04_deals_from_hell from '../../../content/scenarios/bb016-s04-deals-from-hell.json';
+import s_bb016_s05_princesses from '../../../content/scenarios/bb016-s05-princesses.json';
+import s_bb017_s01_fifty_nine_cents from '../../../content/scenarios/bb017-s01-fifty-nine-cents.json';
+import s_bb017_s02_the_mcdonalds_money from '../../../content/scenarios/bb017-s02-the-mcdonalds-money.json';
+import s_bb017_s03_going_public from '../../../content/scenarios/bb017-s03-going-public.json';
+import s_bb017_s04_doritos_locos from '../../../content/scenarios/bb017-s04-doritos-locos.json';
+import s_bb017_s05_the_ceo_switch from '../../../content/scenarios/bb017-s05-the-ceo-switch.json';
+import s_bb018_s01_made_up_names from '../../../content/scenarios/bb018-s01-made-up-names.json';
+import s_bb018_s02_the_doughboy from '../../../content/scenarios/bb018-s02-the-doughboy.json';
+import s_bb018_s03_growing_pains from '../../../content/scenarios/bb018-s03-growing-pains.json';
+import s_bb018_s04_sold from '../../../content/scenarios/bb018-s04-sold.json';
+import s_bb018_s05_pints_under_pressure from '../../../content/scenarios/bb018-s05-pints-under-pressure.json';
+import s_bb019_s01_two_shops from '../../../content/scenarios/bb019-s01-two-shops.json';
+import s_bb019_s02_fleece from '../../../content/scenarios/bb019-s02-fleece.json';
+import s_bb019_s03_street_and_organic from '../../../content/scenarios/bb019-s03-street-and-organic.json';
+import s_bb019_s04_restated from '../../../content/scenarios/bb019-s04-restated.json';
+import s_bb019_s05_dont_buy_this_jacket from '../../../content/scenarios/bb019-s05-dont-buy-this-jacket.json';
+import s_bb020_s01_battle_creek from '../../../content/scenarios/bb020-s01-battle-creek.json';
+import s_bb020_s02_breakfast_of_champions from '../../../content/scenarios/bb020-s02-breakfast-of-champions.json';
+import s_bb020_s03_theyre_great from '../../../content/scenarios/bb020-s03-theyre-great.json';
+import s_bb020_s04_shared_monopoly from '../../../content/scenarios/bb020-s04-shared-monopoly.json';
+import s_bb020_s05_price_war from '../../../content/scenarios/bb020-s05-price-war.json';
 import d_BB001 from '../../../content/campaigns/BB001.json';
 import d_BB002 from '../../../content/campaigns/BB002.json';
 import d_BB003 from '../../../content/campaigns/BB003.json';
@@ -98,8 +123,13 @@ import d_BB012 from '../../../content/campaigns/BB012.json';
 import d_BB013 from '../../../content/campaigns/BB013.json';
 import d_BB014 from '../../../content/campaigns/BB014.json';
 import d_BB015 from '../../../content/campaigns/BB015.json';
-const SCENARIO_FILES: unknown[] = [s_fizz_frontier, s_coca_cola_vs_pepsi, s_nike_vs_adidas, s_spin_cycle, s_heat_check, s_bb001_s01_pepsi_challenge, s_bb001_s02_diet_cola_battle, s_bb001_s03_celebrity_advantage, s_bb001_s04_new_coke_decision, s_bb001_s05_global_domination, s_bb002_s01_the_rookie, s_bb002_s02_aerobics_and_air, s_bb002_s03_just_do_it, s_bb002_s04_the_turnaround, s_bb002_s05_the_world_game, s_bb003_s01_subscription_bet, s_bb003_s02_mailbox_vs_megastore, s_bb003_s03_late_fee_war, s_bb003_s04_total_access, s_bb003_s05_streams_and_kiosks, s_bb004_s01_have_it_your_way, s_bb004_s02_battle_of_the_burgers, s_bb004_s03_wheres_herb, s_bb004_s04_new_owners, s_bb004_s05_grown_up_burgers, s_bb005_s01_two_ninety_nine, s_bb005_s02_final_fantasy_moves, s_bb005_s03_the_dvd_player, s_bb005_s04_motion_vs_power, s_bb005_s05_the_switch, s_bb006_s01_america_runs_on_dunkin, s_bb006_s02_back_to_basics, s_bb006_s03_going_public, s_bb006_s04_the_app, s_bb006_s05_dropping_the_donuts, s_bb007_s01_nineteen_eighty_four, s_bb007_s02_look_and_feel, s_bb007_s03_windows_95, s_bb007_s04_the_investment, s_bb007_s05_pockets, s_bb008_s01_the_marvel_age, s_bb008_s02_hollywood_calling, s_bb008_s03_boom_and_bust, s_bb008_s04_betting_the_characters, s_bb008_s05_shared_universes, s_bb009_s01_the_diaper_war, s_bb009_s02_buying_jet, s_bb009_s03_whole_foods, s_bb009_s04_one_day, s_bb009_s05_walmart_plus, s_bb010_s01_the_touchscreen, s_bb010_s02_the_app_store, s_bb010_s03_the_peak, s_bb010_s04_the_outage, s_bb010_s05_blackberry_10, s_bb011_s01_thirty_minutes, s_bb011_s02_pizza_wars, s_bb011_s03_stuffed_crust, s_bb011_s04_oh_yes_we_did, s_bb011_s05_pizza_tech, s_bb012_s01_gives_you_wings, s_bb012_s02_unleash_the_beast, s_bb012_s03_distribution_wars, s_bb012_s04_edge_of_space, s_bb012_s05_the_coca_cola_deal, s_bb013_s01_opening_day, s_bb013_s02_billion_dollar_discounters, s_bb013_s03_supercenters, s_bb013_s04_expect_more, s_bb013_s05_same_day, s_bb014_s01_the_colonels_recipe, s_bb014_s02_conglomerate_chicken, s_bb014_s03_out_of_the_mall, s_bb014_s04_eat_mor_chikin, s_bb014_s05_the_colonel_returns, s_bb015_s01_milky_way_to_mms, s_bb015_s02_the_brand_that_didnt_advertise, s_bb015_s03_ets_favorite_candy, s_bb015_s04_not_for_sale, s_bb015_s05_snacking_powerhouse];
-const DETAIL_FILES: unknown[] = [d_BB001, d_BB002, d_BB003, d_BB004, d_BB005, d_BB006, d_BB007, d_BB008, d_BB009, d_BB010, d_BB011, d_BB012, d_BB013, d_BB014, d_BB015];
+import d_BB016 from '../../../content/campaigns/BB016.json';
+import d_BB017 from '../../../content/campaigns/BB017.json';
+import d_BB018 from '../../../content/campaigns/BB018.json';
+import d_BB019 from '../../../content/campaigns/BB019.json';
+import d_BB020 from '../../../content/campaigns/BB020.json';
+const SCENARIO_FILES: unknown[] = [s_fizz_frontier, s_coca_cola_vs_pepsi, s_nike_vs_adidas, s_spin_cycle, s_heat_check, s_bb001_s01_pepsi_challenge, s_bb001_s02_diet_cola_battle, s_bb001_s03_celebrity_advantage, s_bb001_s04_new_coke_decision, s_bb001_s05_global_domination, s_bb002_s01_the_rookie, s_bb002_s02_aerobics_and_air, s_bb002_s03_just_do_it, s_bb002_s04_the_turnaround, s_bb002_s05_the_world_game, s_bb003_s01_subscription_bet, s_bb003_s02_mailbox_vs_megastore, s_bb003_s03_late_fee_war, s_bb003_s04_total_access, s_bb003_s05_streams_and_kiosks, s_bb004_s01_have_it_your_way, s_bb004_s02_battle_of_the_burgers, s_bb004_s03_wheres_herb, s_bb004_s04_new_owners, s_bb004_s05_grown_up_burgers, s_bb005_s01_two_ninety_nine, s_bb005_s02_final_fantasy_moves, s_bb005_s03_the_dvd_player, s_bb005_s04_motion_vs_power, s_bb005_s05_the_switch, s_bb006_s01_america_runs_on_dunkin, s_bb006_s02_back_to_basics, s_bb006_s03_going_public, s_bb006_s04_the_app, s_bb006_s05_dropping_the_donuts, s_bb007_s01_nineteen_eighty_four, s_bb007_s02_look_and_feel, s_bb007_s03_windows_95, s_bb007_s04_the_investment, s_bb007_s05_pockets, s_bb008_s01_the_marvel_age, s_bb008_s02_hollywood_calling, s_bb008_s03_boom_and_bust, s_bb008_s04_betting_the_characters, s_bb008_s05_shared_universes, s_bb009_s01_the_diaper_war, s_bb009_s02_buying_jet, s_bb009_s03_whole_foods, s_bb009_s04_one_day, s_bb009_s05_walmart_plus, s_bb010_s01_the_touchscreen, s_bb010_s02_the_app_store, s_bb010_s03_the_peak, s_bb010_s04_the_outage, s_bb010_s05_blackberry_10, s_bb011_s01_thirty_minutes, s_bb011_s02_pizza_wars, s_bb011_s03_stuffed_crust, s_bb011_s04_oh_yes_we_did, s_bb011_s05_pizza_tech, s_bb012_s01_gives_you_wings, s_bb012_s02_unleash_the_beast, s_bb012_s03_distribution_wars, s_bb012_s04_edge_of_space, s_bb012_s05_the_coca_cola_deal, s_bb013_s01_opening_day, s_bb013_s02_billion_dollar_discounters, s_bb013_s03_supercenters, s_bb013_s04_expect_more, s_bb013_s05_same_day, s_bb014_s01_the_colonels_recipe, s_bb014_s02_conglomerate_chicken, s_bb014_s03_out_of_the_mall, s_bb014_s04_eat_mor_chikin, s_bb014_s05_the_colonel_returns, s_bb015_s01_milky_way_to_mms, s_bb015_s02_the_brand_that_didnt_advertise, s_bb015_s03_ets_favorite_candy, s_bb015_s04_not_for_sale, s_bb015_s05_snacking_powerhouse, s_bb016_s01_dolls_and_soldiers, s_bb016_s02_small_figures, s_bb016_s03_the_merger_that_wasnt, s_bb016_s04_deals_from_hell, s_bb016_s05_princesses, s_bb017_s01_fifty_nine_cents, s_bb017_s02_the_mcdonalds_money, s_bb017_s03_going_public, s_bb017_s04_doritos_locos, s_bb017_s05_the_ceo_switch, s_bb018_s01_made_up_names, s_bb018_s02_the_doughboy, s_bb018_s03_growing_pains, s_bb018_s04_sold, s_bb018_s05_pints_under_pressure, s_bb019_s01_two_shops, s_bb019_s02_fleece, s_bb019_s03_street_and_organic, s_bb019_s04_restated, s_bb019_s05_dont_buy_this_jacket, s_bb020_s01_battle_creek, s_bb020_s02_breakfast_of_champions, s_bb020_s03_theyre_great, s_bb020_s04_shared_monopoly, s_bb020_s05_price_war];
+const DETAIL_FILES: unknown[] = [d_BB001, d_BB002, d_BB003, d_BB004, d_BB005, d_BB006, d_BB007, d_BB008, d_BB009, d_BB010, d_BB011, d_BB012, d_BB013, d_BB014, d_BB015, d_BB016, d_BB017, d_BB018, d_BB019, d_BB020];
 // </generated>
 
 /** Published, schema-validated scenarios bundled with the app. Validation runs at import. */

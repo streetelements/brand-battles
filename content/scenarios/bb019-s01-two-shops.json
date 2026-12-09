@@ -1,0 +1,1630 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb019-s01-two-shops",
+  "slug": "bb019-s01-two-shops",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB019",
+  "scenarioId": "BB019-S01",
+  "title": "Two Shops",
+  "subtitle": "1966 to 1975: a climbing store, a new owner, a clothing company and a dome tent.",
+  "industry": "Outdoor apparel",
+  "era": "1966-1975",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "north-face",
+      "name": "The North Face",
+      "tagline": "A San Francisco climbing shop that became a gear and apparel brand.",
+      "playable": true,
+      "color": "#E4002B",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1440000,
+        "capacity": 60000,
+        "awareness": 6200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7000,
+        "distribution": 6000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "the-north-face-inc/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "patagonia",
+      "name": "Patagonia",
+      "tagline": "Yvon Chouinard's clothing company, built by climbers who distrust business.",
+      "playable": true,
+      "color": "#1C3E6E",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 5400,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 7600,
+        "distribution": 5200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "patagonia-inc/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other outdoor brands",
+      "tagline": "Every other outdoor and sportswear company.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "climbers",
+      "name": "Climbers and expeditions",
+      "weightBp": 2500,
+      "referencePriceCents": 230,
+      "priceSensitivityBp": 7000
+    },
+    {
+      "id": "outdoors",
+      "name": "Weekend outdoors",
+      "weightBp": 4000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "city",
+      "name": "City and style buyers",
+      "weightBp": 3500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 12000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1800000,
+      "target": 4100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10700,
+      "target": 11750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 7000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb019s1-r1",
+      "title": "Opening Night",
+      "date": "October 1966",
+      "brief": "October 1966. The North Face opens its first store in San Francisco.",
+      "sideBriefs": {
+        "north-face": "1966. Your store sells climbing and camping gear. A rock band is playing the opening.",
+        "patagonia": "1966. Your hardware business makes pitons. Climbers ask about clothes."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb019s1-r1-nor-1",
+          "title": "Make it a scene",
+          "text": "A store that feels like the climbing world.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "scene",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Buzz.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-nor-2",
+          "title": "Mail order",
+          "text": "Ship gear nationwide.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-nor-3",
+          "title": "Expert staff",
+          "text": "Climbers selling to climbers.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-nor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-pat-1",
+          "title": "Better hardware",
+          "text": "Reusable pitons.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-pat-2",
+          "title": "Sell rugby shirts",
+          "text": "Try clothing.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "clothes",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New business.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-pat-3",
+          "title": "Stay a climbers' shop",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r1-pat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb019s1-r2",
+      "title": "Making Gear",
+      "date": "1967-1968",
+      "brief": "1967. The founder sells to a new owner, who wants to design and make gear.",
+      "sideBriefs": {
+        "north-face": "1968. Your new owner wants to make your own backpacking gear.",
+        "patagonia": "1968. Climbers keep buying your clothes."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb019s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb019s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb019s1-r2-nor-1",
+          "title": "Manufacture your own gear",
+          "text": "Design and make packs and bags.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "maker",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control. Capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-nor-2",
+          "title": "Stay a retailer",
+          "text": "Sell others' gear.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-nor-3",
+          "title": "Outerwear",
+          "text": "Jackets.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "New line.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-nor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-pat-1",
+          "title": "More clothing",
+          "text": "Expand the line.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-pat-2",
+          "title": "Quality over quantity",
+          "text": "Durable clothes.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "durable",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-pat-3",
+          "title": "Sell to shops",
+          "text": "Wholesale.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r2-pat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb019s1-r3",
+      "title": "Patagonia and the Dome",
+      "date": "1973-1975",
+      "brief": "1973. Chouinard starts a clothing company called Patagonia. North Face engineers are working on a new tent.",
+      "sideBriefs": {
+        "north-face": "1975. Your geodesic dome tent is ready for expeditions.",
+        "patagonia": "1973. You are launching Patagonia, with a store in an old meatpacking plant in Ventura."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb019s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb019s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb019s1-r3-nor-1",
+          "title": "Launch the dome tent",
+          "text": "A new standard for high-altitude tents.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dome",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Technical leadership.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-nor-2",
+          "title": "Expand stores",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-nor-3",
+          "title": "Lower costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-nor-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "north-face"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-pat-1",
+          "title": "Launch Patagonia",
+          "text": "Technical clothing under its own name.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "patagonia",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A brand.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-pat-2",
+          "title": "Stay in hardware",
+          "text": "Alternative history: no clothing brand.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Focus.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-pat-3",
+          "title": "Catalog",
+          "text": "Mail order.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        },
+        {
+          "id": "bb019s1-r3-pat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "patagonia"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "north-face-ads",
+      "label": "Runs a big campaign",
+      "headline": "The North Face launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "north-face"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "north-face-launch",
+      "label": "Launches something new",
+      "headline": "The North Face launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "north-face"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "north-face-reach",
+      "label": "Expands its reach",
+      "headline": "The North Face expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "north-face"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "north-face-price",
+      "label": "Cuts prices",
+      "headline": "The North Face cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "north-face"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "north-face-cut",
+      "label": "Trims costs",
+      "headline": "The North Face trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "north-face"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "patagonia-ads",
+      "label": "Runs a big campaign",
+      "headline": "Patagonia launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "patagonia"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "patagonia-launch",
+      "label": "Launches something new",
+      "headline": "Patagonia launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "patagonia"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "patagonia-reach",
+      "label": "Expands its reach",
+      "headline": "Patagonia expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "patagonia"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "patagonia-price",
+      "label": "Cuts prices",
+      "headline": "Patagonia cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "patagonia"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "patagonia-cut",
+      "label": "Trims costs",
+      "headline": "Patagonia trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "patagonia"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (The North Face x1.50, Patagonia x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "north-face": 15000,
+        "patagonia": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-tnf",
+      "title": "The North Face",
+      "url": "https://en.wikipedia.org/wiki/The_North_Face",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Founded in San Francisco in 1966 by Douglas and Susie Tompkins to supply climbers; bought by VF Corporation in 2000."
+    },
+    {
+      "id": "wikiwand-tnf",
+      "title": "The North Face (history)",
+      "url": "https://www.wikiwand.com/en/articles/The_North_Face",
+      "publisher": "Wikiwand (Wikipedia)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The first store opened on October 26, 1966, at 308 Columbus Avenue in San Francisco; in 1967 Tompkins sold his stake to Kenneth 'Hap' Klopp for $50,000."
+    },
+    {
+      "id": "ency-tnf",
+      "title": "The North Face, Inc.",
+      "url": "https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/north-face-inc",
+      "publisher": "Encyclopedia.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "North Face began manufacturing backpacking equipment in 1968, added outerwear in the early 1970s and introduced its geodesic dome tent in 1975; its 1990s growth came from high-tech apparel in upscale stores."
+    },
+    {
+      "id": "wiki-pata",
+      "title": "Patagonia, Inc.",
+      "url": "https://en.wikipedia.org/wiki/Patagonia,_Inc.",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Founded by Yvon Chouinard in 1973 in Ventura, California; its first store, Great Pacific Iron Works, opened in 1973; it has committed 1% of sales to environmental groups since 1985."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Patagonia was founded in 1973.",
+      "sourceIds": [
+        "wiki-pata"
+      ],
+      "asOf": "1973"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Both were private and small for much of this history; the game keeps them close.",
+    "Before 1973 the Patagonia side plays Chouinard's equipment business.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (The North Face x1.50, Patagonia x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1966",
+    "periodEnd": "1975",
+    "summary": "The North Face opened, changed owners and began making its own gear; Patagonia was founded to sell clothing.",
+    "rounds": {
+      "bb019s1-r1": {
+        "date": "October 1966",
+        "actual": "The North Face opened its first store at 308 Columbus Avenue in San Francisco on October 26, 1966.",
+        "sourceIds": [
+          "wikiwand-tnf",
+          "wiki-tnf"
+        ]
+      },
+      "bb019s1-r2": {
+        "date": "1967-1968",
+        "actual": "In 1967 founder Douglas Tompkins sold his stake to Kenneth 'Hap' Klopp for $50,000. In 1968 The North Face began manufacturing its own backpacking equipment.",
+        "sourceIds": [
+          "wikiwand-tnf",
+          "ency-tnf"
+        ]
+      },
+      "bb019s1-r3": {
+        "date": "1973-1975",
+        "actual": "Yvon Chouinard founded Patagonia in 1973, opening its first store, Great Pacific Iron Works, in Ventura. In 1975 The North Face introduced its geodesic dome tent, which became a standard for expedition tents.",
+        "sourceIds": [
+          "wiki-pata",
+          "ency-tnf"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1966-10",
+        "event": "The North Face opens.",
+        "sourceIds": [
+          "wikiwand-tnf"
+        ]
+      },
+      {
+        "date": "1968",
+        "event": "The North Face begins making its own gear.",
+        "sourceIds": [
+          "ency-tnf"
+        ]
+      },
+      {
+        "date": "1973",
+        "event": "Patagonia founded.",
+        "sourceIds": [
+          "wiki-pata"
+        ]
+      },
+      {
+        "date": "1975",
+        "event": "Dome tent.",
+        "sourceIds": [
+          "ency-tnf"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "By 1975 The North Face was a gear maker and Patagonia a clothing brand.",
+      "sourceIds": [
+        "ency-tnf",
+        "wiki-pata"
+      ]
+    },
+    "contested": [
+      "Sources give 1966 or 1968 as The North Face's founding year."
+    ],
+    "discussion": [
+      "Why do climbers make good product designers?",
+      "What does a founder give up by selling early?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1966 a climbing and camping store opens in San Francisco's North Beach. In Southern California, Yvon Chouinard makes climbing hardware and notices climbers want better clothes.",
+    "challenges": [
+      "Growth can outrun cash",
+      "Weather and recessions swing sales",
+      "Style buyers come and go"
+    ],
+    "opportunities": [
+      "Technical fabrics",
+      "City streets as well as mountains",
+      "Customers who care about the planet"
+    ],
+    "companyNotes": {
+      "north-face": [
+        "The technical gear brand that went to the street",
+        "Owned by others for most of its life"
+      ],
+      "patagonia": [
+        "The values-led brand",
+        "Private and founder-controlled"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare growth for its own sake with deliberate growth",
+      "Explain how values can be a business strategy",
+      "Describe how weak controls can sink a strong brand"
+    ],
+    "vocabulary": {
+      "Technical apparel": "Clothing engineered for performance in extreme conditions.",
+      "Restatement": "Correcting previously reported financial results.",
+      "Tender offer": "An offer to buy shares directly from shareholders at a set price.",
+      "B Corporation": "A company certified to meet social and environmental standards."
+    }
+  },
+  "skills": [
+    "Founding",
+    "Product design"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

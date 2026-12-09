@@ -276,3 +276,45 @@ describe('Every playable campaign is five sourced scenarios and a working full c
     });
   }
 });
+
+describe('Three-way battles: every playable company acts each round', () => {
+  const s = getScenario('bb020-s05-price-war')!;
+  it('two-company scenarios carry no extra rivals', () => {
+    const st = createSession(getScenario('bb011-s01-thirty-minutes')!, { seed: 'x', side: 'pizza-hut', difficulty: 'competitor', format: 'quick' });
+    expect(st.extraRivalIds).toBeUndefined();
+  });
+  for (const side of ['kelloggs', 'general-mills', 'post']) {
+    it(`${side}: the other two companies both act, ledgers reconcile, replay is deterministic`, () => {
+      const setup = { seed: `tri-${side}`, side, difficulty: 'competitor' as const, format: 'quick' as const };
+      let st = createSession(s, setup);
+      const others = ['kelloggs', 'general-mills', 'post'].filter((x) => x !== side);
+      expect([st.rivalId, ...(st.extraRivalIds ?? [])].sort()).toEqual(others.sort());
+      const choices: string[] = [];
+      while (st.status === 'active') {
+        const id = randomPolicy(`tri-${side}`)(s, st); choices.push(id);
+        const { state, result } = applyTurn(s, st, id);
+        for (const L of result.ledgers) expect(L.cashEndCents).toBe(L.cashStartCents - L.actionOpexCents - L.capexCents + L.otherItemsCents + L.borrowingCents
+          + L.revenueCents - L.cogsCents - L.fixedCostCents - L.interestCents - L.debtRepaymentCents);
+        expect(result.extraRivalActions?.map((a) => a.companyId)).toEqual(st.extraRivalIds);
+        st = state;
+      }
+      const again = replay(s, setup, choices);
+      expect(hashState(again.state)).toBe(hashState(st));
+    });
+  }
+  it('a full three-way campaign carries all three companies', () => {
+    const detail = getCampaignDetail('BB020')!;
+    expect(detail.companies.map((c) => c.id)).toEqual(['kelloggs', 'general-mills', 'post']);
+    let carry: CampaignCarry | undefined; const played: string[] = [];
+    for (;;) {
+      const next = planNextScenario(detail, getScenario, played, carry ?? null, 'post');
+      if (!next) break;
+      const sc = getScenario(next.slug)!;
+      const st = playThrough(sc, { seed: `tri-${next.scenarioId}`, side: 'post', difficulty: 'competitor', format: 'quick' }, (x) => randomPolicy('tri')(sc, x), carry);
+      expect(st.status).toBe('complete');
+      played.push(next.scenarioId); carry = extractCarry(st, carry);
+      expect(Object.keys(carry.companies).sort()).toEqual(['general-mills', 'kelloggs', 'post']);
+    }
+    expect(played).toHaveLength(5);
+  });
+});

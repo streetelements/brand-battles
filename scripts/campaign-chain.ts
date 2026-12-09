@@ -25,7 +25,7 @@ const careful: Pol = (s, st) => {
 for (const diff of ['competitor', 'executive'] as Difficulty[]) {
   for (const [name, pol] of [['random', random], ['big spender', spender], ['careful', careful]] as const) {
     for (const side of detail.companies.map((c) => c.id)) {
-      let finished = 0, failed = 0; const scores: number[] = [];
+      let finished = 0, failed = 0; const scores: number[] = []; const failAt: Record<string, number> = {};
       const runs = name === 'careful' ? Math.max(8, Math.floor(N / 4)) : N;
       for (let i = 0; i < runs; i++) {
         let carry: CampaignCarry | null = null; const played: string[] = []; let total = 0; let ok = true;
@@ -35,13 +35,13 @@ for (const diff of ['competitor', 'executive'] as Difficulty[]) {
           const s = getScenario(next.slug)!;
           let st = createSession(s, { seed: `${detail.id}-${i}-${next.scenarioId}`, side, difficulty: diff, format: 'quick' }, carry ?? undefined);
           while (st.status === 'active') st = applyTurn(s, st, pol(s, st, i)).state;
-          if (st.status !== 'complete') { ok = false; break; }
+          if (st.status !== 'complete') { ok = false; failAt[next.scenarioId] = (failAt[next.scenarioId] ?? 0) + 1; break; }
           total += scoreSession(s, st).score; played.push(next.scenarioId); carry = extractCarry(st, carry ?? undefined);
         }
         if (ok) { finished++; scores.push(Math.round(total / played.length)); } else failed++;
       }
       const mean = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
-      console.log(`${detail.id} ${diff} ${side} ${name}: finished ${finished}/${runs}, failed ${(100 * failed / runs).toFixed(1)}%, mean stage score ${mean}`);
+      console.log(`${detail.id} ${diff} ${side} ${name}: finished ${finished}/${runs}, failed ${(100 * failed / runs).toFixed(1)}%, mean stage score ${mean}${failed ? ' failAt ' + JSON.stringify(failAt) : ''}`);
     }
   }
 }

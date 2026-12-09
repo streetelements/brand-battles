@@ -366,7 +366,7 @@ export function Results() {
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
           <div style={{ textAlign: 'center' }}><span className="round-pill">Round {r.round} of {g.state.totalRounds} results</span></div>
-          <HeroTitle line1={g.state.status === 'insolvent' ? 'Out of' : 'The market'} line2={g.state.status === 'insolvent' ? 'cash' : 'moved'} sub={`You chose ${r.optionTitle}. ${r.rivalAction ? `${rivalName} ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}.` : `${rivalName} made no move.`} ${r.event ? `Market news: ${r.event.headline}.` : 'No major market event this round.'}`} />
+          <HeroTitle line1={g.state.status === 'insolvent' ? 'Out of' : 'The market'} line2={g.state.status === 'insolvent' ? 'cash' : 'moved'} sub={`You chose ${r.optionTitle}. ${r.rivalAction ? `${rivalName} ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}.` : `${rivalName} made no move.`}${(r.extraRivalActions ?? []).map((x) => ` ${companyName(g.scenario, x.companyId)} ${x.label.replace(/^./, (c) => c.toLowerCase())}.`).join('')} ${r.event ? `Market news: ${r.event.headline}.` : 'No major market event this round.'}`} />
         </div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
@@ -524,6 +524,7 @@ export function News() {
     const bf = r.before.find((c) => c.id === g.state.side)!;
     if (r.event) out.push({ h: r.event.headline, b: r.event.body, round: r.round });
     if (r.rivalAction) out.push({ h: r.rivalAction.headline.replace('Rival', rivalName), b: `${rivalName} ${r.rivalAction.label.replace(/^./, (c) => c.toLowerCase())} in round ${r.round}.`, round: r.round });
+    for (const x of r.extraRivalActions ?? []) { const nm = companyName(g.scenario, x.companyId); out.push({ h: x.headline, b: `${nm} ${x.label.replace(/^./, (c) => c.toLowerCase())} in round ${r.round}.`, round: r.round }); }
     const d = bf.shareBp === null ? null : (a.shareBp ?? 0) - bf.shareBp;
     out.push({
       h: d === null ? `${myName} opens the season with ${share(a.shareBp)} of the cooler` : d >= 0 ? `${myName} gains ground, now ${share(a.shareBp)} of sales` : `${myName} slips to ${share(a.shareBp)} as rivals press`,

@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb017-s03-going-public",
+  "slug": "bb017-s03-going-public",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB017",
+  "scenarioId": "BB017-S03",
+  "title": "Going Public",
+  "subtitle": "2006: an IPO that doubled, a parent that left, and an outbreak at Taco Bell.",
+  "industry": "Mexican-inspired fast food",
+  "era": "2006",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "taco-bell",
+      "name": "Taco Bell",
+      "tagline": "America's biggest Mexican-inspired fast food chain, built on value and novelty.",
+      "playable": true,
+      "color": "#702082",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9100,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "taco-bell/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "chipotle",
+      "name": "Chipotle",
+      "tagline": "Steve Ells' fast-casual burrito chain, built on fresh ingredients and an assembly line.",
+      "playable": true,
+      "color": "#A81612",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7800,
+        "loyalty": 7600,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 7600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "chipotle-mexican-grill/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other fast food and fast casual chains",
+      "tagline": "Every other quick meal.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "value",
+      "name": "Value and late night",
+      "weightBp": 4000,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 19000
+    },
+    {
+      "id": "lunch",
+      "name": "Lunch crowd",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "fresh",
+      "name": "Fresh-food seekers",
+      "weightBp": 2500,
+      "referencePriceCents": 235,
+      "priceSensitivityBp": 7000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2500000,
+      "target": 7000000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10950,
+      "target": 12700,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6550,
+      "target": 9800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb017s3-r1",
+      "title": "The IPO",
+      "date": "January 2006",
+      "brief": "January 26, 2006. Chipotle sells shares to the public at $22.",
+      "sideBriefs": {
+        "taco-bell": "2006. Chipotle is going public.",
+        "chipotle": "January 2006. Your IPO is priced at $22. You have 481 restaurants."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb017s3-r1-tac-1",
+          "title": "Premium items",
+          "text": "Answer fast casual.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-tac-2",
+          "title": "Value",
+          "text": "Traffic.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-tac-3",
+          "title": "Grow",
+          "text": "Units.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-tac-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-chi-1",
+          "title": "Go public",
+          "text": "Sell shares to fund growth.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital. Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-chi-2",
+          "title": "Stay private",
+          "text": "Alternative history: no IPO.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-chi-3",
+          "title": "Open faster",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r1-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb017s3-r2",
+      "title": "Independence",
+      "date": "October 2006",
+      "brief": "October 2006. McDonald's offers its remaining Chipotle shares to its own shareholders.",
+      "sideBriefs": {
+        "taco-bell": "2006. Chipotle is about to be fully independent.",
+        "chipotle": "October 2006. McDonald's is leaving. You keep your ideas and lose its scale."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb017s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb017s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb017s3-r2-tac-1",
+          "title": "New products",
+          "text": "Menu news.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-tac-2",
+          "title": "Grow",
+          "text": "Units.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-tac-3",
+          "title": "Margin",
+          "text": "Costs.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-tac-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-chi-1",
+          "title": "Double down on ingredients",
+          "text": "More naturally raised meat.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "integrity",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Brand. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-chi-2",
+          "title": "Open faster",
+          "text": "Use public money.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-chi-3",
+          "title": "Build your own supply chain",
+          "text": "Replace McDonald's systems.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r2-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb017s3-r3",
+      "title": "The Outbreak",
+      "date": "December 2006",
+      "brief": "December 2006. People who ate at Taco Bell restaurants in the Northeast are getting sick.",
+      "sideBriefs": {
+        "taco-bell": "December 2006. An E. coli outbreak is linked to your restaurants. Early tests point to green onions.",
+        "chipotle": "December 2006. Food safety is in the headlines."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb017s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb017s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb017s3-r3-tac-1",
+          "title": "Act fast and openly",
+          "text": "Pull the suspect ingredient everywhere and close affected stores.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fast-response",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costs money. Protects trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-tac-2",
+          "title": "Minimize",
+          "text": "Say little.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap. Risky.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ],
+          "risk": {
+            "chanceBp": 5000,
+            "label": "The story grows",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -700
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb017s3-r3-tac-3",
+          "title": "Change suppliers",
+          "text": "Fix sourcing.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-tac-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taco-bell"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-chi-1",
+          "title": "Audit your suppliers",
+          "text": "Make sure it can't happen to you.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "audit",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Prevention.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-chi-2",
+          "title": "Talk about fresh food",
+          "text": "Contrast.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risky tone.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-chi-3",
+          "title": "Grow",
+          "text": "Units.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Footprint.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        },
+        {
+          "id": "bb017s3-r3-chi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "chipotle"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "taco-bell-ads",
+      "label": "Runs a big campaign",
+      "headline": "Taco Bell launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taco-bell"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taco-bell-launch",
+      "label": "Launches something new",
+      "headline": "Taco Bell launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taco-bell"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taco-bell-reach",
+      "label": "Expands its reach",
+      "headline": "Taco Bell expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taco-bell"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taco-bell-price",
+      "label": "Cuts prices",
+      "headline": "Taco Bell cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taco-bell"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taco-bell-cut",
+      "label": "Trims costs",
+      "headline": "Taco Bell trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taco-bell"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "chipotle-ads",
+      "label": "Runs a big campaign",
+      "headline": "Chipotle launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chipotle"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chipotle-launch",
+      "label": "Launches something new",
+      "headline": "Chipotle launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chipotle"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chipotle-reach",
+      "label": "Expands its reach",
+      "headline": "Chipotle expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chipotle"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chipotle-price",
+      "label": "Cuts prices",
+      "headline": "Chipotle cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chipotle"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "chipotle-cut",
+      "label": "Trims costs",
+      "headline": "Chipotle trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "chipotle"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Taco Bell x1.65, Chipotle x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "taco-bell": 16500,
+        "chipotle": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "sec-cmg-2005",
+      "title": "Chipotle Mexican Grill Form 10-K, fiscal 2005",
+      "url": "https://www.sec.gov/Archives/edgar/data/1058090/000104746906003640/a2168474z10-k.htm",
+      "publisher": "Chipotle Mexican Grill (SEC filing)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The initial public offering commenced on January 26, 2006; Chipotle operated 481 restaurants at the end of 2005."
+    },
+    {
+      "id": "fox-cmg-ipo",
+      "title": "Chipotle shares soar on first trading day",
+      "url": "https://www.foxnews.com/story/chipotle-shares-soar-on-first-trading-day.amp",
+      "publisher": "Fox News (AP)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Shares more than doubled from their $22 offering price to $46.20.",
+      "publishedDate": "2006-01-26"
+    },
+    {
+      "id": "cleary-cmg",
+      "title": "McDonald's in $743.6 million tax-free split-off of Chipotle",
+      "url": "https://www.clearygottlieb.com/news-and-insights/news-listing/mcdonalds-in-%247436-million-tax-free-split-off-of-chipotle40",
+      "publisher": "Cleary Gottlieb",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The exchange offer closed October 12, 2006, completing McDonald's exit; proceeds to McDonald's from the IPO, a secondary sale and the exchange totaled about $1.1 billion.",
+      "publishedDate": "2006-10-12"
+    },
+    {
+      "id": "cidrap-tb",
+      "title": "Taco Bell bans green onions after E. coli outbreak",
+      "url": "https://www.cidrap.umn.edu/e-coli/taco-bell-bans-green-onions-after-e-coli-outbreak",
+      "publisher": "CIDRAP, University of Minnesota",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "An outbreak linked to Taco Bell restaurants in New York and New Jersey led the company to pull green onions from all 5,800 restaurants.",
+      "publishedDate": "2006-12-06"
+    },
+    {
+      "id": "cdc-tb",
+      "title": "Multi-state outbreak of E. coli O157 infections, November-December 2006",
+      "url": "https://stacks.cdc.gov/view/cdc/25166/cdc_25166_DS1.pdf",
+      "publisher": "Centers for Disease Control and Prevention",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "71 people were ill; shredded lettuce at Taco Bell restaurants in the northeastern U.S. was the most likely source; onions were not linked.",
+      "publishedDate": "2006-12-14"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "McDonald's completed its exit from Chipotle on October 12, 2006.",
+      "sourceIds": [
+        "cleary-cmg"
+      ],
+      "asOf": "2006"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Taco Bell was far larger than Chipotle throughout; the game narrows the gap so both sides are playable.",
+    "Before 1993 the Chipotle side plays Steve Ells' plan for a restaurant, not an operating chain.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Taco Bell x1.65, Chipotle x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2006",
+    "periodEnd": "2006",
+    "summary": "Chipotle's IPO more than doubled on day one and McDonald's exited; Taco Bell faced an E. coli outbreak.",
+    "rounds": {
+      "bb017s3-r1": {
+        "date": "January 2006",
+        "actual": "Chipotle's IPO began on January 26, 2006; shares more than doubled from $22 to $46.20 on the first day. It had 481 restaurants at the end of 2005.",
+        "sourceIds": [
+          "sec-cmg-2005",
+          "fox-cmg-ipo"
+        ]
+      },
+      "bb017s3-r2": {
+        "date": "October 2006",
+        "actual": "McDonald's completed its exit from Chipotle on October 12, 2006, through a share exchange; its total proceeds came to about $1.1 billion.",
+        "sourceIds": [
+          "cleary-cmg"
+        ]
+      },
+      "bb017s3-r3": {
+        "date": "December 2006",
+        "actual": "In December 2006 an E. coli outbreak linked to Taco Bell restaurants in the Northeast sickened 71 people. Taco Bell pulled green onions from all 5,800 restaurants, though the CDC later found shredded lettuce the most likely source.",
+        "sourceIds": [
+          "cidrap-tb",
+          "cdc-tb"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2006-01",
+        "event": "Chipotle IPO.",
+        "sourceIds": [
+          "sec-cmg-2005"
+        ]
+      },
+      {
+        "date": "2006-10",
+        "event": "McDonald's exits Chipotle.",
+        "sourceIds": [
+          "cleary-cmg"
+        ]
+      },
+      {
+        "date": "2006-12",
+        "event": "Taco Bell E. coli outbreak.",
+        "sourceIds": [
+          "cdc-tb"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Chipotle became an independent public company; Taco Bell learned how fast food safety becomes national news.",
+      "sourceIds": [
+        "cleary-cmg",
+        "cdc-tb"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did investors pay double for Chipotle on day one?",
+      "How should a chain respond when it doesn't yet know the cause?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2006 Chipotle has about 500 restaurants and McDonald's wants out. Taco Bell has nearly 5,800 restaurants.",
+    "challenges": [
+      "Fresh food raises food-safety stakes",
+      "Value pricing squeezes margins",
+      "Owners and investors want fast growth"
+    ],
+    "opportunities": [
+      "Late night and breakfast",
+      "Fresh ingredients as a brand",
+      "Big product launches"
+    ],
+    "companyNotes": {
+      "taco-bell": [
+        "The value giant, owned by a restaurant conglomerate",
+        "Novelty and price"
+      ],
+      "chipotle": [
+        "The fast-casual pioneer",
+        "Company-owned restaurants, no franchises"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare value with quality as a position",
+      "Explain how a big investor can help and limit a startup",
+      "Describe how food safety can undo a brand"
+    ],
+    "vocabulary": {
+      "Fast casual": "Restaurants a step above fast food in price and ingredients, with counter service.",
+      "Food With Integrity": "Chipotle's sourcing approach, favoring naturally raised meat and organic produce.",
+      "Value menu": "Items sold at very low fixed prices.",
+      "Same-store sales": "Sales growth at restaurants open at least a year."
+    }
+  },
+  "skills": [
+    "Capital markets",
+    "Food safety"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "McDonald's money built supply chains",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "mcd",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Food With Integrity defines Chipotle",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fwi",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 400
+          }
+        ]
+      },
+      {
+        "note": "Chipotle stayed independent",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "independent",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "The dog made Taco Bell famous",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "dog",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ const pct = (a: number[], p: number) => [...a].sort((x, y) => x - y)[Math.floor(
 for (const diff of ['competitor', 'executive'] as const) {
   const vals: Record<string, number[]> = {}; const scores: number[] = []; let ins = 0;
   for (let i = 0; i < N; i++) {
-    const side = s.companies.filter((c) => c.playable)[i % 2]!.id;
+    const pl = s.companies.filter((c) => c.playable); const side = pl[i % pl.length]!.id;
     let st: GameState = createSession(base, { seed: `cm-${i}`, side, difficulty: diff, format: FORMAT });
     while (st.status === 'active') { const o = availableOptions(base, st).filter((v) => v.affordable); st = applyTurn(base, st, o[makeRng(`p${i}`, 'seedgen', st.round + 1).nextInt(o.length)]!.option.id).state; }
     if (st.status === 'insolvent') ins++;

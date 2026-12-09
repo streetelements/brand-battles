@@ -1,0 +1,1744 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb018-s02-the-doughboy",
+  "slug": "bb018-s02-the-doughboy",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB018",
+  "scenarioId": "BB018-S02",
+  "title": "What's the Doughboy Afraid Of?",
+  "subtitle": "1983 to 1985: a conglomerate buys Häagen-Dazs and tries to block a small rival.",
+  "industry": "Premium ice cream",
+  "era": "1983-1985",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "haagen-dazs",
+      "name": "Häagen-Dazs",
+      "tagline": "Super-premium ice cream from the Bronx with a made-up European name.",
+      "playable": true,
+      "color": "#8B1E3F",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8200,
+        "loyalty": 6200,
+        "trust": 7600,
+        "innovation": 6000,
+        "distribution": 8000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "haagen-dazs/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "ben-jerrys",
+      "name": "Ben & Jerry's",
+      "tagline": "Two friends from Vermont making chunky flavors with a social mission.",
+      "playable": true,
+      "color": "#4B8BBE",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 6200,
+        "loyalty": 7400,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 6000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "ben-jerry-s/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other ice cream makers",
+      "tagline": "Every other ice cream brand.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "indulgent",
+      "name": "Indulgent treat seekers",
+      "weightBp": 4000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "families",
+      "name": "Family grocery shoppers",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 15000
+    },
+    {
+      "id": "values",
+      "name": "Values-driven shoppers",
+      "weightBp": 2500,
+      "referencePriceCents": 225,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1400000,
+      "target": 5900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10550,
+      "target": 12300,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7600,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb018s2-r1",
+      "title": "Sold to Pillsbury",
+      "date": "1983",
+      "brief": "1983. Pillsbury offers about $70 million for Häagen-Dazs.",
+      "sideBriefs": {
+        "haagen-dazs": "1983. Pillsbury will buy you. You have about $115 million in sales.",
+        "ben-jerrys": "1983. A giant now owns your rival."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb018s2-r1-haa-1",
+          "title": "Accept Pillsbury's offer",
+          "text": "Join a conglomerate.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "pillsbury",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Money and muscle.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-haa-2",
+          "title": "Stay family-owned",
+          "text": "Alternative history: no sale.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-haa-3",
+          "title": "Expand abroad",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-haa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-ben-1",
+          "title": "Get into Boston",
+          "text": "Bigger market.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-ben-2",
+          "title": "New flavors",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "News.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-ben-3",
+          "title": "Low-budget stunts",
+          "text": "Free publicity.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r1-ben-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb018s2-r2",
+      "title": "The Threat",
+      "date": "1984",
+      "brief": "1984. Häagen-Dazs tells distributors in Boston to stop carrying Ben & Jerry's or lose Häagen-Dazs.",
+      "sideBriefs": {
+        "haagen-dazs": "1984. You can pressure distributors to drop the upstart.",
+        "ben-jerrys": "1984. Distributors may drop you. A lawsuit would take years and money you don't have."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb018s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb018s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb018s2-r2-haa-1",
+          "title": "Enforce exclusive distribution",
+          "text": "Distributors choose you or them.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "threat",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Could crush a rival. Could backfire.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ],
+          "risk": {
+            "chanceBp": 6000,
+            "label": "Public backlash",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -600
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb018s2-r2-haa-2",
+          "title": "Compete in the freezer",
+          "text": "Let shoppers decide.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fair.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-haa-3",
+          "title": "New flavors",
+          "text": "Answer chunky.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Variety.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-haa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-ben-1",
+          "title": "What's the Doughboy Afraid Of?",
+          "text": "Put the slogan and a hotline on every pint.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "doughboy",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Turns a legal fight into a public one.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-ben-2",
+          "title": "Sue quietly",
+          "text": "Legal action only.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow and costly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-ben-3",
+          "title": "Sell stock to Vermonters",
+          "text": "A Vermont-only offering to raise cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 800000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "vt-ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital and fans.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r2-ben-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb018s2-r3",
+      "title": "Backing Off",
+      "date": "1985",
+      "brief": "1985. Pillsbury is flooded with complaints and press coverage.",
+      "sideBriefs": {
+        "haagen-dazs": "1985. The Doughboy campaign is in national papers.",
+        "ben-jerrys": "1985. The campaign made you nationally known."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb018s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb018s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb018s2-r3-haa-1",
+          "title": "Withdraw the threat",
+          "text": "End the fight.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "backed-off",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stops the bleeding.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-haa-2",
+          "title": "Counter-campaign",
+          "text": "Defend your name.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risky.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-haa-3",
+          "title": "Expand shops",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-haa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "haagen-dazs"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-ben-1",
+          "title": "Start a foundation",
+          "text": "Give 7.5% of pre-tax profits.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "foundation",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Mission. Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-ben-2",
+          "title": "Go national",
+          "text": "New states.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-ben-3",
+          "title": "New flavors",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "News.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        },
+        {
+          "id": "bb018s2-r3-ben-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ben-jerrys"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "haagen-dazs-ads",
+      "label": "Runs a big campaign",
+      "headline": "Häagen-Dazs launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "haagen-dazs"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "haagen-dazs-launch",
+      "label": "Launches something new",
+      "headline": "Häagen-Dazs launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "haagen-dazs"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "haagen-dazs-reach",
+      "label": "Expands its reach",
+      "headline": "Häagen-Dazs expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "haagen-dazs"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "haagen-dazs-price",
+      "label": "Cuts prices",
+      "headline": "Häagen-Dazs cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "haagen-dazs"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "haagen-dazs-cut",
+      "label": "Trims costs",
+      "headline": "Häagen-Dazs trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "haagen-dazs"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "ben-jerrys-ads",
+      "label": "Runs a big campaign",
+      "headline": "Ben & Jerry's launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ben-jerrys"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ben-jerrys-launch",
+      "label": "Launches something new",
+      "headline": "Ben & Jerry's launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ben-jerrys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ben-jerrys-reach",
+      "label": "Expands its reach",
+      "headline": "Ben & Jerry's expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ben-jerrys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ben-jerrys-price",
+      "label": "Cuts prices",
+      "headline": "Ben & Jerry's cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ben-jerrys"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ben-jerrys-cut",
+      "label": "Trims costs",
+      "headline": "Ben & Jerry's trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ben-jerrys"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Häagen-Dazs x1.80, Ben & Jerry's x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "haagen-dazs": 18000,
+        "ben-jerrys": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-mattus",
+      "title": "Reuben and Rose Mattus",
+      "url": "https://en.wikipedia.org/wiki/Reuben_and_Rose_Mattus",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The brand grew slowly in the 1960s, distributed by Greyhound bus to college towns; it was sold to Pillsbury in 1983 for $70 million."
+    },
+    {
+      "id": "core77-hd",
+      "title": "We all scream",
+      "url": "https://www.core77.com/posts/5097/We-All-Scream",
+      "publisher": "Core77 (quoting The New York Times)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "By 1983, when Pillsbury acquired Häagen-Dazs for $70 million, it had a strong supermarket presence, franchised shops coast to coast and sales of about $115 million a year."
+    },
+    {
+      "id": "wiki-bj",
+      "title": "Ben & Jerry's",
+      "url": "https://en.wikipedia.org/wiki/Ben_%26_Jerry%27s",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1984 Häagen-Dazs tried to limit Ben & Jerry's distribution in Boston, and Ben & Jerry's sued Pillsbury with its 'What's the Doughboy Afraid Of?' campaign; a 1984 Vermont-only stock offering raised $750,000; in 1995 it hired Robert Holland Jr. as CEO after a 'Yo! I'm your C.E.O.' contest."
+    },
+    {
+      "id": "bj-doughboy",
+      "title": "6 (almost) scandals from Ben & Jerry's history",
+      "url": "https://www.benjerry.com/whats-new/2016/6-almost-scandals",
+      "publisher": "Ben & Jerry's",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "When Häagen-Dazs tried to keep Ben & Jerry's pints out of stores, the founders printed 'What's the Doughboy Afraid Of?' and a hotline number on pints; Pillsbury backed off.",
+      "publishedDate": "2016-07-25"
+    },
+    {
+      "id": "lowe-bj",
+      "title": "How Ben & Jerry's iced an early rival to survive",
+      "url": "https://edwardlowe.org/?p=10464",
+      "publisher": "Edward Lowe Foundation (citing Ben & Jerry's: The Inside Scoop)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Häagen-Dazs threatened to pull its product from distributors that carried Ben & Jerry's; the company mailed 15,000 Doughboy kits with protest letters, and Pillsbury withdrew the threat."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The Doughboy campaign began in 1984.",
+      "sourceIds": [
+        "wiki-bj"
+      ],
+      "asOf": "1984"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Häagen-Dazs was larger for much of this history; the game keeps them close.",
+    "Before 1978 the Ben & Jerry's side plays the founders' plan, not an operating company.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Häagen-Dazs x1.80, Ben & Jerry's x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1983",
+    "periodEnd": "1985",
+    "summary": "Pillsbury bought Häagen-Dazs; Häagen-Dazs pressured distributors; Ben & Jerry's shamed Pillsbury in public and won.",
+    "rounds": {
+      "bb018s2-r1": {
+        "date": "1983",
+        "actual": "Pillsbury bought Häagen-Dazs in 1983 for about $70 million; it had a strong supermarket presence, franchised shops and sales of about $115 million a year.",
+        "sourceIds": [
+          "wiki-mattus",
+          "core77-hd"
+        ]
+      },
+      "bb018s2-r2": {
+        "date": "1984",
+        "actual": "In 1984 Häagen-Dazs tried to limit Ben & Jerry's distribution in Boston. Ben & Jerry's sued Pillsbury and printed 'What's the Doughboy Afraid Of?' and a hotline number on its pints. That year it also raised $750,000 in a Vermont-only stock offering.",
+        "sourceIds": [
+          "wiki-bj",
+          "bj-doughboy",
+          "lowe-bj"
+        ]
+      },
+      "bb018s2-r3": {
+        "date": "1985",
+        "actual": "Pillsbury backed off after receiving protest letters from customers who answered the Doughboy campaign. At the end of 1985 Ben & Jerry's created a foundation funded with 7.5% of pre-tax profits.",
+        "sourceIds": [
+          "lowe-bj",
+          "bj-doughboy",
+          "wiki-bj"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1983",
+        "event": "Pillsbury buys Häagen-Dazs.",
+        "sourceIds": [
+          "wiki-mattus"
+        ]
+      },
+      {
+        "date": "1984",
+        "event": "What's the Doughboy Afraid Of?",
+        "sourceIds": [
+          "wiki-bj"
+        ]
+      },
+      {
+        "date": "1985",
+        "event": "Ben & Jerry's Foundation.",
+        "sourceIds": [
+          "wiki-bj"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A distribution threat made Ben & Jerry's a national story.",
+      "sourceIds": [
+        "lowe-bj",
+        "bj-doughboy"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did a public campaign beat a corporate legal team?",
+      "Was Häagen-Dazs's threat smart business or a mistake?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1983 Pillsbury buys Häagen-Dazs. Ben & Jerry's pints are spreading through New England grocery stores.",
+    "challenges": [
+      "Freezer space is scarce and controlled by distributors",
+      "Cream and sugar prices swing",
+      "Owners may not share your values"
+    ],
+    "opportunities": [
+      "Pints in supermarkets",
+      "Scoop shops",
+      "Shoppers who care how food is made"
+    ],
+    "companyNotes": {
+      "haagen-dazs": [
+        "The original super-premium pint",
+        "Owned by food conglomerates from 1983"
+      ],
+      "ben-jerrys": [
+        "The challenger with a cause",
+        "Founder-led until 2000"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a small brand can use the public against a large rival",
+      "Weigh selling a company against keeping its mission",
+      "Describe how new products can upend a category"
+    ],
+    "vocabulary": {
+      "Super-premium": "Ice cream with more butterfat and less air, sold at a higher price.",
+      "Exclusive distribution": "Requiring a distributor to carry only your brand.",
+      "Overrun": "The air whipped into ice cream; less air means denser ice cream.",
+      "Licensing rights": "Permission to make and sell a brand in a region."
+    }
+  },
+  "skills": [
+    "Guerrilla marketing",
+    "Distribution"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Scoop shops built the brand",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "shops",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Chunky flavors are a signature",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "chunky",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "A hometown following",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "opened",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Wholesale opened stores",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "wholesale",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}
