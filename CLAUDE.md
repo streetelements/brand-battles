@@ -11,8 +11,8 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Core gameplay is free and unlimited: no energy gates, no paid advantages, no gambling, no required AI subscription.
 - Zero LLM or external AI calls in free gameplay. No per-turn AI, no live market feeds, no constant polling.
 - No fabricated data: no fake players, activity, testimonials, metrics or historical facts. Empty states are honest.
-- Historical content ships only after the evidence gate in spec section 5 (sourced claims, editorial review, playtest). Until then historic mode shows "In research".
-- No real company logos or implied affiliation. Fictional brands only until rights are cleared.
+- Historical content follows spec section 5. Owner-approved exception (Dec 8): BB001 is playable as a labeled research beta with cited sources; the registry may not mark any campaign `published` until content is `verified` and rights `cleared` (enforced by test). Records unlock only after the player decides (no hindsight).
+- Never redraw real logos. Real-company logo files are shown only if David supplies them (`apps/web/public/logos/`); otherwise names are typeset. Always show the no-affiliation note on historic battles. Trademark risk is accepted by David for the build and tracked as rightsReview in the registry.
 - Ask David before: purchases, paid services, public deployment, domain/DNS changes, destructive operations. Local preview and tests are fine without asking.
 - Never claim a test passed, a feature works or a deployment exists without evidence recorded in `TEST_REPORT.md` or `BUILD_STATUS.md`.
 - No secrets in the repo, logs or shared docs. `.env.example` holds placeholder names only.
@@ -20,7 +20,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 ## Architecture (see README for commands)
 - `packages/schema`: Zod scenario schema. Effects are an allowlisted typed vocabulary (add, multiply, setFlag, schedule, conditional, borrow). Never execute user code or formulas.
 - `packages/engine`: pure deterministic TypeScript engine. No network, Date, Math.random, Math.pow or other transcendental math in the simulation path. Money is integer cents (BigInt for products), shares in basis points, indices 0 to 10000. Seeded PRNG (xmur3 + sfc32) with namespaces `options`, `rival`, `event`, `risk`, so UI ordering cannot change outcomes.
-- `packages/content`: bundles and validates published scenario JSON from `content/scenarios/`.
+- `packages/content`: bundles and validates published scenario JSON from `content/scenarios/` and the campaign registry `content/registry/campaigns.json`. Check a new scenario with `npx tsx scripts/validate-scenario.ts <file>`; balance with `SLUG=<slug> npx tsx scripts/balance-report.ts N` and `SLUG=<slug> npx tsx scripts/exec-check.ts executive N`.
 - `apps/web`: React 18 + Vite + React Router. Guest saves in localStorage store only setup + choices; state is always rebuilt by replay and verified against the stored hash.
 - `apps/worker`: Hono app (Cloudflare Workers compatible, NOT deployed). Scenario catalog and authoritative replay verification. No D1/auth yet.
 
@@ -29,7 +29,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Market share = units sold / total units sold (largest-remainder to exactly 10000 bp). N/A when nothing sold.
 - Ledger must reconcile exactly: cashEnd = cashStart - opex - capex + other + borrowing + revenue - COGS - overhead - interest - debtRepayment.
 - Scores compare only within identical scenario version, side, difficulty and format.
-- Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, eventSeverityBp, estimates). Executive is a leveraged start; re-run `npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender >90% insolvent, careful play <5%.
+- Difficulty works only through explicit profile parameters (startingCashBp, fixedCostBp, loan, rivalAggressionBp, eventSeverityBp, estimates). Executive is a leveraged start; re-run `SLUG=<slug> npx tsx scripts/exec-check.ts executive 120` after any balance change and keep: big spender mostly insolvent, careful (informed) play <5%. Current numbers per scenario are in `DECISIONS.md`.
 - Changing engine math or fixture content changes golden snapshots. Update snapshots only deliberately, bump `ENGINE_VERSION` or scenario `version` when results change for existing saves, and log it in `DECISIONS.md`.
 
 ## Brand assets

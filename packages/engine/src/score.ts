@@ -29,6 +29,7 @@ export function metricValue(state: GameState, metric: string): number {
     case 'cumulativeOperatingProfitCents': return p.cumulativeOperatingProfitCents;
     case 'finalShareBp': return p.shareBp ?? 0;
     case 'finalCashCents': return p.cashCents;
+    case 'shareGainBp': return (p.shareBp ?? 0) - state.playerStartShareBp;
     case 'cashRetainedBp': return state.playerStartCashCents > 0 ? mulDivFloor(p.cashCents, 10000, state.playerStartCashCents) : 0;
     case 'finalTrust': return p.trust;
     case 'finalInnovation': return p.innovation;

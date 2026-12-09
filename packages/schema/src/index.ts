@@ -42,6 +42,7 @@ export const Condition: z.ZodType<ConditionT> = z.lazy(() =>
     z.object({ kind: z.literal('metricAtLeast'), field: CompanyField, value: z.number().int() }),
     z.object({ kind: z.literal('metricAtMost'), field: CompanyField, value: z.number().int() }),
     z.object({ kind: z.literal('roundAtLeast'), round: z.number().int().min(1).max(50) }),
+    z.object({ kind: z.literal('roundAtMost'), round: z.number().int().min(1).max(50) }),
   ]),
 );
 export type ConditionT =
@@ -51,7 +52,8 @@ export type ConditionT =
   | { kind: 'globalFlag'; flag: string; present: boolean }
   | { kind: 'metricAtLeast'; field: CompanyField; value: number }
   | { kind: 'metricAtMost'; field: CompanyField; value: number }
-  | { kind: 'roundAtLeast'; round: number };
+  | { kind: 'roundAtLeast'; round: number }
+  | { kind: 'roundAtMost'; round: number };
 
 export type EffectT =
   | { op: 'add'; target: Target; field: string; value: number }
@@ -108,6 +110,11 @@ export const Option = z.object({
   risk: Risk.optional(),
   tradeoff: z.string().max(300),
   advisorNotes: z.record(AdvisorRole, z.string().max(300)).default({}),
+  /** Limit to these playable companies (historic campaigns are asymmetric). Omit = either side. */
+  sides: z.array(Id).max(6).optional(),
+  /** Spec section 6: implementation time and reversibility shown to the player. */
+  timeToImpact: z.enum(['immediate', 'next_round', 'two_rounds']).optional(),
+  reversible: z.boolean().optional(),
 });
 export type Option = z.infer<typeof Option>;
 
@@ -126,7 +133,11 @@ export const Round = z.object({
   id: Id,
   title: z.string().max(80),
   brief: z.string().max(800),
-  options: z.array(Option).min(3).max(8),
+  /** Optional per-side briefing (historic campaigns). Falls back to brief. */
+  sideBriefs: z.record(z.string(), z.string().max(800)).optional(),
+  /** Historic campaigns: the in-world date of this decision point, e.g. "1975". */
+  date: z.string().max(40).optional(),
+  options: z.array(Option).min(3).max(10),
   events: z.array(ScenarioEvent).max(12).default([]),
   /** Weight of "no event this round" in the event draw. */
   quietWeight: z.number().int().min(0).max(10000).default(0),
@@ -142,6 +153,8 @@ export const RivalAction = z.object({
   effects: z.array(Effect).max(12),
   requirements: z.array(Condition).max(6).default([]),
   baseWeight: z.number().int().min(0).max(10000),
+  /** Limit to these companies when they are the rival. Omit = any rival. */
+  sides: z.array(Id).max(6).optional(),
   /** Weight adjustments. `whenPlayerTag` reacts to the player's last move; aggression scales with difficulty. */
   modifiers: z.array(z.object({
     whenPlayerTag: Id.optional(),
@@ -157,6 +170,8 @@ export const Company = z.object({
   tagline: z.string().max(120),
   playable: z.boolean(),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  /** Real companies only. Logo file path under apps/web/public/logos, shown only once supplied. */
+  logo: z.object({ file: z.string().max(120).optional(), rights: z.enum(['not_reviewed', 'pending', 'cleared']) }).optional(),
   initial: z.object({
     cashCents: Cents, debtCents: NonNegCents, priceCents: NonNegCents, unitCostCents: NonNegCents,
     fixedCostCents: NonNegCents, capacity: Units,
@@ -174,7 +189,7 @@ export const Segment = z.object({
 });
 
 export const ObjectiveMetric = z.enum([
-  'cumulativeOperatingProfitCents', 'finalShareBp', 'finalCashCents', 'cashRetainedBp', 'finalTrust', 'finalInnovation', 'finalAwareness',
+  'cumulativeOperatingProfitCents', 'finalShareBp', 'finalCashCents', 'cashRetainedBp', 'shareGainBp', 'finalTrust', 'finalInnovation', 'finalAwareness',
 ]);
 export const Objective = z.object({
   metric: ObjectiveMetric,
@@ -240,6 +255,17 @@ export const Scenario = z.object({
   sources: z.array(Source).default([]),
   factualClaims: z.array(z.object({ text: z.string(), sourceIds: z.array(Id).min(1), asOf: z.string() })).default([]),
   assumptionNotes: z.array(z.string()).default([]),
+  /** Historic campaigns: the documented record, shown only after the player decides (no hindsight). */
+  history: z.object({
+    periodStart: z.string(), periodEnd: z.string(),
+    summary: z.string().max(1200),
+    rounds: z.record(z.string(), z.object({ date: z.string(), actual: z.string().max(800), sourceIds: z.array(Id).min(1) })),
+    timeline: z.array(z.object({ date: z.string(), event: z.string().max(300), sourceIds: z.array(Id).min(1) })).max(40),
+    outcome: z.object({ text: z.string().max(1200), sourceIds: z.array(Id).min(1) }),
+    contested: z.array(z.string().max(400)).default([]),
+    discussion: z.array(z.string().max(300)).default([]),
+  }).optional(),
+  campaignId: z.string().regex(/^BB\d{3}$/).optional(),
   /** Presentation-only briefing copy. Never affects simulation results. */
   briefing: z.object({
     situation: z.string().max(600),
@@ -259,6 +285,17 @@ export const Scenario = z.object({
   if (!s.fictional && s.factualClaims.length === 0) ctx.addIssue({ code: 'custom', message: 'non-fictional scenarios require sourced factual claims' });
   const sourceIds = new Set(s.sources.map((x) => x.id));
   for (const c of s.factualClaims) for (const id of c.sourceIds) if (!sourceIds.has(id)) ctx.addIssue({ code: 'custom', message: `claim references unknown source ${id}` });
+  if (s.history) {
+    const refs = [...Object.values(s.history.rounds).flatMap((r) => r.sourceIds), ...s.history.timeline.flatMap((t) => t.sourceIds), ...s.history.outcome.sourceIds];
+    for (const id of refs) if (!sourceIds.has(id)) ctx.addIssue({ code: 'custom', message: `history references unknown source ${id}` });
+    for (const r of s.rounds) if (!s.history.rounds[r.id]) ctx.addIssue({ code: 'custom', message: `history missing actual record for round ${r.id}` });
+  }
+  if (s.mode === 'historic' && !s.history) ctx.addIssue({ code: 'custom', message: 'historic scenarios require a history record' });
+  const playableIds = new Set(s.companies.filter((c) => c.playable).map((c) => c.id));
+  for (const r of s.rounds) for (const pid of playableIds) {
+    const n = r.options.filter((o) => !o.sides || o.sides.includes(pid)).length;
+    if (n < 3) ctx.addIssue({ code: 'custom', message: `round ${r.id} offers ${pid} only ${n} options` });
+  }
   const ids = new Set<string>();
   for (const r of s.rounds) for (const o of r.options) {
     const key = `${r.id}:${o.id}`;
@@ -279,6 +316,27 @@ export type ScenarioEvent = z.infer<typeof ScenarioEvent>;
 export type Objective = z.infer<typeof Objective>;
 export type DifficultyProfile = z.infer<typeof DifficultyProfile>;
 export type Segment = z.infer<typeof Segment>;
+
+/** Master campaign registry record (BB001-BB078). Content status is tracked separately from playability. */
+export const CampaignRecord = z.object({
+  id: z.string().regex(/^BB\d{3}$/),
+  priority: z.number().int().min(1),
+  title: z.string(), subtitle: z.string(), industry: z.string(), collection: z.string(),
+  periodStart: z.string().nullable(), periodEnd: z.string().nullable(),
+  playableCompanies: z.array(z.string()), nonPlayable: z.array(z.string()),
+  difficultyRating: z.number().int().min(1).max(5).nullable(),
+  estimatedMinutes: z.number().int().nullable(),
+  modes: z.array(z.string()),
+  mechanics: z.array(z.string()),
+  scenarioSlug: z.string().nullable(),
+  status: z.enum(['planned', 'researching', 'research_verified', 'scenario_development', 'financial_modeling', 'visual_development', 'playtesting', 'ready_for_approval', 'published', 'archived']),
+  contentVerification: z.enum(['not_started', 'in_progress', 'sources_cited_pending_review', 'verified']),
+  rightsReview: z.enum(['not_started', 'pending', 'cleared', 'not_required']),
+  researchReferences: z.array(z.object({ title: z.string(), url: z.string().url() })),
+  notes: z.string().default(''),
+  versionHistory: z.array(z.object({ date: z.string(), change: z.string() })),
+});
+export type CampaignRecord = z.infer<typeof CampaignRecord>;
 
 export function parseScenario(input: unknown): Scenario {
   return Scenario.parse(input);

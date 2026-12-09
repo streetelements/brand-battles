@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { CAMPAIGNS, SCENARIOS, getScenario } from '@bb/content';
+import { applyTurn, availableOptions, createSession, scoreSession, stableStringify } from '@bb/engine';
+import type { Difficulty } from '@bb/schema';
+import { randomPolicy } from './helpers';
+
+const DIFFS: Difficulty[] = ['explorer', 'competitor', 'executive'];
+
+describe('G04 across the catalog: 300 seeded runs per scenario', () => {
+  for (const s of SCENARIOS) {
+    it(`${s.slug}: ledgers reconcile, shares sum to 100%, scores in range`, () => {
+      const sides = s.companies.filter((c) => c.playable).map((c) => c.id);
+      for (let i = 0; i < 300; i++) {
+        let st = createSession(s, { seed: `cat-${i}`, side: sides[i % sides.length]!, difficulty: DIFFS[i % 3]!, format: 'quick' });
+        const policy = randomPolicy(`p-${i}`);
+        while (st.status === 'active') {
+          const views = availableOptions(s, st);
+          expect(views.length).toBeGreaterThanOrEqual(3);
+          expect(views.every((v) => !v.option.sides || v.option.sides.includes(st.side))).toBe(true);
+          const { state, result } = applyTurn(s, st, policy(s, st));
+          for (const L of result.ledgers) {
+            expect(L.cashEndCents).toBe(L.cashStartCents - L.actionOpexCents - L.capexCents + L.otherItemsCents + L.borrowingCents
+              + L.revenueCents - L.cogsCents - L.fixedCostCents - L.interestCents - L.debtRepaymentCents);
+            expect(L.unitsSold).toBeLessThanOrEqual(L.capacity);
+          }
+          if (result.totalUnitsSold > 0) expect(result.after.reduce((a, c) => a + (c.shareBp ?? 0), 0)).toBe(10000);
+          expect(() => stableStringify(state)).not.toThrow();
+          st = state;
+        }
+        const sc = scoreSession(s, st);
+        expect(sc.score).toBeGreaterThanOrEqual(0);
+        expect(sc.score).toBeLessThanOrEqual(1000);
+      }
+    });
+  }
+});
+
+describe('BB001 Coca-Cola vs. Pepsi', () => {
+  const s = getScenario('coca-cola-vs-pepsi')!;
+  it('is a historic, non-fictional scenario with a complete sourced record', () => {
+    expect(s.campaignId).toBe('BB001');
+    expect(s.fictional).toBe(false);
+    expect(s.mode).toBe('historic');
+    expect(s.sources.length).toBeGreaterThanOrEqual(10);
+    for (const r of s.rounds) {
+      expect(r.date).toBeTruthy();
+      expect(s.history!.rounds[r.id]!.sourceIds.length).toBeGreaterThan(0);
+    }
+  });
+  it('starting shares sit near the documented 1975 figures (about 24% and 17%)', () => {
+    const coke = createSession(s, { seed: 'x', side: 'coca-cola', difficulty: 'competitor', format: 'quick' });
+    expect(coke.playerStartShareBp).toBeGreaterThan(2300);
+    expect(coke.playerStartShareBp).toBeLessThan(2600);
+    const pepsi = createSession(s, { seed: 'x', side: 'pepsi', difficulty: 'competitor', format: 'quick' });
+    expect(pepsi.playerStartShareBp).toBeGreaterThan(1600);
+    expect(pepsi.playerStartShareBp).toBeLessThan(1900);
+  });
+  it('each side sees only its own decisions and wrong-side options are rejected', () => {
+    const coke = createSession(s, { seed: 'x', side: 'coca-cola', difficulty: 'competitor', format: 'quick' });
+    const ids = availableOptions(s, coke).map((v) => v.option.id);
+    expect(ids.some((id) => id.startsWith('p-'))).toBe(false);
+    const pepsiOnly = s.rounds[0]!.options.find((o) => o.sides?.includes('pepsi') && !o.sides.includes('coca-cola'))!;
+    expect(() => applyTurn(s, coke, pepsiOnly.id)).toThrow();
+  });
+});
+
+describe('Campaign registry', () => {
+  it('validates and links to bundled scenarios', () => {
+    expect(CAMPAIGNS[0]!.id).toBe('BB001');
+    for (const c of CAMPAIGNS) if (c.scenarioSlug) expect(getScenario(c.scenarioSlug)).toBeTruthy();
+    expect(new Set(CAMPAIGNS.map((c) => c.id)).size).toBe(CAMPAIGNS.length);
+  });
+  it('no campaign is marked published before verification and rights review', () => {
+    for (const c of CAMPAIGNS) if (c.status === 'published') { expect(c.contentVerification).toBe('verified'); expect(c.rightsReview).toBe('cleared'); }
+  });
+});
+
+describe('Fictional battles stay fictional', () => {
+  for (const slug of ['spin-cycle', 'heat-check']) it(`${slug} carries no sources or claims`, () => {
+    const s = getScenario(slug)!;
+    expect(s.fictional).toBe(true);
+    expect(s.sources).toEqual([]);
+    expect(s.factualClaims).toEqual([]);
+  });
+});

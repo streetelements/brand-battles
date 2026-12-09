@@ -1,6 +1,6 @@
 import type { Difficulty, EffectT } from '@bb/schema';
 
-export const ENGINE_VERSION = '1.0.0';
+export const ENGINE_VERSION = '1.1.0';
 
 export type Format = 'quick' | 'campaign' | 'daily';
 
@@ -47,6 +47,8 @@ export interface GameState {
   totalRounds: number;
   /** Player cash at session start, after difficulty scaling. */
   playerStartCashCents: number;
+  /** Player share of units at the starting position (before any decision), for shareGainBp. */
+  playerStartShareBp: number;
   /** Player loan from the difficulty profile, if any. Repaid in full at the end of dueRound. */
   loan: { principalCents: number; dueRound: number } | null;
   status: 'active' | 'complete' | 'insolvent';

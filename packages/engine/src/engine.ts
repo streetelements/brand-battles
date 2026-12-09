@@ -36,6 +36,10 @@ export function createSession(scenario: Scenario, setup: SessionSetup): GameStat
     };
   });
 
+  const startAlloc = allocateMarket(scenario, { companies, market: { demandModifierBp: 10000 } } as unknown as GameState);
+  const startSold = startAlloc.unitsByCompany.reduce((a, b) => a + b, 0);
+  const startShares = startSold > 0 ? largestRemainder(10000, startAlloc.unitsByCompany) : companies.map(() => 0);
+  const playerStartShareBp = startShares[companies.findIndex((c) => c.id === side.id)] ?? 0;
   if (profile.loan) {
     const p = companies.find((c) => c.id === side.id)!;
     p.cashCents += profile.loan.principalCents;
@@ -53,6 +57,7 @@ export function createSession(scenario: Scenario, setup: SessionSetup): GameStat
     round: 0,
     totalRounds: scenario.rounds.length,
     playerStartCashCents: companies.find((c) => c.id === side.id)!.cashCents - (profile.loan?.principalCents ?? 0),
+    playerStartShareBp,
     loan: profile.loan ? { principalCents: profile.loan.principalCents, dueRound: profile.loan.dueRound } : null,
     status: 'active',
     companies,
@@ -105,6 +110,7 @@ export function checkCondition(state: GameState, actorId: string, cond: Conditio
     case 'metricAtLeast': return (actor[cond.field] as number) >= cond.value;
     case 'metricAtMost': return (actor[cond.field] as number) <= cond.value;
     case 'roundAtLeast': return roundNumber >= cond.round;
+    case 'roundAtMost': return roundNumber <= cond.round;
   }
 }
 const allConditions = (state: GameState, actorId: string, conds: ConditionT[], round: number) =>
@@ -214,7 +220,7 @@ export function availableOptions(scenario: Scenario, state: GameState): OptionVi
   const n = state.round + 1;
   const player = company(state, state.side);
   const views = round.options
-    .filter((o) => allConditions(state, state.side, o.requirements, n))
+    .filter((o) => (!o.sides || o.sides.includes(state.side)) && allConditions(state, state.side, o.requirements, n))
     .map((o) => {
       const affordable = player.cashCents >= o.costCents;
       return { option: o, eligible: true, affordable, reason: affordable ? null : 'Not enough cash for this move' };
@@ -303,7 +309,7 @@ export function rivalWeights(scenario: Scenario, state: GameState, roundNumber: 
   const rivalId = state.rivalId;
   const rival = company(state, rivalId);
   return scenario.rivalPolicy
-    .filter((a) => allConditions(state, rivalId, a.requirements, roundNumber) && rival.cashCents >= a.costCents)
+    .filter((a) => (!a.sides || a.sides.includes(rivalId)) && allConditions(state, rivalId, a.requirements, roundNumber) && rival.cashCents >= a.costCents)
     .map((a) => {
       let w = a.baseWeight;
       for (const m of a.modifiers) {
@@ -341,6 +347,7 @@ export function applyTurn(scenario: Scenario, prev: GameState, optionId: string,
   if (typeof optionId !== 'string') throw new EngineError('invalid_option', 'option id required');
   const option = round.options.find((o) => o.id === optionId);
   if (!option) throw new EngineError('invalid_option', `unknown option ${optionId}`);
+  if (option.sides && !option.sides.includes(prev.side)) throw new EngineError('ineligible', `option ${optionId} is not available to this side`);
   if (!allConditions(prev, prev.side, option.requirements, n)) throw new EngineError('ineligible', `option ${optionId} is not available`);
   if (company(prev, prev.side).cashCents < option.costCents) throw new EngineError('unaffordable', `option ${optionId} costs more than available cash`);
 

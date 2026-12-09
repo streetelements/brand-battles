@@ -2,7 +2,7 @@
 import { getScenario } from '@bb/content';
 import { applyTurn, availableOptions, createSession, scoreSession, makeRng, type GameState } from '@bb/engine';
 import type { Difficulty, Scenario } from '@bb/schema';
-const s = getScenario('fizz-frontier')!;
+const s = getScenario(process.env.SLUG ?? 'fizz-frontier')!;
 const diff = (process.argv[2] ?? 'executive') as Difficulty;
 const N = Number(process.argv[3] ?? 200);
 type P = (s: Scenario, st: GameState, i: number) => string;
@@ -24,7 +24,7 @@ const informed: P = (_s, st) => {
   return best;
 };
 for (const [name, pol] of [['random', random], ['big spender', spender], ['informed', informed]] as const) {
-  for (const side of ['lumen', 'torque']) {
+  for (const side of s.companies.filter((c) => c.playable).map((c) => c.id)) {
     let ins = 0, tot = 0;
     for (let i = 0; i < N; i++) {
       let st = createSession(s, { seed: `ex-${i}`, side, difficulty: diff, format: 'quick' });

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { publishedScenarios, getScenario } from '@bb/content';
 import type { Difficulty, Scenario } from '@bb/schema';
-import { ArenaBackdrop, Can, HeroTitle, Icon } from '../components/Art';
+import { ArenaBackdrop, Can, heroObjectFor, HeroTitle, Icon } from '../components/Art';
 import { PoweredBy } from '../components/Layout';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
@@ -45,7 +45,7 @@ export function Home() {
         <ArenaBackdrop />
         <div className="wrap hero-band-inner">
           <div className="hero-grid">
-            <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} />
+            <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} />
             <div className="hero-center reveal-t">
               <HeroTitle id="hero-title" line1="Brand" line2="Battles" sub="Real companies. Real rivalries. Your decisions." />
               <div className="row center" style={{ marginTop: 14 }}><PoweredBy className="powered-hero" /></div>
@@ -55,18 +55,18 @@ export function Home() {
                   ? <Link className="btn btn-secondary" to={`/session/${active.id}/${active.choices.length ? 'war-room' : 'brief'}`}><Icon name="play" />Resume your battle</Link>
                   : <Link className="btn btn-secondary" to="/daily"><Icon name="calendar" />Today's challenge</Link>}
               </div>
-              <p className="featured-caption">Featured: <strong>{s.title}</strong>, {a!.name} vs {b!.name}. A fictional rivalry; real-company battles are in research.</p>
+              <p className="featured-caption">Featured: <strong>{s.title}</strong>{s.fictional ? '. A fictional rivalry.' : `, ${s.era}. Real history, your decisions.`}</p>
             </div>
-            <Can className="hero-can hero-can-r reveal-r" color={b!.color} name={b!.name} />
+            <Can className="hero-can hero-can-r reveal-r" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} />
           </div>
         </div>
       </section>
 
       <section className="wrap page stack" style={{ ['--s' as string]: '22px', paddingTop: 8 }} aria-label="Ways to play">
         <div className="grid-4">
-          <ModeCard icon="hourglass" title="Historic mode" text="Replay real brand rivalries and try to change history." status="In research" />
+          <ModeCard icon="hourglass" title="Historic mode" text="Replay real brand rivalries and try to change history." to="/battles?kind=real" status="Play now" />
           <ModeCard icon="person" title="Personal mode" text="Put your own brand in the arena with your own numbers." status="Planned" />
-          <ModeCard icon="bolt" title="Imagined mode" text="Fictional brands, real strategy. Playable right now." to="/battles" status="Play now" />
+          <ModeCard icon="bolt" title="Imagined mode" text="Fictional brands, real strategy. Playable right now." to="/battles?kind=fictional" status="Play now" />
           <ModeCard icon="cap" title="Classroom edition" text="Lessons, teams and teacher reports, built for educators." status="Planned" />
         </div>
         <div className="grid-2">
@@ -140,9 +140,9 @@ export function Play() {
     <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
       <HeroTitle line1="Choose your" line2="game mode" sub="Pick the kind of battle, then the format." />
       <div className="grid-4">
-        <ModeCard icon="bolt" title="Imagined" text="Fictional companies in a believable market. Learn the levers without needing anyone's history." to="/battles" status="Play now" />
+        <ModeCard icon="bolt" title="Imagined" text="Fictional companies in a believable market. Learn the levers without needing anyone's history." to="/battles?kind=fictional" status="Play now" />
         <ModeCard icon="calendar" title="Daily challenge" text="One shared seed per day and difficulty. First finished run counts; replays are practice." to="/daily" status="Play now" />
-        <ModeCard icon="hourglass" title="Historic" text="Real rivalries at documented decision points. None ship until every fact is sourced and reviewed, so you will not see invented history here." status="In research" />
+        <ModeCard icon="hourglass" title="Historic" text="Real rivalries at documented decision points, with every historical fact cited. Start with Coca-Cola vs. Pepsi, 1975 to 1985." to="/battles?kind=real" status="Play now" />
         <ModeCard icon="person" title="Personal" text="Model your own business with your own numbers, private by default. Arrives with the scenario creator." status="Planned" />
       </div>
       <p className="muted">Formats: Quick battles run 3 to 5 rounds in about 10 minutes and the daily runs 3 rounds. Campaigns (8 to 12 rounds) are in development.</p>
@@ -163,20 +163,24 @@ export function BattleSelect() {
   const nav = useNavigate();
   const all = publishedScenarios();
   const profile = getProfile();
-  const [kind, setKind] = useState<'fictional' | 'real'>('fictional');
+  const [params] = useSearchParams();
+  const initialKind = slug ? (getScenario(slug)?.fictional ? 'fictional' : 'real') : params.get('kind') === 'real' ? 'real' : params.get('kind') === 'fictional' ? 'fictional' : 'all';
+  const [kind, setKind] = useState<'fictional' | 'real' | 'all'>(initialKind);
   const [q, setQ] = useState('');
   const industries = useMemo(() => [...new Set(all.map((s) => s.industry))], [all]);
   const [industry, setIndustry] = useState<string>('all');
-  const [picked, setPicked] = useState<string>(slug && getScenario(slug) ? slug : all[0]!.slug);
+  const [picked, setPicked] = useState<string>(slug && getScenario(slug) ? slug : (all.find((x) => initialKind === 'all' || (initialKind === 'real') === !x.fictional) ?? all[0]!).slug);
   const s = getScenario(picked)!;
   const playable = s.companies.filter((c) => c.playable);
-  const [side, setSide] = useState(playable[0]!.id);
+  const [sideRaw, setSide] = useState(playable[0]!.id);
+  const side = playable.some((c) => c.id === sideRaw) ? sideRaw : playable[0]!.id;
   const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { if (!playable.some((c) => c.id === side)) setSide(playable[0]!.id); }, [picked]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const list = kind === 'real' ? [] : all.filter((x) => x.fictional && (industry === 'all' || x.industry === industry)
+  const list = all.filter((x) => (kind === 'all' || (kind === 'real') === !x.fictional) && (industry === 'all' || x.industry === industry)
     && (q.trim() === '' || `${x.title} ${x.subtitle} ${x.industry} ${x.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())));
+  // Keep the picked battle inside the visible list, so the company picker always matches what is shown.
+  useEffect(() => { if (list.length && !list.some((x) => x.slug === picked)) setPicked(list[0]!.slug); }, [kind, industry, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const launch = () => {
     const created = startSession(s, { side, difficulty, format: 'quick' });
@@ -214,21 +218,16 @@ export function BattleSelect() {
             <h2 id="rv-h" className="sr-only">Rivalries</h2>
             <div className="row between">
               <div className="seg" role="group" aria-label="Company type">
-                <button aria-pressed={kind === 'real'} onClick={() => setKind('real')}><Icon name="factory" />Real companies</button>
-                <button aria-pressed={kind === 'fictional'} onClick={() => setKind('fictional')}><Icon name="flask" />Fictional companies</button>
+                <button aria-pressed={kind === 'all'} onClick={() => setKind('all')}><Icon name="globe" />All</button>
+                <button aria-pressed={kind === 'real'} onClick={() => setKind('real')}><Icon name="factory" />Real</button>
+                <button aria-pressed={kind === 'fictional'} onClick={() => setKind('fictional')}><Icon name="flask" />Fictional</button>
               </div>
               <div className="field" style={{ flex: '1 1 220px' }}>
                 <label htmlFor="q" className="sr-only">Search battles</label>
                 <input id="q" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search rivalries, companies or industries" />
               </div>
             </div>
-            {kind === 'real' ? (
-              <div className="panel stack">
-                <div className="panel-head"><Icon name="hourglass" /><h3 className="title">Real-company battles are in research</h3></div>
-                <p style={{ margin: 0 }}>Coca-Cola vs Pepsi, Apple vs Microsoft and Nike vs Adidas are candidates. Each one ships only after every fact has a cited source, an editorial review, a playtest and a trademark review. Until then we would rather show you nothing than invented history.</p>
-                <div><button className="btn btn-secondary" onClick={() => setKind('fictional')}>Show fictional battles</button></div>
-              </div>
-            ) : list.length === 0 ? (
+            {list.length === 0 ? (
               <p className="panel-quiet">No published battles match that search. Clear the search or pick All industries.</p>
             ) : list.map((x) => <RivalryHero key={x.id} s={x} selected={x.slug === picked} onSelect={() => setPicked(x.slug)} />)}
             <div className="info-tiles">
@@ -262,12 +261,13 @@ export function BattleSelect() {
               </div>
               <p className="tiny muted" style={{ margin: 0 }}>{s.difficultyProfiles[difficulty]!.description}</p>
               <dl className="kv">
+                {!s.fictional && <><dt><Icon name="hourglass" />Era</dt><dd>{s.era}</dd></>}
                 <dt><Icon name="calendar" />Format</dt><dd>Quick, {s.rounds.length} rounds</dd>
                 <dt><Icon name="hourglass" />Time</dt><dd>About {s.estimatedMinutes} min</dd>
                 <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
                 {s.difficultyProfiles[difficulty]!.loan && <><dt><Icon name="scales" />Loan</dt><dd>{money(s.difficultyProfiles[difficulty]!.loan!.principalCents)} due R{s.difficultyProfiles[difficulty]!.loan!.dueRound}</dd></>}
                 <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
-                <dt><Icon name="book" />Sources</dt><dd>Fictional, no claims</dd>
+                <dt><Icon name="book" />Sources</dt><dd>{s.fictional ? 'Fictional, no claims' : `${s.sources.length} cited`}</dd>
               </dl>
               <details>
                 <summary>How you are scored</summary>
@@ -276,7 +276,7 @@ export function BattleSelect() {
             </fieldset>
             {error && <p className="notice notice-warn" role="alert">{error}</p>}
             <button className="btn btn-primary btn-xl btn-block" onClick={launch}><Icon name="gamepad" />Launch battle</button>
-            <p className="tiny muted" style={{ margin: 0, textAlign: 'center' }}>Your session is pinned to scenario version {s.version}. Team play and campaigns are not available yet.</p>
+            <p className="tiny muted" style={{ margin: 0, textAlign: 'center' }}>Your session is pinned to scenario version {s.version}.{!s.fictional ? ' Historic campaign: research beta, sources cited, awaiting editorial review. Company names are used for reference only; no affiliation or endorsement is implied.' : ''}</p>
           </aside>
         </div>
       </div>
@@ -293,14 +293,14 @@ function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean
   return (
     <button className="panel rivalry-hero" aria-pressed={selected} onClick={onSelect} aria-label={`${s.title}: ${a!.name} versus ${b!.name}${selected ? ', selected' : ''}`}>
       <ArenaBackdrop variant="short" />
-      <Can className="can-art" color={a!.color} name={a!.name} />
+      <Can className="can-art" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} />
       <div className="rivalry-center">
-        <p className="title" style={{ fontSize: 22, margin: 0 }}>{a!.name} <span className="magenta">vs</span> {b!.name}</p>
-        <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}><span className="l1">{s.title.split(' ')[0]}</span><span className="l2">{s.title.split(' ').slice(1).join(' ')}</span></p>
+        <p className="title" style={{ fontSize: 22, margin: 0 }}>{s.fictional ? <>{a!.name} <span className="magenta">vs</span> {b!.name}</> : <>{s.campaignId ? `${s.campaignId} · ` : ''}{s.era}</>}</p>
+        <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}>{s.fictional ? <><span className="l1">{s.title.split(' ')[0]}</span><span className="l2">{s.title.split(' ').slice(1).join(' ')}</span></> : <><span className="l1">{a!.name}</span><span className="l2">vs. {b!.name}</span></>}</p>
         <p className="small" style={{ margin: '0 auto', color: 'var(--text)' }}>{s.subtitle}</p>
-        <div className="facts"><span>{s.industry}</span><span>{s.rounds.length} rounds</span><span>Fictional</span><span>{s.segments.length} segments</span></div>
+        <div className="facts"><span>{s.industry}</span><span>{s.rounds.length} rounds</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sources.length} sources</span>}</div>
       </div>
-      <Can className="can-art" color={b!.color} name={b!.name} />
+      <Can className="can-art" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} />
     </button>
   );
 }

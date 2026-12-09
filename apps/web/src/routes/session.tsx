@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult } from '@bb/engine';
 import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
-import { AdvisorPortrait, ArenaBackdrop, Avatar, Can, HeroTitle, Icon, tagIcon } from '../components/Art';
+import { AdvisorPortrait, ArenaBackdrop, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
 import { Counter } from '../components/Counter';
 import { companyColor, companyName, lockDecision, startSession, type LoadedGame } from '../lib/game';
 import { delta, index, money, price, share, units } from '../lib/format';
@@ -65,12 +65,13 @@ export function Brief() {
         <ArenaBackdrop />
         <div className="wrap hero-band-inner">
           <div className="hero-grid">
-            <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} />
+            <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} kind={heroObjectFor(s.industry)} />
             <div className="hero-center">
               <HeroTitle kicker="Intelligence briefing" line1={`${s.title}:`} line2="Executive briefing" sub={`You run ${meC.name}. Your rival is ${rivalC.name}. ${s.subtitle}`} />
-              <p className="featured-caption"><span className="badge badge-quiet">Fictional scenario</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
+              <p className="featured-caption"><span className="badge badge-quiet">{s.fictional ? 'Fictional scenario' : `Historic, ${s.era}`}</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
+              {!s.fictional && <p className="tiny muted" style={{ margin: 0 }}>Research beta: sources cited, awaiting editorial review. Your choices and the results are simulated; the record of what really happened appears after each decision.</p>}
             </div>
-            <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} />
+            <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} kind={heroObjectFor(s.industry)} />
           </div>
         </div>
       </section>
@@ -87,7 +88,7 @@ export function Brief() {
           <section className="panel" aria-labelledby="mk-h">
             <div className="panel-head"><Icon name="globe" /><h2 id="mk-h" className="title">Market overview</h2></div>
             <div className="metrics" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-              <div className="metric"><span className="k">Cans / round</span><span className="v" style={{ fontSize: 28 }}>{Math.round(s.market.baseDemandUnits / 1000)}k</span></div>
+              <div className="metric"><span className="k">Units / round</span><span className="v" style={{ fontSize: 28 }}>{Math.round(s.market.baseDemandUnits / 1000)}k</span></div>
               <div className="metric"><span className="k">Your cash</span><span className="v" style={{ fontSize: 28 }}>{money(startCash, { compact: true })}</span></div>
               <div className="metric"><span className="k">Rounds</span><span className="v" style={{ fontSize: 28 }}>{s.rounds.length}</span></div>
             </div>
@@ -171,8 +172,8 @@ export function WarRoom() {
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
-          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}</span></div>
-          <HeroTitle line1="Executive war room:" line2={round.title} sub={round.brief} />
+          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}{round.date ? `, ${round.date}` : ''}</span></div>
+          <HeroTitle line1="Executive war room:" line2={round.title} sub={round.sideBriefs?.[g.state.side] ?? round.brief} />
         </div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
@@ -267,7 +268,7 @@ export function Decision() {
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner stack" style={{ ['--s' as string]: '18px', paddingBottom: 20 }}>
-          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}</span></div>
+          <div style={{ textAlign: 'center' }}><span className="round-pill">Round {g.state.round + 1} of {g.state.totalRounds}{round.date ? `, ${round.date}` : ''}</span></div>
           <HeroTitle line1={`${g.scenario.title}:`} line2={round.title} sub={`You're the CEO of ${companyName(g.scenario, me.id)}. Cash on hand: ${money(me.cashCents)}${g.state.loan && me.debtCents > 0 ? `, including ${money(me.debtCents)} you owe at the end of round ${g.state.loan.dueRound}` : ''}.`} />
           <div className="vs-row">
             <CompanyCard s={g.scenario} id={g.state.side} round={g.state.round} />
@@ -315,6 +316,7 @@ function StrategyCard({ o, round, affordable, reason, selected, onSelect, estima
       <span className="title">{o.title}</span>
       <span className="desc">{o.text}</span>
       <span className="tradeoff"><strong>Tradeoff:</strong> {o.tradeoff}</span>
+      {(o.timeToImpact && o.timeToImpact !== 'immediate') || o.reversible === false ? <span className="tradeoff"><strong>Timing:</strong> {o.timeToImpact === 'next_round' ? 'Pays off next round' : o.timeToImpact === 'two_rounds' ? 'Pays off in two rounds' : 'Immediate'}{o.reversible === false ? '. Hard to reverse.' : '.'}</span> : null}
       {o.risk && <span className="tradeoff"><strong>Risk:</strong> {o.risk.label} (about {Math.round(o.risk.chanceBp / 100)}% base chance)</span>}
       {mode !== 'hidden' && estimate && (
         <span className="impact">
@@ -365,6 +367,13 @@ export function Results() {
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
         {r.riskTriggered && <p className="notice notice-warn">Risk hit: {r.riskTriggered.label}.</p>}
         {r.dueEffects.filter((d) => d.actorId === me).map((d) => <p key={d.label} className="notice">Landed this round: {d.label}.</p>)}
+        {s.history?.rounds[s.rounds[r.round - 1]!.id] && (
+          <section className="panel-quiet" aria-labelledby="rec">
+            <h2 id="rec" className="title" style={{ fontSize: 18, margin: '0 0 6px' }}>What actually happened{s.rounds[r.round - 1]!.date ? `, ${s.rounds[r.round - 1]!.date}` : ''}</h2>
+            <p style={{ margin: 0 }}>{s.history.rounds[s.rounds[r.round - 1]!.id]!.actual}</p>
+            <p className="tiny muted" style={{ margin: '6px 0 0' }}>Sourced record. Your result above is simulated. <Link to={`${base(g)}/history`}>See sources and the full comparison</Link>.</p>
+          </section>
+        )}
         <section className="panel" aria-labelledby="pulse">
           <div className="panel-head"><Icon name="pulse" /><h2 id="pulse" className="title">Market pulse</h2><span className="aside">{companyName(s, me)}, round {r.round}</span></div>
           <div className="metrics">
@@ -641,32 +650,90 @@ function fmtMetric(metric: string, v: number) {
 }
 
 /* ---------------- history ---------------- */
+function SourceRefs({ s, ids }: { s: Scenario; ids: string[] }) {
+  if (!ids.length) return null;
+  return (
+    <span className="tiny muted"> Sources:{' '}
+      {ids.map((id, i) => {
+        const src = s.sources.find((x) => x.id === id);
+        if (!src) return null;
+        return <span key={id}>{i ? ', ' : ''}{src.url ? <a href={src.url} target="_blank" rel="noreferrer">{src.publisher ?? src.title}</a> : (src.publisher ?? src.title)}</span>;
+      })}
+    </span>
+  );
+}
+
 export function History() {
   const g = useLoadedGame();
   const s = g.scenario;
+  const h = s.history;
+  const done = g.results.length;
+  const finished = g.state.status !== 'active';
   return (
     <div className="wrap page stack" style={{ ['--s' as string]: '28px' }}>
-      <h1 className="display h1">Rewrite history</h1>
-      <section className="notice">
-        <p style={{ margin: 0 }}><strong>There is no real-world record for this battle.</strong> {s.title} is fictional, so there is nothing to compare against. Historical battles, once researched and sourced, will show the documented record here beside your outcome, with citations and dates.</p>
-      </section>
+      <h1 className="display h1">{h ? 'Your call vs. the record' : 'Rewrite history'}</h1>
+      {!h ? (
+        <section className="notice">
+          <p style={{ margin: 0 }}><strong>There is no real-world record for this battle.</strong> {s.title} is fictional, so there is nothing to compare against. Historic battles show the documented record here beside your outcome, with citations and dates.</p>
+        </section>
+      ) : (
+        <section className="notice">
+          <p style={{ margin: 0 }}><strong>{h.summary}</strong> The record for each round unlocks only after you decide it, so nothing here gives away a round you have not played. Your results are simulated; the record is sourced. Research beta, awaiting editorial review.</p>
+        </section>
+      )}
       <section aria-labelledby="tl">
-        <h2 id="tl" className="title">Your timeline</h2>
-        <p className="muted">The path you took, and the roads you left behind.</p>
+        <h2 id="tl" className="title">{h ? 'Round by round' : 'Your timeline'}</h2>
+        {!h && <p className="muted">The path you took, and the roads you left behind.</p>}
         <ol className="timeline">
           {g.results.map((r) => {
             const round = s.rounds[r.round - 1]!;
-            const others = round.options.filter((o) => o.id !== r.optionId).map((o) => o.title);
+            const rec = h?.rounds[round.id];
+            const others = round.options.filter((o) => o.id !== r.optionId && (!o.sides || o.sides.includes(g.state.side))).map((o) => o.title);
             return (
               <li key={r.round}>
-                <p style={{ margin: 0 }}><strong>Round {r.round}, {round.title}:</strong> {r.optionTitle}</p>
-                <p className="not-taken" style={{ margin: '4px 0 0' }}>Not taken: {others.join(', ')}. Some of these were only available depending on earlier moves.</p>
+                <p style={{ margin: 0 }}><strong>Round {r.round}, {round.title}{round.date ? ` (${round.date})` : ''}:</strong> you chose {r.optionTitle}.</p>
+                {rec && <p style={{ margin: '6px 0 0' }}><strong className="magenta">What actually happened:</strong> {rec.actual}<SourceRefs s={s} ids={rec.sourceIds} /></p>}
+                <p className="not-taken" style={{ margin: '4px 0 0' }}>Not taken: {others.join(', ')}.</p>
               </li>
             );
           })}
+          {done < s.rounds.length && <li><p className="muted" style={{ margin: 0 }}>{s.rounds.length - done} round{s.rounds.length - done === 1 ? '' : 's'} still to play. The record unlocks as you go.</p></li>}
         </ol>
       </section>
-      <div className="row"><Link className="btn btn-primary" to={g.state.status === 'active' ? `${base(g)}/war-room` : `${base(g)}/final`}>Back</Link></div>
+      {h && finished && (
+        <>
+          <section className="panel stack" aria-labelledby="oc">
+            <h2 id="oc" className="title">How it really ended</h2>
+            <p style={{ margin: 0 }}>{h.outcome.text}<SourceRefs s={s} ids={h.outcome.sourceIds} /></p>
+          </section>
+          <section aria-labelledby="ht">
+            <h2 id="ht" className="title">Documented timeline, {h.periodStart} to {h.periodEnd}</h2>
+            <ol className="timeline">
+              {h.timeline.map((t) => <li key={t.date + t.event}><p style={{ margin: 0 }}><strong>{t.date}:</strong> {t.event}<SourceRefs s={s} ids={t.sourceIds} /></p></li>)}
+            </ol>
+          </section>
+          {h.contested.length > 0 && (
+            <section className="panel-quiet stack" aria-labelledby="ct">
+              <h2 id="ct" className="title">Still debated</h2>
+              <ul className="bullets">{h.contested.map((c) => <li key={c}>{c}</li>)}</ul>
+            </section>
+          )}
+          {h.discussion.length > 0 && (
+            <section className="panel-quiet stack" aria-labelledby="dq">
+              <h2 id="dq" className="title">Talk it over</h2>
+              <ul className="bullets">{h.discussion.map((c) => <li key={c}>{c}</li>)}</ul>
+            </section>
+          )}
+          <section aria-labelledby="src">
+            <h2 id="src" className="title">Sources</h2>
+            <ol className="small" style={{ paddingLeft: 20 }}>
+              {s.sources.map((x) => <li key={x.id}>{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{x.title}</a> : x.title}{x.publisher ? `, ${x.publisher}` : ''}{x.publishedDate ? ` (${x.publishedDate})` : ''}. Confidence: {x.confidence}. Accessed {x.accessDate}.</li>)}
+            </ol>
+            <p className="tiny muted">Company names and marks belong to their owners and are used here for reference and education only. No affiliation or endorsement is implied.</p>
+          </section>
+        </>
+      )}
+      <div className="row"><Link className="btn btn-primary" to={finished ? `${base(g)}/final` : `${base(g)}/war-room`}>Back</Link></div>
     </div>
   );
 }

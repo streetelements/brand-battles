@@ -1,6 +1,6 @@
 # Build status
 
-Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liquidity). Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
+Last updated: 2026-12-08 night by Claude (session 4: BB001 Coca-Cola vs. Pepsi research beta, Spin Cycle, Heat Check, campaign registry). Earlier Dec 8 evening: BBB logo, Executive liquidity. Earlier Dec 8: design alignment. Previous: 2026-12-07 session 1. Evidence for every "Done" item is in `TEST_REPORT.md`.
 
 ## Milestones
 | Milestone | Status | Notes |
@@ -9,13 +9,15 @@ Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liqui
 | A1 Vertical slice | Done (local) | Fictional beverage battle "Fizz Frontier", guest start to final, ledger tests, save/resume, replay verification. Not deployed. |
 | A1+ Daily challenge | Done (local) | `/daily`: UTC date seed per difficulty, local reset countdown, first finished run official, replays marked practice. No public rankings (needs server verification). |
 | A2 Core beta | Not started | Profile/HQ exist in local-only form. Personal mode, scenario publishing pipeline, admin, staging, auth not started. |
+| Campaign library | Started | Registry (`content/registry/campaigns.json`) with BB001 playtesting, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster planned. BB001 playable as research beta: 5 rounds, 1975 to 1985, both sides, 17 cited sources, sourced record after each decision. 8 to 12 round campaign mode not built. |
+| More fictional battles | Done (local) | Spin Cycle (laundromats) and Heat Check (craft hot sauce), 5 rounds each, balanced. |
 | B1-B3, C | Not started | |
 
 ## Routes
 | Route | Status |
 |---|---|
 | `/` | Working, aligned to visual 01. Arena hero with fictional cans, BRAND/BATTLES lockup, Play free, today's challenge or resume, four mode cards with honest status (only Imagined is live), daily challenge strip, your real activity (never fake), feature strip. |
-| `/play` | Working. Imagined and Daily playable; Historic "In research"; Personal "Planned". |
+| `/play` | Working. Imagined, Historic (research beta) and Daily playable; Personal "Planned". |
 | `/daily` | Working (local). |
 | `/battles`, `/battles/:slug/setup` | Working, aligned to visual 04 as one battle-selection screen: industry rail (published only), real/fictional toggle (real shows the research gate), search, rivalry hero card, choose company, difficulty tiles, format/time/cash/source summary, Launch battle. |
 | `/session/:id/brief` | Working, aligned to visual 05: intelligence briefing hero, situation, brand-strength bars, market overview, competitor analysis, challenges, opportunities, sources and assumptions, objectives, starting position. |
@@ -24,7 +26,7 @@ Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liqui
 | `/session/:id/results` | Working. Market pulse tiles animate between exact ledger values, share bar, share-by-round chart, full ledger, explanations. |
 | `/session/:id/news` | Working. In-world headlines from actual results, persistent SIMULATED label. |
 | `/session/:id/final` | Working. Score breakdown, rival comparison, decision audit, play again, switch sides, share, HQ. |
-| `/session/:id/history` | Working for fictional content: honest "no real-world record" plus your decision timeline. Historical comparison awaits researched scenarios. |
+| `/session/:id/history` | Working. Historic battles: your call vs. the sourced record per played round, then outcome, timeline, debated points, discussion questions and sources once finished. Fictional: honest "no real-world record". |
 | `/hq` | Working (local), aligned to visual 02: identity card, XP and stats, headquarters hero, quick actions, active battles, today's daily, achievements, executive journey, personal bests. Globe animation not built. |
 | `/profile` | Working, aligned to visual 03: four-step wizard (12 diverse fictional avatars, executive identity, play style, up to 3 goals), rank journey, Create profile & enter HQ. |
 | `/settings`, `/help`, `/privacy`, `/terms` | Working. Privacy/terms are drafts for owner and legal review. |
@@ -34,6 +36,7 @@ Last updated: 2026-12-08 evening by Claude (session 3: BBB logo, Executive liqui
 `GET /api/health`, `GET /api/scenarios`, `GET /api/scenarios/:id/version/:v`, `POST /api/verify` (server replay; rejects tampered choices, reports forged score/hash). Sessions, turns, rankings, duels, creator, classroom endpoints and D1 persistence not built.
 
 ## Blockers and owner decisions needed
+0. BB001 needs a human editorial pass and playtest before the registry can say published. Logo files (if wanted) must come from David; trademark use is noted, not cleared. The 78-campaign ranked list was not attached.
 1. Resolved Dec 8: Brand Battles package received; spec identical to the one built from. Owner approval of the aligned screens is now the open item.
 2. Final BBB mark artwork (current wordmark is typeset text).
 3. Resolved Dec 8: code is on GitHub at https://github.com/streetelements/brand-battles (private). Branches: main, feature/design-alignment, feature/bbb-logo-executive.
