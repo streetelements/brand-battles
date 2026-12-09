@@ -1,0 +1,1796 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb001-s05-global-domination",
+  "slug": "bb001-s05-global-domination",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB001",
+  "scenarioId": "BB001-S05",
+  "title": "Global Domination",
+  "subtitle": "1989 to 1993: the Wall falls, the Soviet Union breaks apart and India reopens.",
+  "industry": "Soft drinks",
+  "era": "1989-1993",
+  "jurisdiction": "International markets",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "coca-cola",
+      "name": "Coca-Cola",
+      "tagline": "The market leader: unmatched distribution, heritage and vending reach.",
+      "playable": true,
+      "color": "#E4002B",
+      "logo": {
+        "file": "coca-cola/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 30000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 80,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6800,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 7200,
+        "risk": 4500
+      }
+    },
+    {
+      "id": "pepsi",
+      "name": "Pepsi",
+      "tagline": "The challenger: younger image, strong in grocery stores, fighting for every point.",
+      "playable": true,
+      "color": "#2D6BEA",
+      "logo": {
+        "file": "pepsi/original.svg",
+        "rights": "pending"
+      },
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 195,
+        "unitCostCents": 80,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 8400,
+        "loyalty": 6000,
+        "trust": 7000,
+        "innovation": 6200,
+        "distribution": 6800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "local-colas",
+      "name": "Local colas and other brands",
+      "tagline": "National colas, local bottlers and every other drink.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 160,
+        "unitCostCents": 70,
+        "fixedCostCents": 1200000,
+        "capacity": 110000,
+        "awareness": 7000,
+        "loyalty": 6000,
+        "trust": 7000,
+        "innovation": 4500,
+        "distribution": 8000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "established",
+      "name": "Established markets",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "emerging",
+      "name": "Emerging markets",
+      "weightBp": 3500,
+      "referencePriceCents": 170,
+      "priceSensitivityBp": 20000
+    },
+    {
+      "id": "newly-open",
+      "name": "Newly opened markets",
+      "weightBp": 2000,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 12000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 500,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 6100000,
+      "target": 8700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11350,
+      "target": 12950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Consumer trust",
+      "baseline": 6750,
+      "target": 8300,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product appeal",
+      "baseline": 6000,
+      "target": 6600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "s05-wall-falls",
+      "title": "The Wall Comes Down",
+      "date": "1989-1990",
+      "brief": "November 1989. The Berlin Wall has fallen. Hundreds of millions of people in Eastern Europe are about to become customers. Pepsi has sold in the Soviet Union since the 1970s; Coca-Cola has a bottling system ready to move.",
+      "sideBriefs": {
+        "coca-cola": "1989. The Berlin Wall just fell. Your German bottlers can be in East Germany within days. Pepsi has a head start in the Soviet Union but not everywhere else.",
+        "pepsi": "1989. You have sold in the Soviet Union for years through a barter deal: syrup for vodka. The Soviets are offering a bigger deal, paid partly in ships. Eastern Europe is opening fast."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "berlin-wall",
+          "headline": "The Berlin Wall falls",
+          "body": "Historical: Eastern Europe opens to Western brands.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 800
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "s05-c-east-blitz",
+          "title": "Blitz East Germany and Eastern Europe",
+          "text": "Move bottlers, trucks and coolers east within weeks.",
+          "tags": [
+            "distribution",
+            "expansion",
+            "capacity"
+          ],
+          "costCents": 2500000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 15000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "east-blitz",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 250000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes ground before anyone else can. Big capital bet in uncertain countries.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-soviet-bid",
+          "title": "Bid for the Soviet market",
+          "text": "Negotiate to enter the Soviet Union directly.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 800
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Challenges Pepsi where it is strongest. Politics could stall it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-home-first",
+          "title": "Protect the home market",
+          "text": "Keep the money in established markets.",
+          "tags": [
+            "loyalty",
+            "trust"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe. Leaves the new markets to Pepsi.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-hold-r1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-p-soviet-deal",
+          "title": "Expand the Soviet barter deal",
+          "text": "Take a bigger deal paid partly in decommissioned ships and tankers.",
+          "tags": [
+            "distribution",
+            "expansion"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": 1200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "soviet-deal",
+              "on": true
+            },
+            {
+              "op": "schedule",
+              "delay": 2,
+              "label": "Your Soviet partner breaks into pieces",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "distribution",
+                  "value": -1100
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Locks up the Soviet market. Ties you to a state that may not last.",
+          "advisorNotes": {},
+          "timeToImpact": "two_rounds",
+          "reversible": false,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-east-europe",
+          "title": "Race into Eastern Europe",
+          "text": "Build bottling in the newly open countries.",
+          "tags": [
+            "distribution",
+            "capacity"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 12000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fights Coke for the new markets.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-youth-global",
+          "title": "Take the youth campaign global",
+          "text": "Run the new generation message worldwide.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Builds brand everywhere at once.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-hold-r1",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-empire-breaks",
+      "title": "The Empire Breaks Up",
+      "date": "1991-1992",
+      "brief": "1991. The Soviet Union has dissolved into separate countries, each with its own rules and currency. Deals signed with Moscow now mean something different.",
+      "sideBriefs": {
+        "coca-cola": "1991. The Soviet Union is gone. Fifteen new countries are open to anyone who can build fast.",
+        "pepsi": "1991. The country you had an exclusive deal with no longer exists. Your partners are scattered across fifteen new states."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "soviet-dissolves",
+          "headline": "The Soviet Union dissolves",
+          "body": "Historical: fifteen new countries replace one market.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 400
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "s05-c-new-states",
+          "title": "Build in the new states",
+          "text": "Open bottling partnerships country by country.",
+          "tags": [
+            "distribution",
+            "expansion"
+          ],
+          "costCents": 1800000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Wins ground while rivals regroup.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-marketing",
+          "title": "Make Coke the symbol of the new era",
+          "text": "Advertising that ties Coke to freedom and opening.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Powerful imagery. Some will see it as cultural invasion.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ],
+          "risk": {
+            "chanceBp": 1500,
+            "label": "Critics call the campaign heavy-handed",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "trust",
+                "value": -500
+              }
+            ]
+          }
+        },
+        {
+          "id": "s05-c-efficiency",
+          "title": "Consolidate bottlers for efficiency",
+          "text": "Merge small bottlers into big, efficient ones.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 1000000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "schedule",
+              "delay": 1,
+              "label": "Larger bottlers cut costs",
+              "effects": [
+                {
+                  "op": "add",
+                  "target": "self",
+                  "field": "unitCostCents",
+                  "value": -10
+                }
+              ]
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower costs next round.",
+          "advisorNotes": {},
+          "timeToImpact": "next_round",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-hold-r2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-p-rebuild",
+          "title": "Rebuild partnerships republic by republic",
+          "text": "Sign new deals with each new country.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Saves what you can of your head start.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-local",
+          "title": "Lean on local partners and brands",
+          "text": "Partner with local bottlers and their brands.",
+          "tags": [
+            "distribution",
+            "loyalty"
+          ],
+          "costCents": 1200000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheaper and friendlier. Less control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-price",
+          "title": "Win on price",
+          "text": "Undercut in the new markets.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -12
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume where money is tight.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-hold-r2",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-india",
+      "title": "The Return to India",
+      "date": "1993",
+      "brief": "1993. India has opened its economy. Pepsi arrived first; local colas filled the gap when Coca-Cola left in 1977. The biggest local brand is for sale.",
+      "sideBriefs": {
+        "coca-cola": "1993. You left India in 1977. A local cola has dominated since. Its owner is willing to sell all his brands and bottlers.",
+        "pepsi": "1993. You have been selling in India for a few years and are fighting a popular local cola. Coca-Cola is coming back, and the local brand's owner is talking."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "india-opens",
+          "headline": "India opens its economy",
+          "body": "Historical: a huge market welcomes foreign investment.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "s05-c-buy-local",
+          "title": "Buy the local cola and its bottlers",
+          "text": "Acquire the leading local brands and their bottling network.",
+          "tags": [
+            "distribution",
+            "expansion",
+            "loyalty"
+          ],
+          "costCents": 2800000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 15000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bought-local",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 280000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Instant market leadership. You now own a rival to your own cola.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-coke-only",
+          "title": "Launch Coca-Cola on its own",
+          "text": "Return with the flagship brand only.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 1125000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Keeps the brand pure. Slow against an entrenched favorite.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-skip",
+          "title": "Wait and watch",
+          "text": "Let others spend first.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9700
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cheap. Pepsi and local brands get the market.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-c-hold-r3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coca-cola"
+          ]
+        },
+        {
+          "id": "s05-p-buy-local",
+          "title": "Make an offer for the local brand",
+          "text": "Try to buy the local favorite first.",
+          "tags": [
+            "distribution",
+            "expansion"
+          ],
+          "costCents": 2800000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 12000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bought-local",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 280000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Blocks Coca-Cola's fastest route back. A huge price.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": false,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-stars",
+          "title": "Sign film and cricket stars",
+          "text": "Celebrity ads with India's biggest names.",
+          "tags": [
+            "marketing",
+            "brand"
+          ],
+          "costCents": 975000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast fame in a star-driven market.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-price",
+          "title": "Win on price",
+          "text": "Undercut everyone.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -12
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume in a price-sensitive market.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        },
+        {
+          "id": "s05-p-hold-r3",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pepsi"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "coke-east",
+      "label": "Blitzes Eastern Europe",
+      "headline": "Coca-Cola bottlers pour into East Germany",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 2200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1300
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "capacity",
+          "value": 12000
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtMost",
+          "round": 1
+        }
+      ],
+      "sides": [
+        "coca-cola"
+      ],
+      "baseWeight": 6000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "coke-states",
+      "label": "Builds in the new states",
+      "headline": "Coca-Cola opens bottling across the former Soviet Union",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1600000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1100
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        },
+        {
+          "kind": "roundAtMost",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "coca-cola"
+      ],
+      "baseWeight": 5000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "coke-buy-local",
+      "label": "Buys the local cola",
+      "headline": "Coca-Cola buys India's leading local cola and its bottlers",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 2600000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1500
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 600
+        },
+        {
+          "op": "setFlag",
+          "target": "self",
+          "flag": "bought-local",
+          "on": true
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 3
+        },
+        {
+          "kind": "rivalFlag",
+          "flag": "bought-local",
+          "present": false
+        }
+      ],
+      "sides": [
+        "coca-cola"
+      ],
+      "baseWeight": 6000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "coke-ads",
+      "label": "Runs global ads",
+      "headline": "Coca-Cola launches a worldwide campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1000
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coca-cola"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "pepsi-soviet",
+      "label": "Expands its Soviet deal",
+      "headline": "Pepsi signs a bigger barter deal with the Soviet Union",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 1200
+        },
+        {
+          "op": "setFlag",
+          "target": "self",
+          "flag": "soviet-deal",
+          "on": true
+        },
+        {
+          "op": "schedule",
+          "delay": 2,
+          "label": "Pepsi's Soviet partner breaks into pieces",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": -1000
+            }
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtMost",
+          "round": 1
+        }
+      ],
+      "sides": [
+        "pepsi"
+      ],
+      "baseWeight": 6000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "pepsi-rebuild",
+      "label": "Rebuilds partnerships",
+      "headline": "Pepsi signs new deals in the former Soviet states",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1400000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 900
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 2
+        },
+        {
+          "kind": "roundAtMost",
+          "round": 2
+        }
+      ],
+      "sides": [
+        "pepsi"
+      ],
+      "baseWeight": 4000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "pepsi-stars",
+      "label": "Signs local stars",
+      "headline": "Pepsi signs film and cricket stars",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 1200
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 300
+        }
+      ],
+      "requirements": [
+        {
+          "kind": "roundAtLeast",
+          "round": 3
+        }
+      ],
+      "sides": [
+        "pepsi"
+      ],
+      "baseWeight": 4000,
+      "modifiers": [],
+      "aggressive": true
+    },
+    {
+      "id": "pepsi-price",
+      "label": "Undercuts on price",
+      "headline": "Pepsi cuts prices in new markets",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -10
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pepsi"
+      ],
+      "baseWeight": 800,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 4000
+        }
+      ],
+      "aggressive": true
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, overhead x2.0, a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 20000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "history-pepsi-navy",
+      "title": "How Pepsi briefly acquired a navy",
+      "url": "https://www.history.com/articles/pepsi-navy-soviet-submarines",
+      "publisher": "History.com (Christopher Klein)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 1989 PepsiCo traded cola syrup for vodka and a decommissioned fleet of warships."
+    },
+    {
+      "id": "atlas-pepsi-1990",
+      "title": "The Soviet Union's Pepsi deal",
+      "url": "https://atlasobscura.com/articles/soviet-union-pepsi-ships",
+      "publisher": "Atlas Obscura",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On April 9, 1990, newspapers reported a three billion dollar Pepsi agreement with the Soviet Union."
+    },
+    {
+      "id": "fortune-berlin",
+      "title": "Coca-Cola's Berlin Wall blitz",
+      "url": "https://fortune.com/2009/11/09/coca-colas-berlin-wall-blitz-lessons-in-leadership-20-years-later/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Coca-Cola's aggressive ramp-up in East Germany after the Wall fell; it had left competitors in the dust there.",
+      "publishedDate": "2009-11-09"
+    },
+    {
+      "id": "bangkokpost-india",
+      "title": "Fizz gets bigger for Indian soft drink makers",
+      "url": "https://www.bangkokpost.com/business/general/375646/fizz-gets-bigger-for-indian-soft-drink-makers",
+      "publisher": "Bangkok Post",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Pepsi began selling cola in India in 1989; Coca-Cola returned in 1993 and bought Parle's leading brands for an instant 60% share, while Pepsi had less than 30%."
+    },
+    {
+      "id": "wiki-thums-up",
+      "title": "Thums Up",
+      "url": "https://en.wikipedia.org/wiki/Thums_Up",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Coca-Cola bought Parle's Gold Spot, Limca and Thums Up for $60 million; Thums Up then held 85% of its market."
+    },
+    {
+      "id": "theprint-thums",
+      "title": "Thums Up: the Indian cola Coca-Cola tried to kill",
+      "url": "https://theprint.in/feature/brandma/thums-up-legendary-indian-cola-that-beverage-giant-coca-cola-tried-to-kill/1012208",
+      "publisher": "ThePrint",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Thums Up launched in 1977 after Coca-Cola left India; Coca-Cola acquired it in 1993."
+    },
+    {
+      "id": "slideshare-india",
+      "title": "Coke and Pepsi learn to compete in India",
+      "url": "https://www.slideshare.net/slideshow/coke-and-pepsi-learn-to-compete-in-india/15470309",
+      "publisher": "Case study slides (SlideShare)",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Pepsi enters India in 1986; Coca-Cola follows in 1993."
+    },
+    {
+      "id": "business-wars",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "title": "Business Wars (podcast)",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-08",
+      "confidence": "low",
+      "excerpt": "Used only to discover topics. No script, narration or storytelling was used."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Coca-Cola returned to India in 1993 and bought Parle's leading soft drink brands.",
+      "sourceIds": [
+        "theprint-thums",
+        "bangkokpost-india"
+      ],
+      "asOf": "1993"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, cases, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are calibrated to documented share figures where they exist and labeled as calibration where they do not.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The market here is a blend of international markets. Starting shares are game calibration; no comparable global share figures are used.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3, and overhead is multiplied by 2.0."
+  ],
+  "history": {
+    "periodStart": "1989",
+    "periodEnd": "1993",
+    "summary": "As the Cold War ended, Pepsi's early Soviet head start met Coca-Cola's speed, and Coca-Cola bought its way back into India.",
+    "rounds": {
+      "s05-wall-falls": {
+        "date": "1989-1990",
+        "actual": "In 1989 PepsiCo traded cola syrup for vodka and a fleet of decommissioned Soviet warships, and in April 1990 a deal reported at $3 billion was announced. After the Berlin Wall fell, Coca-Cola raced its bottling system into East Germany and left competitors behind there.",
+        "sourceIds": [
+          "history-pepsi-navy",
+          "atlas-pepsi-1990",
+          "fortune-berlin"
+        ]
+      },
+      "s05-empire-breaks": {
+        "date": "1991-1992",
+        "actual": "The Soviet Union dissolved at the end of 1991, breaking Pepsi's single partner into many, and Coca-Cola moved into the former Soviet market.",
+        "sourceIds": [
+          "history-pepsi-navy"
+        ]
+      },
+      "s05-india": {
+        "date": "1993",
+        "actual": "Coca-Cola, which left India in 1977, returned in 1993 and bought Parle's leading brands, including Thums Up, Limca and Gold Spot, reported at $60 million, giving it about 60% of the market against Pepsi's under 30%.",
+        "sourceIds": [
+          "theprint-thums",
+          "wiki-thums-up",
+          "bangkokpost-india"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1989",
+        "event": "PepsiCo's barter deal with the Soviet Union includes decommissioned warships.",
+        "sourceIds": [
+          "history-pepsi-navy"
+        ]
+      },
+      {
+        "date": "1989-11",
+        "event": "The Berlin Wall falls; Coca-Cola moves into East Germany.",
+        "sourceIds": [
+          "fortune-berlin"
+        ]
+      },
+      {
+        "date": "1990-04-09",
+        "event": "A Pepsi-Soviet agreement reported at $3 billion is announced.",
+        "sourceIds": [
+          "atlas-pepsi-1990"
+        ]
+      },
+      {
+        "date": "1991-12",
+        "event": "The Soviet Union dissolves.",
+        "sourceIds": [
+          "history-pepsi-navy"
+        ]
+      },
+      {
+        "date": "1993",
+        "event": "Coca-Cola returns to India and buys Parle's leading brands.",
+        "sourceIds": [
+          "theprint-thums",
+          "bangkokpost-india"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Pepsi won the Soviet Union first but lost its partner when the country broke apart; Coca-Cola used speed in Eastern Europe and an acquisition in India to lead the new markets.",
+      "sourceIds": [
+        "history-pepsi-navy",
+        "fortune-berlin",
+        "bangkokpost-india"
+      ]
+    },
+    "contested": [
+      "Sources date Pepsi's India entry as 1986 (a joint venture), 1989 (first cola sales) or 1991.",
+      "Reported prices for Coca-Cola's purchase of the Parle brands vary."
+    ],
+    "discussion": [
+      "Is it better to arrive first in a new market or to arrive biggest?",
+      "What did Coca-Cola gain, and risk, by buying a local rival instead of competing with it?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 1989 the American cola war has settled into a long stalemate. The real growth is abroad, and the end of the Cold War is about to open markets that have been closed for decades.",
+    "challenges": [
+      "Coca-Cola has more money and the strongest bottler network",
+      "Pepsi is faster to try new ideas",
+      "Every big move gets an answer"
+    ],
+    "opportunities": [
+      "Youth culture and new products",
+      "Restaurant and vending contracts",
+      "Markets the rival has not reached"
+    ],
+    "companyNotes": {
+      "coca-cola": [
+        "The market leader",
+        "Strongest distribution",
+        "Must defend a legendary brand"
+      ],
+      "pepsi": [
+        "The challenger",
+        "Younger image",
+        "Leaner and quicker"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a challenger attacks a market leader",
+      "Weigh short-term profit against long-term brand strength",
+      "Compare a historical decision with alternatives"
+    ],
+    "vocabulary": {
+      "Market share": "Your units sold divided by all units sold in the market.",
+      "Comparative advertising": "Ads that name or show a competitor to argue your product is better.",
+      "Brand equity": "The value customers attach to a brand beyond the product itself.",
+      "Fountain business": "Soft drinks sold through restaurant and bar dispensers.",
+      "Operating profit": "Gross profit minus overhead, one-time operating spending and interest."
+    }
+  },
+  "skills": [
+    "International expansion",
+    "Acquisitions"
+  ],
+  "campaignEntry": {
+    "notes": "Continuing into international markets. Reach built at home only partly travels abroad; how you handled your formula follows you.",
+    "adjust": [
+      {
+        "note": "Home distribution only partly travels abroad",
+        "target": "both",
+        "effects": [
+          {
+            "op": "multiply",
+            "target": "self",
+            "field": "distribution",
+            "factorBp": 8500
+          }
+        ]
+      },
+      {
+        "note": "You kept a formula your most loyal drinkers rejected",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "new-formula",
+            "present": true
+          },
+          {
+            "kind": "flag",
+            "flag": "formula-restored",
+            "present": false
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -1200
+          },
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": -800
+          }
+        ]
+      },
+      {
+        "note": "Restoring the original earned lasting loyalty",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "formula-restored",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 400
+          }
+        ]
+      }
+    ]
+  },
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

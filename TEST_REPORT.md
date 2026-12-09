@@ -1,6 +1,6 @@
 # Test report
 
-Latest run: 2026-12-08 late night (campaign format, BB002, BB001 fact-check). Earlier: Dec 8 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
+Latest run: 2026-12-09 (campaign architecture, 78-campaign registry, BB001 S01-S05, logos). Earlier: Dec 8 late night (campaign format, BB002, BB001 fact-check). Earlier: Dec 8 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
 
 ## Summary
 | Suite | Result |
@@ -78,3 +78,11 @@ Fixed during this pass: the new nav endorsement overrode the mobile hide rule an
 | BB002 | Nike | 1440 | Same; found briefing "fully fictional" bug and soda-can art (both fixed) |
 | BB002 | Adidas | 360 | Same; found lowercased rival names in sentences (fixed) |
 This is not a substitute for the human playtest required before ready_for_approval.
+
+## 2026-12-09 run
+| Suite | Result |
+|---|---|
+| Vitest | 59/59 pass. New `campaign.test.ts` (11): 78 registry rows in 6 collections with contiguous IDs; BB001 five scenarios with stable IDs, sourced records, 3+ eligible options per side; carry-forward keeps cash, debt, prices and flags (standalone start differs); keeping a rejected formula costs exactly -1200 trust entering S05 while restoring it costs nothing; a full five-scenario campaign replays to identical hashes twice; Executive loan applies once and an outstanding loan and pending effects carry with remaining terms; insolvent companies cannot continue; planner order, branch taken only when its conditions pass, failing conditional skipped, broken graphs rejected. Catalog test now runs 300 seeded games on each of 10 scenarios. |
+| Playwright 360/768/1440 | 36/36 pass, zero axe violations. New: campaign library, planned campaign honesty, scenario library filter, credits, production tracker; full campaign from start through scenario 1 into scenario 2, asserting the HUD cash in scenario 2 equals scenario 1's final cash. |
+| Balance (Competitor, exhaustive paths) | Pivotal moves lead in each scenario (heritage ads/grocery deals and the blind test in S01; Diet Coke in S02; the superstar in S03; keeping the original in S04; the East German blitz and the India acquisition in S05). |
+| Executive (60 seeds, exec-check) | Careful play 0 to 1.7% insolvent everywhere. Reckless spending insolvent: S01 Coke 0%, Pepsi 100%; S02 Coke 85%, Pepsi 0%; S03 100%/85%; S04 Coke 100%, Pepsi 0%; S05 100%/100%. |

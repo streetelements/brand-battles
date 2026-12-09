@@ -250,6 +250,27 @@ export const Scenario = z.object({
   }),
   objectives: z.array(Objective).min(1).max(6),
   rounds: z.array(Round).min(1).max(12),
+  /** Stable scenario ID within its campaign, e.g. BB001-S01. Never changes when display order changes. */
+  scenarioId: z.string().regex(/^BB\d{3}-S\d{2}$/).optional(),
+  /** Strategic skills practised, for the scenario library filters. */
+  skills: z.array(z.string().max(40)).max(8).optional(),
+  /**
+   * Rules applied when this scenario starts from a carried-forward campaign state instead of its own
+   * starting conditions. Era changes (inflation, a new market) and consequences of earlier choices.
+   */
+  campaignEntry: z.object({
+    notes: z.string().max(400),
+    adjust: z.array(z.object({
+      note: z.string().max(200),
+      target: z.enum(['player', 'rival', 'both']),
+      /** Restrict the rule to one company, whichever side the player chose. */
+      companyId: Id.optional(),
+      when: z.array(Condition).max(6).optional(),
+      effects: z.array(Effect).min(1).max(8),
+    })).max(10),
+  }).optional(),
+  /** Commercial sponsor of this scenario, if any. Never shown during an active decision. */
+  sponsor: z.object({ name: z.string().max(60), url: z.string().url().optional() }).optional(),
   /**
    * Optional per-format cut of the rounds (by id, in play order) and scoring targets.
    * A format without an entry plays every round with the base objectives.
@@ -288,6 +309,9 @@ export const Scenario = z.object({
   visibility: z.enum(['public', 'private', 'class']),
 }).superRefine((s, ctx) => {
   const roundIds = new Set(s.rounds.map((r) => r.id));
+  for (const [k, p] of Object.entries(s.difficultyProfiles)) {
+    if (p?.loan && p.loan.dueRound > s.rounds.length) ctx.addIssue({ code: 'custom', message: `${k} loan is due after the last round` });
+  }
   for (const f of s.formats) {
     const cfg = s.formatConfig?.[f];
     const n = cfg ? cfg.rounds.length : s.rounds.length;
@@ -339,9 +363,54 @@ export type DifficultyProfile = z.infer<typeof DifficultyProfile>;
 export type Segment = z.infer<typeof Segment>;
 
 /** Master campaign registry record (BB001-BB078). Content status is tracked separately from playability. */
+export const Collection = z.object({
+  id: z.string(), phase: z.number().int().min(1).max(6), title: z.string(), subtitle: z.string(),
+  firstId: z.string().regex(/^BB\d{3}$/), lastId: z.string().regex(/^BB\d{3}$/),
+});
+export type Collection = z.infer<typeof Collection>;
+
+/** Campaign detail: the scenario graph and campaign-level content. Separate from scenarios and from the registry row. */
+export const CampaignDetail = z.object({
+  id: z.string().regex(/^BB\d{3}$/),
+  version: z.number().int().min(1),
+  overview: z.string().max(1500),
+  companies: z.array(z.object({ id: Id, name: z.string(), color: z.string(), logo: z.string().optional() })).min(2).max(4),
+  scenarios: z.array(z.object({
+    scenarioId: z.string().regex(/^BB\d{3}-S\d{2}$/),
+    slug: z.string(),
+    order: z.number().int().min(1),
+    title: z.string(),
+    /** Scenario IDs that must be completed earlier in the same campaign run. */
+    prerequisites: z.array(z.string()).default([]),
+    /** Conditions on the carried player state; the scenario is skipped in a campaign run when they fail. */
+    when: z.array(Condition).max(6).optional(),
+    /** If set, this scenario replaces the named one when its conditions pass (a branch). */
+    branchOf: z.string().optional(),
+  })).min(1),
+  timeline: z.array(z.object({ date: z.string(), event: z.string(), sourceIds: z.array(Id).default([]) })),
+  objectives: z.array(z.string()).min(1).max(6),
+  outcome: z.string().max(1200),
+  sources: z.array(Source).default([]),
+  quickBattleSlug: z.string().optional(),
+}).superRefine((c, ctx) => {
+  const ids = new Set(c.scenarios.map((x) => x.scenarioId));
+  for (const x of c.scenarios) {
+    if (!x.scenarioId.startsWith(c.id + '-')) ctx.addIssue({ code: 'custom', message: `${x.scenarioId} is not in campaign ${c.id}` });
+    for (const p of x.prerequisites) if (!ids.has(p)) ctx.addIssue({ code: 'custom', message: `${x.scenarioId} prerequisite ${p} unknown` });
+    if (x.branchOf && !ids.has(x.branchOf)) ctx.addIssue({ code: 'custom', message: `${x.scenarioId} branches from unknown ${x.branchOf}` });
+  }
+  if (ids.size !== c.scenarios.length) ctx.addIssue({ code: 'custom', message: 'duplicate scenario IDs' });
+});
+export type CampaignDetail = z.infer<typeof CampaignDetail>;
+
 export const CampaignRecord = z.object({
   id: z.string().regex(/^BB\d{3}$/),
   priority: z.number().int().min(1),
+  phase: z.number().int().min(1).max(6),
+  startYear: z.number().int().min(1800).max(2100),
+  strategicChallenge: z.string(),
+  /** Logo keys (apps/web/public/logos/<key>) for the companies named in the title, in order. */
+  logos: z.array(z.string()).default([]),
   title: z.string(), subtitle: z.string(), industry: z.string(), collection: z.string(),
   periodStart: z.string().nullable(), periodEnd: z.string().nullable(),
   playableCompanies: z.array(z.string()), nonPlayable: z.array(z.string()),

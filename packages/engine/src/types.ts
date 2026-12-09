@@ -52,6 +52,8 @@ export interface GameState {
   /** Player loan from the difficulty profile, if any. Repaid in full at the end of dueRound. */
   loan: { principalCents: number; dueRound: number } | null;
   status: 'active' | 'complete' | 'insolvent';
+  /** Present only when the session started from a campaign carry: the scenario it continued from. */
+  carriedFrom?: string;
   companies: CompanyState[];
   market: { demandModifierBp: number };
   globalFlags: string[];
@@ -60,6 +62,25 @@ export interface GameState {
   choices: string[];
   lastPlayerTags: string[];
   lastRivalActionId: string | null;
+}
+
+/** Business state carried from one campaign scenario into the next. Derived only by replay, never typed in. */
+export interface CarriedCompany {
+  cashCents: number; debtCents: number; priceCents: number; unitCostCents: number; fixedCostCents: number; capacity: number;
+  awareness: number; loyalty: number; trust: number; innovation: number; distribution: number; risk: number; flags: string[];
+}
+export interface CampaignCarry {
+  /** Scenario the state comes from. */
+  fromScenarioId: string;
+  /** Playable companies only. Non-playable market groups always start from the next scenario's own values. */
+  companies: Record<string, CarriedCompany>;
+  /** Scheduled effects still outstanding, counted in rounds from the start of the next scenario. */
+  pending: { roundsFromNow: number; actorId: string; label: string; effects: PendingEffect['effects'] }[];
+  /** Player loan still outstanding, if any. */
+  loan: { principalCents: number; roundsFromNow: number } | null;
+  globalFlags: string[];
+  /** Every earlier scenario and the decisions made in it, oldest first. */
+  history: { scenarioId: string; choices: string[] }[];
 }
 
 export interface SessionSetup {

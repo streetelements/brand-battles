@@ -264,3 +264,46 @@ test('Campaign format: Fizz Frontier offers a 10-round season', async ({ page })
   await expect(page.getByText(/Round 1 of 10/).first()).toBeVisible();
   await noOverflow(page);
 });
+
+test('Campaign library, scenario library, credits and tracker render honestly', async ({ page }) => {
+  await page.goto('/campaigns');
+  await expect(page.getByRole('heading', { name: 'The Originals' })).toBeVisible();
+  await expect(page.getByText('In production').first()).toBeVisible();
+  await noOverflow(page); await axe(page, 'campaign library');
+  await page.goto('/campaigns/BB045');
+  await expect(page.getByText(/not playable yet/)).toBeVisible();
+  await page.goto('/scenarios');
+  await page.getByLabel('Company').selectOption('Pepsi');
+  await expect(page.getByRole('heading', { name: 'The New Coke Decision' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Spin Cycle' })).toHaveCount(0);
+  await noOverflow(page); await axe(page, 'scenario library');
+  await page.goto('/credits'); await axe(page, 'credits');
+  await page.goto('/studio'); await expect(page.getByText('BB078')).toBeVisible(); await axe(page, 'studio');
+});
+
+test('Full campaign: scenario 1 carries cash and choices into scenario 2', async ({ page }) => {
+  await page.goto('/campaigns/BB001');
+  await page.getByRole('button', { name: /Pepsi/ }).first().click();
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  await expect(page).toHaveURL(/brief/);
+  await expect(page.getByText(/campaign, scenario 1 of 5/)).toBeVisible();
+  await noOverflow(page); await axe(page, 'campaign brief');
+  for (let r = 0; r < 3; r++) {
+    await page.goto(page.url().replace(/[^/]+$/, 'decision'));
+    await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+    await page.getByRole('button', { name: /Lock decision/ }).click();
+    await expect(page).toHaveURL(/results/);
+  }
+  await page.goto(page.url().replace(/[^/]+$/, 'final'));
+  const endCash = await page.locator('.hud-item').filter({ hasText: 'Cash' }).locator('.v').first().innerText();
+  expect(endCash).toMatch(/\$/);
+  await expect(page.getByRole('heading', { name: 'Your story continues' })).toBeVisible();
+  await axe(page, 'campaign final');
+  await page.getByRole('button', { name: 'Continue to the next scenario' }).click();
+  await expect(page).toHaveURL(/brief/);
+  await expect(page.getByText(/campaign, scenario 2 of 5/)).toBeVisible();
+  await expect(page.getByText(/starts exactly where your last scenario ended/)).toBeVisible();
+  await expect(page.locator('.hud-item').filter({ hasText: 'Cash' }).locator('.v').first()).toHaveText(endCash);
+  await page.goto('/campaigns/BB001');
+  await expect(page.getByText(/scenario 2 of 5/)).toBeVisible();
+});

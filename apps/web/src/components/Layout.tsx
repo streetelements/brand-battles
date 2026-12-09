@@ -42,6 +42,7 @@ export function Layout() {
           <nav aria-label="Main">
             <ul className="navlinks">
               <li><NavLink to="/" end>Home</NavLink></li>
+              <li><NavLink to="/campaigns">Campaigns</NavLink></li>
               <li><NavLink to="/battles">Battles</NavLink></li>
               <li><NavLink to="/daily">Daily</NavLink></li>
               <li><NavLink to="/hq">HQ</NavLink></li>
@@ -63,6 +64,9 @@ export function Layout() {
           <nav aria-label="Footer">
             <NavLink to="/play">Game modes</NavLink>
             <NavLink to="/help">How to play</NavLink>
+            <NavLink to="/scenarios">Scenario library</NavLink>
+            <NavLink to="/credits">Logo credits</NavLink>
+            <NavLink to="/studio">Production tracker</NavLink>
             <NavLink to="/settings">Settings</NavLink>
             <NavLink to="/privacy">Privacy</NavLink>
             <NavLink to="/terms">Terms</NavLink>
@@ -72,6 +76,7 @@ export function Layout() {
       {!inSession && (
         <nav className="bottomnav" aria-label="Main (mobile)">
           <NavLink to="/" end><Icon name="home" />Home</NavLink>
+          <NavLink to="/campaigns"><Icon name="trophy" />Campaigns</NavLink>
           <NavLink to="/battles"><Icon name="play" />Battles</NavLink>
           <NavLink to="/daily"><Icon name="calendar" />Daily</NavLink>
           <NavLink to="/hq"><Icon name="hq" />HQ</NavLink>

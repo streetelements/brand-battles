@@ -4,6 +4,7 @@
  */
 import { getScenario } from '@bb/content';
 import { replay, scoreSession } from '@bb/engine';
+import { loadGame } from './game';
 import type { SavedSession } from './storage';
 
 export const RANKS = [
@@ -42,7 +43,13 @@ export function computeProgress(sessions: SavedSession[]): Progress {
     const sc = getScenario(s.scenarioId);
     if (!sc || sc.version !== s.scenarioVersion) continue;
     let out;
-    try { out = replay(sc, s.setup, s.choices); } catch { continue; }
+    if (s.campaign?.prevSessionId) {
+      const g = loadGame(s.id);
+      if (!g.ok) continue;
+      out = { state: g.game.state, results: g.game.results };
+    } else {
+      try { out = replay(sc, s.setup, s.choices); } catch { continue; }
+    }
     const { state, results } = out;
     const report = scoreSession(sc, state);
     if (state.status === 'complete') {
