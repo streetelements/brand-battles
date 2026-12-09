@@ -38,7 +38,7 @@ camp={"A":(SO,"Sony","An electronics giant betting on a disc-based console.","#2
  "scenarios":[
  dict(slug="two-ninety-nine",title="299",sub="1994 to 1995: discs or cartridges, and one word on a stage.",era="1994-1995",skills=["Platform strategy","Pricing"],
   situation="In 1994 Nintendo rules home video games. Sony, a giant in electronics with no console of its own, has a CD-based machine ready after a failed partnership with Nintendo.",
-  stats=[{"awareness":5500,"loyalty":4500,"innovation":7800,"distribution":6500,"cashCents":30000000},{"awareness":9200,"loyalty":7800,"innovation":6500,"distribution":8500}],
+  stats=[{"awareness":5500,"loyalty":4500,"innovation":7800,"distribution":6500,"cashCents":30000000,"fixedCostCents":1500000},{"awareness":9200,"loyalty":7800,"innovation":6500,"distribution":8500}],
   summary="Sony entered with cheaper, bigger games on CD and a $299 price. Nintendo stayed with cartridges.",
   rounds=[dict(title="Discs or Cartridges",date="1994",brief="1994. Games are getting bigger. Cartridges are fast but expensive to make and hold little. CDs are cheap and huge but slow to load.",
     sb={SO:"1994. Your PlayStation uses CDs: cheap to press, big enough for movies and music. You launch in Japan in December.",NI:"1994. Your next console can use cartridges, which load instantly and are hard to copy, or CDs, which developers want."},

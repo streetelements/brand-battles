@@ -104,3 +104,11 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Subpath build | `VITE_BASE=/brand-battles/` build served at /brand-battles/: deep link to /campaigns/BB003 loads, no console errors or failed requests; 404.html fallback emitted. |
 | GitHub Actions run 48376477121 | Build job passed (install, 77 unit tests, build). Deploy job failed because GitHub Pages is not enabled on the repository yet. |
 | Legend vs. Executive (exec-check, 40 seeds) | Fizz Frontier informed 402/361 to 346/355; BB001-S01 548/416 to 522/386; BB002-S03 341/362 to 326/348; BB003-S04 605/319 to 572/313. Careful insolvency 0 to 2.5% in both. |
+
+## 2026-12-09 run (session 9, Phase 1 BB004 to BB010)
+| Suite | Result |
+|---|---|
+| Vitest | 124/124 pass. New: all 10 Phase 1 campaigns have five scenarios with stable IDs, sourced records and 3+ eligible options per side, and each plays as a full campaign for both companies with identical replay hashes; Legend and per-company overhead (`sideFixedCostBp`) rules. Catalog test covers all 55 scenarios. Golden snapshots unchanged. |
+| Playwright 360/768/1440 | 42/42 pass, zero axe violations. New: BB004 to BB010 campaign pages show five scenarios and a working Start full campaign button, no horizontal overflow. |
+| Executive, standalone (sidetune, 60 seeds) | Careful (informed) play at or below 3.4% insolvent in all 70 BB004 to BB010 company-scenario combinations. Reckless insolvent at or above 50% in 32 of 70. Per-scenario values in `content/generators/balance/`. |
+| Executive, full campaign (`campaign-chain.ts`, 40 runs, careful 10) | Careful 0% failed for all 14 companies. Reckless failed: McDonald's 7.5%, Burger King 0%; Sony 5%, Nintendo 5%; Starbucks 0%, Dunkin' 47.5%; Apple 0%, Microsoft 0%; Marvel 35%, DC 5%; Amazon 100%, Walmart 100%; BlackBerry 12.5%, iPhone 55%. |
