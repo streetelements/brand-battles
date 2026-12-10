@@ -74,6 +74,9 @@ export function Layout() {
             <NavLink to="/terms">Terms</NavLink>
           </nav>
         </div>
+        <div className="wrap">
+          <p className="legal-line">© {new Date().getFullYear()} Street Elements Inc. All Rights Reserved. Battling Brands™ is a trademark of Street Elements Inc. Other brand names and logos shown in scenarios belong to their respective owners and do not imply endorsement.</p>
+        </div>
       </footer>
       {!inSession && (
         <nav className="bottomnav" aria-label="Main (mobile)">
