@@ -211,6 +211,12 @@ export const DifficultyProfile = z.object({
   fixedCostBp: z.number().int().min(5000).max(20000).default(10000),
   /** Optional per-company override of fixedCostBp, so one difficulty can fit a large leader and a small challenger. */
   sideFixedCostBp: z.record(z.string(), z.number().int().min(5000).max(25000)).optional(),
+  /**
+   * Full campaigns only, stages after the first: a bridge loan for the player, added to cash and debt at the
+   * start of the stage and repaid in full at the end of its last round, keyed by company. Only when no earlier
+   * loan is still outstanding. Keeps Executive pressure on after the leveraged first stage without taking cash.
+   */
+  sideCampaignLoanCents: z.record(z.string(), NonNegCents).optional(),
   /** Optional starting loan for the player: cash and debt rise at start, full principal is repaid at the end of dueRound. */
   loan: z.object({ principalCents: NonNegCents, dueRound: z.number().int().min(1).max(12) }).optional(),
   rivalAggressionBp: z.number().int().min(0).max(30000),

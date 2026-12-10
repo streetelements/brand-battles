@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult, checkCondition } from '@bb/engine';
+import { advisorBriefing, availableOptions, createSession, hashState, previewOption, scoreSession, type Ledger, type TurnResult, checkCondition } from '@bb/engine';
 import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
 import { AdvisorPortrait, ArenaBackdrop, artLogo, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
@@ -61,6 +61,8 @@ export function Brief() {
   const rivalC = s.companies.find((c) => c.id === rival)!;
   const next = g.state.status !== 'active' ? `${base(g)}/final` : `${base(g)}/war-room`;
   const startCash = g.results.length ? g.results[0]!.before.find((x) => x.id === me)!.cashCents : g.state.companies.find((x) => x.id === me)!.cashCents;
+  // The opening position actually played (difficulty and carried campaign state included); rebuilding it is deterministic and cheap.
+  const opening = createSession(s, g.saved.setup, g.carry ?? undefined);
   return (
     <>
       <section className="hero-band home-hero" style={{ minHeight: 0 }}>
@@ -129,7 +131,7 @@ export function Brief() {
           </section>
         </div>
         {g.state.loan && (
-          <p className="notice notice-warn" role="note"><strong>You are leveraged.</strong> {companyName(s, me)} starts with {money(g.state.loan.principalCents)} of borrowed money already in its cash. The full amount is due at the end of round {g.state.loan.dueRound}, plus interest each round. If you cannot pay it, the company is insolvent.</p>
+          <p className="notice notice-warn" role="note"><strong>You are leveraged.</strong> {g.carry && !g.carry.loan ? 'On this difficulty, your lenders roll over a bridge loan at the start of every later campaign scenario. ' : ''}{companyName(s, me)} starts with {money(g.state.loan.principalCents)} of borrowed money already in its cash. The full amount is due at the end of round {g.state.loan.dueRound}, plus interest each round. If you cannot pay it, the company is insolvent.</p>
         )}
         <section className="panel" aria-labelledby="obj-h">
           <div className="panel-head"><Icon name="trophy" /><h2 id="obj-h" className="title">Your objectives</h2><span className="aside">Score up to 1,000</span></div>
@@ -143,11 +145,13 @@ export function Brief() {
               <thead><tr><th scope="col">Company</th><th scope="col">Cash</th><th scope="col">Price</th><th scope="col">Unit cost</th><th scope="col">Overhead / round</th><th scope="col">Capacity</th></tr></thead>
               <tbody>
                 {s.companies.map((c) => {
-                  const cash = g.results.length ? g.results[0]!.before.find((x) => x.id === c.id)!.cashCents : g.state.companies.find((x) => x.id === c.id)!.cashCents;
+                  // The opening position actually played: difficulty and carried campaign state included.
+                  const open = opening.companies.find((x) => x.id === c.id)!;
+                  const cash = open.cashCents;
                   return (
                     <tr key={c.id}>
                       <th scope="row"><span className="row" style={{ gap: 8 }}><span className="chip-dot" style={{ background: c.color, color: c.color }} />{c.name}{c.id === me ? ' (you)' : ''}</span></th>
-                      <td>{money(cash)}</td><td>{price(c.initial.priceCents)}</td><td>{price(c.initial.unitCostCents)}</td><td>{money(c.initial.fixedCostCents)}</td><td>{units(c.initial.capacity)}</td>
+                      <td>{money(cash)}</td><td>{price(open.priceCents)}</td><td>{price(open.unitCostCents)}</td><td>{money(open.fixedCostCents)}</td><td>{units(open.capacity)}</td>
                     </tr>
                   );
                 })}

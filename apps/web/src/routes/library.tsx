@@ -118,6 +118,8 @@ function CampaignPageInner({ id }: { id: string }) {
   const myRuns = runs.filter((x) => x.campaignId === c.id);
   const minutes = scen.reduce((a, x) => a + x.scenario.estimatedMinutes, 0);
   const sample = scen[0] ? getScenario(scen[0].scenario.slug) : undefined;
+  // Executive bridge loans in later scenarios are set per company (difficulty tuning), so say so only when this company has them.
+  const bridged = scen.slice(1).some((x) => !!getScenario(x.scenario.slug)?.difficultyProfiles.executive?.sideCampaignLoanCents?.[side]);
   const start = () => {
     const out = startCampaignRun(c.id, side, difficulty);
     if (!out) { setErr('Could not start the campaign. Your browser storage may be full or blocked.'); return; }
@@ -167,7 +169,7 @@ function CampaignPageInner({ id }: { id: string }) {
               <div className="diff-grid" role="group" aria-labelledby="cd-l">
                 {(['explorer', 'competitor', 'executive', 'legend'] as Difficulty[]).map((d) => (
                   <button key={d} className="diff-btn" aria-pressed={difficulty === d} onClick={() => setDifficulty(d)}>
-                    <strong>{sample.difficultyProfiles[d]!.label}</strong><span>{d === 'executive' || d === 'legend' ? (d === 'legend' ? 'Executive money, and a rival that never takes a round off.' : 'Starts lean with a loan in the first scenario.') : sample.difficultyProfiles[d]!.description}</span>
+                    <strong>{sample.difficultyProfiles[d]!.label}</strong><span>{d === 'executive' || d === 'legend' ? (d === 'legend' ? 'Executive money, and a rival that never takes a round off.' : (bridged ? 'Starts lean with a loan, and every later scenario opens with a bridge loan due at its end.' : 'Starts lean with a loan in the first scenario.')) : sample.difficultyProfiles[d]!.description}</span>
                   </button>
                 ))}
               </div>

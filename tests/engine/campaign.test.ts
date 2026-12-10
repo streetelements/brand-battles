@@ -94,19 +94,39 @@ describe('BB001 campaign (Milestones 3 and 4)', () => {
     expect(run()).toEqual(run());
   });
 
-  it('Executive loan applies once, in the first scenario; an unpaid loan carries over with its remaining term', () => {
+  it('Executive loan: the difficulty loan only in the first scenario, a per-company bridge loan in later ones, never on top of an unpaid loan', () => {
     const s1 = getScenario('bb001-s01-pepsi-challenge')!, s2 = getScenario('bb001-s02-diet-cola-battle')!;
     const end = playThrough(s1, { seed: 'e', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, first(s1));
     expect(end.status).toBe('complete');
     const carry = extractCarry(end);
     expect(carry.loan).toBeNull();
+    const bridge = s2.difficultyProfiles.executive!.sideCampaignLoanCents?.['coca-cola'];
+    expect(bridge).toBeGreaterThan(0);
     const next = createSession(s2, { seed: 'e2', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, carry);
-    expect(next.loan).toBeNull();
-    expect(next.companies.find((c) => c.id === 'coca-cola')!.cashCents).toBe(carry.companies['coca-cola']!.cashCents);
+    expect(next.loan).toEqual({ principalCents: bridge, dueRound: s2.rounds.length });
+    expect(next.companies.find((c) => c.id === 'coca-cola')!.cashCents).toBe(carry.companies['coca-cola']!.cashCents + bridge!);
+    expect(next.playerStartCashCents).toBe(carry.companies['coca-cola']!.cashCents);
+    // Competitor never takes one; neither does a standalone start of the same scenario.
+    const comp = createSession(s2, { seed: 'e2', side: 'coca-cola', difficulty: 'competitor', format: 'quick' }, carry);
+    expect(comp.loan).toBeNull();
+    expect(createSession(s2, { seed: 'e2', side: 'coca-cola', difficulty: 'executive', format: 'quick' }).loan?.principalCents).toBe(s2.difficultyProfiles.executive!.loan?.principalCents);
+    // An unpaid loan carries over with its remaining term, and no bridge loan is added on top.
     const owed: CampaignCarry = { ...carry, loan: { principalCents: 5000000, roundsFromNow: 2 }, pending: [{ roundsFromNow: 1, actorId: 'coca-cola', label: 'test', effects: [] }] };
     const st = createSession(s2, { seed: 'e3', side: 'coca-cola', difficulty: 'executive', format: 'quick' }, owed);
     expect(st.loan).toEqual({ principalCents: 5000000, dueRound: 2 });
+    expect(st.companies.find((c) => c.id === 'coca-cola')!.cashCents).toBe(carry.companies['coca-cola']!.cashCents);
     expect(st.pending).toEqual([{ dueRound: 1, actorId: 'coca-cola', label: 'test', effects: [] }]);
+  });
+
+  it('bridge loans only appear on Executive and Legend, never in a first stage, and the record matches the files', async () => {
+    const { readFileSync } = await import('node:fs');
+    const rec = JSON.parse(readFileSync('content/generators/balance/campaign-loans.json', 'utf8')) as Record<string, Record<string, number>>;
+    for (const id of CAMPAIGNS.filter((c) => c.status !== 'planned').map((c) => c.id)) for (const { entry, scenario } of campaignScenarios(id)) {
+      for (const d of ['explorer', 'competitor'] as const) expect(scenario.difficultyProfiles[d]?.sideCampaignLoanCents).toBeUndefined();
+      const exec = scenario.difficultyProfiles.executive!.sideCampaignLoanCents ?? {};
+      expect(exec).toEqual(entry.order === 1 ? {} : rec[id] ?? {});
+      expect(scenario.difficultyProfiles.legend!.sideCampaignLoanCents ?? {}).toEqual(exec);
+    }
   });
 
   it('an insolvent company cannot continue a campaign', () => {

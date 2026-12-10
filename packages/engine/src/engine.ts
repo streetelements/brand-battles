@@ -91,14 +91,18 @@ export function createSession(baseScenario: Scenario, setup: SessionSetup, carry
   const startSold = startAlloc.unitsByCompany.reduce((a, b) => a + b, 0);
   const startShares = startSold > 0 ? largestRemainder(10000, startAlloc.unitsByCompany) : companies.map(() => 0);
   const playerStartShareBp = startShares[companies.findIndex((c) => c.id === side.id)] ?? 0;
-  // A standalone start takes the difficulty loan. A campaign start inherits whatever loan is still outstanding.
+  // A standalone start takes the difficulty loan. A campaign start inherits whatever loan is still outstanding,
+  // or, when none is, takes the stage's bridge loan for this company (Executive and Legend), due after the last round.
+  const bridge = carry && !carry.loan ? profile.sideCampaignLoanCents?.[side.id] ?? 0 : 0;
   const loan = carry
-    ? (carry.loan ? { principalCents: carry.loan.principalCents, dueRound: Math.min(carry.loan.roundsFromNow, scenario.rounds.length) } : null)
+    ? (carry.loan ? { principalCents: carry.loan.principalCents, dueRound: Math.min(carry.loan.roundsFromNow, scenario.rounds.length) }
+      : bridge > 0 ? { principalCents: bridge, dueRound: scenario.rounds.length } : null)
     : (profile.loan ? { principalCents: profile.loan.principalCents, dueRound: profile.loan.dueRound } : null);
-  if (profile.loan && !carry) {
+  const drawn = carry ? bridge : profile.loan?.principalCents ?? 0;
+  if (drawn > 0) {
     const p = companies.find((c) => c.id === side.id)!;
-    p.cashCents += profile.loan.principalCents;
-    p.debtCents += profile.loan.principalCents;
+    p.cashCents += drawn;
+    p.debtCents += drawn;
   }
   return {
     engineVersion: ENGINE_VERSION,
