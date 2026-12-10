@@ -159,6 +159,7 @@ test('G19: keyboard-only play and reduced motion', async ({ page }) => {
 });
 
 test('static pages pass axe and have no overflow', async ({ page }) => {
+  test.setTimeout(180_000); // many pages, each with an axe scan
   for (const [path, name] of [['/play', '11-play'], ['/battles', '12-battles'], ['/profile', '13-profile'], ['/settings', '14-settings'], ['/help', '15-help'], ['/nope', '16-404'], ['/daily', '17-daily']] as const) {
     await page.goto(path);
     await noOverflow(page); await axe(page, path); await shot(page, name);
@@ -266,6 +267,7 @@ test('Campaign format: Fizz Frontier offers a 10-round season', async ({ page })
 });
 
 test('Campaign library, scenario library, credits and tracker render honestly', async ({ page }) => {
+  test.setTimeout(180_000); // many pages, each with an axe scan
   await page.goto('/campaigns');
   await expect(page.getByRole('heading', { name: 'The Originals' })).toBeVisible();
   await expect(page.getByText('In production').first()).toBeVisible();
@@ -273,7 +275,7 @@ test('Campaign library, scenario library, credits and tracker render honestly', 
   await page.goto('/campaigns/BB045');
   await expect(page.getByText(/not playable yet/)).toBeVisible();
   await page.goto('/scenarios');
-  await page.getByLabel('Company').selectOption('Pepsi');
+  await page.getByLabel('Company', { exact: true }).selectOption('Pepsi');
   await expect(page.getByRole('heading', { name: 'The New Coke Decision' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Spin Cycle' })).toHaveCount(0);
   await noOverflow(page); await axe(page, 'scenario library');
@@ -334,6 +336,7 @@ test('Phase 1: BB004 to BB010 campaign pages are playable and accessible', async
 });
 
 test('Phase 2: Battle for the Consumer campaign pages are playable and accessible', async ({ page }) => {
+  test.setTimeout(180_000); // many pages, each with an axe scan
   for (const id of Array.from({ length: 15 }, (_, i) => `BB0${11 + i}`)) {
     await page.goto(`/campaigns/${id}`);
     await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
@@ -347,4 +350,18 @@ test('Phase 2: Battle for the Consumer campaign pages are playable and accessibl
   await page.goto('/campaigns/BB020');
   await page.getByRole('button', { name: 'Start full campaign' }).click();
   for (const name of ["Kellogg's", 'General Mills', 'Post']) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+});
+
+test('Phase 3: Disrupt or Be Disrupted campaign pages are playable and accessible', async ({ page }) => {
+  test.setTimeout(180_000); // many pages, each with an axe scan
+  for (const id of Array.from({ length: 15 }, (_, i) => `BB0${26 + i}`)) {
+    await page.goto(`/campaigns/${id}`);
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await expect(page.getByText(/not playable yet/)).toHaveCount(0);
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  // Three-way battles offer all three companies.
+  await page.goto('/campaigns/BB036');
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  for (const name of ['DoorDash', 'Uber Eats', 'Grubhub']) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
 });

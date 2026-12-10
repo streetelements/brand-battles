@@ -790,3 +790,349 @@ Each campaign is five 3-round scenarios. Every round's historical record cites s
 - In BB024-S05 the Louis Vuitton side plays its parent group, LVMH.
 - Low-reliability sources are used only for minor details: Wrangler's 1904 roots (Apparel Search), James Dean and Lee Riders (Heddels), Gucci's New York opening (1stDibs), Vuitton's 1858 trunk date (Umbrex), Patagonia's 1985 fabrics and 1991 layoffs (Grailed, corroborated by Patagonia for the layoffs).
 - Contested points are shown to players in each scenario: Halo Top's ranking was its own announcement; Quiznos denied franchisee claims; analysts disagreed on the 1996 cereal cuts; LVMH denied a creeping takeover of Gucci.
+
+## Phase 3 campaigns BB026 to BB040: Disrupt or Be Disrupted (2026-12-09)
+
+Each campaign is five 3-round scenarios. Every round's historical record cites sources listed in that scenario. Reliability is the builder's rating (high: primary filings, company records, major news; medium: reference works and trade press; low: secondary blogs and aggregators, used only for minor details). Business Wars is a discovery source only. BB029, BB035, BB037, BB038, BB039 and BB040 stop at the last sourced, dated event (between April and December 2025); anything later is labeled open. Human fact-check is still pending for all fifteen.
+
+### BB026 Xbox vs. PlayStation
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Xbox (console) | Wikipedia | medium | https://en.wikipedia.org/wiki/Xbox_(console) |
+| Sony Interactive Entertainment | Wikipedia | medium | https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment |
+| Sony sells 70 million PlayStation 3 consoles over six rollercoaster years | Network World (IDG News) | high | https://www.networkworld.com/article/666259/data-center-sony-sells-70-million-playstation-3-consoles-over-six-rollercoaster-years.html |
+| Xbox at 25: how Microsoft muscled its way into console gaming | The National | high | https://www.thenationalnews.com/arts-culture/2026/08/16/xbox-at-25-how-microsoft-muscled-its-way-into-console-gaming-and-changed-the-industry/ |
+| The making of the Xbox (part 2) | GamesBeat (VentureBeat) | high | https://gamesbeat.com/?p=18691 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| 20 years of Xbox 360 | heise online | high | https://heise.de/-11088392 |
+| The Red Ring of Death: how a billion-dollar reboot changed Xbox forever | Inverse | medium | https://inverse.com/gaming/red-ring-of-death-xbox-360-history |
+| Wireless PlayStation 3 due in November with hefty price tag | Network World (IDG News) | high | https://www.networkworld.com/article/850317/wireless-playstation-3-due-in-november-with-hefty-price-tag.html |
+| Why was the PS3 $599 at launch? | Obsolete Sony (citing iSuppli) | low | https://obsoletesony.substack.com/p/ps3-599-launch-price |
+| Seventh generation of video game consoles | Wikipedia | medium | https://en.wikipedia.org/wiki/Seventh_generation_of_video_game_consoles |
+| 2011 PlayStation Network outage | Wikipedia | medium | https://en.wikipedia.org/wiki/2011_PlayStation_Network_outage |
+| Sony wins opening skirmish in new-gen console war | AFP (via Phys.org) | high | https://phys.org/news/2013-06-sony-skirmish-new-gen-console-war.pdf |
+| How PlayStation won the console wars in 2013 | Inverse | medium | https://www.inverse.com/gaming/ps4-anniversary-10-years |
+| 10 years ago, PlayStation's marketing team won two consecutive console generations | TweakTown | medium | https://www.tweaktown.com/news/91810/10-years-ago-playstations-marketing-team-won-two-consecutive-console-generations/index.html |
+| Microsoft Gaming | Wikipedia | medium | https://en.wikipedia.org/wiki/Microsoft_Gaming |
+| Acquisition of Activision Blizzard by Microsoft | Wikipedia | medium | https://en.wikipedia.org/wiki/Acquisition_of_Activision_Blizzard_by_Microsoft |
+| Sony buys Halo-creator Bungie as video game wars go next level | Fortune | high | https://fortune.com/2022/01/31/bungie-studios-sony-playstation/ |
+| Sony to buy Bungie, developer of the original Halo games, for $3.6 billion | The Week | medium | https://theweek.com/news/1009611/sony-to-buy-bungie-developer-of-the-original-halo-games-for-36-billion |
+
+### BB027 Uber vs. Lyft
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Uber | Wikipedia | medium | https://en.wikipedia.org/wiki/Uber |
+| Timeline of Uber | Wikipedia | medium | https://en.wikipedia.org/wiki/Timeline_of_Uber |
+| Uber | Britannica | high | https://www.britannica.com/topic/Uber |
+| Lyft | Wikipedia | medium | https://en.wikipedia.org/wiki/Lyft |
+| Zimride's founders and the birth of Lyft | TechCrunch | high | https://techcrunch.com/?p=1016560 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Uber's scandals, blunders and PR disasters: the full list | The Irish Times | high | https://www.irishtimes.com/business/technology/uber-s-scandals-blunders-and-pr-disasters-the-full-list-1.3127676 |
+| Collision course: Uber's terrible 2017 | Alternet (The Guardian) | medium | https://www.alternet.org/author/sam-morris- |
+| Uber's terrible, horrible, no good, bad year | The Next Web | medium | https://thenextweb.com/news/ubers-terrible-horrible-no-good-bad-year |
+| What Travis Kalanick's resignation means for Uber, Lyft and you | Fortune | high | https://fortune.com/2017/06/21/uber-ceo-travis-kalanick-resignation-meaning/ |
+| Investors hitch a ride on Lyft's IPO at $72 a share | Associated Press | high | https://komonews.com/news/nation-world/investors-hitch-a-ride-on-lyfts-ipo-at-72-a-share |
+| Lyft prices IPO at $72 a share, valuing company at $24 billion | Fortune | high | https://fortune.com/2019/03/28/lyft-ipo-price-valuation/ |
+| Uber (company) | EBSCO Research Starters | medium | https://www.ebsco.com/research-starters/business-and-management/uber-company |
+| Best stock to buy right now: Uber vs. Lyft | The Motley Fool | medium | https://www.fool.com/investing/2024/12/30/best-stock-to-buy-right-now-uber-vs-lyft |
+| Uber, Lyft spend big, win in California vote about drivers | Associated Press (via PBS NewsHour) | high | https://www.pbs.org/newshour/politics/uber-lyft-spend-big-win-in-california-vote-about-drivers |
+| Lyft takes a back seat to Uber | Voronoi | low | https://www.voronoiapp.com/markets/Lyft-Takes-a-Back-Seat-to-Uber--861 |
+
+### BB028 Facebook vs. Snapchat
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Timeline of Snapchat | Wikipedia | medium | https://en.wikipedia.org/wiki/Timeline_of_Snapchat |
+| Snapchat: an abridged history | Fortune | high | https://fortune.com/2017/02/04/snapchat-abridged-history |
+| The history of Snap, Inc. | Market Realist | medium | https://marketrealist.com/p/snapchat-history-timeline |
+| A decade of Snapchat | Social Samosa | low | https://www.socialsamosa.com/2019/12/decade-samosa-snapchat-history-updates-journey |
+| Facebook's clones attack Snapchat | Bloomberg | high | https://www.bloomberg.com/graphics/2017-snapchats-copycats/ |
+| Why would Facebook bid $3 billion on Snapchat? | TheJournal.ie | medium | https://thejournal.ie/snapchat-facebook-bid-explain-1174796-Nov2013 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Instagram Stories hits 200M users, surpassing Snapchat | TechCrunch | high | https://techcrunch.com/?p=1476471 |
+| Snapchat survives | TechCrunch | high | https://techcrunch.com/2017/05/09/snapchat-survives/amp |
+| Snap shares can't stand the pressure from Instagram Stories | Reuters (via Fortune) | high | https://fortune.com/2017/04/13/snap-shares-instagram-stories/ |
+| Instagram Stories at one | TechCrunch | high | https://techcrunch.com/2017/08/02/instagram-stories-anniversary/amp |
+| Snapchat's Kylie Jenner problem | CNN Money | high | https://money.cnn.com/2018/02/23/technology/snapchat-kylie-jenner/index.html |
+| Why Snap shares got clobbered today | The Motley Fool (via Yahoo Finance) | medium | https://au.finance.yahoo.com/news/why-snap-shares-got-clobbered-202213327.html |
+| Study: Snapchat sees precipitous drop in millennial user sentiment | Marketing Dive | medium | https://www.marketingdive.com/news/study-snapchat-sees-precipitous-drop-in-millennial-user-sentiment/523326/ |
+
+### BB029 TikTok vs. Instagram
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Facebook to acquire Instagram | Facebook (press release) | high | https://about.fb.com/news/2012/04/facebook-to-acquire-instagram/ |
+| Facebook bought Instagram because it was scared of Twitter and Google | CNBC | high | https://www.cnbc.com/2019/09/24/facebook-bought-instagram-because-it-was-scared-of-twitter-and-google.html |
+| Musical.ly | Wikipedia | medium | https://en.wikipedia.org/wiki/Musical.ly |
+| TikTok timeline | dot.la | medium | https://dot.la/tag/huawei |
+| Douyin | Wikipedia | medium | https://en.wikipedia.org/wiki/Douyin |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| TikTok says 1 billion people use the app each month | CNBC | high | https://www.cnbc.com/2021/09/27/tiktok-reaches-1-billion-monthly-users.html |
+| TikTok claims the app now tops 1 billion monthly active users | Variety (via Yahoo) | medium | https://www.yahoo.com/now/tiktok-claims-app-now-tops-143907229.html |
+| Lasso (video sharing app) | Wikipedia | medium | https://en.wikipedia.org/wiki/Lasso_(video_sharing_app) |
+| TikTok reached 1 billion monthly active users | TechCrunch | high | https://techcrunch.com/2021/09/27/tiktok-reached-1-billion-monthly-active-users |
+| TikTok reaches 1 billion monthly users worldwide | GSMArena | medium | https://m.gsmarena.com/tiktok_reaches_1_billion_monthly_users_worldwide-news-51154.php |
+| TikTok had an incredibly wild whirlwind of a weekend | CNN (via KVIA) | high | https://kvia.com/news/business-technology/cnn-business-consumer/2025/01/21/tiktok-had-an-incredibly-wild-whirlwind-of-a-weekend/ |
+| Instagram | Britannica Money | high | https://www.britannica.com/money/Instagram |
+| TikTok | Wikipedia | medium | https://en.wikipedia.org/wiki/TikTok |
+| TikTok debate | Britannica ProCon | high | https://britannica.com/procon/TikTok-debate/Discussion-Questions |
+| President Trump's executive order halts TikTok ban | Holland & Knight | high | https://www.hklaw.com/en/insights/publications/2025/01/president-trumps-executive-order-halts-tiktok-ban |
+
+### BB030 Netscape vs. Microsoft
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Release of Netscape Navigator 1.0 | EBSCO Research Starters | medium | https://ebsco.com/research-starters/computer-science/release-netscape-navigator-10 |
+| How Netscape Navigator won and then lost the World Wide Web | Popular Mechanics (via Yahoo) | medium | https://news.yahoo.com/netscape-navigator-won-then-lost-143000538.html |
+| What the Internet was like in 1995 | Cybercultural | medium | https://cybercultural.com/p/internet-1995/ |
+| How Netscape lit the web on fire | ZME Science | medium | https://www.zmescience.com/tech/how-netscape-lit-the-web-on-fire-and-then-watched-the-house-burn-down |
+| Netscape: remembering the internet's Big Bang, 30 years later | The Hill (via AOL) | medium | https://www.aol.com/news/opinion-netscape-remembering-internet-big-140000148.html |
+| Plaintiffs' proposed findings: the success of Microsoft's effort | U.S. Department of Justice (court filing) | high | https://www.justice.gov/sites/default/files/atr/legacy/2006/04/11/v-h.pdf |
+| Browser wars | Computer History Museum | high | https://www.computerhistory.org/revolution/the-web/20/389 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| The browser wars | TechSpot | medium | https://www.techspot.com/review/2077-best-video-converters/ |
+| The history of the browser wars | The History of the Web | medium | https://thehistoryoftheweb.com/Browser-Wars/ |
+| Microsoft, DOJ timeline | CNNMoney | high | https://money.cnn.com/1999/02/16/technology/microsoft_chronology/ |
+| Key dates in Microsoft case | Associated Press (via Fox News) | high | https://www.foxnews.com/story/key-dates-in-microsoft-case.amp |
+| 1998: the open web with Mozilla | Cybercultural | medium | https://cybercultural.com/p/1998-mozilla-w3c-dom-wasp/ |
+| eWEEK 30: Netscape Navigator browser introduces millions to web surfing | eWEEK | high | https://www.eweek.com/enterprise-apps/eweek-30-netscape-navigator-browser-introduces-millions-to-web-surfing/ |
+| Justice Department files antitrust suit against Microsoft | U.S. Department of Justice | high | https://www.justice.gov/archive/atr/public/press_releases/1998/1764.htm |
+| Microsoft will vigorously defend principle of innovation | Microsoft (press release) | high | https://news.microsoft.com/1998/05/18/microsoft-will-vigorously-defend-principle-of-innovation/ |
+| Microsoft antitrust case timeline | The Daily Herald (Everett) | high | https://heraldnet.com/business/microsoft-antitrust-case-timeline |
+| Netscape takes aim at Microsoft | InternetNews | medium | https://www.internetnews.com/it-management/netscape-takes-aim-at-microsoft |
+
+### BB031 eBay vs. PayPal
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| eBay | EBSCO Research Starters | medium | https://www.ebsco.com/research-starters/business-and-management/ebay/ |
+| eBay at 20 | eBay Inc. | high | https://www.ebayinc.com/ebay20/ |
+| Timeline of PayPal | Wikipedia | medium | https://en.wikipedia.org/wiki/Timeline_of_PayPal |
+| PayPal Inc. history | FundingUniverse (International Directory of Company Histories) | medium | https://www.fundinguniverse.com/company-histories/paypal-inc-history/ |
+| The past, present and future of PayPal | Plaid | medium | https://fin.plaid.com/articles/the-past-present-and-future-of-paypal |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| PayPal | Britannica Money | high | https://www.britannica.com/money/PayPal |
+| Throwback Thursday: PayPal's biggest days in history | PYMNTS | medium | https://www.pymnts.com/in-depth/2015/throwback-thursday-paypals-biggest-days-in-history/ |
+| PayPal | Wikipedia | medium | https://en.wikipedia.org/wiki/PayPal |
+| eBay to acquire PayPal (Form 8-K exhibit) | eBay Inc. (SEC filing) | high | https://www.sec.gov/Archives/edgar/data/0001065088/000089161802003151/f82834exv99w3.txt |
+| PayPal makes big splash on first day of trading after eBay spinoff | Fortune | high | https://fortune.com/2015/07/20/paypal-ebay-split-valuation/ |
+| The times PayPal and eBay disagreed | American Banker | high | https://www.americanbanker.com/payments/list/6-times-paypal-and-ebay-butted-heads |
+| eBay-PayPal breakup set for July | AFP (via Phys.org) | high | https://phys.org/news/2015-06-ebay-paypal-breakup-july.pdf |
+| eBay to intermediate payments on its marketplace platform | eBay Inc. | high | https://www.ebayinc.com/stories/news/13118 |
+| eBay to replace PayPal with Adyen | MacRumors | medium | https://www.macrumors.com/2018/02/01/ebay-replace-paypal-with-adyen/ |
+| eBay to replace PayPal with Adyen: what it means for you | Which? | high | https://www.which.co.uk/news/2018/02/ebay-to-replace-paypal-with-adyen-what-it-means-for-you/ |
+| eBay dumps PayPal after 15 years together | IT Pro | medium | https://www.itpro.com/uk/business-strategy/30439/ebay-dumps-paypal-after-15-years-together |
+
+### BB032 Napster vs. The Major Labels
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Napster is released | EBSCO Research Starters | medium | https://ebsco.com/research-starters/computer-science/napster-released |
+| Napster | Wikipedia | medium | https://en.wikipedia.org/wiki/Napster |
+| Napster facts | Mental Floss | medium | https://www.mentalfloss.com/culture/internet/napster-facts |
+| It's been 25 years since Napster launched | Associated Press (via Yahoo) | high | https://ca.news.yahoo.com/25-years-since-napster-launched-100154339.html |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Napster | Encyclopedia.com | medium | https://www.encyclopedia.com/economics/encyclopedias-almanacs-transcripts-and-maps/napster |
+| Metallica v. Napster, Inc. | Wikipedia | medium | https://en.wikipedia.org/wiki/Metallica_v._Napster,_Inc. |
+| The death spiral of Napster begins | History.com | medium | https://www.history.com/this-day-in-history/March-6/the-death-spiral-of-napster-begins |
+| Napster (archived) | University of North Texas web archive (Wikipedia) | medium | https://webarchive.library.unt.edu/web/20160706103509/https://en.wikipedia.org/wiki/Napster |
+| Napster was forced to shut down by court order 25 years ago | AOL | medium | https://www.aol.com/articles/napster-forced-shut-down-court-195007783.html |
+| The rise and fall of Napster | Rochester Institute of Technology (student project) | low | https://www.csh.rit.edu/~emaxsaun/misc/finalproject/risefall.html |
+| Napster at 25 | Associated Press (via The Spectrum) | high | https://pressreader.com/usa/the-spectrum-daily-news/20240605/281552296001332 |
+| Napster (Wikipedia selection) | EPFL (Wikipedia for Schools archive) | medium | https://dlab.epfl.ch/wikispeedia/wpcd/wp/n/Napster.htm |
+| Napster officially done | Rolling Stone | high | https://www.rollingstone.com/music/music-news/napster-officially-done-250572/ |
+| Apple launches the iTunes Music Store | Apple (press release) | high | https://www.apple.com/au/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store |
+| iTunes' 10th anniversary | Rolling Stone | high | https://www.rollingstone.com/culture/culture-news/itunes-10th-anniversary-how-steve-jobs-turned-the-industry-upside-down-68985/ |
+| Pay for play | University of Oregon (open textbook) | medium | https://opentext.uoregon.edu/payforplay/?p=52 |
+| After Napster, the music industry winds up humming | CBS News | high | https://www.cbsnews.com/news/after-napster-the-music-industry-winds-up-humming |
+| The U.S. music industry made more money from streaming than CD sales last year | The Week | medium | https://theweek.com/speedreads/545137/music-industry-made-more-money-from-online-streaming-than-cd-sales-last-year |
+
+### BB033 IBM vs. UNIVAC
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| UNIVAC I | Wikipedia | medium | https://en.wikipedia.org/wiki/UNIVAC_I |
+| UNIVAC | Wikipedia | medium | https://en.wikipedia.org/wiki/UNIVAC |
+| UNIVAC I becomes the first commercial electronic computer | EBSCO Research Starters | medium | https://www.ebsco.com/research-starters/history/univac-i-becomes-first-commercial-electronic-computer |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Key events in the development of the UNIVAC | HistoryofInformation.com | medium | https://historyofinformation.com/detail.php?entryid=839 |
+| The entrance of IBM, 1952 | History of Computer Communications | medium | https://historyofcomputercommunications.info/section/2.16/The-Entrance-of-IBM-1952/ |
+| Post-war computing (lecture slides) | Carnegie Mellon University | medium | https://www.cs.cmu.edu/~15292/assets/slides/06-PostWarComputing.pdf |
+| The IBM 650 | IBM | high | https://www.ibm.com/history/650 |
+| Early popular computers, 1950-1970 | Engineering and Technology History Wiki (IEEE) | high | https://ethw.org/Early_Popular_Computers%2C_1950_-_1970 |
+| IBM in the computer era | Minnesota Computing History | medium | https://mncomputinghistory.com/ibm-in-the-computer-era/ |
+| IBM enters electronic computing (lecture notes) | Memorial University of Newfoundland | medium | https://www.cs.mun.ca/~harold/Courses/Old/CS1400.W16/Diary/part3.pdf |
+| The IBM System/360 | IBM | high | https://www.ibm.com/history/system-360 |
+| Building the System/360 mainframe nearly destroyed IBM | IEEE Spectrum | high | https://spectrum.ieee.org/building-the-system360-mainframe-nearly-destroyed-ibm |
+| Fifty years on, a mainframer remembers | InfoWorld | high | https://www.infoworld.com/article/2610683/mainframes/fifty-years-on--mainframer-remembers--a-fantastic-time-to-be-an-engineer-.html |
+| UNIVAC | University of Zagreb (course page) | low | https://web.math.pmf.unizg.hr/~nela/prteme/Univac |
+| BUNCH | Wikipedia | medium | https://en.wikipedia.org/wiki/BUNCH |
+| Unisys Corporation logo | Computer History Museum | high | https://www.computerhistory.org/revolution/early-computer-companies/5/106/458 |
+
+### BB034 Tesla vs. Detroit
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Tesla's history | Quartz | medium | https://qz.com/tesla-elon-musk-ev-auto-industry-history-1851366760/slides/3 |
+| History of Tesla, Inc. | Wikipedia | medium | https://en.wikipedia.org/wiki/History_of_Tesla,_Inc. |
+| Tesla gets loan approval from US Department of Energy | Tesla (press release) | high | https://ir.tesla.com/press-release/tesla-gets-loan-approval-us-department-energy |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Key events in the history of Tesla Motors | Associated Press (via Yahoo) | high | https://www.yahoo.com/news/key-events-history-tesla-motors-224901012.html |
+| Tesla is a new kind of car company, sort of | Reuters (via NBC News) | high | https://www.nbcnews.com/id/wbna37983906 |
+| Tesla, Inc. | Wikipedia | medium | https://en.wikipedia.org/wiki/Tesla,_Inc. |
+| Tesla Model S | Wikipedia | medium | https://en.wikipedia.org/wiki/Tesla_Model_S |
+| Tesla Model 3 reservations timeline | Electrek | medium | https://electrek.co/2016/04/03/tesla-model-3-reservations-timeline/ |
+| GM delivers its first new electric cars in Tesla's backyard | CNNMoney | high | https://money.cnn.com/2016/12/13/technology/chevy-bolt-tesla-launch/ |
+| GM's Chevy Bolt just officially beat Tesla to market | The Motley Fool | medium | https://www.fool.com/investing/2016/12/14/general-motors-chevy-bolt-just-officially-beat-tes.aspx |
+| Riding hopes for Model 3, Tesla overtakes Ford in market value | NPR (via KCUR) | high | https://www.kcur.org/2017-04-04/riding-hopes-for-model-3-tesla-overtakes-ford-in-market-value |
+| Tesla overtakes GM as America's most valuable automaker | Reuters (via Fortune) | high | https://fortune.com/2017/04/10/tesla-gm-market-value-stock/ |
+| Tesla Model 3 | Wikipedia | medium | https://en.wikipedia.org/wiki/Tesla_Model_3 |
+| Ford's Model e losses | Detroit Free Press (via ArcaMax) | medium | https://www.arcamax.com/homeandleisure/automotive/automotivenews/s-3188028-p3 |
+| Inside America's electric vehicle whiplash | Axios | high | https://www.axios.com/2024/01/19/ev-cars-ford-lightning-gm-chevy-blazer-cuts |
+| GM slow-rolls its all-EV aspirations | E&E News | high | https://www.eenews.net/articles/gm-slow-rolls-its-all-ev-aspirations/ |
+
+### BB035 SpaceX vs. Blue Origin
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Blue Origin, NASA, and New Space (A) | Harvard Business School case | high | https://economicsofspace.hbs.harvard.edu/resource/view-blue-origin |
+| What is Blue Origin? | TechTarget | medium | https://whatis.techtarget.com/definition/Blue-Origin |
+| SpaceX | Wikipedia | medium | https://en.wikipedia.org/wiki/SpaceX |
+| How SpaceX became NASA's go-to ride into orbit | National Geographic | high | https://www.nationalgeographic.com/science/article/how-spacex-became-nasas-go-to-ride-orbit |
+| SpaceX and commercial resupply | University of Illinois Business Law Journal | medium | https://publish.illinois.edu/illinoisblj/?p=3381559 |
+| Timeline: SpaceX's steps to human spaceflight | Aviation Week | high | https://aviationweek.com/space/timeline-spacexs-steps-human-spaceflight-0 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Blue Origin makes historic reusable rocket landing | Space.com | high | https://www.space.com/31202-blue-origin-historic-private-rocket-landing.html |
+| Bezos's Blue Origin success | Fortune | high | https://fortune.com/2016/04/02/bezos-blue-origin-success/ |
+| Bezos tweet to Musk over SpaceX landing | KitGuru | medium | https://www.kitguru.net/channel/generaltech/jon-martindale/amazons-bezos-sends-snarky-tweet-to-musk-over-space-x-landing/ |
+| Bezos jabs SpaceX after landing | TechCrunch | high | https://techcrunch.com/?p=1254643 |
+| Used SpaceX rocket launches satellite then lands in historic first reflight | Scientific American (Space.com) | high | https://www.scientificamerican.com/article/used-spacex-rocket-launches-satellite-then-lands-in-historic-1st-reflight/ |
+| The 20 most memorable SpaceX missions | Space.com | high | https://www.space.com/spacex-most-memorable-missions-photos |
+| Blue Origin protests NASA's Moon lander contract with SpaceX | Axios | high | https://www.axios.com/2021/04/27/blue-origin-nasa-spacex-moon-lander-contract |
+| GAO denies Blue Origin's protest | GeekWire (via Yahoo) | high | https://news.yahoo.com/gao-denies-blue-origin-protest-185057866.html |
+| Blue Origin Federation v. United States | Wikipedia | medium | https://en.wikipedia.org/wiki/Blue_Origin_v._United_States_%26_Space_Exploration_Technologies_Corp. |
+| Blue Origin | Wikipedia | medium | https://en.wikipedia.org/wiki/Blue_Origin |
+| NASA picks Blue Origin to build lunar landers | Associated Press (via PBS) | high | https://www.pbs.org/newshour/science/nasa-picks-bezos-blue-origin-to-build-lunar-landers-for-moonwalkers |
+| NASA awards Blue Origin $3.4 billion Artemis moon lander contract | Spaceflight Now (CBS News) | high | https://spaceflightnow.com/2023/05/19/nasa-awards-blue-origin-3-4-billion-artemis-moon-lander-contract/ |
+| Jeff Bezos' New Glenn rocket reaches orbit on first test flight | Associated Press (via NPR) | high | https://www.npr.org/2025/01/16/nx-s1-5262306/blue-origin-bezos-launch |
+| New Glenn NG-1 mission | Blue Origin | high | https://www.blueorigin.com/news/new-glenn-ng-1-mission |
+| Progress and pressure in reusable launch vehicles | Aerospace America (AIAA) | high | https://aerospaceamerica.aiaa.org/year-in-review/progress-and-pressure-in-reusable-launch-vehicles/ |
+
+### BB036 DoorDash vs. Uber Eats vs. Grubhub
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| DoorDash | Wikipedia | medium | https://en.wikipedia.org/wiki/DoorDash |
+| Grubhub | Wikipedia | medium | https://en.wikipedia.org/wiki/Grubhub |
+| GrubHub Inc. Form 10-K for 2015 | U.S. SEC | high | https://www.sec.gov/Archives/edgar/data/0001594109/000156459016013426/grub-10k_20151231.htm |
+| GrubHub, Uber Eats will be the food delivery gatekeepers | Bloomberg | high | https://www.bloomberg.com/gadfly/articles/2018-02-09/grubhub-uber-eats-to-be-food-delivery-gatekeepers |
+| Grubhub competitors | Productmint | low | https://productmint.com/?p=3998 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| New services disrupt restaurant delivery landscape | Nation's Restaurant News | high | https://www.nrn.com/technology/new-services-disrupt-restaurant-delivery-landscape |
+| Food delivery app report | Business of Apps | medium | https://businessofapps.com/?p=60833 |
+| Yum! Brands Form 10-Q, Q3 2018 | U.S. SEC | high | https://www.sec.gov/Archives/edgar/data/0001041061/000104106118000052/yum-9302018x10q.htm |
+| DoorDash signs definitive agreement to acquire Caviar | Square (press release) | high | https://squareup.com/us/en/press/doordash-acquires-caviar |
+| DoorDash bulks up by buying rival Caviar | Fortune | high | https://fortune.com/2019/08/01/doordash-buys-caviar/ |
+| CEO Tony Xu builds DoorDash into leading third-party delivery brand | Nation's Restaurant News | high | https://nrn.com/node/391931 |
+| Grubhub to be acquired for $7.3 billion | Bloomberg (via Fortune) | high | https://fortune.com/2020/06/10/grubhub-acquired-just-eat-uber-food-delivery/ |
+| Uber agrees to buy Postmates for $2.65 billion in stock | CNBC | high | https://www.cnbc.com/2020/07/06/uber-buys-postmates-food-delivery-service.html |
+| Uber gobbles up Postmates in $2.65 billion bet on food delivery | NPR | high | https://www.npr.org/sections/coronavirus-live-updates/2020/07/06/887961123/uber-gobbles-up-postmates-in-2-65-billion-bet-on-food-delivery |
+| Food delivery service industry | EBSCO Research Starters | medium | https://www.ebsco.com/research-starters/business-and-management/food-delivery-service-industry |
+| Just Eat Takeaway finally offloads Grubhub, sells to Wonder for $650M | TechCrunch | high | https://techcrunch.com/2024/11/12/just-eat-takeaway-sells-grubhub-to-wonder-for-650-million |
+| Wonder finalizes acquisition of Grubhub for $650 million | Nation's Restaurant News | high | https://nrn.com/node/438297 |
+
+### BB037 Tinder vs. Bumble vs. Match
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| How Match Group grew but let Bumble get away | Business Insider | high | https://businessinsider.in/tech/news/how-tinder-and-hinge-owner-match-group-grew-to-have-the-countryaposs-biggest-monopoly-on-online-dating-but-let-bumble-get-away/amp_slidelist/80672547.cms |
+| Tinder (app) | Wikipedia | medium | https://en.wikipedia.org/wiki/Tinder_(app) |
+| In Tinder vs. Bumble, a Texas showdown takes shape | D CEO Magazine | medium | https://www.dmagazine.com/publications/d-ceo/2018/july/in-tinder-vs-bumble-a-texas-showdown-takes-shape/ |
+| Tinder and Bumble are seriously at war | New York Times (via WRAL) | high | https://www.wral.com/story/tinder-and-bumble-are-seriously-at-war/17465204/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Bumble | Wikipedia | medium | https://en.wikipedia.org/wiki/Bumble |
+| Two of the world's most popular dating apps are seriously at war | New York Times (via Boston.com) | high | https://www.boston.com/culture/business/2018/04/08/two-of-the-worlds-most-popular-dating-apps-are-seriously-at-war |
+| Match Group | Wikipedia | medium | https://en.wikipedia.org/wiki/Match_Group |
+| Battle of the dating apps: Tinder sues Bumble | Berkeley Law (The Network) | medium | https://sites.law.berkeley.edu/thenetwork/2018/04/17/battle-of-the-dating-apps-tinder-sues-bumble-in-federal-court |
+| Match Group and Bumble settle litigation | Match Group (press release) | high | https://mtch.com/?p=2171 |
+| Whitney Wolfe Herd | Wikipedia | medium | https://en.wikipedia.org/wiki/Whitney_Wolfe_Herd |
+| Bumble's new CEO is already leaving | Fortune | high | https://fortune.com/2025/01/17/bumble-ceo-lidiane-jones-resignation-whitney-wolfe-herd/ |
+| Bumble layoffs surprise analysts | Fortune | high | https://fortune.com/2025/06/25/bumble-layoffs-surprise-jpmorgan-analysts/ |
+| The dating app wars: Hinge booms as Bumble users drop | The Independent (via AOL) | medium | https://www.aol.com/dating-app-wars-hinge-booms-193630207.html |
+| Bumble lays off employees amid restructuring | Deseret News | medium | https://www.deseret.com/business/2025/06/27/bumble-lays-off-employees-amid-restructuring |
+
+### BB038 OpenAI vs. Google
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| OpenAI | Encyclopaedia Britannica | high | https://britannica.com/topic/OpenAI |
+| Microsoft invests $1 billion in OpenAI in new multiyear partnership | TechCrunch | high | https://techcrunch.com/2019/07/22/microsoft-invests-1-billion-in-openai-in-new-multiyear-partnership/ |
+| What is OpenAI? | TechTarget | medium | https://www.techtarget.com/news/What-is-OpenAI/834412/ |
+| The Transformer paper and its startups | CB Insights | medium | https://www.cbinsights.com/research/google-transformer-startups-openai/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Microsoft invests $1 billion in partnership with OpenAI | Bloomberg (via Fortune) | high | https://fortune.com/2019/07/22/microsoft-openai-partnership/ |
+| A journey of OpenAI | Analytics India Magazine | medium | https://analyticsindiamag.com/global-tech/kiss-me-transformer-a-journey-of-openai |
+| Microsoft officially throws down a $10 billion investment | Bloomberg (via Fortune) | high | https://fortune.com/2023/01/23/microsoft-investing-10-billion-open-ai-chatgpt/ |
+| Google's Bard ad error | Quartz | high | https://qz.com/google-bard-rival-microsoft-chatgpt-ad-error-1850092796 |
+| Google shares drop $100 billion after its new AI chatbot makes a mistake | NPR | high | https://www.npr.org/2023/02/09/1155650909/google-chatbot--error-bard-shares |
+| Gemini (chatbot) | Wikipedia | medium | https://en.wikipedia.org/wiki/Gemini_(chatbot) |
+| Google drops Bard for Gemini | Associated Press (via Fortune) | high | https://fortune.com/2024/02/08/google-bard-gemini-chatbot-ai-advanced/ |
+| Google ditched Bard and launched Gemini | Laptop Mag | medium | https://www.laptopmag.com/ai/google-ditched-bard-and-launched-gemini-ai-this-year-but-can-it-beat-chatgpt |
+| Google's AI Overview broke the internet this year | Laptop Mag | medium | https://www.laptopmag.com/ai/googles-ai-overview-broke-the-internet-this-year-is-ai-ready-to-replace-search |
+| Google I/O 2024: AI Overviews | TechRepublic | medium | https://www.techrepublic.com/de/article/google-io-2024-highlights/ |
+| AI platform updates | Momentic | low | https://momenticmarketing.com/ai-updates?before=2025-04 |
+| OpenAI faces its toughest challenger yet | Axios | high | https://www.axios.com/2025/11/25/google-gemini-openai-chatgpt-anthropic-claude |
+| Sam Altman declares 'Code Red' as Google's Gemini surges | Fortune | high | https://fortune.com/2025/12/02/sam-altman-declares-code-red-google-gemini-ceo-sundar-pichai/ |
+
+### BB039 Warby Parker vs. Luxottica
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Warby Parker tries to re-focus eyeglass industry | Marketplace (APM) | high | https://www.marketplace.org/2013/01/15/business/warby-parker-tries-re-focus-eyeglass-industry |
+| Warby Parker's prescription for disrupting four-eyed fashion | Harvard Business School Digital Initiative | low | https://d3.harvard.edu/platform-rctom/submission/warby-parkers-prescription-for-disrupting-four-eyed-fashion/ |
+| Warby Parker | Wikipedia | medium | https://en.wikipedia.org/wiki/Warby_Parker |
+| Dave Gilboa and Neil Blumenthal: a vision for business | CNBC | high | https://www.cnbc.com/warby-parkers-dave-gilboa-and-neil-blumenthal-a-vision-for-business/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| What eyewear startup Warby Parker sees that others don't | Knowledge at Wharton | high | https://knowledge.wharton.upenn.edu/article/what-eyewear-startup-warby-parker-sees-that-others-dont/ |
+| Warby Parker founders | Fortune | high | https://dc.fortune.com/2019/05/30/warby-parker-founders |
+| Warby Parker: disrupting the eyewear industry | Harvard Business School Digital Initiative | medium | https://d3.harvard.edu/platform-rctom/submission/warby-parker-disrupting-the-eyewear-industry/ |
+| EssilorLuxottica | Wikipedia | medium | https://en.wikipedia.org/wiki/EssilorLuxottica |
+| Warby Parker ends debut with US$6.1B market value | Bloomberg (via BNN Bloomberg) | high | https://www.bnnbloomberg.ca/warby-parker-ends-debut-with-us-6-1b-market-value-1.1659294 |
+| Warby Parker opens at $54.05 per share in public debut | CNBC | high | https://www.cnbc.com/2021/09/29/warby-parker-direct-listing-wrby-starts-trading-on-the-nyse.html |
+| How Ray-Ban maker EssilorLuxottica's empire dominated | Fortune | high | https://fortune.com/europe/2025/06/04/essilorluxottica-ray-ban-oakley-med-tech-vision/ |
+| Warby Parker partners with Google to develop intelligent eyewear | Warby Parker (press release) | high | https://www.nasdaq.com/press-release/warby-parker-partners-google-develop-intelligent-eyewear-2025-05-20 |
+| Google and Warby Parker glasses deal | The Register | high | https://theregister.com/2025/05/21/google_warby_parker_glass |
+| Meta sold over 7 million smart glasses last year | Road to VR | medium | https://roadtovr.com/?p=223922 |
+
+### BB040 Meta vs. Google
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Google Glass | Wikipedia | medium | https://en.wikipedia.org/wiki/Google_Glass |
+| Google pulls sales of Glass | Dezeen | medium | https://www.dezeen.com/2015/01/16/google-ceases-glass-sales-reorganise-headset-development-augmented-reality/ |
+| Google Glass Explorer program ends as Tony Fadell takes over | The Next Web | medium | https://thenextweb.com/news/bbc-google-abandon-glass-explorer-program-next-week |
+| Google Glass halts sales as Tony Fadell takes over | Android Authority | medium | https://androidauthority.com/google-glass-halt-sales-tony-fadell-580826 |
+| Facebook's Ray-Ban Stories: a solution in search of a problem | Modern Retail | high | https://www.modernretail.co/platforms/a-solution-in-search-of-a-problem-facebooks-ray-ban-stories-are-the-fashionable-smart-glasses-that-consumers-still-might-not-want/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Ray-Ban Meta smart glasses | Wikipedia | medium | https://en.wikipedia.org/wiki/Ray-Ban_Stories |
+| Meta expands AI glasses line in a bet on the future | AFP (via Inquirer) | high | https://business.inquirer.net/547708/meta-expands-ai-glasses-line-in-a-bet-on-the-future |
+| Ray-Ban and Facebook introduce Ray-Ban Stories | Meta (company blog) | high | https://tech.facebook.com/ar-vr/2021/09/ray-ban-and-facebook-introduce-ray-ban-stories-first-generation-smart-glasses |
+| Why Meta's Ray-Ban smart glasses haven't caught on | Quartz | medium | https://qz.com/why-meta-s-ray-ban-smart-glasses-haven-t-caught-on-a-ye-1849519087 |
+| Ray-Ban Meta | VR AR Wiki | low | https://vrarwiki.com/wiki/Ray-Ban |
+| Ray-Ban Meta glasses have sold 2 million units | UploadVR | medium | https://uploadvr.com/ray-ban-meta-glasses-sold-2-units-production-to-be-vastly-increased |
+| Google is making AI glasses with Warby Parker | Entrepreneur | medium | https://www.entrepreneur.com/business-news/google-is-developing-ai-smart-glasses-with-warby-parker/492015 |
+| Google shows off Android XR-based glasses | TechCrunch | high | https://techcrunch.com/2025/05/20/google-shows-off-android-xr-based-glasses-announces-warby-parker-team-up |
+| Google commits $150M to develop AI glasses with Warby Parker | TechCrunch | high | https://techcrunch.com/2025/05/20/google-commits-150m-to-develop-ai-glasses-with-warby-parker/ |
+| Meta Ray-Ban Display | Meta (company blog) | high | https://www.meta.com/blog/meta-ray-ban-display-ai-glasses-connect-2025/ |
+| Meta unveils new Ray-Ban as part of expanded AI glasses line | AFP (via Philstar) | high | https://www.philstar.com/gadgets/2025/09/18/2473765/meta-unveils-new-ray-ban-part-expanded-ai-glasses-line/amp/ |
+| Meta sold over 7 million smart glasses last year | Road to VR | medium | https://roadtovr.com/?p=223922 |
+
+### Phase 3 caveats
+
+- BB034 treats GM and Ford as one 'Detroit' side, and BB037 treats Tinder and the rest of Match Group as separate players although Match Group owns Tinder. Both are labeled simplifications in the campaign notes.
+- BB036 market shares come from different research firms (Second Measure, Edison Trends) that disagree; the game uses its own abstraction.
+- BB038 notes that Anthropic, maker of Claude (used to help build this game), also competes in the AI market but is not a side.
+- Several sources are rated low (a course page on UNIVAC, Productmint, Momentic, VR AR Wiki) and back only minor dates or details; each has a higher-rated source alongside it in the same round or is flagged for the human fact-check.
+- Road to VR reports EssilorLuxottica's 2025 smart-glasses total from its fourth-quarter 2025 results; the exact publication date was not captured in the source record.

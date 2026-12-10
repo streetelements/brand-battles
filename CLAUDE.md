@@ -26,6 +26,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 
 ## Campaign rules
 - Campaigns, scenarios and collections are separate entities. A campaign run never resets to historical conditions: each scenario starts from the carried state plus that scenario's `campaignEntry` rules. Historical external events stay fixed (quietWeight 0); company decisions and outcomes stay dynamic. Never force the historical winner.
+- Campaign entry rules (`campaignEntry`) must never take cash: a stage could open with no affordable move. Use ongoing costs (fixedCostCents) or non-cash stats instead (enforced by test). Large `cashCents` extras on later-stage purchases also break careful play; prefer distribution or fixed-cost effects.
 - Three-way battles: list a third company as `C` in the generator; every company the player doesn't control acts each round (`extraRivalIds`, RNG namespace `rival:<id>`). Per-round options are capped at 16.
 - Label four kinds of content distinctly: documented facts (cited), estimated historical conditions (calibration), normalized gameplay values, player-generated alternative history.
 - Ads: only via `AdSlot` at transitions, never inside a decision; inert until an approved network is configured; classroom and premium are ad-free.

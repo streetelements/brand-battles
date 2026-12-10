@@ -312,7 +312,7 @@ export function ScenarioLibrary() {
     (!f.time || timeBand(s.estimatedMinutes) === f.time) && (!f.kind || (f.kind === 'historic') === !s.fictional));
   const sel = (k: keyof typeof f, label: string, values: string[]) => (
     <label>{label}
-      <select className="input" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })}>
+      <select className="input" aria-label={label} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })}>
         <option value="">Any</option>{values.map((v) => <option key={v} value={v}>{v}</option>)}
       </select>
     </label>

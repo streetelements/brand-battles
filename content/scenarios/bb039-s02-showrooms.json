@@ -1,0 +1,1759 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb039-s02-showrooms",
+  "slug": "bb039-s02-showrooms",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB039",
+  "scenarioId": "BB039-S02",
+  "title": "Showrooms",
+  "subtitle": "2012 to 2013: the online brand opens a store.",
+  "industry": "Eyewear",
+  "era": "2012-2013",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "warby-parker",
+      "name": "Warby Parker",
+      "tagline": "$95 glasses, sold online first.",
+      "playable": true,
+      "color": "#1D4E89",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 5000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 3200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "warby-parker/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "luxottica",
+      "name": "Luxottica",
+      "tagline": "Ray-Ban, LensCrafters, Sunglass Hut and much more.",
+      "playable": true,
+      "color": "#7A1F2B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "luxottica/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other eyewear sellers",
+      "tagline": "Independent opticians, Costco, online sellers and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "value",
+      "name": "Value seekers",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 15000
+    },
+    {
+      "id": "style",
+      "name": "Style buyers",
+      "weightBp": 4000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "insured",
+      "name": "Insurance-covered buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 7000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": -100000,
+      "target": 6300000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9850,
+      "target": 12450,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9800,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb039s2-r1",
+      "title": "7,000 Stores",
+      "date": "2012",
+      "brief": "2012. Luxottica runs more than 7,000 stores and owns Ray-Ban, Oakley and Oliver Peoples.",
+      "sideBriefs": {
+        "warby-parker": "2012. People want to try frames on.",
+        "luxottica": "2012. Your stores are everywhere."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb039s2-r1-war-1",
+          "title": "Office showroom",
+          "text": "Try on in person.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "office",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Learning.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-war-2",
+          "title": "Online only",
+          "text": "Asset-light.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limits.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-war-3",
+          "title": "Partner shops",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-war-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-lux-1",
+          "title": "Store network",
+          "text": "Your edge.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "stores",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-lux-2",
+          "title": "Discounts",
+          "text": "Value.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-lux-3",
+          "title": "Online",
+          "text": "Your own site.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cannibalization.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r1-lux-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb039s2-r2",
+      "title": "Frames for Less",
+      "date": "January 2013",
+      "brief": "January 2013. National radio covers the $95 challenger to Luxottica.",
+      "sideBriefs": {
+        "warby-parker": "2013. Customers are switching from Ray-Bans.",
+        "luxottica": "2013. Reporters are comparing your prices to $95."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb039s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb039s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb039s2-r2-war-1",
+          "title": "Tell the price story",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "story",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-war-2",
+          "title": "Quiet growth",
+          "text": "Word of mouth.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-war-3",
+          "title": "More styles",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Inventory.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-war-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-lux-1",
+          "title": "Brand value",
+          "text": "Quality.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-lux-2",
+          "title": "Cheaper lines",
+          "text": "Value.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-lux-3",
+          "title": "Advertise brands",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r2-lux-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb039s2-r3",
+      "title": "First Store",
+      "date": "April 2013",
+      "brief": "April 2013. After a SoHo pop-up, Warby Parker signs a lease for its first store.",
+      "sideBriefs": {
+        "warby-parker": "2013. An online brand opening a store. Risky or smart?",
+        "luxottica": "2013. Now they want your customers in person too."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb039s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb039s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb039s2-r3-war-1",
+          "title": "Open a store",
+          "text": "SoHo.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "store",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Retail costs.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-war-2",
+          "title": "More pop-ups",
+          "text": "Test.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Temporary.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-war-3",
+          "title": "Stay online",
+          "text": "Asset-light.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limits.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-war-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "warby-parker"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-lux-1",
+          "title": "Store service",
+          "text": "Defend.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-lux-2",
+          "title": "Promotions",
+          "text": "Value.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-lux-3",
+          "title": "Expand chains",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        },
+        {
+          "id": "bb039s2-r3-lux-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "luxottica"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "warby-parker-ads",
+      "label": "Runs a big campaign",
+      "headline": "Warby Parker launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "warby-parker"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "warby-parker-launch",
+      "label": "Launches something new",
+      "headline": "Warby Parker launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "warby-parker"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "warby-parker-reach",
+      "label": "Expands its reach",
+      "headline": "Warby Parker expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "warby-parker"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "warby-parker-price",
+      "label": "Cuts prices",
+      "headline": "Warby Parker cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "warby-parker"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "warby-parker-cut",
+      "label": "Trims costs",
+      "headline": "Warby Parker trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "warby-parker"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "luxottica-ads",
+      "label": "Runs a big campaign",
+      "headline": "Luxottica launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "luxottica"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "luxottica-launch",
+      "label": "Launches something new",
+      "headline": "Luxottica launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "luxottica"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "luxottica-reach",
+      "label": "Expands its reach",
+      "headline": "Luxottica expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "luxottica"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "luxottica-price",
+      "label": "Cuts prices",
+      "headline": "Luxottica cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "luxottica"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "luxottica-cut",
+      "label": "Trims costs",
+      "headline": "Luxottica trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "luxottica"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Warby Parker x1.35, Luxottica x2.10), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "warby-parker": 13500,
+        "luxottica": 21000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wharton-wp",
+      "title": "What eyewear startup Warby Parker sees that others don't",
+      "url": "https://knowledge.wharton.upenn.edu/article/what-eyewear-startup-warby-parker-sees-that-others-dont/",
+      "publisher": "Knowledge at Wharton",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Warby Parker was founded by four Wharton classmates; as of 2012 Luxottica's retail network had more than 7,000 stores including LensCrafters, Pearle Vision and Sunglass Hut, plus optical shops in Target and Sears, and it owned Ray-Ban, Oakley and Oliver Peoples.",
+      "publishedDate": "2012"
+    },
+    {
+      "id": "marketplace-wp",
+      "title": "Warby Parker tries to re-focus eyeglass industry",
+      "url": "https://www.marketplace.org/2013/01/15/business/warby-parker-tries-re-focus-eyeglass-industry",
+      "publisher": "Marketplace (APM)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Warby Parker sold $95 glasses online; Neil Blumenthal founded it in 2010 because glasses should not cost as much as an iPhone; Luxottica frames could exceed $300.",
+      "publishedDate": "2013-01-15"
+    },
+    {
+      "id": "wiki-wp",
+      "title": "Warby Parker",
+      "url": "https://en.wikipedia.org/wiki/Warby_Parker",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Warby Parker raised its first $2.5 million in May 2011, shipped more than 100,000 pairs in 2011, opened its first store in 2013, distributed one million pairs by June 2014, was valued at $1.2 billion in April 2015 and listed on the NYSE on September 29, 2021; it now sells about 90% through more than 200 stores."
+    },
+    {
+      "id": "fortune-wp19",
+      "title": "Warby Parker founders",
+      "url": "https://dc.fortune.com/2019/05/30/warby-parker-founders",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Sales through the office and a SoHo pop-up gave the founders confidence to sign a lease for their first store in April 2013; five million people had received glasses through Buy a Pair, Give a Pair.",
+      "publishedDate": "2019-05-30"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Warby Parker signed a lease for its first store in April 2013.",
+      "sourceIds": [
+        "fortune-wp19"
+      ],
+      "asOf": "2013"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "From October 2018 the Luxottica side plays EssilorLuxottica.",
+    "Market share is a game abstraction of the U.S. glasses market.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Warby Parker x1.35, Luxottica x2.10) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2012",
+    "periodEnd": "2013",
+    "summary": "Warby Parker sold through its office and a pop-up, then leased its first store in April 2013; Luxottica's brands and stores stood unchanged.",
+    "rounds": {
+      "bb039s2-r1": {
+        "date": "2012",
+        "actual": "As of 2012 Luxottica's retail network had more than 7,000 stores, including LensCrafters, Pearle Vision and Sunglass Hut, and it owned Ray-Ban, Oakley and Oliver Peoples.",
+        "sourceIds": [
+          "wharton-wp"
+        ]
+      },
+      "bb039s2-r2": {
+        "date": "January 2013",
+        "actual": "Warby Parker used in-house design and online sales to undercut the high markups of big players like Luxottica, which owned LensCrafters, Pearle Vision, Sunglass Hut, Ray-Ban and Oakley.",
+        "sourceIds": [
+          "marketplace-wp"
+        ]
+      },
+      "bb039s2-r3": {
+        "date": "April 2013",
+        "actual": "Sales through its office and a SoHo pop-up gave Warby Parker's founders confidence to sign a long-term lease for their first store in April 2013.",
+        "sourceIds": [
+          "fortune-wp19",
+          "wiki-wp"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2012",
+        "event": "Luxottica: 7,000+ stores.",
+        "sourceIds": [
+          "wharton-wp"
+        ]
+      },
+      {
+        "date": "2013-04",
+        "event": "First Warby Parker store.",
+        "sourceIds": [
+          "fortune-wp19"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The online disruptor started opening the kind of stores the incumbent was known for.",
+      "sourceIds": [
+        "fortune-wp19"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why would an online brand open stores?",
+      "What advantage does owning stores give Luxottica?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2012 Luxottica has more than 7,000 stores. Warby Parker has none, but customers keep asking to try frames in person.",
+    "challenges": [
+      "People want to try glasses on",
+      "Prescriptions need eye exams",
+      "One company owns brands, stores and insurance"
+    ],
+    "opportunities": [
+      "Online ordering and home try-on",
+      "A social mission",
+      "Smart glasses"
+    ],
+    "companyNotes": {
+      "warby-parker": [
+        "The disruptor",
+        "Designs its own frames, sells direct"
+      ],
+      "luxottica": [
+        "The incumbent",
+        "Brands, factories, stores and an insurer"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how vertical integration shapes prices",
+      "Describe why a direct-to-consumer brand opened stores",
+      "Compare a disruptor's and an incumbent's response to new technology"
+    ],
+    "vocabulary": {
+      "Vertical integration": "Owning several steps of making and selling a product.",
+      "Direct-to-consumer": "Selling straight to customers, skipping middlemen.",
+      "Licensing": "Paying to use another company's brand name.",
+      "Direct listing": "Going public by letting existing shares trade, without raising new money."
+    }
+  },
+  "skills": [
+    "Retail",
+    "Channel strategy"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "$95 glasses",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "95",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Buy a pair, give a pair",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "give",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Home try-on",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "tryon",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Own supply chain",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "vertical",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      },
+      {
+        "note": "Held prices",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "prices",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "The system",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "system",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1631 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb038-s01-the-transformer",
+  "slug": "bb038-s01-the-transformer",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB038",
+  "scenarioId": "BB038-S01",
+  "title": "The Transformer",
+  "subtitle": "2015 to 2019: a nonprofit lab, a Google paper and a change of structure.",
+  "industry": "Generative AI",
+  "era": "2015-2019",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "tagline": "A research lab that became a product company.",
+      "playable": true,
+      "color": "#10A37F",
+      "initial": {
+        "cashCents": 16000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 960000,
+        "capacity": 60000,
+        "awareness": 3000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 2000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "openai/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "tagline": "The search giant whose researchers invented the Transformer.",
+      "playable": true,
+      "color": "#4285F4",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 2100000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 9600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "google/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other AI companies",
+      "tagline": "Microsoft, Anthropic, Meta and many others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "consumers",
+      "name": "Everyday users",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "developers",
+      "name": "Developers",
+      "weightBp": 2500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "business",
+      "name": "Businesses",
+      "weightBp": 3000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1400000,
+      "target": 5900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10850,
+      "target": 13700,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7100,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb038s1-r1",
+      "title": "A Nonprofit Lab",
+      "date": "December 2015",
+      "brief": "December 2015. OpenAI is founded as a nonprofit with $1 billion in pledges.",
+      "sideBriefs": {
+        "openai": "2015. You are a research lab with a mission and pledges.",
+        "google": "2015. You employ many of the world's top AI researchers."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb038s1-r1-ope-1",
+          "title": "Hire researchers",
+          "text": "Talent.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "talent",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-ope-2",
+          "title": "Publish openly",
+          "text": "Mission.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "open",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reputation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-ope-3",
+          "title": "Collect pledges",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-ope-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-goo-1",
+          "title": "Fund research",
+          "text": "Lead.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "research",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-goo-2",
+          "title": "Publish papers",
+          "text": "Prestige.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "publish",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Knowledge spreads.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-goo-3",
+          "title": "AI in products",
+          "text": "Search and more.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r1-goo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb038s1-r2",
+      "title": "Attention Is All You Need",
+      "date": "2017",
+      "brief": "2017. Google researchers publish the Transformer.",
+      "sideBriefs": {
+        "openai": "2017. Google just published a powerful new architecture.",
+        "google": "2017. Your researchers published the Transformer. Anyone can read it."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb038s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb038s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb038s1-r2-ope-1",
+          "title": "Build on the Transformer",
+          "text": "Scale it.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "gpt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-ope-2",
+          "title": "Other research",
+          "text": "Robotics, games.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Diverse.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-ope-3",
+          "title": "More funding",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-ope-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-goo-1",
+          "title": "Publish openly",
+          "text": "Science.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "paper",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Rivals benefit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-goo-2",
+          "title": "Keep it internal",
+          "text": "Advantage.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slower science.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-goo-3",
+          "title": "Use it in products",
+          "text": "Translation and search.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "use",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r2-goo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb038s1-r3",
+      "title": "Capped Profit",
+      "date": "March 2019",
+      "brief": "March 2019. OpenAI creates a capped-profit company to raise money.",
+      "sideBriefs": {
+        "openai": "2019. Training bigger models needs far more money than donations.",
+        "google": "2019. A nonprofit rival is becoming a company."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb038s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb038s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb038s1-r3-ope-1",
+          "title": "Capped-profit company",
+          "text": "Raise capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "capped",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Mission questions.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-ope-2",
+          "title": "Stay nonprofit",
+          "text": "Mission.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less money.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-ope-3",
+          "title": "Smaller models",
+          "text": "Save.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fall behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-ope-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "openai"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-goo-1",
+          "title": "Bigger models",
+          "text": "Scale.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "scale",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-goo-2",
+          "title": "Careful release",
+          "text": "Safety.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "careful",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-goo-3",
+          "title": "Cloud AI",
+          "text": "Sell to businesses.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        },
+        {
+          "id": "bb038s1-r3-goo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "google"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "openai-ads",
+      "label": "Runs a big campaign",
+      "headline": "OpenAI launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "openai"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "openai-launch",
+      "label": "Launches something new",
+      "headline": "OpenAI launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "openai"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "openai-reach",
+      "label": "Expands its reach",
+      "headline": "OpenAI expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "openai"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "openai-price",
+      "label": "Cuts prices",
+      "headline": "OpenAI cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "openai"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "openai-cut",
+      "label": "Trims costs",
+      "headline": "OpenAI trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "openai"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "google-ads",
+      "label": "Runs a big campaign",
+      "headline": "Google launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "google"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "google-launch",
+      "label": "Launches something new",
+      "headline": "Google launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "google"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "google-reach",
+      "label": "Expands its reach",
+      "headline": "Google expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "google"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "google-price",
+      "label": "Cuts prices",
+      "headline": "Google cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "google"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "google-cut",
+      "label": "Trims costs",
+      "headline": "Google trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "google"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (OpenAI x1.50, Google x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "openai": 15000,
+        "google": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "britannica-oai",
+      "title": "OpenAI",
+      "url": "https://britannica.com/topic/OpenAI",
+      "publisher": "Encyclopaedia Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "OpenAI was founded in December 2015 as a nonprofit; in 2019 it set up a hybrid structure with a commercial arm to raise capital and entered a partnership with Microsoft with a $1 billion commitment."
+    },
+    {
+      "id": "tc-msft",
+      "title": "Microsoft invests $1 billion in OpenAI in new multiyear partnership",
+      "url": "https://techcrunch.com/2019/07/22/microsoft-invests-1-billion-in-openai-in-new-multiyear-partnership/",
+      "publisher": "TechCrunch",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Microsoft made a $1 billion bet on OpenAI; at launch OpenAI had $1 billion committed from Musk, Altman, Brockman, Hoffman, Thiel and others.",
+      "publishedDate": "2019-07-22"
+    },
+    {
+      "id": "tt-oai",
+      "title": "What is OpenAI?",
+      "url": "https://www.techtarget.com/news/What-is-OpenAI/834412/",
+      "publisher": "TechTarget",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In March 2019 OpenAI shifted from nonprofit to capped-profit status as OpenAI LP, controlled by OpenAI Inc."
+    },
+    {
+      "id": "cbi-transformer",
+      "title": "The Transformer paper and its startups",
+      "url": "https://www.cbinsights.com/research/google-transformer-startups-openai/",
+      "publisher": "CB Insights",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 2017 Google researchers published 'Attention Is All You Need,' introducing the Transformer; OpenAI likely benefited by building its GPT models on the architecture; six of the eight authors went on to found companies."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "OpenAI was founded in December 2015.",
+      "sourceIds": [
+        "britannica-oai"
+      ],
+      "asOf": "2015"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Anthropic, maker of Claude (used to help build this game), also competes in this market but is not a side in this campaign.",
+    "Market share is a game abstraction; user counts are reported by the companies and measured differently.",
+    "The campaign ends with sourced events through December 2025; what happens next is open.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (OpenAI x1.50, Google x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2015",
+    "periodEnd": "2019",
+    "summary": "OpenAI launched as a nonprofit; Google researchers published the Transformer; OpenAI became capped-profit to raise money.",
+    "rounds": {
+      "bb038s1-r1": {
+        "date": "December 2015",
+        "actual": "OpenAI was founded in December 2015 as a nonprofit, with $1 billion committed by Musk, Altman, Brockman, Hoffman, Thiel and others.",
+        "sourceIds": [
+          "britannica-oai",
+          "tc-msft"
+        ]
+      },
+      "bb038s1-r2": {
+        "date": "2017",
+        "actual": "In 2017 Google researchers published 'Attention Is All You Need,' introducing the Transformer; OpenAI later built its GPT models on the architecture, and six of the eight authors went on to found companies.",
+        "sourceIds": [
+          "cbi-transformer"
+        ]
+      },
+      "bb038s1-r3": {
+        "date": "March 2019",
+        "actual": "In March 2019 OpenAI shifted from nonprofit to capped-profit status as OpenAI LP, controlled by the nonprofit OpenAI Inc.",
+        "sourceIds": [
+          "tt-oai",
+          "britannica-oai"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2015-12",
+        "event": "OpenAI founded.",
+        "sourceIds": [
+          "britannica-oai"
+        ]
+      },
+      {
+        "date": "2017",
+        "event": "Transformer paper.",
+        "sourceIds": [
+          "cbi-transformer"
+        ]
+      },
+      {
+        "date": "2019-03",
+        "event": "Capped-profit structure.",
+        "sourceIds": [
+          "tt-oai"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Google invented the key technology; OpenAI reorganized to scale it.",
+      "sourceIds": [
+        "cbi-transformer",
+        "tt-oai"
+      ]
+    },
+    "contested": [
+      "Whether OpenAI's structure change fit its original mission has been publicly disputed."
+    ],
+    "discussion": [
+      "Should Google have published the Transformer?",
+      "Can a nonprofit compete with a tech giant?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2015 Google leads AI research. A group of founders starts OpenAI as a nonprofit with $1 billion in pledges.",
+    "challenges": [
+      "Training models costs billions",
+      "Mistakes are public and costly",
+      "A rival's research is often published"
+    ],
+    "opportunities": [
+      "Chat assistants for everyone",
+      "AI in search",
+      "Businesses building on AI models"
+    ],
+    "companyNotes": {
+      "openai": [
+        "The startup",
+        "Moves fast, ships products"
+      ],
+      "google": [
+        "The incumbent",
+        "Invented the key technology, protects search"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why the inventor of a technology doesn't always ship it first",
+      "Describe how a startup can force an incumbent to respond",
+      "Weigh speed against accuracy in a public launch"
+    ],
+    "vocabulary": {
+      "Large language model": "An AI trained on huge amounts of text to predict and generate language.",
+      "Transformer": "The 2017 neural network design behind most modern chatbots.",
+      "Hallucination": "When an AI states something false with confidence.",
+      "Compute": "The computing power used to train and run AI."
+    }
+  },
+  "skills": [
+    "Research strategy",
+    "Organization design"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}
