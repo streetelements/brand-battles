@@ -41,8 +41,18 @@ export interface Profile {
   showDefinitions: boolean;
 }
 
+export interface AudioSettings {
+  /** Master switch; off by default (spec: mute by default). */
+  on: boolean;
+  /** Volumes, 0 to 100. */
+  music: number;
+  sfx: number;
+  /** Show a short text caption for each sound. */
+  captions: boolean;
+}
 export interface Settings {
   motion: 'system' | 'reduced' | 'full';
+  audio?: AudioSettings;
 }
 
 /** A full campaign played as one company: an ordered chain of linked sessions. */

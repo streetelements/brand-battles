@@ -346,7 +346,9 @@ a.mode-card:hover { box-shadow: var(--glow-strong); }
 .statusbar .stat .v { font-family: var(--font-display); font-weight: 800; font-style: italic; font-size: 24px; font-variant-numeric: tabular-nums; }
 .statusbar .btn { margin-left: auto; }
 @media (max-width: 760px) { .statusbar { gap: 10px 16px; } .statusbar .who .bust { width: 36px; height: 36px; } .statusbar .stat .v { font-size: 19px; } .statusbar .btn { width: 100%; } .statusbar .who-name { display: none; } }
-.lock-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: radial-gradient(circle, rgba(236, 0, 201, 0.35), rgba(9, 5, 16, 0.95) 60%); }
+.lock-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; background: radial-gradient(circle, rgba(236, 0, 201, 0.35), rgba(9, 5, 16, 0.95) 60%); }
+.lock-overlay .lock-option { font-weight: 800; font-size: clamp(16px, 2.4vw, 24px); color: var(--platinum); max-width: 80vw; }
+.lock-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 .lock-overlay .display { font-size: clamp(56px, 12vw, 150px); text-shadow: 0 0 40px var(--magenta); }
 @media (prefers-reduced-motion: no-preference) { html:not(.reduce-motion) .lock-overlay .display { animation: slam .55s cubic-bezier(.2,.8,.2,1) both; } }
 @keyframes slam { from { transform: scale(1.8) skewX(-10deg); opacity: 0; } }
@@ -412,6 +414,7 @@ a.mode-card:hover { box-shadow: var(--glow-strong); }
 .avatar-grid .choice-body { padding: 4px; border-radius: 12px; }
 .avatar-grid .bust { width: 100%; height: auto; }
 @media (max-width: 420px) { .avatar-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 420px) { .nav-actions { gap: 6px; } .nav-actions .btn { padding: 8px 10px; } .nav-actions .btn .icon { display: none; } }
 .style-card .choice-body { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; }
 .style-card .icon { width: 34px; height: 34px; grid-row: span 2; }
 .style-card .choice-check { grid-row: span 2; }
@@ -531,3 +534,48 @@ a.campaign-card:hover { box-shadow: var(--glow-strong); }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
 .filters label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--platinum); }
 .carry-list { margin: 0; padding-left: 20px; }
+
+/* ---------- sound captions, transitions and cinematic beats (session 16) ---------- */
+.sound-captions { position: fixed; left: 12px; bottom: 76px; z-index: 95; display: grid; gap: 6px; pointer-events: none; }
+@media (min-width: 900px) { .sound-captions { bottom: 16px; } }
+.sound-captions .cap { justify-self: start; background: rgba(9, 5, 16, 0.92); border: 1px solid var(--violet); color: var(--text); font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.sound-captions .cap-music { color: #C7C6CE; font-weight: 600; }
+
+.cine-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; pointer-events: none; }
+.round-intro { background: linear-gradient(90deg, transparent, rgba(32, 10, 53, 0.92) 20%, rgba(32, 10, 53, 0.92) 80%, transparent); }
+.cine-stack { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 0 16px; }
+.cine-kicker { font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; font-size: 14px; color: var(--magenta-hi); }
+.cine-big { font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.9; font-size: clamp(64px, 14vw, 170px); color: var(--text); text-shadow: 0 0 30px var(--magenta), 0 0 2px #fff; }
+.cine-sub { font-weight: 700; font-size: clamp(16px, 2.2vw, 22px); color: var(--platinum); max-width: 80vw; }
+
+.breaking { display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--magenta); border-radius: 8px; background: rgba(9, 5, 16, 0.85); box-shadow: 0 0 18px rgba(236, 0, 201, 0.35); }
+.breaking-tag { flex: none; background: var(--magenta); color: #fff; font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 20px; padding: 8px 14px; display: grid; place-items: center; }
+.breaking-text { flex: 1; min-width: 0; display: flex; align-items: center; padding: 8px 14px; font-weight: 800; font-size: 17px; overflow: hidden; }
+.breaking-text > span { display: inline-block; white-space: normal; }
+.breaking-sim { flex: none; align-self: center; margin-right: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #C7C6CE; border: 1px solid #C7C6CE; border-radius: 4px; padding: 2px 6px; }
+
+.confetti { position: fixed; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.reduce-motion) .route-in { animation: routeIn .32s cubic-bezier(.2,.8,.2,1) both; }
+  html:not(.reduce-motion) .round-intro { animation: introBand 1.3s ease both; }
+  html:not(.reduce-motion) .round-intro .cine-big { animation: slam .5s cubic-bezier(.2,.8,.2,1) both .08s; }
+  html:not(.reduce-motion) .round-intro .cine-kicker, html:not(.reduce-motion) .round-intro .cine-sub { animation: inT .5s ease both .3s; }
+  html:not(.reduce-motion) .lock-flash { animation: flash .45s ease-out .3s both; }
+  html:not(.reduce-motion) .lock-overlay .lock-option { animation: inT .4s ease both .35s; }
+  html:not(.reduce-motion) .breaking { animation: breakIn .6s cubic-bezier(.2,.8,.2,1) both 1.9s; }
+  html:not(.reduce-motion) .breaking-tag { animation: pulseTag 1.2s ease-in-out 2.5s 3; }
+  html:not(.reduce-motion) .confetti i { animation-name: confetti; animation-timing-function: cubic-bezier(.25,.6,.4,1); animation-fill-mode: forwards; }
+  html:not(.reduce-motion) #main.shake { animation: shake .5s cubic-bezier(.36,.07,.19,.97) both; }
+  html:not(.reduce-motion) .score-big { animation: slam .6s cubic-bezier(.2,.8,.2,1) both .2s; }
+  html:not(.reduce-motion) .decision-grid > * { transition: transform .15s ease, box-shadow .15s ease; }
+}
+/* Movement only: text stays at full contrast from the first frame. */
+@keyframes routeIn { from { transform: translateY(14px); } }
+@keyframes introBand { 0% { opacity: 0; transform: scaleY(0.2); } 15% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+@keyframes breakIn { from { opacity: 0; transform: translateX(-40px) skewX(-8deg); } }
+@keyframes pulseTag { 50% { box-shadow: 0 0 22px var(--magenta); filter: brightness(1.25); } }
+@keyframes confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0.9; transform: translate(var(--drift), 110vh) rotate(var(--spin)); } }
+@keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }

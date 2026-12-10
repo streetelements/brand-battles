@@ -11,6 +11,9 @@ import { companyColor, companyName, lockDecision, startSession, type LoadedGame,
 import { delta, index, money, price, share, units } from '../lib/format';
 import { getProfile, newId } from '../lib/storage';
 import { prefersReducedMotion } from '../lib/motion';
+import { sfx, type Cue } from '../lib/audio';
+import { Music } from '../components/Sound';
+import { Beat, BreakingNews, Confetti, LockOverlay, RoundIntro, Shake } from '../components/Cinematic';
 
 const base = (g: LoadedGame) => `/session/${g.saved.id}`;
 
@@ -64,6 +67,9 @@ export function Brief() {
   // The opening position actually played (difficulty and carried campaign state included); rebuilding it is deterministic and cheap.
   const opening = createSession(s, g.saved.setup, g.carry ?? undefined);
   return (
+    <>
+    <Music theme="warroom" />
+    <Beat id={`vs:${g.saved.id}`} cues={[['vs', 150]]} />
     <>
       <section className="hero-band home-hero" style={{ minHeight: 0 }}>
         <ArenaBackdrop />
@@ -164,6 +170,7 @@ export function Brief() {
         <div className="row center"><Link className="btn btn-primary btn-xl" to={next}><Icon name="gamepad" />{g.state.status !== 'active' ? 'See final report' : g.state.round === 0 ? 'Continue to war room' : 'Back to the war room'}<Icon name="arrow" /></Link></div>
       </div>
     </>
+    </>
   );
 }
 
@@ -178,6 +185,8 @@ export function WarRoom() {
   const last = g.results[g.results.length - 1];
   return (
     <>
+      <Music theme="warroom" level={g.state.round} />
+      <RoundIntro id={g.saved.id} round={g.state.round + 1} total={g.state.totalRounds} title={round.title} />
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
@@ -269,11 +278,14 @@ export function Decision() {
     }
     setLocking(true);
     const go = () => nav(`${base(g)}/results`);
-    if (prefersReducedMotion()) go(); else setTimeout(go, 700);
+    if (prefersReducedMotion()) go(); else setTimeout(go, 950);
   };
 
   return (
     <>
+      {/* Locking saves the decision, so the state already shows the next round: keep this screen's round until we leave. */}
+      {!locking && <Music theme="warroom" level={g.state.round} />}
+      {!locking && <RoundIntro id={g.saved.id} round={g.state.round + 1} total={g.state.totalRounds} title={round.title} />}
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner stack" style={{ ['--s' as string]: '18px', paddingBottom: 20 }}>
@@ -294,8 +306,8 @@ export function Decision() {
           {profile.estimates === 'directional' && 'Arrows compare each option with the middle of the pack, assuming no rival move or market event.'}
           {profile.estimates === 'hidden' && 'Executive difficulty: no projections. Read the ledger and your advisors.'}
         </p>
-        <div className="decision-grid" role="group" aria-label="Strategy options">
-          {views.map((v) => <StrategyCard key={v.option.id} o={v.option} round={g.state.round + 1} affordable={v.affordable} reason={v.reason} selected={selected === v.option.id} onSelect={() => setSelected(v.option.id)}
+        <div className="decision-grid" role="group" aria-label="Strategy options" data-sfx="none">
+          {views.map((v) => <StrategyCard key={v.option.id} o={v.option} round={g.state.round + 1} affordable={v.affordable} reason={v.reason} selected={selected === v.option.id} onSelect={() => { if (selected !== v.option.id) sfx('select'); setSelected(v.option.id); }}
             estimate={previews.get(v.option.id) ?? null} mode={profile.estimates} median={median} medianShare={medianShare} />)}
         </div>
         {error && <p className="notice notice-warn" role="alert" style={{ marginTop: 20 }}>{error}</p>}
@@ -306,10 +318,10 @@ export function Decision() {
           <div className="stat"><span className="k">Trust</span><span className="v">{index(me.trust)}/100</span></div>
           {g.state.loan && me.debtCents > 0 && <div className="stat"><span className="k">Loan due R{g.state.loan.dueRound}</span><span className="v loss">{money(me.debtCents, { compact: true })}</span></div>}
           <span className="small" aria-live="polite" style={{ flex: '1 1 160px' }}>{selected ? <>Selected: <strong>{round.options.find((o) => o.id === selected)?.title}</strong></> : 'Select a strategy to continue.'}</span>
-          <button className="btn btn-primary" onClick={lock} disabled={!selected || locking}>Lock decision<Icon name="arrow" /></button>
+          <button className="btn btn-primary" onClick={lock} disabled={!selected || locking} data-sfx="none">Lock decision<Icon name="arrow" /></button>
         </div>
       </div>
-      {locking && <div className="lock-overlay" role="status"><span className="display">Locked in</span></div>}
+      {locking && <LockOverlay option={round.options.find((o) => o.id === selected)?.title ?? ''} />}
     </>
   );
 }
@@ -364,8 +376,17 @@ export function Results() {
   const a = r.after.find((c) => c.id === me)!;
   const rivalName = companyName(s, g.state.rivalId);
   const done = g.state.status !== 'active';
+  const shareMove = b.shareBp === null ? 0 : (a.shareBp ?? 0) - b.shareBp;
+  const good = L.operatingProfitCents >= 0 && shareMove >= 0;
+  const cues: [Cue, number][] = [['reveal', 0], [g.state.status === 'insolvent' ? 'defeat' : good ? 'gain' : 'loss', 1000]];
+  if (a.cashCents > b.cashCents && g.state.status !== 'insolvent') cues.push(['cash', 1500]);
+  if (r.event) cues.push(['news', 2000]);
+  if (r.riskTriggered) cues.push(['alarm', 2700]);
   return (
     <>
+      <Music theme="pulse" />
+      <Beat id={`results:${g.saved.id}:${r.round}`} cues={cues} />
+      <Shake id={`results:${g.saved.id}:${r.round}`} when={g.state.status === 'insolvent'} />
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
         <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>
@@ -374,6 +395,7 @@ export function Results() {
         </div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        {r.event && <BreakingNews headline={r.event.headline} />}
         {r.riskTriggered && <p className="notice notice-warn">Risk hit: {r.riskTriggered.label}.</p>}
         {r.dueEffects.filter((d) => d.actorId === me).map((d) => <p key={d.label} className="notice">Landed this round: {d.label}.</p>)}
         {s.history?.rounds[s.rounds[r.round - 1]!.id] && (
@@ -539,6 +561,7 @@ export function News() {
   });
   return (
     <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
+      <Music theme="pulse" />
       <h1 className="display h1">Headlines</h1>
       <div className="press" role="region" aria-label="Simulated news">
         <span className="sim-stamp">SIMULATED</span>
@@ -580,8 +603,13 @@ export function Final() {
       else { await navigator.clipboard.writeText(text); setShared('Copied to clipboard.'); }
     } catch { setShared('Sharing was cancelled or blocked. Nothing was sent.'); }
   };
+  const strong = g.state.status === 'complete' && report.score >= 600;
   return (
     <>
+    <Music theme="pulse" />
+    <Beat id={`final:${g.saved.id}`} cues={[[g.state.status === 'insolvent' ? 'defeat' : strong ? 'victory' : 'gain', 350]]} />
+    <Shake id={`final:${g.saved.id}`} when={g.state.status === 'insolvent'} />
+    {strong && <Confetti />}
     <section className="hero-band">
       <ArenaBackdrop variant="short" />
       <div className="wrap hero-band-inner" style={{ paddingBottom: 20 }}>

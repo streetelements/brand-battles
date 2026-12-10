@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { publishedCatalog, usePlayedContent } from '../lib/content';
 import { ContentStatus } from './ContentGate';
 import { Icon } from './Art';
+import { SoundCaptions, SoundToggle, useClickSounds, useMusic } from './Sound';
 import bbbMark from '../assets/bbb-mark.svg';
 
 /** Official Better Brand Bureau mark (owner-supplied) with typeset name. */
@@ -25,11 +26,20 @@ export function Wordmark() {
   );
 }
 
+/** Pages fade in on navigation; screens inside one battle share a key so the battle isn't rebuilt mid-play. */
+function routeKey(path: string): string {
+  const m = path.match(/^\/session\/[^/]+\/([^/]+)/);
+  return m ? `session-${m[1]}` : path;
+}
+
 export function Layout() {
   const loc = useLocation();
   const inSession = loc.pathname.startsWith('/session/');
   const featured = publishedCatalog()[0]!;
   const played = usePlayedContent();
+  useClickSounds();
+  // Session pages choose their own music (war room tension, results pulse).
+  useMusic(inSession ? undefined : 'lobby');
   useEffect(() => {
     const main = document.getElementById('main');
     if (main) main.focus({ preventScroll: true });
@@ -53,13 +63,15 @@ export function Layout() {
           </nav>
           <div className="nav-actions">
             <Link className="btn btn-primary" to={`/battles/${featured.slug}/setup`}><Icon name="gamepad" />Play free</Link>
+            <SoundToggle />
             <NavLink className="icon-btn" to="/profile" aria-label="Your profile"><Icon name="profile" /></NavLink>
           </div>
         </div>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
-        {played === 'ready' ? <Outlet /> : <ContentStatus state={played} />}
+        {played === 'ready' ? <div key={routeKey(loc.pathname)} className="route-in"><Outlet /></div> : <ContentStatus state={played} />}
       </main>
+      <SoundCaptions />
       <footer className="footer">
         <div className="wrap">
           <span className="row" style={{ gap: 14 }}><PoweredBy /><span>A strategy game with simulated outcomes, not business advice.</span></span>

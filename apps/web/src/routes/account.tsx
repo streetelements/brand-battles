@@ -6,6 +6,7 @@ import { computeProgress, RANKS } from '../lib/progress';
 import { officialAttempt, timeLeft, utcDate } from '../lib/daily';
 import { deleteAllData, exportData, getProfile, getSettings, saveProfile, saveSettings, type PlayStyle, type Profile, type Settings } from '../lib/storage';
 import { applyMotionClass } from '../lib/motion';
+import { SoundSettings } from '../components/Sound';
 import { RunList, useSessions } from './public';
 
 export function HQ() {
@@ -242,7 +243,7 @@ export function SettingsPage() {
   const [s, setS] = useState<Settings>(getSettings());
   const [msg, setMsg] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
-  const update = (motion: Settings['motion']) => { const v = { ...s, motion }; setS(v); saveSettings(v); applyMotionClass(); setMsg('Motion setting saved.'); };
+  const update = (motion: Settings['motion']) => { const v = { ...getSettings(), motion }; setS(v); saveSettings(v); applyMotionClass(); setMsg('Motion setting saved.'); };
   const download = () => {
     const blob = new Blob([exportData()], { type: 'application/json' });
     const a = document.createElement('a');
@@ -267,10 +268,7 @@ export function SettingsPage() {
         </div>
         <p className="small muted">Your device's reduced-motion preference is always respected. Nothing important is shown only through animation.</p>
       </fieldset>
-      <section className="stack">
-        <h2 className="title">Sound</h2>
-        <p className="muted" style={{ margin: 0 }}>Battling Brands currently has no audio. When sound is added it will be off by default, with captions.</p>
-      </section>
+      <SoundSettings />
       <section className="stack">
         <h2 className="title">Your data</h2>
         <p className="muted" style={{ margin: 0 }}>Guest saves, profile and settings are stored only in this browser.</p>
