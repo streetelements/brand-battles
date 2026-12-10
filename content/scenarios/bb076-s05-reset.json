@@ -1,0 +1,1790 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb076-s05-reset",
+  "slug": "bb076-s05-reset",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB076",
+  "scenarioId": "BB076-S05",
+  "title": "Reset",
+  "subtitle": "2019 to 2023: a new owner for Caesars and cyberattacks on both. What comes next is open.",
+  "industry": "Casino resorts",
+  "era": "2019-2023",
+  "jurisdiction": "Nevada, United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "mgm",
+      "name": "MGM",
+      "tagline": "Kirk Kerkorian's resort company, later MGM Mirage and MGM Resorts.",
+      "playable": true,
+      "color": "#B8860B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8600,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "caesars",
+      "name": "Caesars",
+      "tagline": "Caesars Palace and the company built around it, later under Harrah's and Eldorado.",
+      "playable": true,
+      "color": "#5B2C83",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other resorts",
+      "tagline": "Wynn, Las Vegas Sands, locals casinos and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "gamblers",
+      "name": "Gamblers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "tourists",
+      "name": "Tourists and families",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "conventions",
+      "name": "Conventions and high rollers",
+      "weightBp": 3000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3500000,
+      "target": 7900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11100,
+      "target": 13050,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 8300,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 6600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb076s5-r1",
+      "title": "Eldorado",
+      "date": "June 2019",
+      "brief": "June 2019. Eldorado Resorts agrees to buy Caesars.",
+      "sideBriefs": {
+        "mgm": "2019. A new owner for your rival.",
+        "caesars": "2019. Sell to Eldorado?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb076s5-r1-mgm-1",
+          "title": "Sell real estate",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "realestate",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Rent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-mgm-2",
+          "title": "Sports betting",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mbet",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-mgm-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-mgm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-cae-1",
+          "title": "Accept Eldorado",
+          "text": "New owner.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 100000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "eldorado",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Integration.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-cae-2",
+          "title": "Stay independent",
+          "text": "Control.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-cae-3",
+          "title": "Sell assets",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r1-cae-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb076s5-r2",
+      "title": "Closed",
+      "date": "2020",
+      "brief": "2020. The pandemic shuts the Strip. Eldorado completes the deal anyway.",
+      "sideBriefs": {
+        "mgm": "2020. Resorts are closed.",
+        "caesars": "2020. Close a $17 billion deal in a shutdown?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb076s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb076s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb076s5-r2-mgm-1",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mcut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Staff.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-mgm-2",
+          "title": "Borrow",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-mgm-3",
+          "title": "Wait",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash burn.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-mgm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-cae-1",
+          "title": "Complete the deal with junk bonds",
+          "text": "Scale.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "complete",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-cae-2",
+          "title": "Sell properties",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-cae-3",
+          "title": "Delay",
+          "text": "Safety.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r2-cae-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb076s5-r3",
+      "title": "Hacked",
+      "date": "September 2023",
+      "brief": "September 2023. Hackers hit Caesars and MGM.",
+      "sideBriefs": {
+        "mgm": "2023. Pay the ransom?",
+        "caesars": "2023. Pay the ransom?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb076s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb076s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb076s5-r3-mgm-1",
+          "title": "Refuse and shut systems",
+          "text": "Principle.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "refuse",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Outage cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-mgm-2",
+          "title": "Pay",
+          "text": "Restore.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Precedent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-mgm-3",
+          "title": "Security overhaul",
+          "text": "Safety.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-mgm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "mgm"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-cae-1",
+          "title": "Pay the ransom",
+          "text": "Keep operating.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "pay",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Precedent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-cae-2",
+          "title": "Refuse",
+          "text": "Principle.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Disruption.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-cae-3",
+          "title": "Security overhaul",
+          "text": "Safety.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        },
+        {
+          "id": "bb076s5-r3-cae-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "caesars"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "mgm-ads",
+      "label": "Runs a big campaign",
+      "headline": "MGM launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mgm"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mgm-launch",
+      "label": "Launches something new",
+      "headline": "MGM launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mgm"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mgm-reach",
+      "label": "Expands its reach",
+      "headline": "MGM expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mgm"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mgm-price",
+      "label": "Cuts prices",
+      "headline": "MGM cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mgm"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "mgm-cut",
+      "label": "Trims costs",
+      "headline": "MGM trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "mgm"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "caesars-ads",
+      "label": "Runs a big campaign",
+      "headline": "Caesars launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "caesars"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "caesars-launch",
+      "label": "Launches something new",
+      "headline": "Caesars launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "caesars"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "caesars-reach",
+      "label": "Expands its reach",
+      "headline": "Caesars expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "caesars"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "caesars-price",
+      "label": "Cuts prices",
+      "headline": "Caesars cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "caesars"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "caesars-cut",
+      "label": "Trims costs",
+      "headline": "Caesars trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "caesars"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (MGM x1.65, Caesars x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "mgm": 16500,
+        "caesars": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fortune-eldorado",
+      "title": "Eldorado's deal for Caesars",
+      "url": "https://fortune.com/2019/06/24/eldorado-caesars-carl-icahn/",
+      "publisher": "Fortune (Bloomberg)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Eldorado Resorts agreed in June 2019 to buy Caesars for about $8.6 billion in equity, about $17.3 billion with debt, still coping with the 2008 buyout.",
+      "publishedDate": "2019-06-24"
+    },
+    {
+      "id": "wm-eldorado",
+      "title": "Eldorado completes Caesars deal",
+      "url": "https://www.wealthmanagement.com/estate-planning/eldorado-completes-caesars-deal-becoming-new-casino-powerhouse",
+      "publisher": "Bloomberg (via WealthManagement)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Eldorado completed its $17 billion acquisition of Caesars in July 2020, navigating the pandemic and selling $6.2 billion of junk bonds.",
+      "publishedDate": "2020-07"
+    },
+    {
+      "id": "ap-cyber",
+      "title": "Cyberattack at MGM expected to cost $100 million",
+      "url": "https://www.clickondetroit.com/business/2023/10/06/cyberattack-at-mgm-resorts-expected-to-cost-casino-giant-100-million/",
+      "publisher": "Associated Press",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "An attack detected September 10, 2023, led MGM to shut systems for ten days and was expected to cost over $100 million; Caesars, hit September 7, was widely reported to have paid $15 million of a $30 million ransom, while MGM reportedly refused.",
+      "publishedDate": "2023-10-06"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Eldorado completed the Caesars deal in July 2020.",
+      "sourceIds": [
+        "wm-eldorado"
+      ],
+      "asOf": "2020"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Both sides are company lineages whose owners changed over time; names follow the cited sources.",
+    "Disasters that cost lives appear as fixed historical events with no gameplay effect. The game does not simulate gambling.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (MGM x1.65, Caesars x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2019",
+    "periodEnd": "2023",
+    "summary": "Eldorado Resorts agreed in June 2019 to buy Caesars for about $17.3 billion including debt and completed the deal in July 2020 despite the pandemic; in September 2023 hackers hit both companies, Caesars reportedly paid $15 million and MGM expected over $100 million in costs.",
+    "rounds": {
+      "bb076s5-r1": {
+        "date": "June 2019",
+        "actual": "Eldorado Resorts agreed in June 2019 to buy Caesars for about $8.6 billion in equity, about $17.3 billion including debt.",
+        "sourceIds": [
+          "fortune-eldorado"
+        ]
+      },
+      "bb076s5-r2": {
+        "date": "2020",
+        "actual": "Eldorado completed its $17 billion purchase of Caesars in July 2020, selling $6.2 billion of junk bonds during the pandemic.",
+        "sourceIds": [
+          "wm-eldorado"
+        ]
+      },
+      "bb076s5-r3": {
+        "date": "September 2023",
+        "actual": "Caesars, hit September 7, 2023, was widely reported to have paid $15 million of a $30 million ransom; MGM, hit days later, reportedly refused, shut systems for ten days and expected over $100 million in costs. What happens after this point is open.",
+        "sourceIds": [
+          "ap-cyber"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2020-07",
+        "event": "Eldorado completes Caesars deal.",
+        "sourceIds": [
+          "wm-eldorado"
+        ]
+      },
+      {
+        "date": "2023-09",
+        "event": "Cyberattacks.",
+        "sourceIds": [
+          "ap-cyber"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Two Strip giants, both rebuilt by deals, face new kinds of risk. The contest after 2023 is open.",
+      "sourceIds": [
+        "wm-eldorado",
+        "ap-cyber"
+      ]
+    },
+    "contested": [
+      "Whether paying a ransom is ever justified is debated."
+    ],
+    "discussion": [
+      "Should a company pay a ransom?",
+      "What did Eldorado see in Caesars?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2019 a smaller casino company bids for Caesars. A pandemic and hackers are coming.",
+    "challenges": [
+      "Huge construction bets",
+      "Debt",
+      "Safety and security"
+    ],
+    "opportunities": [
+      "Themed megaresorts",
+      "Conventions",
+      "Owning the Strip"
+    ],
+    "companyNotes": {
+      "mgm": [
+        "Builder of record-size hotels",
+        "Grew by merger"
+      ],
+      "caesars": [
+        "Iconic flagship",
+        "Changed owners many times"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how scale changes a destination market",
+      "Describe the risks of debt-funded growth",
+      "Explain how safety and security failures affect a brand"
+    ],
+    "vocabulary": {
+      "Megaresort": "A huge hotel-casino with shows, shopping and dining.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money.",
+      "Gaming license": "State permission to run a casino.",
+      "Ransomware": "Malware that locks data until a ransom is paid."
+    }
+  },
+  "skills": [
+    "Integration",
+    "Cybersecurity"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Mandalay",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "mandalay",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Stock sale",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "stock",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 200000
+          }
+        ]
+      },
+      {
+        "note": "Won customers",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "win",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Harrah's",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "harrahs",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Buyout",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "lbo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Restructured",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "restructure",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      }
+    ]
+  }
+}

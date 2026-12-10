@@ -1,0 +1,1800 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb072-s05-for-sale",
+  "slug": "bb072-s05-for-sale",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB072",
+  "scenarioId": "BB072-S05",
+  "title": "For Sale",
+  "subtitle": "2024 to 2026: Lightbox closes and De Beers goes up for sale. What comes next is open.",
+  "industry": "Diamonds",
+  "era": "2024-2026",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "debeers",
+      "name": "De Beers",
+      "tagline": "The diamond miner and marketer that long controlled the rough diamond trade.",
+      "playable": true,
+      "color": "#1A1A1A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "de-beers/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "challengers",
+      "name": "The challengers",
+      "tagline": "Independent miners and, later, lab-grown diamond producers, played as one side.",
+      "playable": true,
+      "color": "#5BC0EB",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 8800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other sellers",
+      "tagline": "Traders, retailers and other producers.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "bridal",
+      "name": "Engagement and bridal buyers",
+      "weightBp": 4500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion jewelry buyers",
+      "weightBp": 3000,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "trade",
+      "name": "Cutters and traders",
+      "weightBp": 2500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -150,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2900000,
+      "target": 6200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11100,
+      "target": 12400,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 9800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb072s5-r1",
+      "title": "Up for Sale",
+      "date": "May 2024",
+      "brief": "May 2024. After a takeover approach, Anglo American puts De Beers up for sale.",
+      "sideBriefs": {
+        "debeers": "2024. Your owner wants to sell you.",
+        "challengers": "2024. Lab-grown keeps getting cheaper."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb072s5-r1-deb-1",
+          "title": "Cut costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dcut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-deb-2",
+          "title": "Natural diamond campaign",
+          "text": "Demand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "natcamp",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-deb-3",
+          "title": "Hold inventory",
+          "text": "Prices.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-deb-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-cha-1",
+          "title": "Supermarket prices",
+          "text": "Volume.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cheap",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-cha-2",
+          "title": "Branded lab-grown",
+          "text": "Margin.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-cha-3",
+          "title": "Bridal",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r1-cha-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb072s5-r2",
+      "title": "Lights Out",
+      "date": "May 2025",
+      "brief": "May 2025. De Beers closes Lightbox after lab-grown wholesale prices fall 90%.",
+      "sideBriefs": {
+        "debeers": "2025. Exit lab-grown jewelry?",
+        "challengers": "2025. De Beers is leaving your market."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb072s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb072s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb072s5-r2-deb-1",
+          "title": "Close Lightbox",
+          "text": "Focus.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -100000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "closelb",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Write-off.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-deb-2",
+          "title": "Keep it",
+          "text": "Option.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-deb-3",
+          "title": "Cut Lightbox prices",
+          "text": "Volume.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-deb-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-cha-1",
+          "title": "Take the space",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "takespace",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Thin margins.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-cha-2",
+          "title": "Consolidate",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-cha-3",
+          "title": "Brands",
+          "text": "Margin.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r2-cha-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb072s5-r3",
+      "title": "The Bidder",
+      "date": "July 2026",
+      "brief": "July 2026. Anglo picks a consortium led by a former De Beers CEO. Botswana weighs its options.",
+      "sideBriefs": {
+        "debeers": "2026. Sold for a fraction of past value?",
+        "challengers": "2026. The old giant may get new owners."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb072s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb072s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb072s5-r3-deb-1",
+          "title": "Sale to the consortium",
+          "text": "New owners.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sold",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Low price.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-deb-2",
+          "title": "Botswana-led deal",
+          "text": "Stability.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Politics.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-deb-3",
+          "title": "Shrink",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-deb-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "debeers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-cha-1",
+          "title": "Grow share",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "xgrow",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-cha-2",
+          "title": "Consolidate",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capacity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-cha-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        },
+        {
+          "id": "bb072s5-r3-cha-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "challengers"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "debeers-ads",
+      "label": "Runs a big campaign",
+      "headline": "De Beers launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "debeers"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "debeers-launch",
+      "label": "Launches something new",
+      "headline": "De Beers launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "debeers"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "debeers-reach",
+      "label": "Expands its reach",
+      "headline": "De Beers expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "debeers"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "debeers-price",
+      "label": "Cuts prices",
+      "headline": "De Beers cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "debeers"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "debeers-cut",
+      "label": "Trims costs",
+      "headline": "De Beers trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "debeers"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "challengers-ads",
+      "label": "Runs a big campaign",
+      "headline": "The challengers launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "challengers"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "challengers-launch",
+      "label": "Launches something new",
+      "headline": "The challengers launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "challengers"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "challengers-reach",
+      "label": "Expands its reach",
+      "headline": "The challengers expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "challengers"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "challengers-price",
+      "label": "Cuts prices",
+      "headline": "The challengers cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "challengers"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "challengers-cut",
+      "label": "Trims costs",
+      "headline": "The challengers trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "challengers"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (De Beers x1.80, The challengers x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "debeers": 18000,
+        "challengers": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "rap-value",
+      "title": "Anglo American mulling $1B De Beers sale",
+      "url": "https://rapaport.com/news/anglo-american-mulling-1b-de-beers-sale-report/",
+      "publisher": "Rapaport",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "De Beers was worth $17.6 billion when Anglo American and the Oppenheimers took it private in 2001; in 2011 Anglo bought the Oppenheimers' 40% for $5.1 billion, valuing it at $12.75 billion; in 2026 a consortium led by former CEO Gareth Penny was in talks to buy Anglo's 85% for about $1 billion.",
+      "publishedDate": "2026-07-29"
+    },
+    {
+      "id": "idex-lightbox",
+      "title": "The future is mined: Lightbox to close",
+      "url": "https://www.idexonline.com/FullArticle?Id=50437",
+      "publisher": "IDEX Online",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "De Beers launched Lightbox in 2018 at $800 a carat and invested $94 million in a lab-grown factory in Portland, Oregon, opened in 2020; lab-grown wholesale prices fell 90% during Lightbox's life.",
+      "publishedDate": "2025-05-08"
+    },
+    {
+      "id": "rap-close",
+      "title": "De Beers to close Lightbox",
+      "url": "https://rapaport.com/news/de-beers-to-close-lightbox-lab-grown-diamond-brand/",
+      "publisher": "Rapaport",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "De Beers cited growing Chinese lab-grown production and U.S. supermarkets cutting retail prices, and expected lab-grown costs and prices to keep falling.",
+      "publishedDate": "2025-05"
+    },
+    {
+      "id": "n24-sale",
+      "title": "Anglo picked consortium to buy De Beers, Botswana says",
+      "url": "https://www.news24.com/business/companies/anglo-picked-consortium-to-buy-de-beers-botswana-says-20260717-0803",
+      "publisher": "News24 (Reuters)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Anglo put De Beers up for sale in May 2024 as part of a restructuring driven by falling diamond prices and the popularity of synthetics; Botswana weighed its right of first refusal.",
+      "publishedDate": "2026-07-17"
+    },
+    {
+      "id": "mw-sale",
+      "title": "Anglo said to be in talks to sell De Beers for about $1bn",
+      "url": "https://www.miningweekly.com/article/anglo-said-to-be-in-talks-to-sell-de-beers-for-about-1bn-2026-07-29",
+      "publisher": "Mining Weekly (Bloomberg)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Anglo had sought to sell De Beers since fending off an almost $50 billion approach from BHP in early 2024; a diamond-market crisis stalled the sale.",
+      "publishedDate": "2026-07-29"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "De Beers announced Lightbox's closure in May 2025.",
+      "sourceIds": [
+        "idex-lightbox"
+      ],
+      "asOf": "2025"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The challengers side is a labeled abstraction: independent miners in early scenarios, lab-grown producers later.",
+    "Diamond prices vary by quality; the game uses normalized values.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (De Beers x1.80, The challengers x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2024",
+    "periodEnd": "2026",
+    "summary": "Anglo American put De Beers up for sale in May 2024; De Beers closed Lightbox in 2025 after lab-grown wholesale prices fell 90%; in July 2026 Anglo picked a consortium led by former CEO Gareth Penny, in talks at about $1 billion, while Botswana weighed its rights.",
+    "rounds": {
+      "bb072s5-r1": {
+        "date": "May 2024",
+        "actual": "Anglo American put De Beers up for sale in May 2024 after fending off an almost $50 billion approach from BHP, amid falling diamond prices and the popularity of synthetics.",
+        "sourceIds": [
+          "n24-sale",
+          "mw-sale"
+        ]
+      },
+      "bb072s5-r2": {
+        "date": "May 2025",
+        "actual": "De Beers announced in May 2025 that it would close Lightbox, saying lab-grown wholesale prices had fallen 90% and Chinese production and U.S. supermarkets were pushing them lower.",
+        "sourceIds": [
+          "idex-lightbox",
+          "rap-close"
+        ]
+      },
+      "bb072s5-r3": {
+        "date": "July 2026",
+        "actual": "In July 2026 Anglo picked a consortium led by former De Beers CEO Gareth Penny, in talks at about $1 billion for its 85% stake, while Botswana weighed its right of first refusal. What happens after this point is open.",
+        "sourceIds": [
+          "rap-value",
+          "n24-sale"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2024-05",
+        "event": "De Beers for sale.",
+        "sourceIds": [
+          "n24-sale"
+        ]
+      },
+      {
+        "date": "2025-05",
+        "event": "Lightbox closes.",
+        "sourceIds": [
+          "idex-lightbox"
+        ]
+      },
+      {
+        "date": "2026-07",
+        "event": "Preferred bidder.",
+        "sourceIds": [
+          "rap-value"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A former monopoly sells for a fraction of its old value. The contest after 2026 is open.",
+      "sourceIds": [
+        "rap-value"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "What is a diamond brand worth when stones can be made?",
+      "Who should own De Beers?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2024 lab-grown prices have collapsed and natural diamond prices are falling too. Anglo American wants out.",
+    "challenges": [
+      "Demand depends on a story",
+      "Supply you no longer control",
+      "Lab-grown stones"
+    ],
+    "opportunities": [
+      "Brand",
+      "Traceable natural stones",
+      "Low-cost production"
+    ],
+    "companyNotes": {
+      "debeers": [
+        "Mines and marketing",
+        "Once controlled supply"
+      ],
+      "challengers": [
+        "Independent miners, then lab-grown makers",
+        "Compete on price"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a dominant firm loses control of supply",
+      "Describe how a cheaper substitute changes a market",
+      "Explain how brand stories support prices"
+    ],
+    "vocabulary": {
+      "Rough diamond": "An uncut diamond as it comes from the mine.",
+      "Lab-grown diamond": "A diamond made in a factory with the same chemistry as a mined one.",
+      "Stockpile": "Inventory held back to support prices.",
+      "Right of first refusal": "A right to match an offer before others can buy."
+    }
+  },
+  "skills": [
+    "Restructuring",
+    "Valuation"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Lightbox",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "lightbox",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Real is rare",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "rare",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Oregon",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "oregon",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Cut prices",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cutprice",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Bridal",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "bridal",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Scale",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "scale",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

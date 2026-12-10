@@ -1,0 +1,1629 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb070-s01-platform",
+  "slug": "bb070-s01-platform",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB070",
+  "scenarioId": "BB070-S01",
+  "title": "Platform",
+  "subtitle": "2010 to 2018: Moderna raises billions with no product.",
+  "industry": "Vaccines",
+  "era": "2010-2018",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "moderna",
+      "name": "Moderna",
+      "tagline": "The Cambridge, Massachusetts mRNA company founded in 2010.",
+      "playable": true,
+      "color": "#D52B1E",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 2400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9400,
+        "distribution": 1800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "moderna/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "pfizer-biontech",
+      "name": "Pfizer-BioNTech",
+      "tagline": "The partnership of drugmaker Pfizer and German mRNA company BioNTech.",
+      "playable": true,
+      "color": "#0093D0",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1600000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6200,
+        "trust": 8800,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "pfizer/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other vaccine makers",
+      "tagline": "AstraZeneca, Johnson & Johnson, Novavax and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "gov",
+      "name": "Governments",
+      "weightBp": 5000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "health",
+      "name": "Health systems and pharmacies",
+      "weightBp": 3000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "private",
+      "name": "Private market",
+      "weightBp": 2000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 100000,
+      "target": 9100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9750,
+      "target": 13500,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb070s1-r1",
+      "title": "Private Money",
+      "date": "2010-2017",
+      "brief": "2010s. Moderna raises venture money on the promise of mRNA.",
+      "sideBriefs": {
+        "moderna": "2015. Raise more before you have results?",
+        "pfizer-biontech": "2015. A small German firm works on mRNA; Pfizer has scale."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb070s1-r1-mod-1",
+          "title": "Raise big rounds",
+          "text": "Runway.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "vc",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expectations.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-mod-2",
+          "title": "Many programs",
+          "text": "Options.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "many",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-mod-3",
+          "title": "Stay quiet",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Skepticism.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-mod-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-pfi-1",
+          "title": "Partner on mRNA",
+          "text": "Science access.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "partner",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shared upside.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-pfi-2",
+          "title": "In-house research",
+          "text": "Control.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-pfi-3",
+          "title": "Traditional vaccines",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Miss out.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r1-pfi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb070s1-r2",
+      "title": "Partners",
+      "date": "2018",
+      "brief": "2018. Pharma companies weigh mRNA deals.",
+      "sideBriefs": {
+        "moderna": "2018. Go it alone or partner?",
+        "pfizer-biontech": "2018. Partner with an mRNA company?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb070s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb070s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb070s1-r2-mod-1",
+          "title": "Own manufacturing",
+          "text": "Control.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 100000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "plant",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-mod-2",
+          "title": "Partner",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-mod-3",
+          "title": "Research",
+          "text": "Pipeline.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-mod-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-pfi-1",
+          "title": "Partner with BioNTech",
+          "text": "Science.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bnt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shared.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-pfi-2",
+          "title": "Wait",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-pfi-3",
+          "title": "Buy a startup",
+          "text": "Control.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r2-pfi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb070s1-r3",
+      "title": "IPO",
+      "date": "December 2018",
+      "brief": "December 2018. Moderna raises $604 million in the biggest biotech IPO ever.",
+      "sideBriefs": {
+        "moderna": "2018. Go public with no product?",
+        "pfizer-biontech": "2018. A $7.5 billion mRNA startup."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb070s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb070s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb070s1-r3-mod-1",
+          "title": "IPO",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-mod-2",
+          "title": "Stay private",
+          "text": "Quiet.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-mod-3",
+          "title": "Focus programs",
+          "text": "Efficiency.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fewer bets.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-mod-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "moderna"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-pfi-1",
+          "title": "Watch mRNA",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-pfi-2",
+          "title": "Deepen partnership",
+          "text": "Access.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "deepen",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shared.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-pfi-3",
+          "title": "Own mRNA work",
+          "text": "Control.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        },
+        {
+          "id": "bb070s1-r3-pfi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pfizer-biontech"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "moderna-ads",
+      "label": "Runs a big campaign",
+      "headline": "Moderna launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "moderna"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "moderna-launch",
+      "label": "Launches something new",
+      "headline": "Moderna launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "moderna"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "moderna-reach",
+      "label": "Expands its reach",
+      "headline": "Moderna expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "moderna"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "moderna-price",
+      "label": "Cuts prices",
+      "headline": "Moderna cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "moderna"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "moderna-cut",
+      "label": "Trims costs",
+      "headline": "Moderna trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "moderna"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "pfizer-biontech-ads",
+      "label": "Runs a big campaign",
+      "headline": "Pfizer-BioNTech launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pfizer-biontech"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pfizer-biontech-launch",
+      "label": "Launches something new",
+      "headline": "Pfizer-BioNTech launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pfizer-biontech"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pfizer-biontech-reach",
+      "label": "Expands its reach",
+      "headline": "Pfizer-BioNTech expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pfizer-biontech"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pfizer-biontech-price",
+      "label": "Cuts prices",
+      "headline": "Pfizer-BioNTech cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pfizer-biontech"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pfizer-biontech-cut",
+      "label": "Trims costs",
+      "headline": "Pfizer-BioNTech trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pfizer-biontech"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Moderna x1.35, Pfizer-BioNTech x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "moderna": 13500,
+        "pfizer-biontech": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fortune-ipo",
+      "title": "Moderna had the biggest biotech IPO ever",
+      "url": "https://fortune.com/2018/12/08/moderna-ipo-biotech-future/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Moderna raised $604 million at $23 a share in December 2018, the biggest biotech IPO ever, valuing it at about $7.5 billion despite having no products on the market; its stock fell nearly 20% the next day.",
+      "publishedDate": "2018-12-08"
+    },
+    {
+      "id": "ebsco-moderna",
+      "title": "Moderna, Inc.",
+      "url": "https://www.ebsco.com/research-starters/business-and-management/moderna-inc",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Moderna raised about $2 billion in venture capital by 2018 on the promise of mRNA alone, without a successful product."
+    },
+    {
+      "id": "dawn-suit",
+      "title": "Moderna sues Pfizer/BioNTech for patent infringement",
+      "url": "https://www.dawn.com/news/1706905/moderna-sues-pfizerbiontech-for-patent-infringement-over-covid-vaccine",
+      "publisher": "Dawn (Reuters)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Moderna sued Pfizer and BioNTech on August 26, 2022, alleging they copied mRNA technology Moderna patented between 2010 and 2016; that year Moderna's vaccine had brought in $10.4 billion and Pfizer's about $22 billion. BioNTech had also worked in mRNA when it partnered with Pfizer.",
+      "publishedDate": "2022-08-26"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Moderna's IPO raised $604 million in 2018.",
+      "sourceIds": [
+        "fortune-ipo"
+      ],
+      "asOf": "2018"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "This campaign covers business strategy only. It gives no medical advice; vaccine questions belong with a doctor or public health authority.",
+    "Efficacy figures are from the FDA reviews cited. Public health policy disputes are reported, not judged.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Moderna x1.35, Pfizer-BioNTech x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2010",
+    "periodEnd": "2018",
+    "summary": "Moderna raised about $2 billion in private money before going public in December 2018 in the biggest biotech IPO ever, $604 million at a $7.5 billion valuation, with no products on the market.",
+    "rounds": {
+      "bb070s1-r1": {
+        "date": "2010-2017",
+        "actual": "Moderna raised about $2 billion in venture capital by 2018 on the promise of mRNA alone, without a successful product.",
+        "sourceIds": [
+          "ebsco-moderna"
+        ]
+      },
+      "bb070s1-r2": {
+        "date": "2018",
+        "actual": "BioNTech, based in Germany, was working on mRNA when it partnered with Pfizer.",
+        "sourceIds": [
+          "dawn-suit"
+        ]
+      },
+      "bb070s1-r3": {
+        "date": "December 2018",
+        "actual": "Moderna raised $604 million at $23 a share in December 2018, the largest biotech IPO ever, valuing it at about $7.5 billion; the stock fell nearly 20% the next day.",
+        "sourceIds": [
+          "fortune-ipo"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2018-12",
+        "event": "Moderna IPO.",
+        "sourceIds": [
+          "fortune-ipo"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A company with no product became a $7.5 billion bet on a platform.",
+      "sourceIds": [
+        "fortune-ipo"
+      ]
+    },
+    "contested": [
+      "Before 2020 critics questioned whether mRNA technology would work at scale."
+    ],
+    "discussion": [
+      "Why would investors fund a company with no product?",
+      "What does a big partner bring?"
+    ]
+  },
+  "briefing": {
+    "situation": "Moderna wants to build medicines from mRNA. It has no approved product. BioNTech in Germany is also working on mRNA.",
+    "challenges": [
+      "Unproven technology",
+      "Demand that rises and falls with a pandemic",
+      "Patents and politics"
+    ],
+    "opportunities": [
+      "A new platform",
+      "Government contracts",
+      "Partnerships"
+    ],
+    "companyNotes": {
+      "moderna": [
+        "A platform company with one product",
+        "Went it alone"
+      ],
+      "pfizer-biontech": [
+        "Startup science plus big-company scale",
+        "First to authorization in the U.S."
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain the trade-offs of partnering versus going alone",
+      "Describe how government contracts shape a market",
+      "Explain why one-product companies face risk when demand falls"
+    ],
+    "vocabulary": {
+      "mRNA": "Messenger RNA, instructions that tell cells to make a protein.",
+      "Emergency use authorization": "Temporary FDA permission to use a product in an emergency.",
+      "Advance purchase": "A government agreeing to buy doses before they exist.",
+      "Patent": "A legal right to exclude others from using an invention."
+    }
+  },
+  "skills": [
+    "Raising capital",
+    "Platforms"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

@@ -1,0 +1,1825 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb059-s05-recovery",
+  "slug": "bb059-s05-recovery",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB059",
+  "scenarioId": "BB059-S05",
+  "title": "Recovery",
+  "subtitle": "2024 to 2025: a door plug, then a rebound in orders. What comes next is open.",
+  "industry": "Commercial aircraft",
+  "era": "2024-2025",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "boeing",
+      "name": "Boeing",
+      "tagline": "The American planemaker, maker of the 737 and 747.",
+      "playable": true,
+      "color": "#1D428A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 8600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "boeing/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "airbus",
+      "name": "Airbus",
+      "tagline": "The European consortium from Toulouse.",
+      "playable": true,
+      "color": "#00205B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 9400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "airbus/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other planemakers",
+      "tagline": "Embraer, Bombardier, COMAC and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "network",
+      "name": "Network airlines",
+      "weightBp": 4000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "lowcost",
+      "name": "Low-cost airlines",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "lessors",
+      "name": "Leasing companies",
+      "weightBp": 2000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2600000,
+      "target": 5900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11000,
+      "target": 12300,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 9900,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb059s5-r1",
+      "title": "Door Plug",
+      "date": "January 2024",
+      "brief": "January 2024. A door plug blows off an Alaska Airlines MAX 9. Investigators find bolts missing after factory work.",
+      "sideBriefs": {
+        "boeing": "2024. Quality failures, again.",
+        "airbus": "2024. Airlines are frustrated with Boeing."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb059s5-r1-boe-1",
+          "title": "Slow production for quality",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "slow",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Deliveries.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-boe-2",
+          "title": "Keep the pace",
+          "text": "Cash.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-boe-3",
+          "title": "Apologize",
+          "text": "Trust.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-boe-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-air-1",
+          "title": "Grow deliveries",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "grow",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Supply chain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-air-2",
+          "title": "Hold prices",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-air-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r1-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb059s5-r2",
+      "title": "2024",
+      "date": "2024",
+      "brief": "2024. Boeing delivers 348 planes; Airbus delivers 766.",
+      "sideBriefs": {
+        "boeing": "2024. Your lowest output in years.",
+        "airbus": "2024. More than twice Boeing's deliveries."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb059s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb059s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb059s5-r2-boe-1",
+          "title": "Fix the factory",
+          "text": "Quality.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "factory",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-boe-2",
+          "title": "Raise capital",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "capital",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Dilution.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-boe-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-boe-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-air-1",
+          "title": "Push supply chain",
+          "text": "Deliveries.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "supply",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-air-2",
+          "title": "New variants",
+          "text": "Orders.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-air-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r2-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb059s5-r3",
+      "title": "2025",
+      "date": "2025",
+      "brief": "2025. Boeing delivers 600 and wins more orders than Airbus. Airbus delivers 793.",
+      "sideBriefs": {
+        "boeing": "2025. Orders are back.",
+        "airbus": "2025. Still ahead on deliveries."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb059s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb059s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb059s5-r3-boe-1",
+          "title": "Raise output carefully",
+          "text": "Deliveries.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "output",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-boe-2",
+          "title": "Quality first",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-boe-3",
+          "title": "Win orders",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-boe-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "boeing"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-air-1",
+          "title": "Deliver faster",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "faster",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Supply chain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-air-2",
+          "title": "Pricing power",
+          "text": "Margin.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-air-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        },
+        {
+          "id": "bb059s5-r3-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbus"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "boeing-ads",
+      "label": "Runs a big campaign",
+      "headline": "Boeing launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "boeing"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "boeing-launch",
+      "label": "Launches something new",
+      "headline": "Boeing launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "boeing"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "boeing-reach",
+      "label": "Expands its reach",
+      "headline": "Boeing expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "boeing"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "boeing-price",
+      "label": "Cuts prices",
+      "headline": "Boeing cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "boeing"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "boeing-cut",
+      "label": "Trims costs",
+      "headline": "Boeing trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "boeing"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "airbus-ads",
+      "label": "Runs a big campaign",
+      "headline": "Airbus launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbus"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbus-launch",
+      "label": "Launches something new",
+      "headline": "Airbus launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbus"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbus-reach",
+      "label": "Expands its reach",
+      "headline": "Airbus expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbus"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbus-price",
+      "label": "Cuts prices",
+      "headline": "Airbus cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbus"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbus-cut",
+      "label": "Trims costs",
+      "headline": "Airbus trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbus"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Boeing x1.80, Airbus x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "boeing": 18000,
+        "airbus": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ap-max",
+      "title": "Key events in the troubled history of the Boeing 737 Max",
+      "url": "https://www.clickorlando.com/business/2025/09/03/timeline-key-events-in-the-troubled-history-of-the-boeing-737-max-jetliner/",
+      "publisher": "Associated Press (via ClickOrlando)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In August 2011 Boeing announced the Max, a 737 with larger engines, instead of a new plane; Lion Air Flight 610 crashed October 29, 2018; within days of the March 2019 second crash regulators grounded all Max jets; flights resumed in the U.S. in December 2020.",
+      "publishedDate": "2025-09-03"
+    },
+    {
+      "id": "euronews-2025",
+      "title": "Boeing orders soar past Airbus",
+      "url": "https://www.euronews.com/2026/01/14/the-trump-bump-boeing-orders-soar-past-airbus-after-seven-sluggish-years",
+      "publisher": "Euronews",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Boeing delivered 600 planes in 2025, its most since 2018, and outsold Airbus on orders for the first time in seven years; it had cut output after the 2018 and 2019 crashes and a January 2024 door plug blowout.",
+      "publishedDate": "2026-01-14"
+    },
+    {
+      "id": "airbus-2025",
+      "title": "Airbus reports 793 commercial aircraft deliveries in 2025",
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2026-01-airbus-reports-793-commercial-aircraft-deliveries-in-2025",
+      "publisher": "Airbus (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Airbus delivered 793 commercial aircraft in 2025, up from 766 in 2024, and recorded 1,000 gross orders (889 net).",
+      "publishedDate": "2026-01-12"
+    },
+    {
+      "id": "am-boeing",
+      "title": "Boeing makes progress in deliveries, orders",
+      "url": "https://americanmachinist.com/55343304",
+      "publisher": "American Machinist",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Boeing's 600 deliveries in 2025 compared with 348 in 2024; Boeing booked 1,075 net orders, beating Airbus.",
+      "publishedDate": "2026-01-14"
+    },
+    {
+      "id": "yahoo-a320",
+      "title": "Boeing overtakes Airbus in annual sales again",
+      "url": "https://finance.yahoo.com/news/boeing-finally-overtakes-airbus-annual-192500531.html",
+      "publisher": "Jalopnik (via Yahoo Finance)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 2025 the A320 family passed the 737 as the best-selling jetliner of all time; the FAA has restricted 737 production rates since the crashes.",
+      "publishedDate": "2026-01"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Airbus delivered 793 aircraft in 2025.",
+      "sourceIds": [
+        "airbus-2025"
+      ],
+      "asOf": "2025"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The 737 MAX crashes killed 346 people; they appear only as sourced fixed events, and every option is a business decision.",
+    "Order and delivery counts are company reports.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Boeing x1.80, Airbus x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2024",
+    "periodEnd": "2025",
+    "summary": "After the January 2024 door plug blowout, Boeing delivered 348 planes in 2024 and 600 in 2025; Airbus delivered 766 and 793; Boeing beat Airbus on 2025 orders for the first time since 2018.",
+    "rounds": {
+      "bb059s5-r1": {
+        "date": "January 2024",
+        "actual": "A January 2024 door plug blowout on an Alaska Airlines Max 9 led to investigations; investigators said bolts were missing after factory repair work.",
+        "sourceIds": [
+          "euronews-2025",
+          "ap-max"
+        ]
+      },
+      "bb059s5-r2": {
+        "date": "2024",
+        "actual": "Boeing delivered 348 planes in 2024 and Airbus 766.",
+        "sourceIds": [
+          "am-boeing",
+          "airbus-2025"
+        ]
+      },
+      "bb059s5-r3": {
+        "date": "2025",
+        "actual": "Boeing delivered 600 planes in 2025, its most since 2018, and beat Airbus on orders for the first time in seven years; Airbus delivered 793, and its A320 family passed the 737 as the best-selling jetliner. What happens after this point is open.",
+        "sourceIds": [
+          "euronews-2025",
+          "airbus-2025",
+          "yahoo-a320"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2024-01",
+        "event": "Door plug blowout.",
+        "sourceIds": [
+          "euronews-2025"
+        ]
+      },
+      {
+        "date": "2025",
+        "event": "Boeing 600, Airbus 793 deliveries.",
+        "sourceIds": [
+          "euronews-2025",
+          "airbus-2025"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Boeing's orders rebounded; Airbus still led deliveries. The contest after 2025 is open.",
+      "sourceIds": [
+        "euronews-2025",
+        "airbus-2025"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why do orders and deliveries tell different stories?",
+      "How long does it take to rebuild a safety reputation?"
+    ]
+  },
+  "briefing": {
+    "situation": "In January 2024 a door plug blows off an Alaska Airlines 737 MAX 9 in flight.",
+    "challenges": [
+      "New planes take a decade and billions",
+      "Safety is non-negotiable",
+      "Airlines order years ahead"
+    ],
+    "opportunities": [
+      "Fuel-efficient engines",
+      "Huge order backlogs",
+      "Growing air travel"
+    ],
+    "companyNotes": {
+      "boeing": [
+        "Incumbent with the 737 family",
+        "U.S. defense business after 1997"
+      ],
+      "airbus": [
+        "Government-backed consortium",
+        "Fly-by-wire A320 family"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why aircraft makers often update old designs instead of starting fresh",
+      "Describe how a safety crisis changes a company's market position",
+      "Explain why orders and deliveries tell different stories"
+    ],
+    "vocabulary": {
+      "Narrowbody": "A single-aisle jet like the 737 or A320.",
+      "Backlog": "Planes ordered but not yet delivered.",
+      "Grounding": "An order that stops a plane type from flying.",
+      "Certification": "Regulators' approval that a plane is safe."
+    }
+  },
+  "skills": [
+    "Turnarounds",
+    "Quality control"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Disclosure",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "disclose",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Defended",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "defend",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -200
+          }
+        ]
+      },
+      {
+        "note": "Fixed",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fix",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Borrowed",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "borrow",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Culture",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "culture",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Quiet",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "quiet",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Delivered",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "deliver",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Orders",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "orders",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

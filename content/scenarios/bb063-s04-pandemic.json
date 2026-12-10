@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb063-s04-pandemic",
+  "slug": "bb063-s04-pandemic",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB063",
+  "scenarioId": "BB063-S04",
+  "title": "Pandemic",
+  "subtitle": "2020: travel collapses, then Airbnb's IPO beats the hotel giants.",
+  "industry": "Lodging",
+  "era": "2020",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "tagline": "The home-sharing platform founded in 2008.",
+      "playable": true,
+      "color": "#FF5A5F",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 9200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "airbnb/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "hotels",
+      "name": "Traditional hotels",
+      "tagline": "Hotel companies and their industry groups, played as one side.",
+      "playable": true,
+      "color": "#3B3B5C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8800,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other lodging",
+      "tagline": "Vrbo, Booking.com, hostels and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "leisure",
+      "name": "Leisure travelers",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "families",
+      "name": "Families and groups",
+      "weightBp": 3000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "business",
+      "name": "Business travelers",
+      "weightBp": 2500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3500000,
+      "target": 8400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11350,
+      "target": 13200,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9200,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb063s4-r1",
+      "title": "Collapse",
+      "date": "Spring 2020",
+      "brief": "Spring 2020. Bookings vanish. Airbnb shelves its IPO.",
+      "sideBriefs": {
+        "airbnb": "2020. Revenue is down 80%.",
+        "hotels": "2020. Hotels are empty."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb063s4-r1-air-1",
+          "title": "Cut 25% of staff",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cut25",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Morale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-air-2",
+          "title": "Raise emergency capital",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "raise",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-air-3",
+          "title": "Refund guests",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "refunds",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Host anger.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-hot-1",
+          "title": "Close hotels temporarily",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "close",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Staff.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-hot-2",
+          "title": "Borrow",
+          "text": "Survive.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 50000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hborrow",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-hot-3",
+          "title": "Cleaning standards",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r1-hot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb063s4-r2",
+      "title": "Close to Home",
+      "date": "Summer 2020",
+      "brief": "Summer 2020. Travelers drive to nearby homes instead of flying to cities.",
+      "sideBriefs": {
+        "airbnb": "2020. Rural and nearby homes are in demand.",
+        "hotels": "2020. City hotels are struggling."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb063s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb063s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb063s4-r2-air-1",
+          "title": "Promote nearby stays",
+          "text": "Demand.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "nearby",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-air-2",
+          "title": "Long stays",
+          "text": "Remote workers.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Change.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-air-3",
+          "title": "Discounts",
+          "text": "Bookings.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-hot-1",
+          "title": "Work-from-hotel packages",
+          "text": "Revenue.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "workfrom",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-hot-2",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Service.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-hot-3",
+          "title": "Safety messaging",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r2-hot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb063s4-r3",
+      "title": "IPO",
+      "date": "December 10, 2020",
+      "brief": "December 10, 2020. Airbnb goes public at $68 and opens at $146.",
+      "sideBriefs": {
+        "airbnb": "2020. Worth more than Marriott and Hilton combined.",
+        "hotels": "2020. Investors prefer the platform."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb063s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb063s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb063s4-r3-air-1",
+          "title": "IPO",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-air-2",
+          "title": "Stay private",
+          "text": "Control.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-air-3",
+          "title": "Direct listing",
+          "text": "Cheaper.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-air-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "airbnb"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-hot-1",
+          "title": "Asset-light recovery",
+          "text": "Margins.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "recover",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-hot-2",
+          "title": "Rental brands",
+          "text": "Compete.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-hot-3",
+          "title": "Promote reopening",
+          "text": "Demand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        },
+        {
+          "id": "bb063s4-r3-hot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hotels"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "airbnb-ads",
+      "label": "Runs a big campaign",
+      "headline": "Airbnb launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbnb"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbnb-launch",
+      "label": "Launches something new",
+      "headline": "Airbnb launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbnb"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbnb-reach",
+      "label": "Expands its reach",
+      "headline": "Airbnb expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbnb"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbnb-price",
+      "label": "Cuts prices",
+      "headline": "Airbnb cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbnb"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "airbnb-cut",
+      "label": "Trims costs",
+      "headline": "Airbnb trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "airbnb"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "hotels-ads",
+      "label": "Runs a big campaign",
+      "headline": "Traditional hotels launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hotels"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hotels-launch",
+      "label": "Launches something new",
+      "headline": "Traditional hotels launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hotels"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hotels-reach",
+      "label": "Expands its reach",
+      "headline": "Traditional hotels expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hotels"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hotels-price",
+      "label": "Cuts prices",
+      "headline": "Traditional hotels cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hotels"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hotels-cut",
+      "label": "Trims costs",
+      "headline": "Traditional hotels trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hotels"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Airbnb x2.10, Traditional hotels x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 20000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "airbnb": 21000,
+        "hotels": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "fortune-ht",
+      "title": "Airbnb is buying HotelTonight",
+      "url": "https://www.fortune.com/2019/03/07/airbnb-buys-hoteltonight-boutique-hotel-rooms",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On March 7, 2019, Airbnb agreed to buy HotelTonight, a last-minute hotel booking app, expanding into boutique hotels.",
+      "publishedDate": "2019-03-07"
+    },
+    {
+      "id": "skift-ht",
+      "title": "HotelTonight investors see gains on Airbnb IPO",
+      "url": "https://skift.com/2020/12/11/hoteltonight-investors-see-huge-gains-on-airbnb-ipo",
+      "publisher": "Skift",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Airbnb paid $441.4 million for HotelTonight, mostly cash plus 3.2 million shares; in spring 2020 Airbnb shelved its IPO as revenue fell about 80%.",
+      "publishedDate": "2020-12-11"
+    },
+    {
+      "id": "pb-layoffs",
+      "title": "Airbnb lays off 25% of staff",
+      "url": "https://pitchbook.com/tag/airbnb",
+      "publisher": "PitchBook",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On May 4, 2020, Airbnb laid off 25% of staff, with its CEO saying 2020 revenue would be less than half of the prior year.",
+      "publishedDate": "2020-05-04"
+    },
+    {
+      "id": "skift-ipo",
+      "title": "Airbnb share price more than doubles in first day",
+      "url": "https://skift.com/2020/12/10/airbnb-share-price-more-than-doubles-in-first-day-of-historic-public-debut",
+      "publisher": "Skift",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Airbnb priced at $68 and first traded at $146, closing near a $100 billion valuation, more than Marriott and Hilton combined at $71.8 billion; it was the largest travel IPO.",
+      "publishedDate": "2020-12-10"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Airbnb's IPO priced at $68 in December 2020.",
+      "sourceIds": [
+        "skift-ipo"
+      ],
+      "asOf": "2020"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Traditional hotels are played as one side, a labeled simplification.",
+    "Claims by Airbnb and by hotel groups about each other are attributed to them; the campaign takes no side.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Airbnb x2.10, Traditional hotels x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2020",
+    "periodEnd": "2020",
+    "summary": "Airbnb laid off 25% of staff on May 4, 2020, after revenue fell about 80%; its December 10, 2020, IPO priced at $68, opened at $146 and closed near a $100 billion valuation, more than Marriott and Hilton combined.",
+    "rounds": {
+      "bb063s4-r1": {
+        "date": "Spring 2020",
+        "actual": "Airbnb shelved its IPO in spring 2020 as revenue fell about 80%; on May 4, 2020, it laid off 25% of staff.",
+        "sourceIds": [
+          "skift-ht",
+          "pb-layoffs"
+        ]
+      },
+      "bb063s4-r2": {
+        "date": "Summer 2020",
+        "actual": "Airbnb responded to the pandemic by cutting costs, marketing and bonuses before recovering ahead of its IPO.",
+        "sourceIds": [
+          "fortune-ht",
+          "skift-ht"
+        ]
+      },
+      "bb063s4-r3": {
+        "date": "December 10, 2020",
+        "actual": "Airbnb priced its IPO at $68 and first traded at $146 on December 10, 2020, closing near a $100 billion valuation, more than Marriott and Hilton combined.",
+        "sourceIds": [
+          "skift-ipo"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2020-05-04",
+        "event": "Airbnb lays off 25%.",
+        "sourceIds": [
+          "pb-layoffs"
+        ]
+      },
+      {
+        "date": "2020-12-10",
+        "event": "Airbnb IPO.",
+        "sourceIds": [
+          "skift-ipo"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The platform recovered faster than the buildings.",
+      "sourceIds": [
+        "skift-ipo"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did investors value Airbnb above hotel giants?",
+      "Is owning no buildings an advantage in a crisis?"
+    ]
+  },
+  "briefing": {
+    "situation": "In spring 2020 travel stops. Airbnb's revenue falls about 80%.",
+    "challenges": [
+      "Local laws decide who can host",
+      "Trust between strangers",
+      "Travel collapses in a pandemic"
+    ],
+    "opportunities": [
+      "Unique stays",
+      "Families and groups",
+      "Booking platforms"
+    ],
+    "companyNotes": {
+      "airbnb": [
+        "Supply from hosts, not buildings",
+        "Fights city regulations"
+      ],
+      "hotels": [
+        "Brands, service and loyalty",
+        "Strong local lobbying"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a platform competes with asset-heavy incumbents",
+      "Describe how regulation shapes competition",
+      "Explain how incumbents adapt to a disruptor"
+    ],
+    "vocabulary": {
+      "Short-term rental": "Renting a home for less than 30 days.",
+      "Platform": "A marketplace that connects buyers and sellers.",
+      "RevPAR": "Revenue per available room, a hotel metric.",
+      "Registration law": "A rule requiring hosts to register with a city."
+    }
+  },
+  "skills": [
+    "Crisis",
+    "Capital"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "HotelTonight",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ht",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Quality",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "quality",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Platform",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "platform",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "IPO plans",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ipoplan",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Hotel listings",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "listhotels",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Homes & Villas",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hv",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Points",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "points",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Era adjustment for Traditional hotels: overhead rebased for this period (gameplay normalization, not a historical claim).",
+        "target": "both",
+        "companyId": "hotels",
+        "effects": [
+          {
+            "op": "multiply",
+            "target": "self",
+            "field": "fixedCostCents",
+            "factorBp": 8500
+          }
+        ]
+      }
+    ]
+  }
+}

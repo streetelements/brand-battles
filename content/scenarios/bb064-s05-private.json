@@ -1,0 +1,1760 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb064-s05-private",
+  "slug": "bb064-s05-private",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB064",
+  "scenarioId": "BB064-S05",
+  "title": "Private",
+  "subtitle": "2024 to 2025: Walgreens closes stores and goes private. What comes next is open.",
+  "industry": "Pharmacy",
+  "era": "2024-2025",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "cvs",
+      "name": "CVS",
+      "tagline": "The Rhode Island drugstore chain that became a health company.",
+      "playable": true,
+      "color": "#CC0000",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "cvs-health/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "walgreens",
+      "name": "Walgreens",
+      "tagline": "The Chicago drugstore chain founded in 1901.",
+      "playable": true,
+      "color": "#E31837",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "walgreens/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other pharmacies",
+      "tagline": "Rite Aid, Walmart, Amazon Pharmacy and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "rx",
+      "name": "Prescription customers",
+      "weightBp": 5000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "front",
+      "name": "Front-store shoppers",
+      "weightBp": 3000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "payers",
+      "name": "Employers and health plans",
+      "weightBp": 2000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3300000,
+      "target": 8100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11250,
+      "target": 13100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9900,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb064s5-r1",
+      "title": "Closures",
+      "date": "October 2024",
+      "brief": "October 2024. Walgreens says it will close 1,200 of about 8,500 U.S. stores.",
+      "sideBriefs": {
+        "cvs": "2024. Your rival is shrinking.",
+        "walgreens": "2024. Close stores to survive?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb064s5-r1-cvs-1",
+          "title": "Win Walgreens customers",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "winwag",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-cvs-2",
+          "title": "Close your own weak stores",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cvsclose",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Neighborhoods.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-cvs-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-cvs-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-wal-1",
+          "title": "Close 1,200 stores",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": -300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "close1200",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Neighborhoods.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-wal-2",
+          "title": "Keep stores",
+          "text": "Reach.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-wal-3",
+          "title": "Sell assets",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r1-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb064s5-r2",
+      "title": "The Loss",
+      "date": "2024",
+      "brief": "2024. Walgreens reports an $8.6 billion annual loss; its market value is below $8 billion.",
+      "sideBriefs": {
+        "cvs": "2024. Your insurer business has its own pressures.",
+        "walgreens": "2024. Worth less than a tenth of 2015."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb064s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb064s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb064s5-r2-cvs-1",
+          "title": "Fix insurance margins",
+          "text": "Profit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fixins",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-cvs-2",
+          "title": "Pharmacy share",
+          "text": "Volume.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-cvs-3",
+          "title": "Cut costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Service.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-cvs-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-wal-1",
+          "title": "Sell the company",
+          "text": "Time to fix.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sell",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-wal-2",
+          "title": "Deeper cuts",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Service.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-wal-3",
+          "title": "Stay public",
+          "text": "Independence.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Pressure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r2-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb064s5-r3",
+      "title": "Sycamore",
+      "date": "August 28, 2025",
+      "brief": "August 28, 2025. Sycamore Partners takes Walgreens private for about $10 billion and splits it into five companies.",
+      "sideBriefs": {
+        "cvs": "2025. Your biggest rival is private and smaller.",
+        "walgreens": "2025. Private, and refocused on pharmacy."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb064s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb064s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb064s5-r3-cvs-1",
+          "title": "Take share",
+          "text": "Volume.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "share",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-cvs-2",
+          "title": "Integrated health",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-cvs-3",
+          "title": "Price competition",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-cvs-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "cvs"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-wal-1",
+          "title": "Go private",
+          "text": "Flexibility.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "private",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Breakup.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-wal-2",
+          "title": "Core pharmacy focus",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-wal-3",
+          "title": "Sell Boots",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        },
+        {
+          "id": "bb064s5-r3-wal-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "walgreens"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "cvs-ads",
+      "label": "Runs a big campaign",
+      "headline": "CVS launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "cvs"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "cvs-launch",
+      "label": "Launches something new",
+      "headline": "CVS launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "cvs"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "cvs-reach",
+      "label": "Expands its reach",
+      "headline": "CVS expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "cvs"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "cvs-price",
+      "label": "Cuts prices",
+      "headline": "CVS cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "cvs"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "cvs-cut",
+      "label": "Trims costs",
+      "headline": "CVS trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "cvs"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "walgreens-ads",
+      "label": "Runs a big campaign",
+      "headline": "Walgreens launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walgreens"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walgreens-launch",
+      "label": "Launches something new",
+      "headline": "Walgreens launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walgreens"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walgreens-reach",
+      "label": "Expands its reach",
+      "headline": "Walgreens expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walgreens"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walgreens-price",
+      "label": "Cuts prices",
+      "headline": "Walgreens cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walgreens"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "walgreens-cut",
+      "label": "Trims costs",
+      "headline": "Walgreens trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "walgreens"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (CVS x1.80, Walgreens x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "cvs": 18000,
+        "walgreens": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "cbs-walgreens",
+      "title": "Sycamore finishes deal to acquire Walgreens",
+      "url": "https://www.cbsnews.com/chicago/news/sycamore-partners-walgreens-acquisition-complete",
+      "publisher": "CBS News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Walgreens, struggling with thin prescription reimbursement, theft and rising costs, said in fall 2024 it would close 1,200 of about 8,500 U.S. stores and suspended a dividend paid for more than 90 years; Sycamore's purchase ended its run as a public company.",
+      "publishedDate": "2025-08-28"
+    },
+    {
+      "id": "hlth-sycamore",
+      "title": "Sycamore completes Walgreens acquisition, splits company",
+      "url": "https://hlth.com/insights/news/sycamore-partners-completes-walgreens-acquisition-splits-company-into-five-entities-2025-08-29",
+      "publisher": "HLTH",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Sycamore completed its purchase of Walgreens Boots Alliance at $11.45 a share, about $10 billion in equity value, and split it into five companies including Walgreens and Boots.",
+      "publishedDate": "2025-08-29"
+    },
+    {
+      "id": "advisory-wba",
+      "title": "A private equity firm acquired Walgreens",
+      "url": "https://www.advisory.com/daily-briefing/2025/09/22/walgreens-private",
+      "publisher": "Advisory Board",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Walgreens' market value fell from over $100 billion in 2015 to below $8 billion in 2024; it reported an $8.6 billion net loss for fiscal 2024.",
+      "publishedDate": "2025-09-22"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Sycamore took Walgreens private in August 2025.",
+      "sourceIds": [
+        "hlth-sycamore"
+      ],
+      "asOf": "2025"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Store counts and deal values are company and press reports.",
+    "The campaign covers business strategy, not medical advice.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (CVS x1.80, Walgreens x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2024",
+    "periodEnd": "2025",
+    "summary": "Walgreens said in fall 2024 it would close 1,200 of about 8,500 U.S. stores and suspended its dividend; after an $8.6 billion fiscal 2024 loss, Sycamore took it private on August 28, 2025, for about $10 billion and split it into five companies.",
+    "rounds": {
+      "bb064s5-r1": {
+        "date": "October 2024",
+        "actual": "Walgreens said in fall 2024 it would close 1,200 of its roughly 8,500 U.S. stores and suspended a dividend paid for more than 90 years.",
+        "sourceIds": [
+          "cbs-walgreens"
+        ]
+      },
+      "bb064s5-r2": {
+        "date": "2024",
+        "actual": "Walgreens' market value fell from over $100 billion in 2015 to below $8 billion in 2024, and it reported an $8.6 billion net loss for fiscal 2024.",
+        "sourceIds": [
+          "advisory-wba"
+        ]
+      },
+      "bb064s5-r3": {
+        "date": "August 28, 2025",
+        "actual": "Sycamore Partners completed its purchase of Walgreens Boots Alliance at $11.45 a share, about $10 billion, and split it into five companies including Walgreens and Boots. What happens after this point is open.",
+        "sourceIds": [
+          "hlth-sycamore",
+          "cbs-walgreens"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2024-10",
+        "event": "Walgreens plans 1,200 closures.",
+        "sourceIds": [
+          "cbs-walgreens"
+        ]
+      },
+      {
+        "date": "2025-08-28",
+        "event": "Walgreens goes private.",
+        "sourceIds": [
+          "hlth-sycamore"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The bigger store network became a burden; Walgreens went private. The contest after 2025 is open.",
+      "sourceIds": [
+        "advisory-wba",
+        "hlth-sycamore"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did store counts become a liability?",
+      "Was CVS's integration strategy better?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2024 thin reimbursements, theft and rising costs squeeze both chains. Walgreens' market value has collapsed.",
+    "challenges": [
+      "Drug reimbursements keep falling",
+      "Theft and store costs",
+      "Online and mail-order rivals"
+    ],
+    "opportunities": [
+      "Health services in stores",
+      "Owning more of the drug supply chain",
+      "Convenient locations"
+    ],
+    "companyNotes": {
+      "cvs": [
+        "Integrated: stores, benefit manager, insurer",
+        "Exited tobacco"
+      ],
+      "walgreens": [
+        "Largest store footprint",
+        "International through Boots"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain vertical integration in health care",
+      "Describe the trade-off of giving up a profitable product for brand reasons",
+      "Explain why store counts can become a burden"
+    ],
+    "vocabulary": {
+      "PBM": "Pharmacy benefit manager, a middleman that manages drug plans for employers and insurers.",
+      "Reimbursement": "What insurers pay pharmacies for prescriptions.",
+      "Vertical integration": "Owning several steps of a supply chain.",
+      "Front store": "Non-prescription products sold in a pharmacy."
+    }
+  },
+  "skills": [
+    "Restructuring",
+    "Store networks"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Aetna",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "aetna",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Conditions",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "conditions",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Health hubs",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hubs",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Neutral",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "neutral2",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Primary care",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "primary",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Clinic bet",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "clinics",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      }
+    ]
+  }
+}

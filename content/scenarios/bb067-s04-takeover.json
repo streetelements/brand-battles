@@ -1,0 +1,1792 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb067-s04-takeover",
+  "slug": "bb067-s04-takeover",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB067",
+  "scenarioId": "BB067-S04",
+  "title": "Takeover",
+  "subtitle": "2008 to 2016: InBev buys Anheuser-Busch; Miller ends up with Molson Coors.",
+  "industry": "Beer",
+  "era": "2008-2016",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "budweiser",
+      "name": "Anheuser-Busch",
+      "tagline": "The St. Louis brewer of Budweiser and Bud Light.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8600,
+        "innovation": 6000,
+        "distribution": 9600,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "miller",
+      "name": "Miller",
+      "tagline": "The Milwaukee brewer of Miller Lite and High Life.",
+      "playable": true,
+      "color": "#1B365D",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8600,
+        "distribution": 8800,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other beer",
+      "tagline": "Coors, imports, craft brewers and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "regular",
+      "name": "Regular beer drinkers",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "light",
+      "name": "Calorie-conscious drinkers",
+      "weightBp": 3000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "value",
+      "name": "Value drinkers",
+      "weightBp": 2500,
+      "referencePriceCents": 185,
+      "priceSensitivityBp": 14000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3000000,
+      "target": 6100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11000,
+      "target": 12300,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb067s4-r1",
+      "title": "The Bid",
+      "date": "2008",
+      "brief": "2008. InBev offers $70 a share, about $52 billion, for Anheuser-Busch.",
+      "sideBriefs": {
+        "budweiser": "2008. Sell to InBev?",
+        "miller": "2008. Your biggest rival may get a new owner."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb067s4-r1-bud-1",
+          "title": "Accept InBev",
+          "text": "Global scale.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "inbev",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Independence.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-bud-2",
+          "title": "Fight the bid",
+          "text": "Independence.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-bud-3",
+          "title": "Seek a better offer",
+          "text": "Value.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Delay.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-bud-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-mil-1",
+          "title": "Win drinkers in the transition",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "transition",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-mil-2",
+          "title": "Efficiency",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-mil-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r1-mil-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb067s4-r2",
+      "title": "Cost Cutting",
+      "date": "2009-2014",
+      "brief": "2009 onward. The new owner pays down debt and cuts costs.",
+      "sideBriefs": {
+        "budweiser": "2009. Cut costs to pay the debt?",
+        "miller": "2010. Your rival is cutting."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb067s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb067s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb067s4-r2-bud-1",
+          "title": "Zero-based budgeting",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "zbb",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Morale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-bud-2",
+          "title": "Keep marketing",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-bud-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-bud-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-mil-1",
+          "title": "Out-market them",
+          "text": "Share.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "outmarket",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-mil-2",
+          "title": "Price",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-mil-3",
+          "title": "New brands",
+          "text": "Growth.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r2-mil-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb067s4-r3",
+      "title": "SABMiller",
+      "date": "October 2016",
+      "brief": "October 2016. AB InBev buys SABMiller; Miller's U.S. business goes to Molson Coors.",
+      "sideBriefs": {
+        "budweiser": "2016. Buy the world's number two brewer?",
+        "miller": "2016. A new owner, focused on the U.S."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb067s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb067s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb067s4-r3-bud-1",
+          "title": "Buy SABMiller",
+          "text": "Global reach.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sab",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-bud-2",
+          "title": "Stay as is",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-bud-3",
+          "title": "Sell assets",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-bud-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "budweiser"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-mil-1",
+          "title": "U.S. focus under Molson Coors",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "molson",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-mil-2",
+          "title": "Lite heritage",
+          "text": "Loyalty.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-mil-3",
+          "title": "Price",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        },
+        {
+          "id": "bb067s4-r3-mil-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "miller"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "budweiser-ads",
+      "label": "Runs a big campaign",
+      "headline": "Anheuser-Busch launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "budweiser"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "budweiser-launch",
+      "label": "Launches something new",
+      "headline": "Anheuser-Busch launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "budweiser"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "budweiser-reach",
+      "label": "Expands its reach",
+      "headline": "Anheuser-Busch expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "budweiser"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "budweiser-price",
+      "label": "Cuts prices",
+      "headline": "Anheuser-Busch cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "budweiser"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "budweiser-cut",
+      "label": "Trims costs",
+      "headline": "Anheuser-Busch trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "budweiser"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "miller-ads",
+      "label": "Runs a big campaign",
+      "headline": "Miller launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "miller"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "miller-launch",
+      "label": "Launches something new",
+      "headline": "Miller launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "miller"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "miller-reach",
+      "label": "Expands its reach",
+      "headline": "Miller expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "miller"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "miller-price",
+      "label": "Cuts prices",
+      "headline": "Miller cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "miller"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "miller-cut",
+      "label": "Trims costs",
+      "headline": "Miller trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "miller"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Anheuser-Busch x1.65, Miller x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "budweiser": 16500,
+        "miller": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "bevnet-inbev",
+      "title": "InBev completes acquisition of Anheuser-Busch",
+      "url": "https://www.bevnet.com/news/2008/11-19-2008-ab_inbev_complete_acquisition.asp",
+      "publisher": "BevNET (company release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "InBev completed its acquisition of Anheuser-Busch on November 18, 2008, financed with $45 billion in debt and $9.8 billion in equity bridge financing.",
+      "publishedDate": "2008-11-19"
+    },
+    {
+      "id": "fif-inbev",
+      "title": "InBev completes acquisition of Anheuser-Busch",
+      "url": "https://www.foodingredientsfirst.com/news/inbev-completes-acquisition-of-anheuser-busch.html",
+      "publisher": "FoodIngredientsFirst",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Anheuser-Busch shares were acquired for $70 each in cash, about $52 billion in total, creating the global beer leader.",
+      "publishedDate": "2008-11-19"
+    },
+    {
+      "id": "wiki-inbev",
+      "title": "InBev",
+      "url": "https://en.wikipedia.org/wiki/InBev",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On October 10, 2016, AB InBev acquired SABMiller for about $107 billion, then sold SABMiller's stake in MillerCoors to Molson Coors."
+    },
+    {
+      "id": "brit-abi",
+      "title": "Anheuser-Busch InBev",
+      "url": "https://www.britannica.com/topic/Anheuser-Busch-InBev",
+      "publisher": "Encyclopaedia Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The AB InBev deal closed in November 2008; in the SABMiller deal, SABMiller agreed to sell its MillerCoors stake to Molson Coors."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "InBev completed its Anheuser-Busch purchase in November 2008.",
+      "sourceIds": [
+        "bevnet-inbev"
+      ],
+      "asOf": "2008"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Owners changed over time: Philip Morris, then SABMiller and Molson Coors for Miller; InBev for Anheuser-Busch.",
+    "No logos are shown; names are typeset.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Anheuser-Busch x1.65, Miller x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2008",
+    "periodEnd": "2016",
+    "summary": "InBev completed its $52 billion takeover of Anheuser-Busch on November 18, 2008; in October 2016 AB InBev bought SABMiller for about $107 billion and SABMiller's MillerCoors stake went to Molson Coors.",
+    "rounds": {
+      "bb067s4-r1": {
+        "date": "2008",
+        "actual": "InBev completed its acquisition of Anheuser-Busch on November 18, 2008, paying $70 a share, about $52 billion, financed largely with debt.",
+        "sourceIds": [
+          "fif-inbev",
+          "bevnet-inbev"
+        ]
+      },
+      "bb067s4-r2": {
+        "date": "2009-2014",
+        "actual": "The InBev deal was financed with $45 billion in debt and $9.8 billion in equity bridge financing.",
+        "sourceIds": [
+          "bevnet-inbev"
+        ]
+      },
+      "bb067s4-r3": {
+        "date": "October 2016",
+        "actual": "AB InBev acquired SABMiller on October 10, 2016, for about $107 billion and sold SABMiller's MillerCoors stake to Molson Coors.",
+        "sourceIds": [
+          "wiki-inbev",
+          "brit-abi"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2008-11-18",
+        "event": "InBev buys Anheuser-Busch.",
+        "sourceIds": [
+          "bevnet-inbev"
+        ]
+      },
+      {
+        "date": "2016-10-10",
+        "event": "AB InBev buys SABMiller.",
+        "sourceIds": [
+          "wiki-inbev"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Both American rivals ended up inside larger groups.",
+      "sourceIds": [
+        "bevnet-inbev",
+        "wiki-inbev"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Does a famous brand lose something under foreign ownership?",
+      "Why did Miller end up with Molson Coors?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2008 InBev, the Belgian-Brazilian brewer, bids for Anheuser-Busch.",
+    "challenges": [
+      "A mature market",
+      "Imports and craft beer",
+      "Advertising wars"
+    ],
+    "opportunities": [
+      "Light beer",
+      "Sports marketing",
+      "Global scale"
+    ],
+    "companyNotes": {
+      "budweiser": [
+        "The market leader",
+        "Budweiser, then Bud Light"
+      ],
+      "miller": [
+        "The challenger",
+        "Invented the light beer category's mass market"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a challenger can create a new category",
+      "Describe how leaders respond to a new category",
+      "Explain the risks of comparative advertising"
+    ],
+    "vocabulary": {
+      "Light beer": "Lower-calorie beer.",
+      "Category": "A type of product that competes as a group.",
+      "Hostile takeover": "Buying a company against its management's wishes.",
+      "Injunction": "A court order to stop doing something."
+    }
+  },
+  "skills": [
+    "Mergers",
+    "Cost discipline"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Humor",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "humor",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Steady",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "steady",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Premium",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "premium",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Taste challenge",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "taste",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Relaunch",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "relaunch",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Combined",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "combine",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

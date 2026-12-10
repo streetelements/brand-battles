@@ -245,6 +245,10 @@ describe('Every playable campaign is five sourced scenarios and a working full c
     expect(CAMPAIGNS.filter((c) => c.phase === 3 && c.status !== 'planned').map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `BB0${26 + i}`));
     for (const id of ['BB036', 'BB037']) expect(getCampaignDetail(id)!.companies).toHaveLength(3);
     expect(CAMPAIGNS.filter((c) => c.phase === 4 && c.status !== 'planned').map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `BB0${41 + i}`));
+    expect(CAMPAIGNS.filter((c) => c.phase === 5 && c.status !== 'planned').map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `BB0${56 + i}`));
+    expect(CAMPAIGNS.filter((c) => c.phase === 6 && c.status !== 'planned').map((c) => c.id)).toEqual(Array.from({ length: 8 }, (_, i) => `BB0${71 + i}`));
+    for (const id of ['BB066', 'BB074']) expect(getCampaignDetail(id)!.companies).toHaveLength(3);
+    expect(CAMPAIGNS.filter((c) => c.status === 'planned')).toHaveLength(0);
     for (const id of ids) expect(getCampaignDetail(id)).toBeDefined();
   });
   it('campaign entry rules never take cash, so no stage can open with zero affordable moves', () => {

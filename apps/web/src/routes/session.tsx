@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { advisorBriefing, availableOptions, hashState, previewOption, scoreSession, type Ledger, type TurnResult, checkCondition } from '@bb/engine';
 import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
-import { AdvisorPortrait, ArenaBackdrop, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
+import { AdvisorPortrait, ArenaBackdrop, artLogo, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
 import { AdSlot } from '../components/Campaign';
 import { getCampaign, campaignScenarios } from '@bb/content';
 import { Counter } from '../components/Counter';
@@ -67,14 +67,14 @@ export function Brief() {
         <ArenaBackdrop />
         <div className="wrap hero-band-inner">
           <div className="hero-grid">
-            <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} kind={heroObjectFor(s.industry)} />
+            <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, meC)} />
             <div className="hero-center">
               <HeroTitle kicker="Intelligence briefing" line1={`${s.title}:`} line2="Executive briefing" sub={`You run ${meC.name}. Your rival is ${rivalC.name}. ${s.subtitle}`} />
               <p className="featured-caption"><span className="badge badge-quiet">{s.fictional ? 'Fictional scenario' : `Historic, ${s.era}`}</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
               {g.saved.campaign && <CampaignBanner g={g} />}
               {!s.fictional && <p className="tiny muted" style={{ margin: 0 }}>Research beta: sources cited, awaiting editorial review. Your choices and the results are simulated; the record of what really happened appears after each decision.</p>}
             </div>
-            <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} kind={heroObjectFor(s.industry)} />
+            <Can className="hero-can hero-can-r" color={rivalC.color} name={rivalC.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, rivalC)} />
           </div>
         </div>
       </section>
@@ -528,7 +528,7 @@ export function News() {
     const d = bf.shareBp === null ? null : (a.shareBp ?? 0) - bf.shareBp;
     out.push({
       h: d === null ? `${myName} opens the season with ${share(a.shareBp)} of the cooler` : d >= 0 ? `${myName} gains ground, now ${share(a.shareBp)} of sales` : `${myName} slips to ${share(a.shareBp)} as rivals press`,
-      b: `After choosing to ${r.optionTitle.charAt(0).toLowerCase() + r.optionTitle.slice(1)}, ${myName} sold ${units(a.unitsSold)} cans this round.`, round: r.round,
+      b: `After choosing to ${r.optionTitle.charAt(0).toLowerCase() + r.optionTitle.slice(1)}, ${myName} sold ${units(a.unitsSold)} units this round.`, round: r.round,
     });
     if (r.riskTriggered) out.push({ h: `${myName} faces fallout: ${r.riskTriggered.label.replace(/^./, (c) => c.toLowerCase())}`, b: 'A risk attached to the chosen strategy materialized this round.', round: r.round });
     return out;

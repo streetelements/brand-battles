@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb071-s03-scandal",
+  "slug": "bb071-s03-scandal",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB071",
+  "scenarioId": "BB071-S03",
+  "title": "Scandal",
+  "subtitle": "2000 to 2002: Christie's goes to prosecutors; Sotheby's leaders fall.",
+  "industry": "Art auctions",
+  "era": "2000-2002",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "christies",
+      "name": "Christie's",
+      "tagline": "The London auction house founded in 1766.",
+      "playable": true,
+      "color": "#B01C2E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8400,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "christie-s/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "sothebys",
+      "name": "Sotheby's",
+      "tagline": "The auction house founded in London in 1744.",
+      "playable": true,
+      "color": "#002D72",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 8600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "sotheby-s/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other sellers",
+      "tagline": "Phillips, Bonhams, dealers and private sales.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "sellers",
+      "name": "Consigning collectors",
+      "weightBp": 4500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "buyers",
+      "name": "Bidders",
+      "weightBp": 3500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "estates",
+      "name": "Estates and institutions",
+      "weightBp": 2000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2800000,
+      "target": 7000000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11100,
+      "target": 12700,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7850,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7200,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb071s3-r1",
+      "title": "The Documents",
+      "date": "January 2000",
+      "brief": "January 2000. Christie's hands the government documents from its retiring chief executive.",
+      "sideBriefs": {
+        "christies": "2000. Cooperate with prosecutors?",
+        "sothebys": "2000. Christie's has gone to the government."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb071s3-r1-chr-1",
+          "title": "Cooperate for amnesty",
+          "text": "Protection.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "amnesty",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Embarrassment.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-chr-2",
+          "title": "Fight",
+          "text": "Deny.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-chr-3",
+          "title": "Settle",
+          "text": "Certainty.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-chr-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-sot-1",
+          "title": "Leadership changes",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "resign",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Turmoil.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-sot-2",
+          "title": "Fight",
+          "text": "Deny.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-sot-3",
+          "title": "Settle",
+          "text": "Certainty.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r1-sot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb071s3-r2",
+      "title": "Settlement",
+      "date": "2000",
+      "brief": "2000. Customers sue. The houses agree to a $512 million settlement.",
+      "sideBriefs": {
+        "christies": "2000. Pay half of $512 million?",
+        "sothebys": "2000. Pay half of $512 million?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb071s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb071s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb071s3-r2-chr-1",
+          "title": "Settle",
+          "text": "Certainty.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "csettle",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "$256 million.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-chr-2",
+          "title": "Fight in court",
+          "text": "Cash.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-chr-3",
+          "title": "Win back sellers",
+          "text": "Trust.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-chr-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-sot-1",
+          "title": "Settle",
+          "text": "Certainty.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ssettle",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "$256 million.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-sot-2",
+          "title": "Fight in court",
+          "text": "Cash.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-sot-3",
+          "title": "Win back sellers",
+          "text": "Trust.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r2-sot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb071s3-r3",
+      "title": "Conviction",
+      "date": "2001-2002",
+      "brief": "2001. Former chairmen are indicted; Sotheby's Taubman is convicted.",
+      "sideBriefs": {
+        "christies": "2002. Rebuild trust.",
+        "sothebys": "2002. Your former chairman is convicted."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb071s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb071s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb071s3-r3-chr-1",
+          "title": "Compliance program",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ccomply",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-chr-2",
+          "title": "Win consignments",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-chr-3",
+          "title": "Lower fees",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-chr-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "christies"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-sot-1",
+          "title": "Compliance program",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "scomply",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-sot-2",
+          "title": "Win consignments",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-sot-3",
+          "title": "Lower fees",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        },
+        {
+          "id": "bb071s3-r3-sot-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "sothebys"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "christies-ads",
+      "label": "Runs a big campaign",
+      "headline": "Christie's launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "christies"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "christies-launch",
+      "label": "Launches something new",
+      "headline": "Christie's launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "christies"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "christies-reach",
+      "label": "Expands its reach",
+      "headline": "Christie's expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "christies"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "christies-price",
+      "label": "Cuts prices",
+      "headline": "Christie's cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "christies"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "christies-cut",
+      "label": "Trims costs",
+      "headline": "Christie's trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "christies"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "sothebys-ads",
+      "label": "Runs a big campaign",
+      "headline": "Sotheby's launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "sothebys"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "sothebys-launch",
+      "label": "Launches something new",
+      "headline": "Sotheby's launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "sothebys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "sothebys-reach",
+      "label": "Expands its reach",
+      "headline": "Sotheby's expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "sothebys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "sothebys-price",
+      "label": "Cuts prices",
+      "headline": "Sotheby's cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "sothebys"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "sothebys-cut",
+      "label": "Trims costs",
+      "headline": "Sotheby's trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "sothebys"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Christie's x1.80, Sotheby's x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "christies": 18000,
+        "sothebys": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ag-pricefix",
+      "title": "Anatomy of a price-fixing conspiracy",
+      "url": "https://econ.ucsb.edu/%7Etedb/Courses/Ec1F07/ashenfeltersothebychristie.pdf",
+      "publisher": "Journal of Competition Law and Economics (Ashenfelter and Graddy)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Christie's announced a fixed, non-negotiable seller's commission and Sotheby's announced the same a month later; documents kept by Christie's former chief executive Christopher Davidge revealed the collusion."
+    },
+    {
+      "id": "doj-2001",
+      "title": "Former chairmen of Sotheby's and Christie's indicted",
+      "url": "https://www.justice.gov/archive/opa/pr/2001/May/199at.htm",
+      "publisher": "U.S. Department of Justice",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "A 2001 indictment charged the former chairmen with fixing seller commissions from 1993 to 1999; before the fixed rates the houses competed mainly on price, and sellers paid at least $400 million in commissions during the conspiracy.",
+      "publishedDate": "2001-05-02"
+    },
+    {
+      "id": "irish-scandal",
+      "title": "Spotlight in auction price-fix scandal",
+      "url": "https://www.irishtimes.com/business/spotlight-in-auction-price-fix-scandal-now-on-christie-s-1.319921",
+      "publisher": "The Irish Times",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The scandal broke in January 2000 when Christie's handed the government documents from its retiring chief executive; the houses split a $512 million settlement with customers, and Sotheby's senior officials resigned and faced charges."
+    },
+    {
+      "id": "artnet-scandals",
+      "title": "25 years of art market scandals",
+      "url": "https://news.artnet.com/art-world/collusion-evasion-and-theft-25-years-in-art-market-scandals-2674213",
+      "publisher": "Artnet News",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Taubman was convicted of price-fixing, served about nine and a half months in prison, was fined $7.5 million and paid $156 million of Sotheby's share of the settlement."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The houses split a $512 million settlement.",
+      "sourceIds": [
+        "irish-scandal"
+      ],
+      "asOf": "2000"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The campaign never offers price-fixing as a choice; the historical conspiracy appears only in the record.",
+    "Ownership changes are reported from cited sources.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Christie's x1.80, Sotheby's x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2000",
+    "periodEnd": "2002",
+    "summary": "In January 2000 Christie's gave prosecutors documents from its former chief executive and received amnesty; the houses split a $512 million settlement, and Sotheby's former chairman Alfred Taubman was convicted and served about nine and a half months in prison.",
+    "rounds": {
+      "bb071s3-r1": {
+        "date": "January 2000",
+        "actual": "The scandal broke in January 2000 when Christie's handed the government documents from its retiring chief executive, securing amnesty for the house; Sotheby's chairman and chief executive resigned.",
+        "sourceIds": [
+          "irish-scandal",
+          "ag-pricefix"
+        ]
+      },
+      "bb071s3-r2": {
+        "date": "2000",
+        "actual": "Christie's and Sotheby's split a $512 million settlement with former customers.",
+        "sourceIds": [
+          "irish-scandal"
+        ]
+      },
+      "bb071s3-r3": {
+        "date": "2001-2002",
+        "actual": "Taubman was found guilty of price-fixing, served about nine and a half months in prison, was fined $7.5 million and paid $156 million of Sotheby's share of the settlement.",
+        "sourceIds": [
+          "artnet-scandals",
+          "doj-2001"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2000-01",
+        "event": "Scandal breaks.",
+        "sourceIds": [
+          "irish-scandal"
+        ]
+      },
+      {
+        "date": "2001",
+        "event": "Indictments.",
+        "sourceIds": [
+          "doj-2001"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The house that reported the conspiracy escaped charges; the other's leaders fell.",
+      "sourceIds": [
+        "irish-scandal",
+        "artnet-scandals"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why does amnesty go to the first to report?",
+      "How do you rebuild trust after a scandal?"
+    ]
+  },
+  "briefing": {
+    "situation": "Prosecutors are investigating the houses' identical fees. Christie's former chief executive kept documents.",
+    "challenges": [
+      "Winning consignments",
+      "Cycles in the art market",
+      "Trust and regulation"
+    ],
+    "opportunities": [
+      "Record sales",
+      "Private sales",
+      "Wealthy owners"
+    ],
+    "companyNotes": {
+      "christies": [
+        "Owned by a billionaire since 1998",
+        "Big guarantees"
+      ],
+      "sothebys": [
+        "Public for decades, then private",
+        "Diversified into luxury"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how two-firm markets compete",
+      "Describe why price-fixing is illegal and how it was caught",
+      "Explain the risk of guarantees"
+    ],
+    "vocabulary": {
+      "Consignment": "Giving an item to an auction house to sell.",
+      "Commission": "The fee an auction house charges.",
+      "Guarantee": "A promise to pay a seller a minimum price.",
+      "Private sale": "A sale arranged without a public auction."
+    }
+  },
+  "skills": [
+    "Compliance",
+    "Crisis"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Cut fees",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ccut",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Fixed fees",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cfixed",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -100
+          }
+        ]
+      },
+      {
+        "note": "Pinault",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "pinault",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 200000
+          }
+        ]
+      },
+      {
+        "note": "Sotheby's cut",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "scut",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Negotiated",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "negotiate",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Internet",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "internet",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

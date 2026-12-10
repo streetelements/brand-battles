@@ -38,12 +38,20 @@ def rival_for(side,name,extra=None):
      R(f"{side}-price","Cuts prices",f"{name} cuts prices",["price"],0,[A("priceCents",-8)],1000,side,[{"whenPlayerTag":"price","addWeight":3000}]),
      R(f"{side}-cut","Trims costs",f"{name} trims costs",["efficiency"],500000,[M("fixedCostCents",9300)],1200,side,agg=False)]
     return out+(extra or [])
+import json as _json, os as _os
+_MAN=_json.load(open(_os.path.join(_os.path.dirname(__file__),'..','logos.json')))
+# Supplied logo files for companies whose generator predates the file arriving.
+LOGO_BY_ID={'monster':'monster-energy','wingstop':'wingstop','buffalo-wild-wings':'buffalo-wild-wings','death-row':'death-row-records','bad-boy':'bad-boy-records','usfl':'united-states-football-league','gimbels':'gimbels','hearst-journal':'hearst-communications'}
+def logo_file(key):
+    f=(_MAN.get(key) or {}).get('files',{}).get('original') if key else None
+    return f
 def company(cid,name,tagline,color,logo,init):
+    logo=logo or LOGO_BY_ID.get(cid)
     base={"cashCents":26000000,"debtCents":0,"priceCents":200,"unitCostCents":100,"fixedCostCents":1500000,"capacity":60000,"awareness":8000,"loyalty":6200,"trust":7000,"innovation":6000,"distribution":7500,"risk":5000}
     base.update(init)
     if 'fixedCostCents' not in init: base['fixedCostCents']=base['cashCents']*6//100
     c={"id":cid,"name":name,"tagline":tagline,"playable":True,"color":color,"initial":base}
-    if logo: c["logo"]={"file":f"{logo}/original.svg","rights":"pending"}
+    if logo_file(logo): c["logo"]={"file":logo_file(logo),"rights":"pending"}
     return c
 def others(name,tagline,init=None):
     base={"cashCents":100000000,"debtCents":0,"priceCents":185,"unitCostCents":85,"fixedCostCents":1300000,"capacity":110000,"awareness":8200,"loyalty":6000,"trust":6500,"innovation":5800,"distribution":9000,"risk":5000}
@@ -94,7 +102,7 @@ def campaign(cid,camp):
         if n==1: d.pop('campaignEntry',None)
         write(d); specs.append((sid,slug,sc['title']))
     write_detail({"id":cid,"version":1,"overview":camp['overview'],
-     "companies":[{k:v for k,v in {"id":X[0],"name":X[1],"color":X[3],"logo":X[4]}.items() if v} for X in PARTIES],
+     "companies":[{k:v for k,v in {"id":X[0],"name":X[1],"color":X[3],"logo":(X[4] or LOGO_BY_ID.get(X[0])) if logo_file(X[4] or LOGO_BY_ID.get(X[0])) else None}.items() if v} for X in PARTIES],
      "scenarios":[{"scenarioId":s[0],"slug":s[1],"order":i+1,"title":s[2],"prerequisites":[specs[i-1][0]] if i else []} for i,s in enumerate(specs)],
      "timeline":camp['timeline'],"objectives":camp['objectives'],"outcome":camp['outcome'][0],"sources":pick(camp['outcome'][1]),"quickBattleSlug":specs[0][1]})
     return specs

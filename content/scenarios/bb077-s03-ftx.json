@@ -1,0 +1,1798 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb077-s03-ftx",
+  "slug": "bb077-s03-ftx",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB077",
+  "scenarioId": "BB077-S03",
+  "title": "FTX",
+  "subtitle": "November 2022: a rival exchange collapses in days.",
+  "industry": "Crypto exchanges",
+  "era": "2022",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "tagline": "The San Francisco crypto exchange founded in 2012.",
+      "playable": true,
+      "color": "#1652F0",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8600,
+        "innovation": 6000,
+        "distribution": 8400,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "tagline": "The global crypto exchange founded in 2017.",
+      "playable": true,
+      "color": "#F0B90B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 9400,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other exchanges",
+      "tagline": "Kraken, OKX, FTX (until 2022) and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "retail",
+      "name": "Retail traders",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "pro",
+      "name": "Active and professional traders",
+      "weightBp": 3500,
+      "referencePriceCents": 190,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "inst",
+      "name": "Institutions",
+      "weightBp": 2000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3000000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10600,
+      "target": 12150,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9900,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb077s3-r1",
+      "title": "The Tweet",
+      "date": "November 6, 2022",
+      "brief": "November 6, 2022. Binance says it will sell all its FTT tokens.",
+      "sideBriefs": {
+        "coinbase": "2022. A rival's token is crashing.",
+        "binance": "2022. Sell your FTX tokens publicly?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb077s3-r1-coi-1",
+          "title": "Publish proof of reserves",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "reserves",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-coi-2",
+          "title": "Reassure customers",
+          "text": "Trust.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-coi-3",
+          "title": "Stay quiet",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertainty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-coi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-bin-1",
+          "title": "Sell FTT publicly",
+          "text": "Signal.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sellftt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Blame.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-bin-2",
+          "title": "Sell quietly",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Exposure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-bin-3",
+          "title": "Hold",
+          "text": "Support.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r1-bin-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb077s3-r2",
+      "title": "The Rescue",
+      "date": "November 8-9, 2022",
+      "brief": "November 8, 2022. Binance agrees to rescue FTX. The next day it walks away.",
+      "sideBriefs": {
+        "coinbase": "2022. Customers fear for all exchanges.",
+        "binance": "2022. Buy your collapsing rival?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb077s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb077s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb077s3-r2-coi-1",
+          "title": "Custody assurances",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "custody",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-coi-2",
+          "title": "Welcome FTX users",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "welcome",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-coi-3",
+          "title": "Cut costs for a winter",
+          "text": "Runway.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-coi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-bin-1",
+          "title": "Agree, then review",
+          "text": "Option.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "rescue",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reputation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-bin-2",
+          "title": "Walk away after review",
+          "text": "Avoid losses.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "walk",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Turmoil.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-bin-3",
+          "title": "Buy at any cost",
+          "text": "Dominance.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Liabilities.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r2-bin-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb077s3-r3",
+      "title": "Winter",
+      "date": "late 2022",
+      "brief": "Late 2022. FTX is bankrupt. Crypto winter sets in.",
+      "sideBriefs": {
+        "coinbase": "2022. Prove you are different.",
+        "binance": "2022. Regulators are watching you closely."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb077s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb077s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb077s3-r3-coi-1",
+          "title": "Layoffs",
+          "text": "Runway.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "layoffs",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Morale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-coi-2",
+          "title": "Transparency",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-coi-3",
+          "title": "Institutions",
+          "text": "Revenue.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Sales cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-coi-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "coinbase"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-bin-1",
+          "title": "Proof of reserves",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bproof",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-bin-2",
+          "title": "Take share",
+          "text": "Volume.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-bin-3",
+          "title": "Efficiency",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        },
+        {
+          "id": "bb077s3-r3-bin-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "binance"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "coinbase-ads",
+      "label": "Runs a big campaign",
+      "headline": "Coinbase launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coinbase"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "coinbase-launch",
+      "label": "Launches something new",
+      "headline": "Coinbase launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coinbase"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "coinbase-reach",
+      "label": "Expands its reach",
+      "headline": "Coinbase expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coinbase"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "coinbase-price",
+      "label": "Cuts prices",
+      "headline": "Coinbase cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coinbase"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "coinbase-cut",
+      "label": "Trims costs",
+      "headline": "Coinbase trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "coinbase"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "binance-ads",
+      "label": "Runs a big campaign",
+      "headline": "Binance launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "binance"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "binance-launch",
+      "label": "Launches something new",
+      "headline": "Binance launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "binance"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "binance-reach",
+      "label": "Expands its reach",
+      "headline": "Binance expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "binance"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "binance-price",
+      "label": "Cuts prices",
+      "headline": "Binance cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "binance"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "binance-cut",
+      "label": "Trims costs",
+      "headline": "Binance trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "binance"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Coinbase x1.65, Binance x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "coinbase": 16500,
+        "binance": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wm-ftx",
+      "title": "Collapse of FTX",
+      "url": "https://wikimili.com/en/FTX",
+      "publisher": "WikiMili (Wikipedia mirror)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "After a November 2, 2022 CoinDesk report on Alameda Research's FTT holdings, Binance CEO Changpeng Zhao said on November 6 that Binance would sell all its FTT, which it had received in 2021 when FTX bought back Binance's equity stake."
+    },
+    {
+      "id": "tb-bailout",
+      "title": "FTX gets Binance bailout in stunning reversal",
+      "url": "https://www.theblock.co/post/184423/ftxs-bankman-fried-gets-binance-bailout-in-stunning-reversal-of-fortune",
+      "publisher": "The Block",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On November 8, 2022, Zhao confirmed a deal to rescue FTX after it asked for help with a liquidity crunch.",
+      "publishedDate": "2022-11-08"
+    },
+    {
+      "id": "fortune-ftx",
+      "title": "Binance pulls out of deal to rescue FTX",
+      "url": "https://fortune.com/crypto/2022/11/10/bitcoin-plunges-multi-year-low-cz-binance-pulls-out-deal-rescue-sam-bankman-fried-ftx-exchange/",
+      "publisher": "Fortune (AP)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "After an initial review Binance said it had significant concerns and backed out of the FTX deal; Bitcoin sank to a two-year low.",
+      "publishedDate": "2022-11-10"
+    },
+    {
+      "id": "cn-ftx",
+      "title": "Former FTX COO on the collapse",
+      "url": "https://crypto.news/ftx-justin-sun-4-billion-rescue-offer",
+      "publisher": "crypto.news",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "FTX saw about $6 billion in customer withdrawals within 72 hours of Zhao's FTT announcement."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Binance abandoned the FTX rescue in November 2022.",
+      "sourceIds": [
+        "fortune-ftx"
+      ],
+      "asOf": "2022"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The campaign covers business strategy only; it offers no investment advice.",
+    "Legal outcomes are reported as decided by courts and agencies; the campaign takes no side.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Coinbase x1.65, Binance x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2022",
+    "periodEnd": "2022",
+    "summary": "After a November 2, 2022 report, Binance's CEO said on November 6 that Binance would sell its FTT tokens; FTX saw about $6 billion of withdrawals in 72 hours; Binance agreed to rescue FTX on November 8 and backed out the next day; FTX went bankrupt.",
+    "rounds": {
+      "bb077s3-r1": {
+        "date": "November 6, 2022",
+        "actual": "Binance's CEO said on November 6, 2022, that Binance would sell all its FTT, received when FTX bought back Binance's stake; FTX saw about $6 billion of withdrawals within 72 hours.",
+        "sourceIds": [
+          "wm-ftx",
+          "cn-ftx"
+        ]
+      },
+      "bb077s3-r2": {
+        "date": "November 8-9, 2022",
+        "actual": "Binance agreed on November 8, 2022, to rescue FTX, then backed out after an initial review, citing significant concerns; Bitcoin sank to a two-year low.",
+        "sourceIds": [
+          "tb-bailout",
+          "fortune-ftx"
+        ]
+      },
+      "bb077s3-r3": {
+        "date": "late 2022",
+        "actual": "FTX filed for bankruptcy in November 2022 after Binance withdrew its rescue.",
+        "sourceIds": [
+          "fortune-ftx",
+          "wm-ftx"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2022-11-06",
+        "event": "Binance to sell FTT.",
+        "sourceIds": [
+          "wm-ftx"
+        ]
+      },
+      {
+        "date": "2022-11-09",
+        "event": "Rescue abandoned.",
+        "sourceIds": [
+          "fortune-ftx"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A rival's collapse made trust the whole game.",
+      "sourceIds": [
+        "fortune-ftx"
+      ]
+    },
+    "contested": [
+      "Binance's role in FTX's collapse is debated."
+    ],
+    "discussion": [
+      "How should an exchange prove it holds customers' money?",
+      "Was walking away from FTX the right call?"
+    ]
+  },
+  "briefing": {
+    "situation": "In November 2022 a report questions the finances of FTX, the third big exchange. Binance holds FTX's token.",
+    "challenges": [
+      "Volatile prices",
+      "Trust after failures",
+      "Regulators who change course"
+    ],
+    "opportunities": [
+      "Global trading volume",
+      "Institutions",
+      "Public listing"
+    ],
+    "companyNotes": {
+      "coinbase": [
+        "Compliance-first, U.S.-based",
+        "Publicly listed"
+      ],
+      "binance": [
+        "Largest by volume",
+        "Global, outside the U.S."
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why trust is an exchange's main product",
+      "Describe the trade-off between compliance and growth",
+      "Explain how regulation can change a market quickly"
+    ],
+    "vocabulary": {
+      "Exchange": "A platform where people buy and sell assets.",
+      "Liquidity": "How easily something can be traded without moving its price.",
+      "Token": "A crypto asset issued on a blockchain.",
+      "Anti-money-laundering": "Rules that stop criminals from moving money through a business."
+    }
+  },
+  "skills": [
+    "Trust",
+    "Crisis"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Listing",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "listing",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Trust focus",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "trust21",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Hiring",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hire",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 50000
+          }
+        ]
+      },
+      {
+        "note": "Volume",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "volume",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Compliance hires",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hires",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "More countries",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "more",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Investments",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "invest",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 100
+          }
+        ]
+      }
+    ]
+  }
+}

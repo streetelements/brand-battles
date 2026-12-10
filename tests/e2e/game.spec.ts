@@ -270,10 +270,9 @@ test('Campaign library, scenario library, credits and tracker render honestly', 
   test.setTimeout(180_000); // many pages, each with an axe scan
   await page.goto('/campaigns');
   await expect(page.getByRole('heading', { name: 'The Originals' })).toBeVisible();
-  await expect(page.getByText('In production').first()).toBeVisible();
   await noOverflow(page); await axe(page, 'campaign library');
-  await page.goto('/campaigns/BB060');
-  await expect(page.getByText(/not playable yet/)).toBeVisible();
+  await page.goto('/campaigns/BB999');
+  await expect(page.getByRole('heading', { name: 'Campaign not found' })).toBeVisible();
   await page.goto('/scenarios');
   await page.getByLabel('Company', { exact: true }).selectOption('Pepsi');
   await expect(page.getByRole('heading', { name: 'The New Coke Decision' })).toBeVisible();
@@ -378,4 +377,32 @@ test('Phase 4: Culture Controls Everything campaign pages are playable and acces
   await page.goto('/campaigns/BB052');
   await page.getByRole('button', { name: 'Start full campaign' }).click();
   for (const name of ["Hearst's New York Journal", "Pulitzer's New York World"]) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+});
+
+test('Phases 5 and 6: Corporate Empires and Modern Disruptors campaign pages are playable and accessible', async ({ page }) => {
+  test.setTimeout(300_000); // 23 pages, each with an axe scan
+  for (const id of Array.from({ length: 23 }, (_, i) => `BB0${56 + i}`)) {
+    await page.goto(`/campaigns/${id}`);
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await expect(page.getByText(/not playable yet/)).toHaveCount(0);
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  // Three-way battles list all three companies.
+  await page.goto('/campaigns/BB074');
+  for (const name of ['Chobani', 'Dannon', 'Yoplait']) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+});
+
+test('Battle art matches what each industry sells and shows supplied logos', async ({ page }) => {
+  await page.goto('/battles');
+  await page.getByLabel('Search battles').fill('Boeing');
+  await expect(page.getByRole('img', { name: /airliner, illustration/ }).first()).toBeVisible();
+  await expect(page.getByRole('img', { name: /Boeing airliner, illustration, with the Boeing logo/ }).first()).toBeVisible();
+  await page.getByLabel('Search battles').fill('Gibson');
+  await expect(page.getByRole('img', { name: /electric guitar, illustration/ }).first()).toBeVisible();
+  await expect(page.getByRole('img', { name: / can, illustration/ })).toHaveCount(0);
+  await axe(page, 'battle art');
+  await page.getByLabel('Search battles').fill('');
+  await expect(page.getByText(/Showing 12 of \d+ battles/)).toBeVisible();
+  await page.getByRole('button', { name: 'Show more battles' }).click();
+  await expect(page.getByText(/Showing 24 of \d+ battles/)).toBeVisible();
 });

@@ -1428,3 +1428,265 @@ Every round record cites sources stored in its own scenario. Sources are listed 
 - Sources disagree on some details, flagged as contested in the scenarios: the first year of Hallmark's Countdown to Christmas (2009 or 2010), stream comparisons between Swift's originals and re-recordings, and the reported price of her 2025 buyback.
 - Several sources are rated low (a Medium Fender timeline, a Wikipedia mirror for the KB Toys dividend, Remind Magazine, Everything Everywhere); each is backed by a higher-rated source in the same campaign or flagged for the human fact-check.
 - BB046 and BB055 include events through October 2026 (Paramount's purchase of Warner Bros. Discovery). Campaigns that end in 2025 or 2026 label what follows as open.
+
+## Phase 5 campaigns BB056 to BB070: Corporate Empires (2026-12-09)
+
+Every round record cites sources stored in its own scenario. Sources are listed once per campaign. Reliability is Claude's rating; all are pending the human fact-check.
+
+### BB056 Ford vs. Chevrolet
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Ford Model T | Wikipedia | medium | https://en.wikipedia.org/wiki/Ford_Model_T |
+| Last day of Model T production | History.com | medium | https://www.history.com/this-day-in-history/May-26/last-day-of-model-t-production-at-ford |
+| Ford introduces the Mustang | EBSCO Research Starters | high | https://ebsco.com/research-starters/history/ford-introduces-mustang |
+| Ford sparing itself from bankruptcy | Deadline Detroit | medium | https://cf-ez-middleton.deadlinedetroit.com/articles/33094/starkman_ford_repeats_storied_history_sparing_it_from_bankruptcy_while_gm_again_gambles_with_reckless_share_buybacks |
+| GM sold more than twice as many EVs as Ford in 2025 | Electrek | medium | https://electrek.co/2026/01/06/gm-sold-twice-as-many-evs-as-ford-2025/ |
+
+### BB057 Toyota vs. Honda
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Honda: corporate rap sheet | Corporate Research Project | medium | https://www.corp-research.org/honda |
+| Honda commemorates 50 years in America | Honda (press release) | high | https://global.honda/en/newsroom/worldnews/2009/c09061150-Years-in-America.html |
+| Toyota company history | Toyota (press room) | high | https://pressroom.toyota.com/corporate/company-history/ |
+| Honda U.S. celebrates 50 years | NBC News | high | https://www.nbcnews.com/slideshow/amp/honda-u-s-celebrates-50-years-31213860 |
+| Toyota's $1.2 billion mea culpa | UPI | high | https://www.upi.com/Business_News/2014/03/23/Auto-Outlook-Toyotas-12B-mea-culpa-GM-in-damage-control-mode/39861395567000/ |
+| Honda and Nissan scrap merger talks | AFP (via Fortune) | high | https://fortune.com/asia/2025/02/13/honda-nissan-scrap-merger-talks-after-clash-over-control/ |
+
+### BB058 Ferrari vs. Lamborghini
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The history of Lamborghini | Volkswagen Group | high | https://www.volkswagen-group.com/en/the-history-of-the-brands-17668/the-history-of-lamborghini-17676 |
+| Lamborghini | Wikipedia | medium | https://en.wikipedia.org/wiki/Lamborghini |
+| Ferrari stock information | Ferrari (investor relations) | high | https://ferrari.com/en-EN/corporate/stock-info |
+| Ferrari 2024 results | Ferrari (press release) | high | https://ferrari.com/en-EN/corporate/articles/2024-full-year-and-fourth-quarter-financial-results |
+| Lamborghini celebrates a record year with 10,687 cars delivered | Automobili Lamborghini | high | https://www.lamborghini.com/en-en/news/lamborghini-celebrates-a-record-year-with-10687-cars-delivered |
+
+### BB059 Boeing vs. Airbus
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Boeing and McDonnell Douglas finalize merger | Airways Magazine | medium | https://airwaysmag.com/boeing-mcdonnell-douglas-merger |
+| How Airbus became Boeing's greatest rival | Business Insider | medium | https://www.businessinsider.in/how-airbus-became-boeings-greatest-rival/articleshow/64004041.cms |
+| Key events in the troubled history of the Boeing 737 Max | Associated Press (via ClickOrlando) | high | https://www.clickorlando.com/business/2025/09/03/timeline-key-events-in-the-troubled-history-of-the-boeing-737-max-jetliner/ |
+| Boeing 737 MAX | Wikipedia | medium | https://en.wikipedia.org/wiki/Boeing_737_MAX |
+| Boeing orders soar past Airbus | Euronews | high | https://www.euronews.com/2026/01/14/the-trump-bump-boeing-orders-soar-past-airbus-after-seven-sluggish-years |
+| Airbus reports 793 commercial aircraft deliveries in 2025 | Airbus (press release) | high | https://www.airbus.com/en/newsroom/press-releases/2026-01-airbus-reports-793-commercial-aircraft-deliveries-in-2025 |
+
+### BB060 Southwest vs. American Airlines
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The ultimate report card: the Southwest Effect | Southwest Airlines | high | https://southwest50.com/our-stories/the-ultimate-report-card-the-southwest-effect |
+| New American Airlines emerges as deal closes | Associated Press (via Washington Times) | high | https://www.washingtontimes.com/news/2013/dec/9/new-american-airlines-emerges-deal-closes/ |
+| More Dallas Love Field passengers since restrictions lifted | Associated Press (via AJC) | high | https://www.ajc.com/travel/more-dallas-love-field-passengers-since-restrictions-lifted/UAWilZ9wEuLKYMiVpzqxqI |
+| Southwest meltdown came after years of tech failures | Dallas Morning News | high | https://dallasnews.com/business/airlines/2023/02/08/southwest-airlines-december-meltdown-came-after-years-of-tech-failures |
+| Southwest Airlines | Wikipedia | medium | https://en.wikipedia.org/wiki/Southwest_Airlines |
+
+### BB061 FedEx vs. UPS
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| 7 things you didn't know about UPS and its browntail jets | UPS | high | https://about.ups.com/mx/en/our-stories/people-led/7-things-you-didnt-know-about-ups-and-its-browntail-jets.html |
+| FedEx history | FedEx | high | https://fedex.com/en-us/about/history.html |
+| 1997 United Parcel Service strike | Wikipedia | medium | https://en.wikipedia.org/wiki/1997_United_Parcel_Service_strike |
+| United Parcel Service | Encyclopaedia Britannica | high | https://www.britannica.com/money/United-Parcel-Service |
+| FedEx drives away from Amazon | Fortune | high | https://fortune.com/2019/08/07/fedex-amazon-deliveries/ |
+| Will Amazon miss full access to UPS delivery? | RetailWire | medium | https://retailwire.com/discussion/will-amazon-miss-full-access-to-ups-delivery/ |
+
+### BB062 Hilton vs. Marriott
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Marriott timeline | Marriott International | high | https://marriott.gcs-web.com/static-files/3b2157ac-3a64-4292-9e32-f058339d63eb |
+| Marriott acquiring Starwood | Routledge (case study) | high | https://www.taylorfrancis.com/chapters/edit/10.4324/9781351188517-24/marriott-acquiring-starwood-heather-linton-fevzi-okumus-murat-kizildag |
+| Steve Bollenbach's legacy | CoStar | high | https://www.costar.com/article/1158682855/steve-bollenbachs-legacy-lives-in-todays-hotel-deals |
+| Hilton's massive IPO, 10 years later | Skift | high | https://skift.com/2023/12/11/hiltons-massive-ipo-10-years-later-top-takeaways |
+| Marriott buys Starwood, becoming world's largest hotel chain | Associated Press (via The Daily Record) | high | https://thedailyrecord.com/2016/09/23/marriott-buys-starwood-becoming-worlds-largest-hotel-chain/ |
+| Starwood acquisition ten years on | Everything PR | low | https://everything-pr.com/starwood-acquisition-marriott-big-dog |
+
+### BB063 Airbnb vs. Traditional Hospitality
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Airbnb | Wikipedia | medium | https://en.wikipedia.org/wiki/Airbnb |
+| How NYC hotels use regulations to block Airbnb competition | Washington Examiner | medium | https://www.washingtonexaminer.com/?p=3489916 |
+| The most important story in hotels in 2019 | Skift | high | https://skift.com/2019/12/27/the-most-important-story-in-hotels-in-2019 |
+| Airbnb share price more than doubles in first day | Skift | high | https://skift.com/2020/12/10/airbnb-share-price-more-than-doubles-in-first-day-of-historic-public-debut |
+| New York's long battle against short-term rentals | Skift | high | https://skift.com/?p=704417 |
+
+### BB064 CVS vs. Walgreens
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| CVS acquisition of Aetna is a pivotal moment | CNBC | high | https://www.cnbc.com/2018/12/11/cvs-acquisition-of-aetna-is-a-pivotal-moment-in-its-history.html |
+| CVS Health | Wikipedia | medium | https://en.wikipedia.org/wiki/CVS_Health |
+| Walgreens Boots Alliance 2017 annual report | Walgreens Boots Alliance (SEC filing) | high | https://www.sec.gov/Archives/edgar/data/0001618921/000161892117000069/wba-2017831x10k.htm |
+| Walgreens Boots Alliance secures clearance for Rite Aid stores | Walgreens Boots Alliance (SEC filing) | high | https://www.sec.gov/Archives/edgar/data/0001618921/000119312517287813/d451229dex991.htm |
+| CVS Health completes acquisition of Aetna | CVS Health (press release) | high | https://investors.cvshealth.com/news/news-details/2018/CVS-Health-Completes-Acquisition-of-Aetna-Marking-the-Start-of-Transforming-the-Consumer-Health-Experience/default.aspx |
+| Sycamore completes Walgreens acquisition, splits company | HLTH | medium | https://hlth.com/insights/news/sycamore-partners-completes-walgreens-acquisition-splits-company-into-five-entities-2025-08-29 |
+
+### BB065 Macy's vs. Gimbels
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Yesterday's Milwaukee: Gimbels | Urban Milwaukee | medium | https://urbanmilwaukee.com/?p=160100 |
+| The first Macy's Thanksgiving Day Parade | History.com (A&E) | high | https://history.com/news/the-first-macys-thanksgiving-day-parade |
+| Iconic holiday department stores | AARP | medium | https://www.aarp.org/politics-society/history/info-2020/holiday-shopping-iconic-stores |
+| Gimbels (closure) | WikiMili (Wikipedia mirror) | medium | https://wikimili.com/en/Gimbels |
+| Macy's files for Chapter 11 | UPI | high | https://www.upi.com/Archives/1992/01/27/Macys-files-for-Chapter-11/2001696488400/ |
+| Macy's | Encyclopaedia Britannica | high | https://www.britannica.com/money/Macys |
+
+### BB066 Zara vs. H&M vs. Shein
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Zara at 50, milestone by milestone | FashionUnited | high | https://fashionunited.es/noticias/empresas/los-50-anos-de-zara-hito-a-hito/2025051645852 |
+| Karl Lagerfeld once worked with H&M | Business Insider | high | https://businessinsider.in/karl-lagerfeld-once-worked-with-hm-to-make-fashion-more-approachable-but-he-said-he-was-ultimately-let-down-by-the-giant-retailer/amp_articleshow/68071585.cms |
+| Unboxing Shein's Hong Kong IPO | The Wire China | high | https://www.thewirechina.com/2026/07/27/unboxing-sheins-hong-kong-ipo/ |
+| Shein heads for Hong Kong IPO as growth slows | Caixin Global | high | https://www.caixinglobal.com/2026-08-21/in-depth-shein-heads-for-hong-kong-ipo-as-growth-slows-regulatory-pressure-mounts-102476516.html |
+| Shein makes lackluster debut in Hong Kong | NPR | high | https://www.npr.org/2026/09/01/g-s1-141410/shein-ipo-hong-kong-stock-exchange |
+
+### BB067 Budweiser vs. Miller
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Miller Lite | Wikipedia | medium | https://en.wikipedia.org/wiki/Miller_Lite |
+| Hop Take: the light beer wars | VinePair | medium | https://vinepair.com/articles/hop-take-light-beer-wars-never-return |
+| Mexico's Modelo dethrones Bud Light | Yahoo News | medium | https://ca.news.yahoo.com/mexicos-modelo-dethrones-bud-light-103739040.html |
+| InBev completes acquisition of Anheuser-Busch | BevNET (company release) | high | https://www.bevnet.com/news/2008/11-19-2008-ab_inbev_complete_acquisition.asp |
+| InBev | Wikipedia | medium | https://en.wikipedia.org/wiki/InBev |
+| Modelo topples Bud Light for the year | Fox Business | medium | https://www.foxbusiness.com/markets/modelo-topples-bud-light-americas-best-selling-beer-year |
+
+### BB068 Harley-Davidson vs. Indian Motorcycle
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The long, twisty ride of Indian Motorcycles | Hagerty | high | https://www.hagerty.co.uk/articles/the-long-twisty-ride-of-indian-motorcycles/ |
+| Indian Motocycle history | New England Historical Society | medium | https://newenglandhistoricalsociety.com/tag/1930s/page/4/ |
+| Harley-Davidson Inc. | Encyclopedia.com (International Directory of Company Histories) | high | https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/harley-davidson-inc |
+| Indian Motorcycle | Wikipedia | medium | https://en.wikipedia.org/wiki/Indian_Motorcycle |
+| Indian goes independent as Carolwood closes acquisition | Powersports Business | high | https://powersportsbusiness.com/top-stories/2026/02/03/indian-motorcycle-goes-independent-as-carolwood-lp-closes-acquisition/ |
+
+### BB069 Carnival vs. Royal Caribbean
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Choppy start becomes profitable 50-year voyage | Miami Herald (via inkl) | high | https://www.inkl.com/news/choppy-start-becomes-profitable-50-year-voyage-for-carnival-cruise-line |
+| P&O Princess agrees to Carnival's $5.3B offer | The Daily Record (AP) | high | https://thedailyrecord.com/2003/01/08/po-princess-cruises-agrees-to-carnival8217s-53b-takeover-offer/ |
+| Coronavirus: a cruise timeline | Cruise.Blog | medium | https://cruise.blog/2021/02/these-cruise-lines-now-include-covid-19-terms-their-passenger-contracts |
+| Carnival lost $10.2 billion last year | Fortune | high | https://fortune.com/tag/cruise-industry/page/4/ |
+| Icon of the Seas | TIME | high | https://time.com/6992304/royal-caribbean-icon-of-the-seas/ |
+
+### BB070 Moderna vs. Pfizer-BioNTech
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Moderna had the biggest biotech IPO ever | Fortune | high | https://fortune.com/2018/12/08/moderna-ipo-biotech-future/ |
+| Pfizer and BioNTech announce agreement with U.S. government | Pfizer (press release) | high | https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-biontech-announce-agreement-us-government-600 |
+| Are the two newly authorized COVID-19 vaccines safe and effective? | Massachusetts General Hospital | high | https://advances.massgeneral.org/pulmonary/article.aspx?id=1332 |
+| Moderna sues Pfizer/BioNTech for patent infringement | Dawn (Reuters) | high | https://www.dawn.com/news/1706905/moderna-sues-pfizerbiontech-for-patent-infringement-over-covid-vaccine |
+| HHS cancels mRNA vaccine projects worth about $500 million | Bloomberg Law | high | https://news.bloomberglaw.com/health-law-and-business/hhs-cancels-mrna-vaccine-projects-worth-about-500-million |
+| Moderna to pay Roivant up to $2.25 billion to settle patent lawsuit | STAT (reprint) | high | https://law.illinois.edu/wp-content/uploads/2026/03/SherkowModernSTAT.pdf |
+### Phase 5 caveats
+
+- Deaths appear only as sourced fixed events with no gameplay effect: the Boeing 737 MAX crashes (BB059) and the Costa Concordia (BB069). No option involves harm.
+- BB063 plays traditional hotels as one side; BB065's Gimbels side continues after its 1986 to 1987 closure only as labeled player-generated alternative history; BB068's Indian side is alternative history between 1953 and 1999.
+- BB066 (Zara vs. H&M vs. Shein) is a three-way battle. Sources date Shein's founding to 2008 or 2012, flagged as contested; before then the Shein side is a labeled abstraction.
+- BB067 reports the 2023 Bud Light boycott only by its sales effects; BB070 covers business strategy and gives no medical advice; U.S. health officials' 2025 mRNA decisions are reported, not judged.
+- Low or medium sources (company-profile sites, Wikipedia mirrors) are each backed by a higher-rated source in the same campaign or flagged for the human fact-check.
+- Several campaigns run to events in 2026 (Shein's Hong Kong listing, Indian's independence, the De Beers and Walgreens sales) and label what follows as open.
+
+## Phase 6 campaigns BB071 to BB078: Modern Disruptors (2026-12-09)
+
+Every round record cites sources stored in its own scenario. Sources are listed once per campaign. Reliability is Claude's rating; all are pending the human fact-check.
+
+### BB071 Christie's vs. Sotheby's
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Sotheby's gets a new owner | Axios | high | https://www.axios.com/2019/06/17/sothebys-gets-a-new-owner |
+| Former chairmen of Sotheby's and Christie's indicted | U.S. Department of Justice | high | https://www.justice.gov/archive/opa/pr/2001/May/199at.htm |
+| Spotlight in auction price-fix scandal | The Irish Times | high | https://www.irishtimes.com/business/spotlight-in-auction-price-fix-scandal-now-on-christie-s-1.319921 |
+| 25 years of art market scandals | Artnet News | high | https://news.artnet.com/art-world/collusion-evasion-and-theft-25-years-in-art-market-scandals-2674213 |
+| Sotheby's to be taken private | NZ Herald (Washington Post) | high | https://nzherald.co.nz/business/sothebys-auction-house-to-be-taken-private-in-56-billion-sale/FUTBPCVO7GYQWISPSO45TC57SU |
+| Sotheby's annual loss more than doubles | The Irish Times | high | https://www.irishtimes.com/business/2025/09/11/sothebys-annual-loss-more-than-doubles-to-248m |
+
+### BB072 De Beers vs. the Diamond Market
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Supplier of Choice: ten years on | JCK | high | https://www.jckonline.com/?p=25256 |
+| De Beers Centenary AG pleads guilty to price-fixing indictment | U.S. Department of Justice | high | https://www.justice.gov/archive/atr/public/press_releases/2004/204592.pdf |
+| Anglo American mulling $1B De Beers sale | Rapaport | high | https://rapaport.com/news/anglo-american-mulling-1b-de-beers-sale-report/ |
+| The future is mined: Lightbox to close | IDEX Online | high | https://www.idexonline.com/FullArticle?Id=50437 |
+
+### BB073 Bacardi vs. Pernod Ricard
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Havana Club | Wikipedia | medium | https://en.wikipedia.org/wiki/Havana_Club |
+| Cuban rum executive briefing | U.S. International Trade Commission | high | https://usitc.gov/sites/default/files/publications/332/executive_briefings/cuban_rum_ebot_final.pdf |
+| Cuba's rum battle and the embargo | Quartz | high | https://qz.com/603330/cubas-rum-battle-is-a-reminder-that-the-embargo-is-still-quite-real |
+| Pernod Ricard, Cubaexport granted U.S. trademark | Cigar Aficionado | medium | https://www.cigaraficionado.com/index.php/article/pernod-ricard-cubaexport-granted-us-trademark-for-havana-club-rum-18619 |
+| Bacardi loses Fourth Circuit Havana Club appeal | Lawyer Monthly | high | https://www.lawyer-monthly.com/2026/06/bacardi-fourth-circuit-havana-club-trademark-appeal/ |
+
+### BB074 Chobani vs. Dannon vs. Yoplait
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Chobani's Hamdi Ulukaya: dairy boy made good | Inc. | high | https://inc.com/kimberly-weisul/chobanis-hamdi-ulukaya-dairy-boy-made-good.html |
+| The billionaire behind Chobani | Star Tribune (Bloomberg) | high | https://www.startribune.com/the-billionaire-behind-chobani/171264611 |
+| Charting Greek yogurt's amazing rise | ABC News | high | https://abcnews.go.com/blogs/lifestyle/2014/01/charting-greek-yogurts-amazing-rise |
+| Chobani CEO on TPG's mega-investment | Fortune | high | https://fortune.com/2014/04/25/exclusive-chobani-ceo-on-tpgs-mega-investment/ |
+| General Mills finalizes sale to Lactalis | Star Tribune | high | https://www.startribune.com/general-mills-yogurt-yoplait-sale-lactalis-usa-minnetonka-office-gogurt-mountain-high/601384023 |
+
+### BB075 WeWork vs. Traditional Office Space
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Former WeWork CEO aims to buy back company | Yahoo Finance | medium | https://au.finance.yahoo.com/video/former-wework-ceo-aims-buy-161237367.html |
+| WeWork through the years | CoStar | high | https://costar.com/article/455728088 |
+| WeWork emerges from bankruptcy: timeline | Reuters (via Yahoo) | high | https://ca.finance.yahoo.com/news/wework-emerges-bankruptcy-ceo-tolley-171957408.html |
+| Office vacancies hit an all-time high | Fortune (Moody's) | high | https://fortune.com/2024/07/02/office-vacancies-all-time-high-moodys/ |
+
+### BB076 Building Las Vegas
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Fifty years ago, Jay Sarno opened Caesars Palace | The Mob Museum | high | https://themobmuseum.org/blog/fifty-years-ago-jay-sarno-opened-caesars-palace-changed-face-las-vegas/ |
+| MGM Grand fire | Wikipedia | medium | https://en.wikipedia.org/wiki/MGM_Grand_fire |
+| MGM Grand to buy Mirage for $4.4 billion | CNNfn | high | https://money.cnn.com/2000/03/06/deals/mgm/ |
+| Casino companies gear up for consolidation | Las Vegas Sun | high | https://m.lasvegassun.com/news/2004/dec/30/year-saw-casino-companies-gearing-up-for-consolida/ |
+| A private equity gamble in Vegas gone wrong | Fortune | high | https://fortune.com/2015/06/05/caesars-losing-las-vegas/ |
+| Eldorado completes Caesars deal | Bloomberg (via WealthManagement) | high | https://www.wealthmanagement.com/estate-planning/eldorado-completes-caesars-deal-becoming-new-casino-powerhouse |
+
+### BB077 The Crypto Exchange Wars
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Coinbase direct listing steadies crypto industry | Global Finance | medium | https://gfmag.com/features/coinbase-direct-listing-steadies-crypto-industry/ |
+| Nine things we know about Coinbase's debut | CoinMarketCap Academy | medium | https://coinmarketcap.com/academy/article/nine-things-we-know-about-coinbases-stock-market-debut |
+| Binance pulls out of deal to rescue FTX | Fortune (AP) | high | https://fortune.com/crypto/2022/11/10/bitcoin-plunges-multi-year-low-cz-binance-pulls-out-deal-rescue-sam-bankman-fried-ftx-exchange/ |
+| Binance timeline to settlement | Cointelegraph | medium | https://cointelegraph.com/news/binance-timeline-settlement-us-government |
+| SEC v. Coinbase documents | NYU SEED | high | https://research.seed.law.nyu.edu/Search/DocumentDetail/6733/7834/12012 |
+| Trump pardons Binance founder | Fortune | high | https://fortune.com/crypto/2025/10/23/binance-changpeng-zhao-cz-pardon-president-donald-trump/ |
+
+### BB078 GoPro vs. the Action Camera Market
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The rise and fall of GoPro | Fstoppers | medium | https://fstoppers.com/originals/rise-and-fall-gopro-how-company-defined-action-camera-ran-out-road-902796 |
+| GoPro announces preliminary fourth quarter 2017 results | GoPro (press release) | high | https://investor.gopro.com/press-releases/press-release-details/2018/GoPro-Announces-Preliminary-Fourth-Quarter-2017-Results/ |
+| GoPro 2023 annual report | GoPro (SEC filing) | high | https://www.sec.gov/Archives/edgar/data/1500435/000150043524000021/gpro-20231231.htm |
+| GoPro | Wikipedia | medium | https://en.wikipedia.org/wiki/GoPro |
+| GoPro lost a legal battle to stop Insta360 | Tom's Guide | high | https://www.tomsguide.com/cameras-photography/gopro-action-cameras/gopro-just-lost-a-legal-battle-to-stop-insta360-selling-you-its-action-cameras-why-thats-a-win-for-the-industry |
+### Phase 6 caveats
+
+- Illegal conduct is never offered as a choice. BB071's commission conspiracy, BB072's 2004 guilty plea and BB077's 2023 settlement appear only in the record; options are lawful business moves.
+- Two-sided framings chosen by Claude because the registry listed one side: BB076 plays MGM against Caesars; BB077 plays Coinbase against Binance; BB072 plays De Beers against 'The challengers' (independent miners, then lab-grown producers); BB078 plays GoPro against 'Action camera rivals' (DJI, Insta360). All are labeled in the campaigns.
+- BB074 (Chobani vs. Dannon vs. Yoplait) is a three-way battle.
+- BB073 reports court rulings in the Havana Club dispute as decided and takes no side on ownership; BB077 reports the 2025 dismissals and pardon without judgment.
+- BB076 shows the 1980 MGM Grand fire only as a fixed historical event with no effect; the game does not simulate gambling.

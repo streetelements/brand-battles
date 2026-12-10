@@ -4,19 +4,36 @@
  * ships no image downloads.
  */
 import { useId } from 'react';
+import { INDUSTRY_PROP, NamePlate, ProductProp, type PropKind } from './ProductArt';
 
 /* ------------------------------------------------------------------ cans */
 
-export type HeroObject = 'can' | 'bottle' | 'washer' | 'sneaker';
+export type HeroObject = 'can' | 'bottle' | 'washer' | 'sneaker' | PropKind;
 /** Original product art per industry. Never a company's real logo or packaging. */
 export function heroObjectFor(industry: string): HeroObject {
   const i = industry.toLowerCase();
+  const mapped = INDUSTRY_PROP[i];
+  if (mapped) return mapped;
   if (i.includes('food') || i.includes('sauce')) return 'bottle';
   if (i.includes('laund') || i.includes('local services')) return 'washer';
   if (i.includes('footwear') || i.includes('shoe')) return 'sneaker';
   return 'can';
 }
-export function Can({ color, name, className, kind = 'can' }: { color: string; name: string; className?: string; kind?: HeroObject }) {
+/** URL of a company's supplied logo for the hero art (real battles only). */
+export function artLogo(s: { fictional?: boolean }, c: { logo?: { file?: string } }): string | undefined {
+  return !s.fictional && c.logo?.file ? `${import.meta.env.BASE_URL}logos/${c.logo.file}` : undefined;
+}
+export function Can({ color, name, className, kind = 'can', logo }: { color: string; name: string; className?: string; kind?: HeroObject; logo?: string }) {
+  if (kind !== 'can' && kind !== 'bottle' && kind !== 'washer' && kind !== 'sneaker') return <ProductProp kind={kind} color={color} name={name} className={className} logo={logo} />;
+  if (logo) return (
+    <svg viewBox="0 0 120 230" className={className} role="img" aria-label={`${name} ${kind === 'bottle' ? 'sauce bottle' : kind === 'washer' ? 'washing machine' : kind}, illustration, with the ${name} logo`}>
+      <g aria-hidden="true"><LegacyArt kind={kind} color={color} name={name} /></g>
+      <NamePlate name={name} color={color} logo={logo} />
+    </svg>
+  );
+  return <LegacyArt kind={kind} color={color} name={name} className={className} />;
+}
+function LegacyArt({ color, name, className, kind }: { color: string; name: string; className?: string; kind: 'can' | 'bottle' | 'washer' | 'sneaker' }) {
   if (kind === 'bottle') return <SauceBottle color={color} name={name} className={className} />;
   if (kind === 'washer') return <Washer color={color} name={name} className={className} />;
   if (kind === 'sneaker') return <Sneaker color={color} name={name} className={className} />;

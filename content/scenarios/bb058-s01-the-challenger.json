@@ -1,0 +1,1682 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb058-s01-the-challenger",
+  "slug": "bb058-s01-the-challenger",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB058",
+  "scenarioId": "BB058-S01",
+  "title": "The Challenger",
+  "subtitle": "1963 to 1966: a tractor maker builds a rival to Ferrari.",
+  "industry": "Luxury cars",
+  "era": "1963-1966",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "tagline": "Enzo Ferrari's Maranello carmaker, built around racing.",
+      "playable": true,
+      "color": "#D40000",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1440000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 7600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "ferrari/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "lamborghini",
+      "name": "Lamborghini",
+      "tagline": "The tractor maker's challenger from Sant'Agata Bolognese.",
+      "playable": true,
+      "color": "#B8860B",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 3000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 2400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "lamborghini/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other luxury carmakers",
+      "tagline": "Porsche, Maserati, Aston Martin, McLaren and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "collectors",
+      "name": "Collectors",
+      "weightBp": 3500,
+      "referencePriceCents": 240,
+      "priceSensitivityBp": 5000
+    },
+    {
+      "id": "enthusiasts",
+      "name": "Wealthy enthusiasts",
+      "weightBp": 4000,
+      "referencePriceCents": 225,
+      "priceSensitivityBp": 7000
+    },
+    {
+      "id": "newrich",
+      "name": "New luxury buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": -200000,
+      "target": 7100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9700,
+      "target": 12950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 9000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb058s1-r1",
+      "title": "A New Rival",
+      "date": "1963",
+      "brief": "1963. Lamborghini buys land in Sant'Agata Bolognese for a modern factory.",
+      "sideBriefs": {
+        "ferrari": "1963. A tractor maker wants your customers.",
+        "lamborghini": "1963. Build a better grand tourer."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb058s1-r1-fer-1",
+          "title": "Racing first",
+          "text": "Heritage.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "racing",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Road cars wait.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-fer-2",
+          "title": "New road car",
+          "text": "Defend.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-fer-3",
+          "title": "Exclusivity",
+          "text": "Scarcity.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-fer-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-lam-1",
+          "title": "Modern factory",
+          "text": "Quality.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "factory",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-lam-2",
+          "title": "Small workshop",
+          "text": "Cheap.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-lam-3",
+          "title": "Hire ex-Ferrari engineers",
+          "text": "Talent.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hire",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r1-lam-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb058s1-r2",
+      "title": "350 GT",
+      "date": "1964",
+      "brief": "1964. Lamborghini's first car, the 350 GT, enters production.",
+      "sideBriefs": {
+        "ferrari": "1964. Lamborghini sells comfort; you sell speed.",
+        "lamborghini": "1964. Refined, not raced."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb058s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb058s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb058s1-r2-fer-1",
+          "title": "Stay with racing",
+          "text": "Brand.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Comfort gap.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-fer-2",
+          "title": "More comfortable GTs",
+          "text": "Respond.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "comfort",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-fer-3",
+          "title": "Promote wins",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-fer-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-lam-1",
+          "title": "Launch 350 GT",
+          "text": "Refined GT.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "350gt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Unknown brand.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-lam-2",
+          "title": "No racing",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "noracing",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less publicity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-lam-3",
+          "title": "Promote",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r2-lam-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb058s1-r3",
+      "title": "Miura",
+      "date": "March 1966",
+      "brief": "March 1966. The Lamborghini Miura stuns the Geneva Motor Show.",
+      "sideBriefs": {
+        "ferrari": "1966. The world's most talked-about car isn't yours.",
+        "lamborghini": "1966. A mid-engine road car."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb058s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb058s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb058s1-r3-fer-1",
+          "title": "Mid-engine road cars",
+          "text": "Catch up.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "midengine",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-fer-2",
+          "title": "Front-engine GTs",
+          "text": "Tradition.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Dated.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-fer-3",
+          "title": "Racing publicity",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-fer-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ferrari"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-lam-1",
+          "title": "Build the Miura",
+          "text": "Icon.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "miura",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Complexity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-lam-2",
+          "title": "Stick with GTs",
+          "text": "Safe.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less buzz.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-lam-3",
+          "title": "High price",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        },
+        {
+          "id": "bb058s1-r3-lam-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lamborghini"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "ferrari-ads",
+      "label": "Runs a big campaign",
+      "headline": "Ferrari launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ferrari"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ferrari-launch",
+      "label": "Launches something new",
+      "headline": "Ferrari launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ferrari"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ferrari-reach",
+      "label": "Expands its reach",
+      "headline": "Ferrari expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ferrari"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ferrari-price",
+      "label": "Cuts prices",
+      "headline": "Ferrari cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ferrari"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ferrari-cut",
+      "label": "Trims costs",
+      "headline": "Ferrari trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ferrari"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "lamborghini-ads",
+      "label": "Runs a big campaign",
+      "headline": "Lamborghini launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lamborghini"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lamborghini-launch",
+      "label": "Launches something new",
+      "headline": "Lamborghini launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lamborghini"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lamborghini-reach",
+      "label": "Expands its reach",
+      "headline": "Lamborghini expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lamborghini"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lamborghini-price",
+      "label": "Cuts prices",
+      "headline": "Lamborghini cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lamborghini"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lamborghini-cut",
+      "label": "Trims costs",
+      "headline": "Lamborghini trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lamborghini"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Ferrari x1.50, Lamborghini x1.35), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 14250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "ferrari": 15000,
+        "lamborghini": 13500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-lambohist",
+      "title": "History of Lamborghini",
+      "url": "https://en.wikipedia.org/wiki/History_of_Lamborghini",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Ferruccio Lamborghini founded the company in 1963 to build a refined grand touring car to compete with Ferrari; the 1966 Miura set the rear mid-engine layout as the standard for high-performance cars; Patrick Mimran sold it to Chrysler in 1987 for $25 million."
+    },
+    {
+      "id": "wiki-lambo",
+      "title": "Lamborghini",
+      "url": "https://en.wikipedia.org/wiki/Lamborghini",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Sales plunged after the 1973 downturn and oil crisis; ownership changed three times after 1973, including a 1978 bankruptcy; Chrysler took control in 1987 and sold to Mycom Setdco and V'Power in 1994."
+    },
+    {
+      "id": "bi-lambo",
+      "title": "Lamborghini history",
+      "url": "https://www.businessinsider.nl/lamborghini-history-2016-8",
+      "publisher": "Business Insider",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "One version of the story says Lamborghini decided to build cars after Enzo Ferrari brushed off his complaints about repairs; the Miura stunned the 1966 Geneva show; Audi bought Lamborghini in late 1998 for $111 million.",
+      "publishedDate": "2016-08"
+    },
+    {
+      "id": "jalopnik-lambo",
+      "title": "Every company that's owned Lamborghini",
+      "url": "https://jalopnik.com/1966177/lamborghini-corporate-owners-history/",
+      "publisher": "Jalopnik",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "There is no way to know what Lamborghini and Enzo Ferrari actually said to each other; the Mimran brothers bought the company for $3 million and Chrysler paid $25 million in 1987."
+    },
+    {
+      "id": "lambo-ms",
+      "title": "Lamborghini milestones",
+      "url": "https://www.lamborghini.com/en-en/history/milestones",
+      "publisher": "Automobili Lamborghini",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The Miura debuted at the 1966 Geneva Motor Show; Chrysler under Lee Iacocca acquired Lamborghini in 1987; in 1998 it became part of the Audi-Volkswagen Group."
+    },
+    {
+      "id": "vw-lambo",
+      "title": "The history of Lamborghini",
+      "url": "https://www.volkswagen-group.com/en/the-history-of-the-brands-17668/the-history-of-lamborghini-17676",
+      "publisher": "Volkswagen Group",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Lamborghini, a major tractor maker, founded the car company in Sant'Agata Bolognese in 1963; 150 Miuras sold from 1966 to 1969; Volkswagen acquired Lamborghini on July 10, 1998, after lengthy negotiations."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The Miura debuted at Geneva in 1966.",
+      "sourceIds": [
+        "lambo-ms"
+      ],
+      "asOf": "1966"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The founding argument between Ferruccio Lamborghini and Enzo Ferrari is a well-known story that cannot be verified.",
+    "Sales figures are company reports.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Ferrari x1.50, Lamborghini x1.35) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1963",
+    "periodEnd": "1966",
+    "summary": "Lamborghini founded its car company in 1963; its 1966 Miura set the mid-engine standard for high-performance cars.",
+    "rounds": {
+      "bb058s1-r1": {
+        "date": "1963",
+        "actual": "Ferruccio Lamborghini, a major tractor maker, founded his car company in Sant'Agata Bolognese in 1963 to compete with Ferrari; the story of a quarrel with Enzo Ferrari cannot be verified.",
+        "sourceIds": [
+          "vw-lambo",
+          "wiki-lambohist",
+          "jalopnik-lambo"
+        ]
+      },
+      "bb058s1-r2": {
+        "date": "1964",
+        "actual": "Lamborghini's first car, the 350 GT, entered production in 1964; Ferruccio Lamborghini chose early on not to run factory-supported racing.",
+        "sourceIds": [
+          "bi-lambo",
+          "wiki-lambo"
+        ]
+      },
+      "bb058s1-r3": {
+        "date": "March 1966",
+        "actual": "The Miura debuted at the 1966 Geneva Motor Show and set rear mid-engine layout as the standard for high-performance cars; 150 were sold from 1966 to 1969.",
+        "sourceIds": [
+          "lambo-ms",
+          "wiki-lambohist",
+          "vw-lambo"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1963",
+        "event": "Lamborghini founded.",
+        "sourceIds": [
+          "vw-lambo"
+        ]
+      },
+      {
+        "date": "1966-03",
+        "event": "Miura.",
+        "sourceIds": [
+          "lambo-ms"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A newcomer set the design standard within three years.",
+      "sourceIds": [
+        "wiki-lambohist"
+      ]
+    },
+    "contested": [
+      "The founding quarrel between Lamborghini and Ferrari is a legend that cannot be verified."
+    ],
+    "discussion": [
+      "Can design beat heritage?",
+      "Why skip racing?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1963 tractor magnate Ferruccio Lamborghini starts a car company to compete with Ferrari.",
+    "challenges": [
+      "Tiny volumes, huge development costs",
+      "Recessions hit luxury hardest",
+      "Owners who don't love cars"
+    ],
+    "opportunities": [
+      "Scarcity and waiting lists",
+      "Design icons",
+      "Luxury-brand valuations"
+    ],
+    "companyNotes": {
+      "ferrari": [
+        "Racing heritage",
+        "Waiting lists and scarcity"
+      ],
+      "lamborghini": [
+        "Bold design",
+        "Many owners over the decades"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why scarcity can be a strategy",
+      "Describe how ownership changes shaped Lamborghini",
+      "Explain why investors valued Ferrari like a luxury brand"
+    ],
+    "vocabulary": {
+      "Grand tourer": "A fast, comfortable car for long trips.",
+      "Mid-engine": "The engine sits behind the driver, ahead of the rear axle.",
+      "Spin-off": "Separating a business from its parent into its own company.",
+      "Order book": "Cars already ordered but not yet built."
+    }
+  },
+  "skills": [
+    "Market entry",
+    "Design"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

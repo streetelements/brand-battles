@@ -1,0 +1,1870 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb075-s05-chapter-11",
+  "slug": "bb075-s05-chapter-11",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB075",
+  "scenarioId": "BB075-S05",
+  "title": "Chapter 11",
+  "subtitle": "2023 to 2025: bankruptcy and record vacancies. What comes next is open.",
+  "industry": "Real estate",
+  "era": "2023-2025",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "wework",
+      "name": "WeWork",
+      "tagline": "The coworking company founded in New York in 2010.",
+      "playable": true,
+      "color": "#1F1F1F",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8600,
+        "distribution": 7600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "wework/original.png",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "landlords",
+      "name": "Office landlords",
+      "tagline": "Traditional office building owners, played as one side.",
+      "playable": true,
+      "color": "#6B7B8C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 8200,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other workspace",
+      "tagline": "Regus/IWG, other coworking firms and home offices.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "startups",
+      "name": "Startups and freelancers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "enterprise",
+      "name": "Large companies",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "flex",
+      "name": "Hybrid teams",
+      "weightBp": 2500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3100000,
+      "target": 6900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11200,
+      "target": 12650,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8300,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb075s5-r1",
+      "title": "Bankruptcy",
+      "date": "November 2023",
+      "brief": "November 2023. WeWork files for Chapter 11.",
+      "sideBriefs": {
+        "wework": "2023. Use bankruptcy to reject leases?",
+        "landlords": "2023. Your tenant can walk away from leases in court."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb075s5-r1-wew-1",
+          "title": "Reject unprofitable leases",
+          "text": "Cash.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "reject",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Locations.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-wew-2",
+          "title": "New owner",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-wew-3",
+          "title": "Keep locations",
+          "text": "Revenue.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-wew-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-lan-1",
+          "title": "Renegotiate with WeWork",
+          "text": "Keep tenant.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "renegotiate",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lower rent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-lan-2",
+          "title": "Let them go",
+          "text": "Full rent elsewhere.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Vacancy.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-lan-3",
+          "title": "Find new tenants",
+          "text": "Fill.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r1-lan-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb075s5-r2",
+      "title": "Record Vacancy",
+      "date": "2024",
+      "brief": "2024. U.S. office vacancy passes 20% for the first time.",
+      "sideBriefs": {
+        "wework": "2024. Emerge smaller.",
+        "landlords": "2024. One in five offices is empty."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb075s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb075s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb075s5-r2-wew-1",
+          "title": "Emerge with new owners",
+          "text": "Stability.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "emerge",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-wew-2",
+          "title": "Smaller footprint",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-wew-3",
+          "title": "Revenue-share deals",
+          "text": "Less risk.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "revshare",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less upside.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-wew-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-lan-1",
+          "title": "Convert offices",
+          "text": "New use.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "convert",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-lan-2",
+          "title": "Discount rents",
+          "text": "Fill.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Value.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-lan-3",
+          "title": "Run flex space yourselves",
+          "text": "Demand.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r2-lan-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb075s5-r3",
+      "title": "Hybrid",
+      "date": "2025",
+      "brief": "2025. Vacancy reaches 20.4%. Occupancy is about half of pre-pandemic.",
+      "sideBriefs": {
+        "wework": "2025. Pitch flexibility to hybrid companies.",
+        "landlords": "2025. Wait for a recovery?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb075s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb075s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb075s5-r3-wew-1",
+          "title": "Enterprise hybrid deals",
+          "text": "Revenue.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hybrid",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-wew-2",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-wew-3",
+          "title": "Discount",
+          "text": "Fill.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-wew-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wework"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-lan-1",
+          "title": "Best buildings only",
+          "text": "Quality.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "flight",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Sell the rest.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-lan-2",
+          "title": "Discount",
+          "text": "Fill.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Value.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-lan-3",
+          "title": "Partner with flex operators",
+          "text": "Demand.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        },
+        {
+          "id": "bb075s5-r3-lan-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "landlords"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "wework-ads",
+      "label": "Runs a big campaign",
+      "headline": "WeWork launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wework"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wework-launch",
+      "label": "Launches something new",
+      "headline": "WeWork launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wework"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wework-reach",
+      "label": "Expands its reach",
+      "headline": "WeWork expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wework"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wework-price",
+      "label": "Cuts prices",
+      "headline": "WeWork cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wework"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wework-cut",
+      "label": "Trims costs",
+      "headline": "WeWork trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wework"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "landlords-ads",
+      "label": "Runs a big campaign",
+      "headline": "Office landlords launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "landlords"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "landlords-launch",
+      "label": "Launches something new",
+      "headline": "Office landlords launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "landlords"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "landlords-reach",
+      "label": "Expands its reach",
+      "headline": "Office landlords expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "landlords"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "landlords-price",
+      "label": "Cuts prices",
+      "headline": "Office landlords cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "landlords"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "landlords-cut",
+      "label": "Trims costs",
+      "headline": "Office landlords trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "landlords"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (WeWork x1.65, Office landlords x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "wework": 16500,
+        "landlords": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "reuters-ww",
+      "title": "WeWork emerges from bankruptcy: timeline",
+      "url": "https://ca.finance.yahoo.com/news/wework-emerges-bankruptcy-ceo-tolley-171957408.html",
+      "publisher": "Reuters (via Yahoo)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "WeWork withdrew its IPO in September 2019 as its potential valuation fell to as low as $10 billion from $47 billion; it cut about 2,400 jobs in November 2019, went public via a SPAC in October 2021, planned to exit about 40 U.S. locations in November 2022, filed for bankruptcy in November 2023 and emerged in June 2024.",
+      "publishedDate": "2024-06"
+    },
+    {
+      "id": "fortune-son",
+      "title": "WeWork's founder on the bankruptcy",
+      "url": "https://fortune.com/2023/11/08/wework-bankruptcy-adam-neumann/",
+      "publisher": "Fortune",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In March 2020 SoftBank valued WeWork at just $2.9 billion; its CEO Masayoshi Son called his investment foolish. WeWork's bankruptcy filing showed about $19 billion in debt across 777 locations.",
+      "publishedDate": "2023-11-08"
+    },
+    {
+      "id": "fortune-vac",
+      "title": "Office vacancies hit an all-time high",
+      "url": "https://fortune.com/2024/07/02/office-vacancies-all-time-high-moodys/",
+      "publisher": "Fortune (Moody's)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "U.S. office vacancy reached a record 20.1% in the second quarter of 2024, the first time above 20%, as hybrid work persisted.",
+      "publishedDate": "2024-07-02"
+    },
+    {
+      "id": "axios-vac",
+      "title": "Office vacancies hit a record high despite RTO push",
+      "url": "https://www.axios.com/2025/01/10/office-return-vacancies-remote-workers",
+      "publisher": "Axios (Moody's)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "20.4% of office space in the top 50 U.S. metros was empty at the end of 2024, with some signs of a peak.",
+      "publishedDate": "2025-01-10"
+    },
+    {
+      "id": "bnn-office",
+      "title": "Empty offices risk wiping out $250 billion",
+      "url": "https://bnnbloomberg.ca/empty-offices-risk-wiping-out-250-billion-in-commercial-property-value-1.2090288",
+      "publisher": "Bloomberg (Moody's)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Moody's projected U.S. office vacancy could reach 24% by 2026, cutting landlord revenue; office occupancy in major cities was stuck around 50% of pre-pandemic levels.",
+      "publishedDate": "2024-06-27"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "U.S. office vacancy hit 20.1% in Q2 2024.",
+      "sourceIds": [
+        "fortune-vac"
+      ],
+      "asOf": "2024"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Office landlords are played as one side, a labeled simplification.",
+    "The campaign covers business strategy; personal conduct is mentioned only where sources tie it to the company's results.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (WeWork x1.65, Office landlords x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2023",
+    "periodEnd": "2025",
+    "summary": "WeWork filed for bankruptcy in November 2023 with about $19 billion in debt and emerged in June 2024 with Yardi as majority owner; U.S. office vacancy hit a record 20.1% in mid-2024 and 20.4% by year-end.",
+    "rounds": {
+      "bb075s5-r1": {
+        "date": "November 2023",
+        "actual": "WeWork filed for bankruptcy in November 2023, with documents showing about $19 billion in debt across 777 locations.",
+        "sourceIds": [
+          "fortune-son",
+          "reuters-ww"
+        ]
+      },
+      "bb075s5-r2": {
+        "date": "2024",
+        "actual": "U.S. office vacancy hit a record 20.1% in the second quarter of 2024, the first time above 20%; WeWork emerged from bankruptcy in June 2024.",
+        "sourceIds": [
+          "fortune-vac",
+          "reuters-ww"
+        ]
+      },
+      "bb075s5-r3": {
+        "date": "2025",
+        "actual": "Office vacancy in the top 50 U.S. metros reached 20.4% at the end of 2024, and occupancy in major cities stayed near 50% of pre-pandemic levels. What happens after this point is open.",
+        "sourceIds": [
+          "axios-vac",
+          "bnn-office"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2023-11",
+        "event": "WeWork bankruptcy.",
+        "sourceIds": [
+          "reuters-ww"
+        ]
+      },
+      {
+        "date": "2024-06",
+        "event": "WeWork emerges.",
+        "sourceIds": [
+          "reuters-ww"
+        ]
+      },
+      {
+        "date": "2024",
+        "event": "Vacancy above 20%.",
+        "sourceIds": [
+          "fortune-vac"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The coworking giant shrank through bankruptcy while landlords faced record vacancy. The contest after 2025 is open.",
+      "sourceIds": [
+        "reuters-ww",
+        "axios-vac"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Was WeWork's model doomed or just overbuilt?",
+      "What should office owners do with empty buildings?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2023 WeWork misses interest payments. U.S. office vacancy is heading to records.",
+    "challenges": [
+      "Long leases, short memberships",
+      "Valuation versus profit",
+      "Remote work"
+    ],
+    "opportunities": [
+      "Flexible space",
+      "Big-company tenants",
+      "Partnerships with landlords"
+    ],
+    "companyNotes": {
+      "wework": [
+        "Leases long, rents short",
+        "Brand and community"
+      ],
+      "landlords": [
+        "Own the buildings",
+        "Long leases, slow to change"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain the risk of borrowing long and lending short",
+      "Describe how a valuation can outrun a business",
+      "Explain how remote work changed office demand"
+    ],
+    "vocabulary": {
+      "Coworking": "Shared office space rented by the desk or month.",
+      "Lease": "A contract to rent space for a set term.",
+      "Vacancy rate": "The share of space that is empty.",
+      "SPAC": "A shell company that takes another company public by merging with it."
+    }
+  },
+  "skills": [
+    "Bankruptcy",
+    "Downturns"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Exited leases",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "exitleases",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -50000
+          }
+        ]
+      },
+      {
+        "note": "More SoftBank",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "moresb",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 100000
+          }
+        ]
+      },
+      {
+        "note": "SPAC",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "spac",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 200000
+          }
+        ]
+      },
+      {
+        "note": "Flex memberships",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "flexmember",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Exit 40",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "exit40",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -50000
+          }
+        ]
+      },
+      {
+        "note": "Deferrals",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "defer",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Upgrades",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "upgrade",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Re-leased",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "relet",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Era adjustment for Office landlords: overhead rebased for this period (gameplay normalization, not a historical claim).",
+        "target": "both",
+        "companyId": "landlords",
+        "effects": [
+          {
+            "op": "multiply",
+            "target": "self",
+            "field": "fixedCostCents",
+            "factorBp": 7000
+          }
+        ]
+      }
+    ]
+  }
+}

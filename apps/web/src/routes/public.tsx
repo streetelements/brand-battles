@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { publishedScenarios, getScenario } from '@bb/content';
 import type { Difficulty, Scenario } from '@bb/schema';
-import { ArenaBackdrop, Can, heroObjectFor, HeroTitle, Icon } from '../components/Art';
+import { ArenaBackdrop, artLogo, Can, heroObjectFor, HeroTitle, Icon } from '../components/Art';
 import { PoweredBy } from '../components/Layout';
-import { LogoChip } from '../components/Campaign';
 import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
 import { money, units } from '../lib/format';
@@ -47,7 +46,7 @@ export function Home() {
         <ArenaBackdrop />
         <div className="wrap hero-band-inner">
           <div className="hero-grid">
-            <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} />
+            <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, a!)} />
             <div className="hero-center reveal-t">
               <HeroTitle id="hero-title" line1="Brand" line2="Battles" sub="Real companies. Real rivalries. Your decisions." />
               <div className="row center" style={{ marginTop: 14 }}><PoweredBy className="powered-hero" /></div>
@@ -59,7 +58,7 @@ export function Home() {
               </div>
               <p className="featured-caption">Featured: <strong>{s.title}</strong>{s.fictional ? '. A fictional rivalry.' : `, ${s.era}. Real history, your decisions.`}</p>
             </div>
-            <Can className="hero-can hero-can-r reveal-r" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} />
+            <Can className="hero-can hero-can-r reveal-r" color={b!.color} name={b!.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, b!)} />
           </div>
         </div>
       </section>
@@ -183,7 +182,8 @@ export function BattleSelect() {
   const played = forFormat(s, format);
   const minutes = Math.round(s.estimatedMinutes * played.rounds.length / roundCount(s, 'quick'));
   const [error, setError] = useState<string | null>(null);
-
+  const [shown, setShown] = useState(12);
+  useEffect(() => setShown(12), [kind, q, industry]);
   const list = all.filter((x) => (kind === 'all' || (kind === 'real') === !x.fictional) && (industry === 'all' || x.industry === industry)
     && (q.trim() === '' || `${x.title} ${x.subtitle} ${x.industry} ${x.companies.map((c) => c.name).join(' ')}`.toLowerCase().includes(q.toLowerCase())))
     // Arriving from a link to one scenario: list it first.
@@ -238,10 +238,18 @@ export function BattleSelect() {
             </div>
             {list.length === 0 ? (
               <p className="panel-quiet">No published battles match that search. Clear the search or pick All industries.</p>
-            ) : list.map((x) => <RivalryHero key={x.id} s={x} selected={x.slug === picked} onSelect={() => setPicked(x.slug)} />)}
+            ) : <>
+              {list.slice(0, shown).map((x) => <RivalryHero key={x.id} s={x} selected={x.slug === picked} onSelect={() => setPicked(x.slug)} />)}
+              {list.length > shown && (
+                <div className="row" style={{ justifyContent: 'center', gap: 12 }}>
+                  <span className="tiny muted" aria-live="polite">Showing {shown} of {list.length} battles</span>
+                  <button className="btn btn-secondary" onClick={() => setShown((n) => n + 12)}>Show more battles</button>
+                </div>
+              )}
+            </>}
             <div className="info-tiles">
               <InfoTile icon="brief" title="Battle brief" text="The situation, stakes and objectives before you spend a dollar." />
-              <InfoTile icon="chart" title="Market intel" text={`${units(s.market.baseDemandUnits)} cans a round across ${s.segments.length} shopper segments.`} />
+              <InfoTile icon="chart" title="Market intel" text={`${units(s.market.baseDemandUnits)} units a round across ${s.segments.length} shopper segments.`} />
               <InfoTile icon="users" title="Executive advisors" text="Five fictional executives who read the business differently." />
             </div>
           </section>
@@ -309,8 +317,7 @@ function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean
   const words = s.title.split(' ');
   const side = (c: typeof a) => (
     <div className="stack" style={{ ['--s' as string]: '10px', justifyItems: 'center' }}>
-      {!s.fictional && c!.logo?.file && <LogoChip logoKey={c!.logo.file.split('/')[0]} name={c!.name} height={30} />}
-      <Can className="can-art" color={c!.color} name={c!.name} kind={heroObjectFor(s.industry)} />
+      <Can className="can-art" color={c!.color} name={c!.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, c!)} />
     </div>
   );
   return (

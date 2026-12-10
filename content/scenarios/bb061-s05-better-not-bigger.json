@@ -1,0 +1,1852 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb061-s05-better-not-bigger",
+  "slug": "bb061-s05-better-not-bigger",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB061",
+  "scenarioId": "BB061-S05",
+  "title": "Better, Not Bigger",
+  "subtitle": "2023 to 2025: FedEx merges its networks; UPS cuts Amazon in half. What comes next is open.",
+  "industry": "Package delivery",
+  "era": "2023-2025",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "fedex",
+      "name": "FedEx",
+      "tagline": "Fred Smith's overnight air company from Memphis.",
+      "playable": true,
+      "color": "#4D148C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "fedex/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "ups",
+      "name": "UPS",
+      "tagline": "The ground-delivery giant founded in 1907.",
+      "playable": true,
+      "color": "#351C15",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 8800,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "ups-airlines/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other carriers",
+      "tagline": "USPS, DHL, Amazon's own network and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "business",
+      "name": "Business shippers",
+      "weightBp": 4500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce sellers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare and urgent",
+      "weightBp": 2000,
+      "referencePriceCents": 235,
+      "priceSensitivityBp": 6000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3000000,
+      "target": 5400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11150,
+      "target": 12150,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb061s5-r1",
+      "title": "Network 2.0",
+      "date": "2023",
+      "brief": "2023. FedEx starts merging its Express and Ground networks.",
+      "sideBriefs": {
+        "fedex": "2023. One network instead of two?",
+        "ups": "2023. FedEx is restructuring."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb061s5-r1-fed-1",
+          "title": "Merge networks",
+          "text": "$2 billion savings.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "merge",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Disruption.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-fed-2",
+          "title": "Keep separate",
+          "text": "Stable.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costly.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-fed-3",
+          "title": "Cut flights",
+          "text": "Savings.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Speed.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-fed-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-ups-1",
+          "title": "Cut costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "upscut",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Jobs.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-ups-2",
+          "title": "Healthcare logistics",
+          "text": "Margin.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-ups-3",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r1-ups-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb061s5-r2",
+      "title": "Glide Down",
+      "date": "January 2025",
+      "brief": "January 2025. UPS says it will cut Amazon volume by more than half by mid-2026.",
+      "sideBriefs": {
+        "fedex": "2025. Amazon volume is up for grabs.",
+        "ups": "2025. Amazon is 20 to 25% of your volume but under 12% of revenue."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb061s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb061s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb061s5-r2-fed-1",
+          "title": "Stay disciplined",
+          "text": "Yield.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "disc",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Miss volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-fed-2",
+          "title": "Bid for Amazon business",
+          "text": "Volume.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bid",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Yield.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-fed-3",
+          "title": "Undercut UPS",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-fed-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-ups-1",
+          "title": "Cut Amazon by half",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": -300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "glide",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume loss.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-ups-2",
+          "title": "Keep Amazon",
+          "text": "Volume.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-ups-3",
+          "title": "Raise Amazon prices",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r2-ups-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb061s5-r3",
+      "title": "Big and Bulky",
+      "date": "May 2025",
+      "brief": "May 2025. FedEx agrees to deliver Amazon's large residential packages.",
+      "sideBriefs": {
+        "fedex": "2025. A profitable slice of Amazon?",
+        "ups": "2025. FedEx took some Amazon business."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb061s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb061s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb061s5-r3-fed-1",
+          "title": "Take big-and-bulky",
+          "text": "Higher yield.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 300000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bulky",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Dependence.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-fed-2",
+          "title": "Stay away",
+          "text": "Independence.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Missed revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-fed-3",
+          "title": "Premium pricing",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Volume.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-fed-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fedex"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-ups-1",
+          "title": "Healthcare and small business",
+          "text": "Margin.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "niche",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-ups-2",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-ups-3",
+          "title": "Win back volume",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        },
+        {
+          "id": "bb061s5-r3-ups-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ups"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "fedex-ads",
+      "label": "Runs a big campaign",
+      "headline": "FedEx launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fedex"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fedex-launch",
+      "label": "Launches something new",
+      "headline": "FedEx launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fedex"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fedex-reach",
+      "label": "Expands its reach",
+      "headline": "FedEx expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fedex"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fedex-price",
+      "label": "Cuts prices",
+      "headline": "FedEx cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fedex"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fedex-cut",
+      "label": "Trims costs",
+      "headline": "FedEx trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fedex"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "ups-ads",
+      "label": "Runs a big campaign",
+      "headline": "UPS launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ups"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ups-launch",
+      "label": "Launches something new",
+      "headline": "UPS launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ups"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ups-reach",
+      "label": "Expands its reach",
+      "headline": "UPS expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ups"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ups-price",
+      "label": "Cuts prices",
+      "headline": "UPS cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ups"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ups-cut",
+      "label": "Trims costs",
+      "headline": "UPS trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ups"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (FedEx x1.80, UPS x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "fedex": 18000,
+        "ups": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "retailwire-amzn",
+      "title": "Will Amazon miss full access to UPS delivery?",
+      "url": "https://retailwire.com/discussion/will-amazon-miss-full-access-to-ups-delivery/",
+      "publisher": "RetailWire",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "UPS planned to cut Amazon volume by more than 50% by June 2026; Amazon delivered more packages than UPS in 2020 and more than both UPS and FedEx by 2023.",
+      "publishedDate": "2025-01-31"
+    },
+    {
+      "id": "scb-ups",
+      "title": "UPS to scale back Amazon delivery volumes",
+      "url": "https://www.supplychainbrain.com/logistics/last-mile-delivery/article/15879369/ups-to-scale-back-amazon-delivery-volumes",
+      "publisher": "SupplyChainBrain",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Amazon was 20 to 25% of UPS's U.S. package volume but under 12% of its 2024 revenue; UPS's CEO said Amazon was not its most profitable partner.",
+      "publishedDate": "2025-01"
+    },
+    {
+      "id": "fw-fedexamzn",
+      "title": "Amazon taps FedEx for big-and-bulky deliveries",
+      "url": "https://www.freightwaves.com/news/amazon-taps-fedex-for-big-and-bulky-residential-deliveries",
+      "publisher": "FreightWaves",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In May 2025 FedEx agreed to handle Amazon's large residential packages; FedEx had ended its Amazon ground contract in 2019 over service demands and low yields; its merger of Express and Ground networks was cutting costs.",
+      "publishedDate": "2025-05"
+    },
+    {
+      "id": "fw-network2",
+      "title": "At 50, FedEx faces new opportunities and challenges",
+      "url": "https://www.freightwaves.com/news/at-50-fedex-faces-new-opportunities-and-challenges",
+      "publisher": "FreightWaves",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "FedEx's Network 2.0 consolidation of its delivery networks was designed to save $2 billion through fiscal year 2027.",
+      "publishedDate": "2023-04"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "UPS planned to cut Amazon volume by over half by mid-2026.",
+      "sourceIds": [
+        "retailwire-amzn"
+      ],
+      "asOf": "2025"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Package volumes and revenue shares are company and analyst reports.",
+    "Sources differ on whether FedEx bought Flying Tigers in 1988 or 1989.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (FedEx x1.80, UPS x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2023",
+    "periodEnd": "2025",
+    "summary": "FedEx's Network 2.0 consolidation targeted $2 billion in savings; UPS said in January 2025 it would cut Amazon volume more than 50% by mid-2026; in May 2025 FedEx agreed to carry Amazon's large packages.",
+    "rounds": {
+      "bb061s5-r1": {
+        "date": "2023",
+        "actual": "FedEx's Network 2.0 plan to consolidate its delivery networks was designed to save $2 billion through fiscal 2027.",
+        "sourceIds": [
+          "fw-network2"
+        ]
+      },
+      "bb061s5-r2": {
+        "date": "January 2025",
+        "actual": "UPS said in January 2025 it would cut Amazon volume by more than 50% by mid-2026; Amazon was 20 to 25% of UPS's U.S. volume but under 12% of 2024 revenue.",
+        "sourceIds": [
+          "retailwire-amzn",
+          "scb-ups"
+        ]
+      },
+      "bb061s5-r3": {
+        "date": "May 2025",
+        "actual": "In May 2025 FedEx agreed to handle Amazon's large residential packages, which it said would carry above-average yields. What happens after this point is open.",
+        "sourceIds": [
+          "fw-fedexamzn"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2023",
+        "event": "FedEx Network 2.0.",
+        "sourceIds": [
+          "fw-network2"
+        ]
+      },
+      {
+        "date": "2025-01",
+        "event": "UPS cuts Amazon volume.",
+        "sourceIds": [
+          "retailwire-amzn"
+        ]
+      },
+      {
+        "date": "2025-05",
+        "event": "FedEx takes Amazon big-and-bulky.",
+        "sourceIds": [
+          "fw-fedexamzn"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Both chose profitable volume over raw volume. The contest after 2025 is open.",
+      "sourceIds": [
+        "scb-ups",
+        "fw-fedexamzn"
+      ]
+    },
+    "contested": [
+      "Whether shrinking volume improves long-term position is not yet known."
+    ],
+    "discussion": [
+      "Is more volume always better?",
+      "How do you decide which customers to keep?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2023 both carriers want profitable packages, not just more packages.",
+    "challenges": [
+      "Planes, trucks and hubs are expensive",
+      "Labor relations",
+      "Big customers squeeze prices"
+    ],
+    "opportunities": [
+      "Overnight and express",
+      "E-commerce growth",
+      "Tracking technology"
+    ],
+    "companyNotes": {
+      "fedex": [
+        "Air network first",
+        "Ground added by acquisition"
+      ],
+      "ups": [
+        "Ground network first",
+        "Union workforce"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how air and ground networks complement each other",
+      "Describe how a strike can shift market share",
+      "Explain why a big customer can be a bad customer"
+    ],
+    "vocabulary": {
+      "Hub and spoke": "Sending everything through central sorting hubs.",
+      "Yield": "Revenue per package.",
+      "Last mile": "The final delivery to a home or business.",
+      "Volume": "How many packages a carrier handles."
+    }
+  },
+  "skills": [
+    "Margin over volume",
+    "Network design"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Ended express",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "endexp",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": -100
+          }
+        ]
+      },
+      {
+        "note": "Other retailers",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "others",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Surcharges",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "surcharge",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 100000
+          }
+        ]
+      },
+      {
+        "note": "Amazon volume",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "takeamzn",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Kept Amazon",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "keepamzn",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Small business",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "smb",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "UPS surcharges",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "upssurcharge",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 100000
+          }
+        ]
+      },
+      {
+        "note": "Healthcare",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "health",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}
