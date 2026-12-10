@@ -272,7 +272,7 @@ test('Campaign library, scenario library, credits and tracker render honestly', 
   await expect(page.getByRole('heading', { name: 'The Originals' })).toBeVisible();
   await expect(page.getByText('In production').first()).toBeVisible();
   await noOverflow(page); await axe(page, 'campaign library');
-  await page.goto('/campaigns/BB045');
+  await page.goto('/campaigns/BB060');
   await expect(page.getByText(/not playable yet/)).toBeVisible();
   await page.goto('/scenarios');
   await page.getByLabel('Company', { exact: true }).selectOption('Pepsi');

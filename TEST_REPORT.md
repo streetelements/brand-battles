@@ -137,3 +137,11 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Pages source | Set to GitHub Actions in repo settings (by Claude in David's browser, at his request). |
 | Deploy workflow | Run 48456760577 (commit 1d41d52) rerun: success. |
 | Live site | https://streetelements.github.io/brand-battles/ loads the home page (checked in Chrome). |
+
+## 2026-12-09 run (session 12, Phase 4 BB041 to BB055)
+| Suite | Result |
+|---|---|
+| Vitest | 400/400 pass. New: Phase 4 registry has exactly BB041 to BB055 playable; every playable campaign (55) has five sourced scenarios and replays deterministically as a full campaign for every company; no campaign entry rule takes cash. The entry-cash test caught one new BB055 rule before commit (fixed). Golden snapshots unchanged. |
+| Playwright 360/768/1440 | Full run: 48 passed, 3 failed. The 3 failures were one test at all three sizes that used BB045 as its example of an unplayable campaign; BB045 is now playable, so the test points at BB060 (planned). That test then passed at all three sizes (3/3). New: all 15 Phase 4 campaign pages show a working Start full campaign button with no overflow and zero axe violations; BB052 shows its typeset company names. |
+| Executive, standalone (sidetune, 60 seeds) | Careful (informed) play at or below 3.4% insolvent in every Phase 4 company-scenario combination after tuning; values in `content/generators/balance/side-bb041.json` to `side-bb055.json`. |
+| Executive, full campaign (`campaign-chain.ts`, 160 runs, careful 40) | Careful failed under 5% for all 30 companies: 0% everywhere except Paramount 2.5% (BB055). Before fixes: Hearst's Journal 10% then 12.5%, Toys R Us 7.5%. Reckless failed 100%: WCW, USFL, Universal, Fox Sports, Hearst's Journal, F1, KB Toys, Paramount; Toys R Us 5.6%; Disney parks 0.6%; 0% for the other 20 companies (gap recorded in DECISIONS). |
