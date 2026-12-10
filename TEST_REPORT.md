@@ -169,3 +169,12 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Playwright 360/768/1440 | 57/57 pass in one run, 5.9 minutes (previous full runs took 24 to 32 minutes). |
 | Big spender survey, Executive full campaign (`scripts/spender-survey.ts`, 80 runs per side) | Before: 76 of 162 sides failed at least 50%; 22 sides at 0%. After bridge loans: 154 of 162 at least 50% (106 at 80% or more); under 50%: Starbucks 0%, Taco Bell 0%, Hotels 0%, Dannon 0%, Office landlords 0%, PlayStation 37.5%, Southwest 40%, Christie's 25%. |
 | Careful play with bridge loans (`campaign-pressure.ts` verification, 40 runs per tuned side) | At most 2.5% insolvent for all 81 tuned sides. Spot check with `campaign-chain.ts 160` from the files: BB001 Coca-Cola reckless 83.8%, careful 0%; BB007 Apple 95.6%, careful 0%; BB046 Netflix 100%, careful 0%; BB074 Yoplait 100%, careful 0%, Dannon careful 2.5% (unchanged, no loan). |
+
+## 2026-12-10 (session 16): footer notice
+| Check | Result |
+|---|---|
+| Typecheck | All packages pass. |
+| Vitest | 542/542 pass. |
+| Build | `pnpm --filter @bb/web build` passes. |
+| Playwright 360/768/1440 | 57/57 pass (6.9 minutes). |
+| Footer render | Desktop 1366 and mobile 390 screenshots: notice on its own line under the footer links, no overlap. |
