@@ -5,7 +5,7 @@ import type { Option, Scenario } from '@bb/schema';
 import { useLoadedGame } from '../components/SessionShell';
 import { AdvisorPortrait, ArenaBackdrop, artLogo, Avatar, Can, heroObjectFor, HeroTitle, Icon, tagIcon } from '../components/Art';
 import { AdSlot } from '../components/Campaign';
-import { getCampaign, campaignScenarios } from '@bb/content';
+import { getCampaign, campaignSummaries } from '../lib/content';
 import { Counter } from '../components/Counter';
 import { companyColor, companyName, lockDecision, startSession, type LoadedGame, continueCampaignRun } from '../lib/game';
 import { delta, index, money, price, share, units } from '../lib/format';
@@ -748,7 +748,7 @@ export function History() {
 /* ---------------- campaign stage banner ---------------- */
 function CampaignBanner({ g }: { g: LoadedGame }) {
   const link = g.saved.campaign!;
-  const total = campaignScenarios(link.campaignId).length;
+  const total = campaignSummaries(link.campaignId).length;
   const notes = g.carry && g.scenario.campaignEntry ? g.scenario.campaignEntry.adjust.filter((a) =>
     (a.target !== 'rival') && (!a.companyId || a.companyId === g.state.side) && (!a.when || a.when.every((c) => checkCondition(g.state, g.state.side, c, 1)))).map((a) => a.note) : [];
   return (
@@ -773,7 +773,7 @@ function CampaignNext({ g }: { g: LoadedGame }) {
     if (!out) { setErr('Could not save the next scenario. Your browser storage may be full or blocked.'); return; }
     nav(out.next ? `/session/${out.next.id}/brief` : summary);
   };
-  const last = run.sessionIds.indexOf(g.saved.id) === campaignScenarios(run.campaignId).length - 1;
+  const last = run.sessionIds.indexOf(g.saved.id) === campaignSummaries(run.campaignId).length - 1;
   return (
     <section className="panel stack" aria-labelledby="cn-h">
       <h2 id="cn-h" className="title">{last ? 'Campaign finished' : 'Your story continues'}</h2>

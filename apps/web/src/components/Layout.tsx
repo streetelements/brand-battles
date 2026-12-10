@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
-import { publishedScenarios } from '@bb/content';
+import { publishedCatalog, usePlayedContent } from '../lib/content';
+import { ContentStatus } from './ContentGate';
 import { Icon } from './Art';
 import bbbMark from '../assets/bbb-mark.svg';
 
@@ -27,7 +28,8 @@ export function Wordmark() {
 export function Layout() {
   const loc = useLocation();
   const inSession = loc.pathname.startsWith('/session/');
-  const featured = publishedScenarios()[0]!;
+  const featured = publishedCatalog()[0]!;
+  const played = usePlayedContent();
   useEffect(() => {
     const main = document.getElementById('main');
     if (main) main.focus({ preventScroll: true });
@@ -56,7 +58,7 @@ export function Layout() {
         </div>
       </header>
       <main id="main" tabIndex={-1} style={{ outline: 'none' }}>
-        <Outlet />
+        {played === 'ready' ? <Outlet /> : <ContentStatus state={played} />}
       </main>
       <footer className="footer">
         <div className="wrap">

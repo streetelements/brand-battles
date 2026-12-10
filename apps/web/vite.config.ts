@@ -31,7 +31,20 @@ const previewMeta = (): Plugin => ({
 export default defineConfig({
   base: preview ? './' : (process.env.VITE_BASE ?? '/'),
   plugins: preview ? [react(), previewMeta()] : [react(), csp(), spaFallback()],
-  build: { target: 'es2022', sourcemap: !preview, chunkSizeWarningLimit: 300, outDir: preview ? 'dist-preview' : 'dist' },
+  build: {
+    target: 'es2022', sourcemap: !preview, chunkSizeWarningLimit: 1600, outDir: preview ? 'dist-preview' : 'dist',
+    rollupOptions: {
+      output: {
+        // Full scenarios load on demand; a campaign's five scenarios share one chunk (one request per campaign).
+        manualChunks(id) {
+          const m = id.match(/content\/scenarios\/(bb\d{3})-s\d{2}-/);
+          if (m) return `campaign-${m[1]}`;
+          const f = id.match(/content\/scenarios\/([a-z0-9-]+)\.json$/);
+          return f ? `scenario-${f[1]}` : undefined;
+        },
+      },
+    },
+  },
   server: { port: 5173 },
   preview: { port: 4173, strictPort: true },
 });

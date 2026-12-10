@@ -8,9 +8,11 @@ details=sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(root,'co
 var=lambda x:'s_'+re.sub(r'[^a-zA-Z0-9]','_',x)
 imp="// <generated: scripts/gen-content-index.py>\n"
 imp+="".join(f"import {var(x)} from '../../../content/scenarios/{x}.json';\n" for x in core+camp)
-imp+="".join(f"import d_{d} from '../../../content/campaigns/{d}.json';\n" for d in details)
-imp+="const SCENARIO_FILES: unknown[] = ["+", ".join(var(x) for x in core+camp)+"];\n"
-imp+="const DETAIL_FILES: unknown[] = ["+", ".join(f"d_{d}" for d in details)+"];\n// </generated>\n"
+imp+="const SCENARIO_FILES: unknown[] = ["+", ".join(var(x) for x in core+camp)+"];\n// </generated>\n"
+mp=os.path.join(root,'packages/content/src/meta.ts'); m=open(mp).read()
+det="// <generated-details: scripts/gen-content-index.py>\n"+"".join(f"import d_{d} from '../../../content/campaigns/{d}.json';\n" for d in details)
+det+="const DETAIL_FILES: unknown[] = ["+", ".join(f"d_{d}" for d in details)+"];\n// </generated-details>\n"
+m=re.sub(r"// <generated-details.*?// </generated-details>\n",det,m,flags=re.S); open(mp,'w').write(m)
 if '// <generated' in s:
     s=re.sub(r"// <generated.*?// </generated>\n",imp,s,flags=re.S)
 else:
@@ -20,3 +22,5 @@ else:
     s=re.sub(r"export const SCENARIOS: Scenario\[\] = \[.*?\];","export const SCENARIOS: Scenario[] = SCENARIO_FILES.map((x) => parseScenario(x));",s,flags=re.S)
     s=re.sub(r"export const CAMPAIGN_DETAILS: CampaignDetail\[\] = [^;]*;","export const CAMPAIGN_DETAILS: CampaignDetail[] = DETAIL_FILES.map((d) => CampaignDetail.parse(d));",s)
 open(p,'w').write(s); print(len(core+camp),'scenarios',len(details),'details')
+import subprocess
+subprocess.run(['npx','tsx','scripts/gen-catalog.ts'],cwd=root,check=True)

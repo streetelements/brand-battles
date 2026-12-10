@@ -2,7 +2,7 @@
  * Progression derived only from the player's actual completed runs (replayed, not trusted).
  * XP rewards completion and objective mastery, never competitive advantage.
  */
-import { getScenario } from '@bb/content';
+import { getScenario } from './content';
 import { replay, scoreSession } from '@bb/engine';
 import { loadGame } from './game';
 import type { SavedSession } from './storage';

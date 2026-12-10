@@ -2,7 +2,7 @@
  * Campaign and scenario progress, derived only from replay-verified saves.
  * Standalone completions count toward scenario mastery; only a finished run completes a campaign.
  */
-import { CAMPAIGNS, campaignScenarios, getCampaignDetail, SCENARIOS } from '@bb/content';
+import { CAMPAIGNS, CATALOG, campaignSummaries, getCampaignDetail } from './content';
 import { scoreSession } from '@bb/engine';
 import type { Scenario } from '@bb/schema';
 import { loadGame } from './game';
@@ -50,7 +50,7 @@ export function runScore(run: CampaignRun, v: Verified[]): number | null {
 }
 
 export function campaignProgress(campaignId: string, v: Verified[], runs: CampaignRun[]): CampaignProgress {
-  const scen = campaignScenarios(campaignId);
+  const scen = campaignSummaries(campaignId);
   const done = scen.filter((x) => scenarioProgress(v, x.scenario.slug).best !== null).length;
   const mine = runs.filter((r) => r.campaignId === campaignId);
   const complete = mine.filter((r) => r.status === 'complete');
@@ -74,7 +74,7 @@ export function campaignAchievements(campaignId: string, v: Verified[], runs: Ca
   const played = (sid: string, side: string, test: (x: Verified) => boolean) => inC.some((x) => x.scenario.scenarioId === sid && x.saved.setup.side === side && test(x));
   const common: CampaignAchievement[] = [
     { id: 'first-scenario', title: 'Opening move', requirement: 'Finish any scenario of this campaign.', earned: inC.length > 0 },
-    { id: 'both-sides', title: 'Both sides of history', requirement: 'Finish the same scenario as each company.', earned: SCENARIOS.some((sc) => sc.campaignId === campaignId && new Set(inC.filter((x) => x.scenario.slug === sc.slug).map((x) => x.saved.setup.side)).size >= 2) },
+    { id: 'both-sides', title: 'Both sides of history', requirement: 'Finish the same scenario as each company.', earned: CATALOG.some((sc) => sc.campaignId === campaignId && new Set(inC.filter((x) => x.scenario.slug === sc.slug).map((x) => x.saved.setup.side)).size >= 2) },
     { id: 'campaign-complete', title: 'The long game', requirement: 'Finish every scenario of this campaign in one run.', earned: myRuns.some((r) => r.status === 'complete') },
     { id: 'executive-campaign', title: 'Leveraged decade', requirement: 'Finish this full campaign on Executive.', earned: myRuns.some((r) => r.status === 'complete' && r.difficulty === 'executive') },
   ];

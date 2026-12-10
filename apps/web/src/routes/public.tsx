@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { publishedScenarios, getScenario } from '@bb/content';
+import { publishedCatalog, getScenario, catalogEntry, useScenarios, type ScenarioSummary } from '../lib/content';
+import { ContentGate, ContentStatus } from '../components/ContentGate';
 import type { Difficulty, Scenario } from '@bb/schema';
 import { ArenaBackdrop, artLogo, Can, heroObjectFor, HeroTitle, Icon } from '../components/Art';
 import { PoweredBy } from '../components/Layout';
@@ -29,7 +30,7 @@ function useTick(ms: number) {
 /* ---------------------------------------------------------------- home */
 
 export function Home() {
-  const featured = publishedScenarios();
+  const featured = publishedCatalog();
   const [i, setI] = useState(0);
   const s = featured[i % featured.length]!;
   const [a, b] = s.companies.filter((c) => c.playable);
@@ -120,7 +121,7 @@ function Feature({ icon, title, text }: { icon: string; title: string; text: str
 
 function DailyStrip() {
   useTick(30000);
-  const s = publishedScenarios().find((x) => x.formats.includes('daily'));
+  const s = publishedCatalog().find((x) => x.formats.includes('daily'));
   if (!s) return null;
   return (
     <section className="panel strip" aria-labelledby="daily-h">
@@ -163,24 +164,26 @@ const DIFF_META: Record<Difficulty, { icon: string; hint: string }> = {
 export function BattleSelect() {
   const { slug } = useParams();
   const nav = useNavigate();
-  const all = publishedScenarios();
+  const all = publishedCatalog();
   const profile = getProfile();
   const [params] = useSearchParams();
-  const initialKind = slug ? (getScenario(slug)?.fictional ? 'fictional' : 'real') : params.get('kind') === 'real' ? 'real' : params.get('kind') === 'fictional' ? 'fictional' : 'all';
+  const initialKind = slug ? (catalogEntry(slug)?.fictional ? 'fictional' : 'real') : params.get('kind') === 'real' ? 'real' : params.get('kind') === 'fictional' ? 'fictional' : 'all';
   const [kind, setKind] = useState<'fictional' | 'real' | 'all'>(initialKind);
   const [q, setQ] = useState('');
   const industries = useMemo(() => [...new Set(all.map((s) => s.industry))], [all]);
   const [industry, setIndustry] = useState<string>('all');
-  const [picked, setPicked] = useState<string>(slug && getScenario(slug) ? slug : (all.find((x) => initialKind === 'all' || (initialKind === 'real') === !x.fictional) ?? all[0]!).slug);
-  const s = getScenario(picked)!;
-  const playable = s.companies.filter((c) => c.playable);
+  const [picked, setPicked] = useState<string>(slug && catalogEntry(slug) ? slug : (all.find((x) => initialKind === 'all' || (initialKind === 'real') === !x.fictional) ?? all[0]!).slug);
+  const sum = catalogEntry(picked)!;
+  const gate = useScenarios([picked]);
+  const s = getScenario(picked);
+  const playable = sum.companies.filter((c) => c.playable);
   const [sideRaw, setSide] = useState(playable[0]!.id);
   const side = playable.some((c) => c.id === sideRaw) ? sideRaw : playable[0]!.id;
   const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
   const [formatRaw, setFormat] = useState<'quick' | 'campaign'>('quick');
-  const format = formatRaw === 'campaign' && s.formats.includes('campaign') ? 'campaign' : 'quick';
-  const played = forFormat(s, format);
-  const minutes = Math.round(s.estimatedMinutes * played.rounds.length / roundCount(s, 'quick'));
+  const format = formatRaw === 'campaign' && sum.formats.includes('campaign') ? 'campaign' : 'quick';
+  const roundsN = format === 'campaign' ? sum.campaignRounds : sum.quickRounds;
+  const minutes = Math.round(sum.estimatedMinutes * roundsN / sum.quickRounds);
   const [error, setError] = useState<string | null>(null);
   const [shown, setShown] = useState(12);
   useEffect(() => setShown(12), [kind, q, industry]);
@@ -192,6 +195,7 @@ export function BattleSelect() {
   useEffect(() => { if (list.length && !list.some((x) => x.slug === picked)) setPicked(list[0]!.slug); }, [kind, industry, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const launch = () => {
+    if (!s) return;
     const created = startSession(s, { side, difficulty, format });
     if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
     nav(`/session/${created.id}/brief`);
@@ -249,11 +253,12 @@ export function BattleSelect() {
             </>}
             <div className="info-tiles">
               <InfoTile icon="brief" title="Battle brief" text="The situation, stakes and objectives before you spend a dollar." />
-              <InfoTile icon="chart" title="Market intel" text={`${units(s.market.baseDemandUnits)} units a round across ${s.segments.length} shopper segments.`} />
+              <InfoTile icon="chart" title="Market intel" text={s ? `${units(s.market.baseDemandUnits)} units a round across ${s.segments.length} shopper segments.` : 'Loading market data.'} />
               <InfoTile icon="users" title="Executive advisors" text="Five fictional executives who read the business differently." />
             </div>
           </section>
 
+          {!s ? <aside className="stack" aria-label="Your battle setup"><ContentStatus state={gate} /></aside> : (
           <aside className="stack" style={{ ['--s' as string]: '16px' }} aria-label="Your battle setup">
             <fieldset className="panel stack" style={{ ['--s' as string]: '10px' }}>
               <legend className="sr-only">Choose your company</legend>
@@ -271,8 +276,8 @@ export function BattleSelect() {
               {s.formats.includes('campaign') && <>
                 <div className="label" id="fmt-l" style={{ fontWeight: 800, fontSize: 14 }}>Format</div>
                 <div className="diff-grid fmt-grid" role="group" aria-labelledby="fmt-l">
-                  <button className="diff-btn" aria-pressed={format === 'quick'} onClick={() => setFormat('quick')}><Icon name="bolt" /><strong>Quick battle</strong><span>{roundCount(s, 'quick')} rounds, about {s.estimatedMinutes} min</span></button>
-                  <button className="diff-btn" aria-pressed={format === 'campaign'} onClick={() => setFormat('campaign')}><Icon name="calendar" /><strong>Campaign</strong><span>{roundCount(s, 'campaign')} rounds, a full season</span></button>
+                  <button className="diff-btn" aria-pressed={format === 'quick'} onClick={() => setFormat('quick')}><Icon name="bolt" /><strong>Quick battle</strong><span>{sum.quickRounds} rounds, about {s.estimatedMinutes} min</span></button>
+                  <button className="diff-btn" aria-pressed={format === 'campaign'} onClick={() => setFormat('campaign')}><Icon name="calendar" /><strong>Campaign</strong><span>{sum.campaignRounds} rounds, a full season</span></button>
                 </div>
               </>}
               <div className="label" id="diff-l" style={{ fontWeight: 800, fontSize: 14 }}>Difficulty</div>
@@ -286,22 +291,23 @@ export function BattleSelect() {
               <p className="tiny muted" style={{ margin: 0 }}>{s.difficultyProfiles[difficulty]!.description}</p>
               <dl className="kv">
                 {!s.fictional && <><dt><Icon name="hourglass" />Era</dt><dd>{s.era}</dd></>}
-                <dt><Icon name="calendar" />Format</dt><dd>{format === 'campaign' ? 'Campaign' : 'Quick'}, {played.rounds.length} rounds</dd>
+                <dt><Icon name="calendar" />Format</dt><dd>{format === 'campaign' ? 'Campaign' : 'Quick'}, {roundsN} rounds</dd>
                 <dt><Icon name="hourglass" />Time</dt><dd>About {minutes} min</dd>
-                <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(playable.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
+                <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(s.companies.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
                 {s.difficultyProfiles[difficulty]!.loan && <><dt><Icon name="scales" />Loan</dt><dd>{money(s.difficultyProfiles[difficulty]!.loan!.principalCents)} due R{s.difficultyProfiles[difficulty]!.loan!.dueRound}</dd></>}
                 <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
                 <dt><Icon name="book" />Sources</dt><dd>{s.fictional ? 'Fictional, no claims' : `${s.sources.length} cited`}</dd>
               </dl>
               <details>
                 <summary>How you are scored</summary>
-                <ul className="bullets small">{played.objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}</ul>
+                <ul className="bullets small">{forFormat(s, format).objectives.map((o) => <li key={o.metric}>{o.label}: {o.weight}%</li>)}</ul>
               </details>
             </fieldset>
             {error && <p className="notice notice-warn" role="alert">{error}</p>}
             <button className="btn btn-primary btn-xl btn-block" onClick={launch}><Icon name="gamepad" />Launch battle</button>
             <p className="tiny muted" style={{ margin: 0, textAlign: 'center' }}>Your session is pinned to scenario version {s.version}.{!s.fictional ? ' Historic campaign: research beta, sources cited, awaiting editorial review. Company names are used for reference only; no affiliation or endorsement is implied.' : ''}</p>
           </aside>
+          )}
         </div>
       </div>
     </>
@@ -312,7 +318,7 @@ function InfoTile({ icon, title, text }: { icon: string; title: string; text: st
   return <div className="panel info-tile"><Icon name={icon} /><h3 className="title">{title}</h3><p>{text}</p></div>;
 }
 
-function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean; onSelect: () => void }) {
+function RivalryHero({ s, selected, onSelect }: { s: ScenarioSummary; selected: boolean; onSelect: () => void }) {
   const [a, b] = s.companies.filter((c) => c.playable);
   const words = s.title.split(' ');
   const side = (c: typeof a) => (
@@ -328,7 +334,7 @@ function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean
         <p className="title" style={{ fontSize: 22, margin: 0 }}>{s.fictional ? <>{a!.name} <span className="magenta">vs</span> {b!.name}</> : <>{s.scenarioId ?? s.campaignId ?? 'Historic'}, {s.era}</>}</p>
         <p className="display rivalry-name title-2tone" style={{ margin: '6px 0' }}>{s.fictional || s.scenarioId ? <><span className="l1">{words.length > 1 ? words.slice(0, -1).join(' ') : s.title}</span>{words.length > 1 && <span className="l2">{words[words.length - 1]}</span>}</> : <><span className="l1">{a!.name}</span><span className="l2">vs. {b!.name}</span></>}</p>
         <p className="small" style={{ margin: '0 auto', color: 'var(--text)' }}>{s.subtitle}</p>
-        <div className="facts"><span>{s.industry}</span><span>{roundCount(s, 'quick')} rounds{s.formats.includes('campaign') ? ` or ${roundCount(s, 'campaign')}-round campaign` : ''}</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sources.length} sources</span>}</div>
+        <div className="facts"><span>{s.industry}</span><span>{s.quickRounds} rounds{s.formats.includes('campaign') ? ` or ${s.campaignRounds}-round campaign` : ''}</span><span>{s.fictional ? 'Fictional' : `Historic, ${s.era}`}</span>{!s.fictional && <span>{s.sourceCount} sources</span>}</div>
       </div>
       {side(b)}
     </button>
@@ -338,16 +344,20 @@ function RivalryHero({ s, selected, onSelect }: { s: Scenario; selected: boolean
 /* ---------------------------------------------------------------- daily */
 
 export function Daily() {
+  const daily = publishedCatalog().find((x) => x.formats.includes('daily'));
+  if (!daily) return <div className="wrap page"><p>No daily challenge is published today.</p></div>;
+  return <ContentGate slugs={[daily.slug]}>{() => <DailyInner s={getScenario(daily.slug)!} />}</ContentGate>;
+}
+
+function DailyInner({ s }: { s: Scenario }) {
   useTick(30000);
   const nav = useNavigate();
   const sessions = useSessions();
   const profile = getProfile();
-  const s = publishedScenarios().find((x) => x.formats.includes('daily'));
   const date = utcDate();
   const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
-  const [side, setSide] = useState(s?.companies.find((c) => c.playable)?.id ?? '');
+  const [side, setSide] = useState(s.companies.find((c) => c.playable)?.id ?? '');
   const [error, setError] = useState<string | null>(null);
-  if (!s) return <div className="wrap page"><p>No daily challenge is published today.</p></div>;
   const official = officialAttempt(sessions, date, difficulty);
   const todays = sessions.filter((x) => x.dailyDate === date);
   const rollover = new Date(Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)) + 1));

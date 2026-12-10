@@ -1,7 +1,6 @@
-import { CampaignDetail, CampaignRecord, Collection, parseScenario, type Scenario } from '@bb/schema';
-import registry from '../../../content/registry/campaigns.json';
-import collections from '../../../content/registry/collections.json';
-import logoManifest from '../../../content/logos.json';
+import { parseScenario, type Scenario } from '@bb/schema';
+import { getCampaignDetail, type CampaignDetail } from './meta';
+export * from './meta';
 // <generated: scripts/gen-content-index.py>
 import s_fizz_frontier from '../../../content/scenarios/fizz-frontier.json';
 import s_coca_cola_vs_pepsi from '../../../content/scenarios/coca-cola-vs-pepsi.json';
@@ -398,89 +397,10 @@ import s_bb078_s02_karma from '../../../content/scenarios/bb078-s02-karma.json';
 import s_bb078_s03_exit_drones from '../../../content/scenarios/bb078-s03-exit-drones.json';
 import s_bb078_s04_subscribers from '../../../content/scenarios/bb078-s04-subscribers.json';
 import s_bb078_s05_patents from '../../../content/scenarios/bb078-s05-patents.json';
-import d_BB001 from '../../../content/campaigns/BB001.json';
-import d_BB002 from '../../../content/campaigns/BB002.json';
-import d_BB003 from '../../../content/campaigns/BB003.json';
-import d_BB004 from '../../../content/campaigns/BB004.json';
-import d_BB005 from '../../../content/campaigns/BB005.json';
-import d_BB006 from '../../../content/campaigns/BB006.json';
-import d_BB007 from '../../../content/campaigns/BB007.json';
-import d_BB008 from '../../../content/campaigns/BB008.json';
-import d_BB009 from '../../../content/campaigns/BB009.json';
-import d_BB010 from '../../../content/campaigns/BB010.json';
-import d_BB011 from '../../../content/campaigns/BB011.json';
-import d_BB012 from '../../../content/campaigns/BB012.json';
-import d_BB013 from '../../../content/campaigns/BB013.json';
-import d_BB014 from '../../../content/campaigns/BB014.json';
-import d_BB015 from '../../../content/campaigns/BB015.json';
-import d_BB016 from '../../../content/campaigns/BB016.json';
-import d_BB017 from '../../../content/campaigns/BB017.json';
-import d_BB018 from '../../../content/campaigns/BB018.json';
-import d_BB019 from '../../../content/campaigns/BB019.json';
-import d_BB020 from '../../../content/campaigns/BB020.json';
-import d_BB021 from '../../../content/campaigns/BB021.json';
-import d_BB022 from '../../../content/campaigns/BB022.json';
-import d_BB023 from '../../../content/campaigns/BB023.json';
-import d_BB024 from '../../../content/campaigns/BB024.json';
-import d_BB025 from '../../../content/campaigns/BB025.json';
-import d_BB026 from '../../../content/campaigns/BB026.json';
-import d_BB027 from '../../../content/campaigns/BB027.json';
-import d_BB028 from '../../../content/campaigns/BB028.json';
-import d_BB029 from '../../../content/campaigns/BB029.json';
-import d_BB030 from '../../../content/campaigns/BB030.json';
-import d_BB031 from '../../../content/campaigns/BB031.json';
-import d_BB032 from '../../../content/campaigns/BB032.json';
-import d_BB033 from '../../../content/campaigns/BB033.json';
-import d_BB034 from '../../../content/campaigns/BB034.json';
-import d_BB035 from '../../../content/campaigns/BB035.json';
-import d_BB036 from '../../../content/campaigns/BB036.json';
-import d_BB037 from '../../../content/campaigns/BB037.json';
-import d_BB038 from '../../../content/campaigns/BB038.json';
-import d_BB039 from '../../../content/campaigns/BB039.json';
-import d_BB040 from '../../../content/campaigns/BB040.json';
-import d_BB041 from '../../../content/campaigns/BB041.json';
-import d_BB042 from '../../../content/campaigns/BB042.json';
-import d_BB043 from '../../../content/campaigns/BB043.json';
-import d_BB044 from '../../../content/campaigns/BB044.json';
-import d_BB045 from '../../../content/campaigns/BB045.json';
-import d_BB046 from '../../../content/campaigns/BB046.json';
-import d_BB047 from '../../../content/campaigns/BB047.json';
-import d_BB048 from '../../../content/campaigns/BB048.json';
-import d_BB049 from '../../../content/campaigns/BB049.json';
-import d_BB050 from '../../../content/campaigns/BB050.json';
-import d_BB051 from '../../../content/campaigns/BB051.json';
-import d_BB052 from '../../../content/campaigns/BB052.json';
-import d_BB053 from '../../../content/campaigns/BB053.json';
-import d_BB054 from '../../../content/campaigns/BB054.json';
-import d_BB055 from '../../../content/campaigns/BB055.json';
-import d_BB056 from '../../../content/campaigns/BB056.json';
-import d_BB057 from '../../../content/campaigns/BB057.json';
-import d_BB058 from '../../../content/campaigns/BB058.json';
-import d_BB059 from '../../../content/campaigns/BB059.json';
-import d_BB060 from '../../../content/campaigns/BB060.json';
-import d_BB061 from '../../../content/campaigns/BB061.json';
-import d_BB062 from '../../../content/campaigns/BB062.json';
-import d_BB063 from '../../../content/campaigns/BB063.json';
-import d_BB064 from '../../../content/campaigns/BB064.json';
-import d_BB065 from '../../../content/campaigns/BB065.json';
-import d_BB066 from '../../../content/campaigns/BB066.json';
-import d_BB067 from '../../../content/campaigns/BB067.json';
-import d_BB068 from '../../../content/campaigns/BB068.json';
-import d_BB069 from '../../../content/campaigns/BB069.json';
-import d_BB070 from '../../../content/campaigns/BB070.json';
-import d_BB071 from '../../../content/campaigns/BB071.json';
-import d_BB072 from '../../../content/campaigns/BB072.json';
-import d_BB073 from '../../../content/campaigns/BB073.json';
-import d_BB074 from '../../../content/campaigns/BB074.json';
-import d_BB075 from '../../../content/campaigns/BB075.json';
-import d_BB076 from '../../../content/campaigns/BB076.json';
-import d_BB077 from '../../../content/campaigns/BB077.json';
-import d_BB078 from '../../../content/campaigns/BB078.json';
 const SCENARIO_FILES: unknown[] = [s_fizz_frontier, s_coca_cola_vs_pepsi, s_nike_vs_adidas, s_spin_cycle, s_heat_check, s_bb001_s01_pepsi_challenge, s_bb001_s02_diet_cola_battle, s_bb001_s03_celebrity_advantage, s_bb001_s04_new_coke_decision, s_bb001_s05_global_domination, s_bb002_s01_the_rookie, s_bb002_s02_aerobics_and_air, s_bb002_s03_just_do_it, s_bb002_s04_the_turnaround, s_bb002_s05_the_world_game, s_bb003_s01_subscription_bet, s_bb003_s02_mailbox_vs_megastore, s_bb003_s03_late_fee_war, s_bb003_s04_total_access, s_bb003_s05_streams_and_kiosks, s_bb004_s01_have_it_your_way, s_bb004_s02_battle_of_the_burgers, s_bb004_s03_wheres_herb, s_bb004_s04_new_owners, s_bb004_s05_grown_up_burgers, s_bb005_s01_two_ninety_nine, s_bb005_s02_final_fantasy_moves, s_bb005_s03_the_dvd_player, s_bb005_s04_motion_vs_power, s_bb005_s05_the_switch, s_bb006_s01_america_runs_on_dunkin, s_bb006_s02_back_to_basics, s_bb006_s03_going_public, s_bb006_s04_the_app, s_bb006_s05_dropping_the_donuts, s_bb007_s01_nineteen_eighty_four, s_bb007_s02_look_and_feel, s_bb007_s03_windows_95, s_bb007_s04_the_investment, s_bb007_s05_pockets, s_bb008_s01_the_marvel_age, s_bb008_s02_hollywood_calling, s_bb008_s03_boom_and_bust, s_bb008_s04_betting_the_characters, s_bb008_s05_shared_universes, s_bb009_s01_the_diaper_war, s_bb009_s02_buying_jet, s_bb009_s03_whole_foods, s_bb009_s04_one_day, s_bb009_s05_walmart_plus, s_bb010_s01_the_touchscreen, s_bb010_s02_the_app_store, s_bb010_s03_the_peak, s_bb010_s04_the_outage, s_bb010_s05_blackberry_10, s_bb011_s01_thirty_minutes, s_bb011_s02_pizza_wars, s_bb011_s03_stuffed_crust, s_bb011_s04_oh_yes_we_did, s_bb011_s05_pizza_tech, s_bb012_s01_gives_you_wings, s_bb012_s02_unleash_the_beast, s_bb012_s03_distribution_wars, s_bb012_s04_edge_of_space, s_bb012_s05_the_coca_cola_deal, s_bb013_s01_opening_day, s_bb013_s02_billion_dollar_discounters, s_bb013_s03_supercenters, s_bb013_s04_expect_more, s_bb013_s05_same_day, s_bb014_s01_the_colonels_recipe, s_bb014_s02_conglomerate_chicken, s_bb014_s03_out_of_the_mall, s_bb014_s04_eat_mor_chikin, s_bb014_s05_the_colonel_returns, s_bb015_s01_milky_way_to_mms, s_bb015_s02_the_brand_that_didnt_advertise, s_bb015_s03_ets_favorite_candy, s_bb015_s04_not_for_sale, s_bb015_s05_snacking_powerhouse, s_bb016_s01_dolls_and_soldiers, s_bb016_s02_small_figures, s_bb016_s03_the_merger_that_wasnt, s_bb016_s04_deals_from_hell, s_bb016_s05_princesses, s_bb017_s01_fifty_nine_cents, s_bb017_s02_the_mcdonalds_money, s_bb017_s03_going_public, s_bb017_s04_doritos_locos, s_bb017_s05_the_ceo_switch, s_bb018_s01_made_up_names, s_bb018_s02_the_doughboy, s_bb018_s03_growing_pains, s_bb018_s04_sold, s_bb018_s05_pints_under_pressure, s_bb019_s01_two_shops, s_bb019_s02_fleece, s_bb019_s03_street_and_organic, s_bb019_s04_restated, s_bb019_s05_dont_buy_this_jacket, s_bb020_s01_battle_creek, s_bb020_s02_breakfast_of_champions, s_bb020_s03_theyre_great, s_bb020_s04_shared_monopoly, s_bb020_s05_price_war, s_bb021_s01_pizza_marines, s_bb021_s02_toasty, s_bb021_s03_the_ovens, s_bb021_s04_meat_no_meat, s_bb021_s05_franchisees, s_bb022_s01_rivets, s_bb022_s02_zippers_and_cowboys, s_bb022_s03_blue_jean_nation, s_bb022_s04_501_blues, s_bb022_s05_squeezed, s_bb023_s01_salon_to_saks, s_bb023_s02_science_of_beauty, s_bb023_s03_worth_it, s_bb023_s04_buying_brands, s_bb023_s05_arms_race, s_bb024_s01_trunks, s_bb024_s02_bamboo, s_bb024_s03_family_feuds, s_bb024_s04_runways, s_bb024_s05_handbag_war, s_bb025_s01_wings_and_weck, s_bb025_s02_new_names, s_bb025_s03_boneless, s_bb025_s04_activists, s_bb025_s05_wing_prices, s_bb026_s01_the_black_box, s_bb026_s02_head_start, s_bb026_s03_motion_and_outage, s_bb026_s04_e3_2013, s_bb026_s05_buying_the_library, s_bb027_s01_black_cars, s_bb027_s02_dirty_tricks, s_bb027_s03_deleteuber, s_bb027_s04_going_public, s_bb027_s05_contractors, s_bb028_s01_disappearing, s_bb028_s02_three_billion, s_bb028_s03_clones, s_bb028_s04_ipo, s_bb028_s05_redesign, s_bb029_s01_lip_sync, s_bb029_s02_the_merger, s_bb029_s03_reels, s_bb029_s04_a_billion_each, s_bb029_s05_sell_or_ban, s_bb030_s01_tidal_wave, s_bb030_s02_catching_up, s_bb030_s03_free, s_bb030_s04_the_trial, s_bb030_s05_remedies, s_bb031_s01_auctionweb, s_bb031_s02_billpoint, s_bb031_s03_buy_the_rival, s_bb031_s04_parent_and_child, s_bb031_s05_the_divorce, s_bb032_s01_dorm_room, s_bb032_s02_metallica, s_bb032_s03_the_ruling, s_bb032_s04_ninety_nine_cents, s_bb032_s05_suing_fans, s_bb033_s01_after_eniac, s_bb033_s02_election_night, s_bb033_s03_the_workhorse, s_bb033_s04_five_billion, s_bb033_s05_the_bunch, s_bb034_s01_roadster, s_bb034_s02_silicon_valley, s_bb034_s03_model_s, s_bb034_s04_model_3_and_bolt, s_bb034_s05_price_war, s_bb035_s01_three_failures, s_bb035_s02_welcome_to_the_club, s_bb035_s03_fly_it_again, s_bb035_s04_the_moon_contract, s_bb035_s05_new_glenn, s_bb036_s01_palo_alto_delivery, s_bb036_s02_who_delivers, s_bb036_s03_taking_the_lead, s_bb036_s04_pandemic_deals, s_bb036_s05_ninety_one_percent, s_bb037_s01_the_swipe, s_bb037_s02_first_move, s_bb037_s03_gold, s_bb037_s04_lawsuits, s_bb037_s05_swipe_fatigue, s_bb038_s01_the_transformer, s_bb038_s02_scale, s_bb038_s03_code_red, s_bb038_s04_gemini, s_bb038_s05_code_red_again, s_bb039_s01_as_much_as_an_iphone, s_bb039_s02_showrooms, s_bb039_s03_a_million_pairs, s_bb039_s04_direct_listing, s_bb039_s05_smart_frames, s_bb040_s01_glass, s_bb040_s02_enterprise, s_bb040_s03_stories, s_bb040_s04_ray_ban_meta, s_bb040_s05_the_display, s_bb041_s01_the_chronic, s_bb041_s02_ready_to_die, s_bb041_s03_source_awards, s_bb041_s04_two_losses, s_bb041_s05_the_masters, s_bb042_s01_turner_buys_in, s_bb042_s02_nitro, s_bb042_s03_attitude, s_bb042_s04_wall_street, s_bb042_s05_the_sale, s_bb043_s01_spring_football, s_bb043_s02_new_owners, s_bb043_s03_the_vote, s_bb043_s04_lame_duck, s_bb043_s05_one_dollar, s_bb044_s01_toy_story, s_bb044_s02_bug_wars, s_bb044_s03_shrek, s_bb044_s04_the_breakup, s_bb044_s05_franchises, s_bb045_s01_studio_parks, s_bb045_s02_a_second_gate, s_bb045_s03_harry_potter, s_bb045_s04_arms_race, s_bb045_s05_epic_universe, s_bb046_s01_watch_instantly, s_bb046_s02_house_of_cards, s_bb046_s03_hbo_now, s_bb046_s04_the_emmys, s_bb046_s05_the_bid, s_bb047_s01_the_nfc, s_bb047_s02_regional, s_bb047_s03_fs1, s_bb047_s04_the_deal, s_bb047_s05_venu, s_bb048_s01_free_agent, s_bb048_s02_the_sale, s_bb048_s03_shamrock, s_bb048_s04_taylors_version, s_bb048_s05_buyback, s_bb049_s01_succession, s_bb049_s02_the_turn, s_bb049_s03_2010, s_bb049_s04_new_hosts, s_bb049_s05_last_call, s_bb050_s01_solid_body, s_bb050_s02_cbs, s_bb050_s03_buyouts, s_bb050_s04_lifestyle, s_bb050_s05_chapter_11, s_bb051_s01_a_new_name, s_bb051_s02_countdown, s_bb051_s03_the_ad, s_bb051_s04_new_rivals, s_bb051_s05_hallmark_plus, s_bb052_s01_the_world, s_bb052_s02_one_cent, s_bb052_s03_the_maine, s_bb052_s04_newsboys, s_bb052_s05_legacy, s_bb053_s01_indianapolis, s_bb053_s02_liberty, s_bb053_s03_drive_to_survive, s_bb053_s04_street_races, s_bb053_s05_media_rights, s_bb054_s01_malls_and_boxes, s_bb054_s02_new_owners, s_bb054_s03_debt, s_bb054_s04_last_holiday, s_bb054_s05_game_over, s_bb055_s01_the_takeover, s_bb055_s02_the_split, s_bb055_s03_the_lawsuit, s_bb055_s04_skydance, s_bb055_s05_warner, s_bb056_s01_model_t, s_bb056_s02_1927, s_bb056_s03_pony_cars, s_bb056_s04_mortgage, s_bb056_s05_electric, s_bb057_s01_cvcc, s_bb057_s02_made_in_ohio, s_bb057_s03_lexus, s_bb057_s04_hybrids, s_bb057_s05_trust_and_scale, s_bb058_s01_the_challenger, s_bb058_s02_crisis, s_bb058_s03_new_owners, s_bb058_s04_race, s_bb058_s05_hybrid_era, s_bb059_s01_one_american_maker, s_bb059_s02_super_jumbo, s_bb059_s03_neo_and_max, s_bb059_s04_grounded, s_bb059_s05_recovery, s_bb060_s01_the_southwest_effect, s_bb060_s02_twa, s_bb060_s03_chapter_11, s_bb060_s04_love_field, s_bb060_s05_meltdown, s_bb061_s01_airlines, s_bb061_s02_the_strike, s_bb061_s03_ipo, s_bb061_s04_amazon, s_bb061_s05_better_not_bigger, s_bb062_s01_courtyard, s_bb062_s02_reunion, s_bb062_s03_blackstone, s_bb062_s04_starwood, s_bb062_s05_the_breach, s_bb063_s01_air_mattress, s_bb063_s02_new_york, s_bb063_s03_convergence, s_bb063_s04_pandemic, s_bb063_s05_local_law_18, s_bb064_s01_caremark, s_bb064_s02_tobacco, s_bb064_s03_rite_aid, s_bb064_s04_aetna, s_bb064_s05_private, s_bb065_s01_herald_square, s_bb065_s02_parades, s_bb065_s03_miracle, s_bb065_s04_last_sale, s_bb065_s05_buyout, s_bb066_s01_runway_to_rack, s_bb066_s02_collaborations, s_bb066_s03_boom, s_bb066_s04_de_minimis, s_bb066_s05_hong_kong, s_bb067_s01_lite, s_bb067_s02_light_wars, s_bb067_s03_top_seller, s_bb067_s04_takeover, s_bb067_s05_corn_syrup, s_bb068_s01_springfield, s_bb068_s02_last_chief, s_bb068_s03_tariff, s_bb068_s04_revival, s_bb068_s05_standalone, s_bb069_s01_fun_ship, s_bb069_s02_public, s_bb069_s03_princess, s_bb069_s04_shutdown, s_bb069_s05_icon, s_bb070_s01_platform, s_bb070_s02_warp_speed, s_bb070_s03_authorized, s_bb070_s04_patents, s_bb070_s05_after, s_bb071_s01_white_knight, s_bb071_s02_commissions, s_bb071_s03_scandal, s_bb071_s04_guarantees, s_bb071_s05_slump, s_bb072_s01_supplier_of_choice, s_bb072_s02_fifth_avenue, s_bb072_s03_anglo, s_bb072_s04_lightbox, s_bb072_s05_for_sale, s_bb073_s01_joint_venture, s_bb073_s02_section_211, s_bb073_s03_refused, s_bb073_s04_renewed, s_bb073_s05_appeals, s_bb074_s01_kraft_plant, s_bb074_s02_greek_boom, s_bb074_s03_tpg, s_bb074_s04_yoplait_slips, s_bb074_s05_exit, s_bb075_s01_community, s_bb075_s02_softbank, s_bb075_s03_s_1, s_bb075_s04_empty_offices, s_bb075_s05_chapter_11, s_bb076_s01_roman_empire, s_bb076_s02_fire, s_bb076_s03_megaresorts, s_bb076_s04_buyout, s_bb076_s05_reset, s_bb077_s01_boom, s_bb077_s02_listing, s_bb077_s03_ftx, s_bb077_s04_enforcement, s_bb077_s05_reversal, s_bb078_s01_ipo, s_bb078_s02_karma, s_bb078_s03_exit_drones, s_bb078_s04_subscribers, s_bb078_s05_patents];
-const DETAIL_FILES: unknown[] = [d_BB001, d_BB002, d_BB003, d_BB004, d_BB005, d_BB006, d_BB007, d_BB008, d_BB009, d_BB010, d_BB011, d_BB012, d_BB013, d_BB014, d_BB015, d_BB016, d_BB017, d_BB018, d_BB019, d_BB020, d_BB021, d_BB022, d_BB023, d_BB024, d_BB025, d_BB026, d_BB027, d_BB028, d_BB029, d_BB030, d_BB031, d_BB032, d_BB033, d_BB034, d_BB035, d_BB036, d_BB037, d_BB038, d_BB039, d_BB040, d_BB041, d_BB042, d_BB043, d_BB044, d_BB045, d_BB046, d_BB047, d_BB048, d_BB049, d_BB050, d_BB051, d_BB052, d_BB053, d_BB054, d_BB055, d_BB056, d_BB057, d_BB058, d_BB059, d_BB060, d_BB061, d_BB062, d_BB063, d_BB064, d_BB065, d_BB066, d_BB067, d_BB068, d_BB069, d_BB070, d_BB071, d_BB072, d_BB073, d_BB074, d_BB075, d_BB076, d_BB077, d_BB078];
 // </generated>
 
-/** Published, schema-validated scenarios bundled with the app. Validation runs at import. */
+/** Published, schema-validated scenarios (all of them, parsed at import). Node, tests and the worker use this; the web app loads scenarios lazily instead. */
 export const SCENARIOS: Scenario[] = SCENARIO_FILES.map((x) => parseScenario(x));
 
 export function getScenario(slug: string): Scenario | undefined {
@@ -492,20 +412,6 @@ export function getScenarioByScenarioId(scenarioId: string): Scenario | undefine
 export function publishedScenarios(): Scenario[] {
   return SCENARIOS.filter((s) => s.status === 'published');
 }
-
-/** The six production collections, in phase order. */
-export const COLLECTIONS: Collection[] = Collection.array().parse(collections);
-/** Master Campaign Library registry (BB001 to BB078). Validated at import. */
-export const CAMPAIGNS: CampaignRecord[] = CampaignRecord.array().parse(registry);
-/** Campaign details (scenario graph, overview, timeline) for campaigns that have playable scenarios. */
-export const CAMPAIGN_DETAILS: CampaignDetail[] = DETAIL_FILES.map((d) => CampaignDetail.parse(d));
-
-export function getCampaign(id: string): CampaignRecord | undefined {
-  return CAMPAIGNS.find((c) => c.id === id);
-}
-export function getCampaignDetail(id: string): CampaignDetail | undefined {
-  return CAMPAIGN_DETAILS.find((c) => c.id === id);
-}
 /** Scenarios of a campaign in play order, each resolved to its bundled file. */
 export function campaignScenarios(id: string): { entry: CampaignDetail['scenarios'][number]; scenario: Scenario }[] {
   const d = getCampaignDetail(id);
@@ -514,7 +420,3 @@ export function campaignScenarios(id: string): { entry: CampaignDetail['scenario
     .map((entry) => ({ entry, scenario: getScenario(entry.slug)! }))
     .filter((x) => x.scenario);
 }
-
-export interface LogoRecord { name: string; files: { original?: string; light?: string; dark?: string }; source: string | null; licence: string; note: string }
-/** Logo files supplied by the product owner (apps/web/public/logos), with source and licence. */
-export const LOGOS: Record<string, LogoRecord> = logoManifest as Record<string, LogoRecord>;

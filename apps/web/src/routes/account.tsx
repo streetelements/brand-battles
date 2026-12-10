@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { publishedScenarios } from '@bb/content';
+import { publishedCatalog } from '../lib/content';
 import { ArenaBackdrop, Avatar, AVATAR_IDS, HeroTitle, Icon } from '../components/Art';
 import { computeProgress, RANKS } from '../lib/progress';
 import { officialAttempt, timeLeft, utcDate } from '../lib/daily';
@@ -14,7 +14,7 @@ export function HQ() {
   const profile = getProfile();
   const active = sessions.filter((s) => s.status === 'active');
   const finished = sessions.filter((s) => s.status !== 'active');
-  const featured = publishedScenarios()[0]!;
+  const featured = publishedCatalog()[0]!;
   const date = utcDate();
   const todaysOfficial = (['explorer', 'competitor', 'executive', 'legend'] as const).map((d) => officialAttempt(sessions, date, d)).filter(Boolean);
   const pct = progress.nextRank ? Math.min(100, Math.round((progress.xp / progress.nextRank.xp) * 100)) : 100;

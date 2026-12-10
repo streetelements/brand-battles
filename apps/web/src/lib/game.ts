@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getCampaignDetail, getScenario, SCENARIOS } from '@bb/content';
+import { getCampaignDetail, getScenario } from './content';
 import { applyTurn, planNextScenario, createSession, extractCarry, hashState, replay, scoreSession, type CampaignCarry, type GameState, type SessionSetup, type TurnResult, forFormat } from '@bb/engine';
 import type { Scenario } from '@bb/schema';
 import { commitTurn, getRun, getSession, newId, putRun, putSession, putStage, type CampaignRun, type CommitOutcome, type SavedSession } from './storage';
 
+/** A loaded scenario by id or slug (sessions store the id). */
 export function scenarioById(id: string): Scenario | undefined {
-  return SCENARIOS.find((s) => s.id === id);
+  return getScenario(id);
 }
 
 export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed'> & { seed?: string }, extra: { dailyDate?: string } = {}): SavedSession | null {
@@ -117,7 +118,7 @@ export function continueCampaignRun(game: LoadedGame): { next: SavedSession | nu
 }
 
 function getScenarioById(id: string): Scenario | undefined {
-  return SCENARIOS.find((s) => s.id === id);
+  return getScenario(id);
 }
 
 /** Marks a run failed when a stage ends insolvent. */

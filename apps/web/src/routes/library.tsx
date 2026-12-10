@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { CAMPAIGNS, COLLECTIONS, LOGOS, SCENARIOS, campaignScenarios, getCampaign, getCampaignDetail, getScenario } from '@bb/content';
-import type { CampaignRecord, Difficulty, Scenario } from '@bb/schema';
+import { CAMPAIGNS, CATALOG, COLLECTIONS, LOGOS, campaignSlugs, campaignSummaries, catalogEntry, getCampaign, getCampaignDetail, getScenario, publishedCatalog, type ScenarioSummary } from '../lib/content';
+import { ContentGate } from '../components/ContentGate';
+import type { CampaignRecord, Difficulty } from '@bb/schema';
 import { ArenaBackdrop, HeroTitle, Icon } from '../components/Art';
 import { AdSlot, LogoChip } from '../components/Campaign';
 import { useSessions } from './public';
@@ -24,7 +25,7 @@ function useRuns(): CampaignRun[] {
 type Readiness = 'campaign' | 'quick' | 'planned';
 function readiness(c: CampaignRecord): Readiness {
   if (getCampaignDetail(c.id)) return 'campaign';
-  if (c.scenarioSlug && getScenario(c.scenarioSlug)) return 'quick';
+  if (c.scenarioSlug && catalogEntry(c.scenarioSlug)) return 'quick';
   return 'planned';
 }
 const READY_LABEL: Record<Readiness, string> = { campaign: 'Full campaign', quick: 'Quick battle', planned: 'In production' };
@@ -86,7 +87,7 @@ function CampaignCard({ c, runs }: { c: CampaignRecord; runs: CampaignRun[] }) {
       <p>{c.strategicChallenge}</p>
       <div className="row" style={{ gap: 8 }}>
         <span className={r === 'planned' ? 'badge badge-quiet' : 'badge badge-live'}>{READY_LABEL[r]}</span>
-        {r === 'campaign' && <span className="badge badge-quiet">{campaignScenarios(c.id).length} scenarios</span>}
+        {r === 'campaign' && <span className="badge badge-quiet">{campaignSummaries(c.id).length} scenarios</span>}
         {done > 0 && <span className="badge">Completed {done}x</span>}
       </div>
     </Link>
@@ -97,13 +98,17 @@ function CampaignCard({ c, runs }: { c: CampaignRecord; runs: CampaignRun[] }) {
 
 export function CampaignPage() {
   const { id = '' } = useParams();
+  return <ContentGate slugs={campaignSlugs(id.toUpperCase())}>{() => <CampaignPageInner id={id} />}</ContentGate>;
+}
+
+function CampaignPageInner({ id }: { id: string }) {
   const nav = useNavigate();
   const c = getCampaign(id.toUpperCase());
   const sessions = useSessions();
   const runs = useRuns();
   const verified = useMemo(() => verifiedFinished(sessions), [sessions]);
   const detail = c ? getCampaignDetail(c.id) : undefined;
-  const scen = c ? campaignScenarios(c.id) : [];
+  const scen = c ? campaignSummaries(c.id) : [];
   const [side, setSide] = useState(detail?.companies[0]?.id ?? '');
   const [difficulty, setDifficulty] = useState<Difficulty>('competitor');
   const [err, setErr] = useState<string | null>(null);
@@ -112,7 +117,7 @@ export function CampaignPage() {
   const prog = campaignProgress(c.id, verified, runs);
   const myRuns = runs.filter((x) => x.campaignId === c.id);
   const minutes = scen.reduce((a, x) => a + x.scenario.estimatedMinutes, 0);
-  const sample = scen[0]?.scenario;
+  const sample = scen[0] ? getScenario(scen[0].scenario.slug) : undefined;
   const start = () => {
     const out = startCampaignRun(c.id, side, difficulty);
     if (!out) { setErr('Could not start the campaign. Your browser storage may be full or blocked.'); return; }
@@ -296,7 +301,7 @@ const timeBand = (m: number) => (m <= 10 ? 'Up to 10 min' : m <= 15 ? '11 to 15 
 export function ScenarioLibrary() {
   const sessions = useSessions();
   const verified = useMemo(() => verifiedFinished(sessions), [sessions]);
-  const all = SCENARIOS.filter((s) => s.status === 'published');
+  const all = publishedCatalog();
   const [f, setF] = useState({ company: '', industry: '', era: '', difficulty: '', skill: '', time: '', kind: '' });
   const opts = {
     company: [...new Set(all.flatMap((s) => s.companies.filter((c) => c.playable).map((c) => c.name)))].sort(),
@@ -308,7 +313,7 @@ export function ScenarioLibrary() {
   const list = all.filter((s) =>
     (!f.company || s.companies.some((c) => c.playable && c.name === f.company)) &&
     (!f.industry || s.industry === f.industry) && (!f.era || decade(s.era) === f.era) &&
-    (!f.difficulty || !!s.difficultyProfiles[f.difficulty as Difficulty]) && (!f.skill || (s.skills ?? []).includes(f.skill)) &&
+    (!f.difficulty || s.difficulties.includes(f.difficulty as Difficulty)) && (!f.skill || (s.skills ?? []).includes(f.skill)) &&
     (!f.time || timeBand(s.estimatedMinutes) === f.time) && (!f.kind || (f.kind === 'historic') === !s.fictional));
   const sel = (k: keyof typeof f, label: string, values: string[]) => (
     <label>{label}
@@ -338,7 +343,7 @@ export function ScenarioLibrary() {
   );
 }
 
-function ScenarioCard({ s, best }: { s: Scenario; best: number | null }) {
+function ScenarioCard({ s, best }: { s: ScenarioSummary; best: number | null }) {
   const cos = s.companies.filter((c) => c.playable);
   return (
     <article className="panel campaign-card">
@@ -378,7 +383,7 @@ export function Credits() {
 
 export function Studio() {
   const counts = CAMPAIGNS.reduce<Record<string, number>>((a, c) => { a[c.status] = (a[c.status] ?? 0) + 1; return a; }, {});
-  const scenarioCount = (id: string) => SCENARIOS.filter((s) => s.campaignId === id && s.scenarioId).length;
+  const scenarioCount = (id: string) => CATALOG.filter((s) => s.campaignId === id && s.scenarioId).length;
   return (
     <div className="wrap page stack" style={{ ['--s' as string]: '24px' }}>
       <h1 className="display h1">Production tracker</h1>
@@ -386,7 +391,7 @@ export function Studio() {
       <section className="statgrid" aria-label="Pipeline totals">
         <div className="metric"><span className="k">Campaigns</span><strong>{CAMPAIGNS.length}</strong></div>
         <div className="metric"><span className="k">Playable campaigns</span><strong>{CAMPAIGNS.filter((c) => readiness(c) !== 'planned').length}</strong></div>
-        <div className="metric"><span className="k">Historic scenarios built</span><strong>{SCENARIOS.filter((s) => s.scenarioId).length}</strong><span className="small muted">Target 390 or more</span></div>
+        <div className="metric"><span className="k">Historic scenarios built</span><strong>{CATALOG.filter((s) => s.scenarioId).length}</strong><span className="small muted">Target 390 or more</span></div>
         <div className="metric"><span className="k">Published (verified and cleared)</span><strong>{counts.published ?? 0}</strong></div>
       </section>
       <div className="table-scroll" tabIndex={0} role="region" aria-label="Campaign pipeline">

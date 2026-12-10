@@ -143,3 +143,15 @@ describe('BB002 Nike vs. Adidas', () => {
     expect(me.debtCents).toBeGreaterThan(0); // fees and turmoil: debt is not fully erased
   });
 });
+
+describe('web catalog (content/catalog.json)', () => {
+  it('equals summarize() of every bundled scenario, in order, so lists never drift from the full files', async () => {
+    const { SCENARIOS, CATALOG, summarize } = await import('@bb/content');
+    expect(CATALOG).toEqual(SCENARIOS.map(summarize));
+  });
+  it('the lightweight entry point does not pull in full scenarios', async () => {
+    const meta = await import('@bb/content/meta');
+    expect('SCENARIOS' in meta).toBe(false);
+    expect(meta.CATALOG.length).toBeGreaterThanOrEqual(390);
+  });
+});

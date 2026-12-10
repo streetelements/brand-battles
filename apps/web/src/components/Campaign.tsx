@@ -1,4 +1,4 @@
-import { LOGOS } from '@bb/content';
+import { LOGOS } from '../lib/content';
 
 /** Owner-supplied logo on a light chip. Current marks; they may differ from the logo used in a scenario's era. */
 export function LogoChip({ logoKey, name, height = 34 }: { logoKey?: string; name: string; height?: number }) {
