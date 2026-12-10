@@ -14,8 +14,11 @@ import { prefersReducedMotion } from '../lib/motion';
 import { sfx, type Cue } from '../lib/audio';
 import { Music } from '../components/Sound';
 import { Beat, BreakingNews, Confetti, LockOverlay, RoundIntro, Shake } from '../components/Cinematic';
+import { ClipCard, clipsFor, DeeperDive } from '../components/Media';
 
 const base = (g: LoadedGame) => `/session/${g.saved.id}`;
+/** In a full campaign, books and long videos wait for the last stage: their titles can give away what comes next. */
+const spoils = (g: LoadedGame) => !!g.run && g.run.sessionIds.indexOf(g.saved.id) < campaignSummaries(g.run.campaignId).length - 1;
 
 function Defs({ s }: { s: Scenario }) {
   const show = getProfile()?.showDefinitions ?? false;
@@ -403,6 +406,7 @@ export function Results() {
             <h2 id="rec" className="title" style={{ fontSize: 18, margin: '0 0 6px' }}>What actually happened{s.rounds[r.round - 1]!.date ? `, ${s.rounds[r.round - 1]!.date}` : ''}</h2>
             <p style={{ margin: 0 }}>{s.history.rounds[s.rounds[r.round - 1]!.id]!.actual}</p>
             <p className="tiny muted" style={{ margin: '6px 0 0' }}>Sourced record. Your result above is simulated. <Link to={`${base(g)}/history`}>See sources and the full comparison</Link>.</p>
+            {clipsFor(s.campaignId, s.scenarioId, s.rounds[r.round - 1]!.id).map((c) => <ClipCard key={c.id} clip={c} />)}
           </section>
         )}
         <section className="panel" aria-labelledby="pulse">
@@ -667,6 +671,7 @@ export function Final() {
         </div>
       </section>
       {g.run && <CampaignNext g={g} />}
+      {!spoils(g) && <DeeperDive campaignId={s.campaignId} heading={g.run ? 'Campaign complete: go deeper' : 'Go deeper'} />}
       <div className="row">
         <button className={g.run ? 'btn btn-secondary' : 'btn btn-primary'} onClick={replaySame}>{g.run ? 'Replay this scenario standalone' : 'Play again'}</button>
         <button className="btn btn-secondary" onClick={switchSides}>Switch sides</button>
@@ -732,6 +737,7 @@ export function History() {
               <li key={r.round}>
                 <p style={{ margin: 0 }}><strong>Round {r.round}, {round.title}{round.date ? ` (${round.date})` : ''}:</strong> you chose {r.optionTitle}.</p>
                 {rec && <p style={{ margin: '6px 0 0' }}><strong className="magenta">What actually happened:</strong> {rec.actual}<SourceRefs s={s} ids={rec.sourceIds} /></p>}
+                {rec && clipsFor(s.campaignId, s.scenarioId, round.id).map((c) => <ClipCard key={c.id} clip={c} />)}
                 <p className="not-taken" style={{ margin: '4px 0 0' }}>Not taken: {others.join(', ')}.</p>
               </li>
             );
@@ -763,6 +769,7 @@ export function History() {
               <ul className="bullets">{h.discussion.map((c) => <li key={c}>{c}</li>)}</ul>
             </section>
           )}
+          {!spoils(g) && <DeeperDive campaignId={s.campaignId} />}
           <section aria-labelledby="src">
             <h2 id="src" className="title">Sources</h2>
             <ol className="small" style={{ paddingLeft: 20 }}>

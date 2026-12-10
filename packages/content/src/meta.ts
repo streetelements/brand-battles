@@ -1,4 +1,4 @@
-import { CampaignDetail, CampaignRecord, Collection, type Scenario } from '@bb/schema';
+import { CampaignDetail, CampaignMedia, CampaignRecord, Collection, type Scenario } from '@bb/schema';
 import registry from '../../../content/registry/campaigns.json';
 import collections from '../../../content/registry/collections.json';
 import logoManifest from '../../../content/logos.json';
@@ -84,6 +84,10 @@ import d_BB077 from '../../../content/campaigns/BB077.json';
 import d_BB078 from '../../../content/campaigns/BB078.json';
 const DETAIL_FILES: unknown[] = [d_BB001, d_BB002, d_BB003, d_BB004, d_BB005, d_BB006, d_BB007, d_BB008, d_BB009, d_BB010, d_BB011, d_BB012, d_BB013, d_BB014, d_BB015, d_BB016, d_BB017, d_BB018, d_BB019, d_BB020, d_BB021, d_BB022, d_BB023, d_BB024, d_BB025, d_BB026, d_BB027, d_BB028, d_BB029, d_BB030, d_BB031, d_BB032, d_BB033, d_BB034, d_BB035, d_BB036, d_BB037, d_BB038, d_BB039, d_BB040, d_BB041, d_BB042, d_BB043, d_BB044, d_BB045, d_BB046, d_BB047, d_BB048, d_BB049, d_BB050, d_BB051, d_BB052, d_BB053, d_BB054, d_BB055, d_BB056, d_BB057, d_BB058, d_BB059, d_BB060, d_BB061, d_BB062, d_BB063, d_BB064, d_BB065, d_BB066, d_BB067, d_BB068, d_BB069, d_BB070, d_BB071, d_BB072, d_BB073, d_BB074, d_BB075, d_BB076, d_BB077, d_BB078];
 // </generated-details>
+// <generated-media: scripts/gen-content-index.py>
+import m_BB001 from '../../../content/media/BB001.json';
+const MEDIA_FILES: unknown[] = [m_BB001];
+// </generated-media>
 
 export type { CampaignDetail };
 
@@ -143,4 +147,10 @@ export function publishedCatalog(): ScenarioSummary[] {
 }
 export function catalogEntry(slugOrId: string): ScenarioSummary | undefined {
   return CATALOG.find((s) => (s.slug === slugOrId || s.id === slugOrId) && s.status === 'published');
+}
+
+/** Verified videos and books per campaign (content/media/BBxxx.json). Campaigns without a file have none yet. */
+export const MEDIA: CampaignMedia[] = MEDIA_FILES.map((m) => CampaignMedia.parse(m));
+export function getMedia(campaignId: string): CampaignMedia | undefined {
+  return MEDIA.find((m) => m.campaignId === campaignId);
 }

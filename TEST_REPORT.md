@@ -169,3 +169,12 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Playwright 360/768/1440 | 57/57 pass in one run, 5.9 minutes (previous full runs took 24 to 32 minutes). |
 | Big spender survey, Executive full campaign (`scripts/spender-survey.ts`, 80 runs per side) | Before: 76 of 162 sides failed at least 50%; 22 sides at 0%. After bridge loans: 154 of 162 at least 50% (106 at 80% or more); under 50%: Starbucks 0%, Taco Bell 0%, Hotels 0%, Dannon 0%, Office landlords 0%, PlayStation 37.5%, Southwest 40%, Christie's 25%. |
 | Careful play with bridge loans (`campaign-pressure.ts` verification, 40 runs per tuned side) | At most 2.5% insolvent for all 81 tuned sides. Spot check with `campaign-chain.ts 160` from the files: BB001 Coca-Cola reckless 83.8%, careful 0%; BB007 Apple 95.6%, careful 0%; BB046 Netflix 100%, careful 0%; BB074 Yoplait 100%, careful 0%, Dannon careful 2.5% (unchanged, no loan). |
+
+## 2026-12-10 run (sessions 15 and 16: rename, sound and motion, archive footage and books)
+| Suite | Result |
+|---|---|
+| Typecheck | All packages pass. |
+| Vitest | 543/543 pass. New: media file integrity (every clip points at a real scenario round with a historical record; ids unique; ISBN-13 check digits validated by the schema). |
+| Sound play-through (Playwright, desktop, sound on) | A full Fizz Frontier battle with sound and captions on, no console or page errors. Screenshots confirmed the round intro, lock-in slam, breaking-news strip and final score. Found and fixed: the decision screen fired the next round's intro under "Locked in". |
+| Media (new `media.spec.ts`, 360/768/1440) | 3/3 pass. BB001-S04 results show the CBS clip only after round 1 is decided; zero requests to YouTube before play; pressing play inserts a youtube-nocookie iframe; no clip on rounds without footage; deeper dive with 4 Bookshop.org and library links on the final report; axe clean on both pages. (The sandbox blocks YouTube, so playback itself was not observed.) |
+| Playwright full suite | First run: 54/57 pass, 3 failed (axe caught text mid-fade on the news page; the header overflowed 31px at 360px). Fixed (movement-only transitions; tighter phone header), reruns pass. Second full run with media: 59/60, 1 failed (360px header overflowed before web fonts loaded). Fixed by a smaller phone header; verified 0px overflow on 5 pages with fonts blocked; static pages and G01 rerun at 360 pass. |

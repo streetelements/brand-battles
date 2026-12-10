@@ -464,3 +464,56 @@ export function parseScenario(input: unknown): Scenario {
 export function safeParseScenario(input: unknown) {
   return Scenario.safeParse(input);
 }
+
+/* ---------------------------------------------------------------- media */
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/** ISBN-13 with a valid check digit. */
+const Isbn13 = z.string().regex(/^97[89]\d{10}$/).refine((v) => {
+  const sum = [...v].slice(0, 12).reduce((a, d, i) => a + Number(d) * (i % 2 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(v[12]);
+}, 'ISBN-13 check digit does not match');
+
+/**
+ * A real video on YouTube, checked by hand on verifiedOn (title and uploader confirmed through YouTube's
+ * oEmbed endpoint). Plays in YouTube's privacy-enhanced player only after the player presses play.
+ */
+export const MediaVideo = z.object({
+  id: z.string().min(1),
+  youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  title: z.string().min(1),
+  /** The YouTube channel that uploaded it, exactly as YouTube reports it. */
+  channel: z.string().min(1),
+  /** True when the uploader made or owns the footage (the company, the network, the publisher). */
+  official: z.boolean(),
+  kind: z.enum(['news', 'commercial', 'documentary', 'explainer', 'interview']),
+  /** When the footage is from, e.g. "1985" or "1975 to 1983". */
+  year: z.string().min(1),
+  startSec: z.number().int().min(0).optional(),
+  endSec: z.number().int().min(1).optional(),
+  minutes: z.number().int().min(1).optional(),
+  /** Why it belongs here, in one line (shown to players). */
+  note: z.string().min(1),
+  verifiedOn: isoDay,
+});
+export type MediaVideo = z.infer<typeof MediaVideo>;
+
+export const MediaBook = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  authors: z.array(z.string().min(1)).min(1),
+  publisher: z.string().min(1),
+  year: z.number().int().min(1800).max(2100),
+  isbn13: Isbn13,
+  note: z.string().min(1),
+  verifiedOn: isoDay,
+});
+export type MediaBook = z.infer<typeof MediaBook>;
+
+/** Videos and books for one campaign. Clips belong to a round and unlock with its record; the rest is the deeper dive. */
+export const CampaignMedia = z.object({
+  campaignId: z.string().regex(/^BB\d{3}$/),
+  clips: z.array(MediaVideo.extend({ scenarioId: z.string().regex(/^BB\d{3}-S\d{2}$/), roundId: z.string().min(1) })),
+  videos: z.array(MediaVideo),
+  books: z.array(MediaBook),
+});
+export type CampaignMedia = z.infer<typeof CampaignMedia>;

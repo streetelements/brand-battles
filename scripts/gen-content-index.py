@@ -12,7 +12,11 @@ imp+="const SCENARIO_FILES: unknown[] = ["+", ".join(var(x) for x in core+camp)+
 mp=os.path.join(root,'packages/content/src/meta.ts'); m=open(mp).read()
 det="// <generated-details: scripts/gen-content-index.py>\n"+"".join(f"import d_{d} from '../../../content/campaigns/{d}.json';\n" for d in details)
 det+="const DETAIL_FILES: unknown[] = ["+", ".join(f"d_{d}" for d in details)+"];\n// </generated-details>\n"
-m=re.sub(r"// <generated-details.*?// </generated-details>\n",det,m,flags=re.S); open(mp,'w').write(m)
+m=re.sub(r"// <generated-details.*?// </generated-details>\n",det,m,flags=re.S)
+media=sorted(f[:-5] for f in os.listdir(os.path.join(root,'content','media')) if f.endswith('.json')) if os.path.isdir(os.path.join(root,'content','media')) else []
+med="// <generated-media: scripts/gen-content-index.py>\n"+"".join(f"import m_{x} from '../../../content/media/{x}.json';\n" for x in media)
+med+="const MEDIA_FILES: unknown[] = ["+", ".join(f"m_{x}" for x in media)+"];\n// </generated-media>\n"
+m=re.sub(r"// <generated-media.*?// </generated-media>\n",med,m,flags=re.S); open(mp,'w').write(m)
 if '// <generated' in s:
     s=re.sub(r"// <generated.*?// </generated>\n",imp,s,flags=re.S)
 else:

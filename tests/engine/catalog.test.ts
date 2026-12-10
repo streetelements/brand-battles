@@ -155,3 +155,22 @@ describe('web catalog (content/catalog.json)', () => {
     expect(meta.CATALOG.length).toBeGreaterThanOrEqual(390);
   });
 });
+
+describe('campaign media (content/media)', () => {
+  it('every clip points at a real round with a historical record, and ids are unique', async () => {
+    const { MEDIA, getScenarioByScenarioId, getCampaignDetail } = await import('@bb/content');
+    expect(MEDIA.length).toBeGreaterThan(0);
+    const ids = new Set<string>();
+    for (const m of MEDIA) {
+      expect(getCampaignDetail(m.campaignId)).toBeTruthy();
+      for (const v of [...m.clips, ...m.videos, ...m.books]) { expect(ids.has(v.id)).toBe(false); ids.add(v.id); }
+      for (const c of m.clips) {
+        expect(c.scenarioId.startsWith(m.campaignId)).toBe(true);
+        const s = getScenarioByScenarioId(c.scenarioId)!;
+        expect(s, c.scenarioId).toBeTruthy();
+        expect(s.history?.rounds[c.roundId], `${c.id} round`).toBeTruthy();
+        if (c.startSec !== undefined && c.endSec !== undefined) expect(c.endSec).toBeGreaterThan(c.startSec);
+      }
+    }
+  });
+});

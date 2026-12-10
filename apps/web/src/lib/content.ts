@@ -10,7 +10,7 @@ import { CATALOG, catalogEntry, getCampaignDetail, type ScenarioSummary } from '
 import { parseScenario, type Scenario } from '@bb/schema';
 import { listSessions } from './storage';
 
-export { CAMPAIGNS, COLLECTIONS, LOGOS, CATALOG, getCampaign, getCampaignDetail, publishedCatalog, catalogEntry, type ScenarioSummary } from '@bb/content/meta';
+export { CAMPAIGNS, COLLECTIONS, LOGOS, CATALOG, getCampaign, getCampaignDetail, getMedia, publishedCatalog, catalogEntry, type ScenarioSummary } from '@bb/content/meta';
 
 const FILES = import.meta.glob<{ default: unknown }>('../../../../content/scenarios/*.json');
 const fileFor = (slug: string) => FILES[`../../../../content/scenarios/${slug}.json`];
