@@ -190,12 +190,14 @@ test('G13 (local): daily challenge shares a seed, first finished run stays offic
     }
   };
   await page.goto('/daily');
+  await page.getByRole('button', { name: 'Break the seal' }).click();
   await page.getByRole('button', { name: /Competitor/ }).click();
   await page.getByRole('button', { name: /Play official run/ }).click();
   await expect(page).toHaveURL(/brief/);
   await playThrough();
   await page.goto('/daily');
   await expect(page.getByText('Official', { exact: true })).toBeVisible();
+  await expect(page.getByText('1-day streak')).toBeVisible();
   await page.getByRole('button', { name: /Play practice run/ }).click();
   await expect(page).toHaveURL(/brief/);
   await playThrough();

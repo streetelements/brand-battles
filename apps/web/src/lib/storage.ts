@@ -23,6 +23,10 @@ export interface SavedSession {
   score: number | null;
   /** UTC date (YYYY-MM-DD) when this is a daily challenge run. */
   dailyDate?: string;
+  /** Blitz mode: a decision clock per round. Presentation only; the engine outcome is the same for the same choices. */
+  blitz?: { seconds: number };
+  /** Started from a friend's challenge link: who sent it and the score their replayed choices produced. */
+  challenge?: { from: string; score: number };
   /** Set when this session is one stage of a full campaign run. */
   campaign?: { runId: string; campaignId: string; stageIndex: number; prevSessionId: string | null };
   createdAt: string;

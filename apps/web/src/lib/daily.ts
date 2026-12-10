@@ -33,3 +33,24 @@ export function isPractice(s: SavedSession, all: SavedSession[]): boolean {
   const off = officialAttempt(all, s.dailyDate, s.setup.difficulty);
   return !!off && off.id !== s.id;
 }
+
+/** Consecutive UTC days with a finished official daily run, counting back from today (or yesterday, until today ends). */
+export function dailyStreak(sessions: SavedSession[], today: string = utcDate()): number {
+  const done = new Set(sessions.filter((s) => s.dailyDate && s.status !== 'active' && !isPractice(s, sessions)).map((s) => s.dailyDate!));
+  const day = (d: string, back: number) => new Date(Date.parse(`${d}T00:00:00Z`) - back * 86400000).toISOString().slice(0, 10);
+  const start = done.has(today) ? 0 : 1;
+  let n = 0;
+  while (done.has(day(today, start + n))) n++;
+  return n;
+}
+
+/** Longest run of consecutive days with a finished official daily, ever. */
+export function longestDailyStreak(sessions: SavedSession[]): number {
+  const days = [...new Set(sessions.filter((s) => s.dailyDate && s.status !== 'active' && !isPractice(s, sessions)).map((s) => s.dailyDate!))].sort();
+  let best = 0, run = 0, prev = 0;
+  for (const d of days) {
+    const t = Date.parse(`${d}T00:00:00Z`) / 86400000;
+    run = t - prev === 1 ? run + 1 : 1; prev = t; best = Math.max(best, run);
+  }
+  return best;
+}

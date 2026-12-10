@@ -71,17 +71,25 @@ export function HQ() {
           <Link className="btn btn-primary" to="/daily">Play today</Link>
         </section>
         <section className="panel" aria-labelledby="ach-h">
-          <div className="panel-head"><Icon name="trophy" /><h2 id="ach-h" className="title">Achievements</h2><span className="aside">{earned} of {progress.achievements.length}</span></div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {progress.achievements.map((a) => (
-              <li key={a.id} className={`ach ${a.earned ? 'earned' : ''}`}>
-                <span className="hex"><Icon name={a.earned ? 'trophy' : 'star'} /></span>
-                <strong>{a.title}</strong>
-                <span className="state">{a.earned ? 'Unlocked' : 'Locked'}</span>
-                <span>{a.requirement}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="panel-head"><Icon name="trophy" /><h2 id="ach-h" className="title">Trophy room</h2><span className="aside">{earned} of {progress.achievements.length}</span></div>
+          {(['gold', 'silver', 'bronze'] as const).map((tier) => {
+            const shelf = progress.achievements.filter((a) => a.tier === tier);
+            return (
+              <div key={tier} className={`shelf shelf-${tier}`}>
+                <h3 className="shelf-h">{tier === 'gold' ? 'Gold' : tier === 'silver' ? 'Silver' : 'Bronze'} <span className="tiny muted">{shelf.filter((a) => a.earned).length} of {shelf.length}</span></h3>
+                <ul className="trophies">
+                  {shelf.map((a) => (
+                    <li key={a.id} className={`trophy ${a.earned ? 'earned' : ''}`}>
+                      <span className="trophy-cup" aria-hidden="true"><Icon name={a.earned ? 'trophy' : 'star'} /></span>
+                      <strong>{a.title}</strong>
+                      <span className="state">{a.earned ? 'Unlocked' : 'Locked'}</span>
+                      <span className="small">{a.requirement}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </section>
       </div>
 

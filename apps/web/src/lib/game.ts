@@ -9,7 +9,7 @@ export function scenarioById(id: string): Scenario | undefined {
   return getScenario(id);
 }
 
-export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed'> & { seed?: string }, extra: { dailyDate?: string } = {}): SavedSession | null {
+export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed'> & { seed?: string }, extra: { dailyDate?: string; blitz?: { seconds: number }; challenge?: { from: string; score: number } } = {}): SavedSession | null {
   const seed = setup.seed ?? newId();
   const state = createSession(scenario, { ...setup, seed });
   const now = new Date().toISOString();
@@ -17,6 +17,7 @@ export function startSession(scenario: Scenario, setup: Omit<SessionSetup, 'seed
     id: newId(), scenarioId: scenario.id, scenarioVersion: scenario.version, setup: { side: setup.side, difficulty: setup.difficulty, format: setup.format, seed },
     choices: [], revision: 0, lastSubmissionId: null, stateHash: hashState(state), status: 'active', score: null,
     createdAt: now, updatedAt: now, ...(extra.dailyDate ? { dailyDate: extra.dailyDate } : {}),
+    ...(extra.blitz ? { blitz: extra.blitz } : {}), ...(extra.challenge ? { challenge: extra.challenge } : {}),
   };
   return putSession(s) ? s : null;
 }
