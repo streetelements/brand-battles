@@ -1,0 +1,1698 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb026-s01-the-black-box",
+  "slug": "bb026-s01-the-black-box",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB026",
+  "scenarioId": "BB026-S01",
+  "title": "The Black Box",
+  "subtitle": "2000 to 2002: a software giant enters a market Sony leads.",
+  "industry": "Video games",
+  "era": "2000-2002",
+  "jurisdiction": "Global",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "xbox",
+      "name": "Xbox",
+      "tagline": "Microsoft's game console, a software company's bet on the living room.",
+      "playable": true,
+      "color": "#107C10",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 6000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7600,
+        "distribution": 5600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "xbox-game-studios/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "tagline": "Sony's game console, the reigning leader when Xbox arrived.",
+      "playable": true,
+      "color": "#003791",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 8000,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 7800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "playstation/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other gaming platforms",
+      "tagline": "Nintendo, PC and mobile games.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "core",
+      "name": "Core gamers",
+      "weightBp": 4000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "family",
+      "name": "Families and casual players",
+      "weightBp": 3500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "online",
+      "name": "Online and subscription players",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 900000,
+      "target": 5200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9900,
+      "target": 12000,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 8800,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb026s1-r1",
+      "title": "PlayStation 2",
+      "date": "October 2000",
+      "brief": "October 2000. The PlayStation 2 reaches U.S. stores.",
+      "sideBriefs": {
+        "xbox": "2000. You are designing a console with a hard drive and a network port.",
+        "playstation": "October 2000. Your PS2 plays DVDs and your old games. Demand is enormous."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb026s1-r1-xbo-1",
+          "title": "Build in a hard drive and broadband",
+          "text": "Designed for online play.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "online-ready",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costly hardware.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-xbo-2",
+          "title": "Buy a game studio",
+          "text": "Get an exclusive hit.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bungie",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Content.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-xbo-3",
+          "title": "Pre-launch hype",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-xbo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-pla-1",
+          "title": "Ship everywhere",
+          "text": "Meet demand.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ps2-reach",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Install base.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-pla-2",
+          "title": "Court third-party publishers",
+          "text": "Lock in games.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "publishers",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Library.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-pla-3",
+          "title": "Hold the price",
+          "text": "Margin.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Status.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r1-pla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb026s1-r2",
+      "title": "Launch Day",
+      "date": "November 2001",
+      "brief": "November 15, 2001. Xbox launches in North America for $299.99 with Halo.",
+      "sideBriefs": {
+        "xbox": "2001. Every Xbox sells below cost. Halo is your launch game.",
+        "playstation": "2001. A rich new rival is selling consoles at a loss."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb026s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb026s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb026s1-r2-xbo-1",
+          "title": "Sell at a loss to build a base",
+          "text": "Price to win, earn it back later.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -1000000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "subsidy",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Market share. Big losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-xbo-2",
+          "title": "Launch with Halo",
+          "text": "A system-selling exclusive.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "halo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-xbo-3",
+          "title": "Price for profit",
+          "text": "No subsidy.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow start.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-xbo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-pla-1",
+          "title": "Cut the PS2 price",
+          "text": "Answer the newcomer.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-pla-2",
+          "title": "Big exclusives",
+          "text": "Your library.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-pla-3",
+          "title": "Marketing push",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r2-pla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb026s1-r3",
+      "title": "Xbox Live",
+      "date": "November 2002",
+      "brief": "November 15, 2002. Xbox Live, a paid online service, launches.",
+      "sideBriefs": {
+        "xbox": "2002. Online play with gamertags, friends lists and voice chat, for a fee.",
+        "playstation": "2002. Online console play is starting."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb026s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb026s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb026s1-r3-xbo-1",
+          "title": "Launch Xbox Live",
+          "text": "Paid, unified online play.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "live",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Recurring revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-xbo-2",
+          "title": "Free online",
+          "text": "No fee.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Goodwill. No revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-xbo-3",
+          "title": "Delay online",
+          "text": "Save money.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fall behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-xbo-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "xbox"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-pla-1",
+          "title": "Network adapter",
+          "text": "Online for PS2.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Catch-up.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-pla-2",
+          "title": "More exclusives",
+          "text": "Library.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-pla-3",
+          "title": "Price cut",
+          "text": "Volume.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        },
+        {
+          "id": "bb026s1-r3-pla-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "playstation"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "xbox-ads",
+      "label": "Runs a big campaign",
+      "headline": "Xbox launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "xbox"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "xbox-launch",
+      "label": "Launches something new",
+      "headline": "Xbox launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "xbox"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "xbox-reach",
+      "label": "Expands its reach",
+      "headline": "Xbox expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "xbox"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "xbox-price",
+      "label": "Cuts prices",
+      "headline": "Xbox cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "xbox"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "xbox-cut",
+      "label": "Trims costs",
+      "headline": "Xbox trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "xbox"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "playstation-ads",
+      "label": "Runs a big campaign",
+      "headline": "PlayStation launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "playstation"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "playstation-launch",
+      "label": "Launches something new",
+      "headline": "PlayStation launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "playstation"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "playstation-reach",
+      "label": "Expands its reach",
+      "headline": "PlayStation expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "playstation"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "playstation-price",
+      "label": "Cuts prices",
+      "headline": "PlayStation cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "playstation"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "playstation-cut",
+      "label": "Trims costs",
+      "headline": "PlayStation trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "playstation"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Xbox x1.20), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 12000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "xbox": 12000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-xbox",
+      "title": "Xbox (console)",
+      "url": "https://en.wikipedia.org/wiki/Xbox_(console)",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The Xbox launched in North America on November 15, 2001, competing with the PlayStation 2; it sold 1.5 million units before the end of 2001, aided by Halo: Combat Evolved; Xbox Live, a fee-based online service, launched a year later."
+    },
+    {
+      "id": "wiki-sie",
+      "title": "Sony Interactive Entertainment",
+      "url": "https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The PlayStation 2 was released in Japan on March 4, 2000, and in the U.S. on October 26, 2000; the PlayStation 3 was released in the U.S. on November 17, 2006, alongside the PlayStation Network."
+    },
+    {
+      "id": "nww-ps3",
+      "title": "Sony sells 70 million PlayStation 3 consoles over six rollercoaster years",
+      "url": "https://www.networkworld.com/article/666259/data-center-sony-sells-70-million-playstation-3-consoles-over-six-rollercoaster-years.html",
+      "publisher": "Network World (IDG News)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The PlayStation 2 shipped over 100 million units in the six years after its March 2000 launch; Sony sold the PS3 below cost at first and took years of heavy losses."
+    },
+    {
+      "id": "national-xbox25",
+      "title": "Xbox at 25: how Microsoft muscled its way into console gaming",
+      "url": "https://www.thenationalnews.com/arts-culture/2026/08/16/xbox-at-25-how-microsoft-muscled-its-way-into-console-gaming-and-changed-the-industry/",
+      "publisher": "The National",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The Xbox launched in North America for $299.99; Halo gave it an identity; Xbox Live launched November 15, 2002, and passed one million members in July 2004.",
+      "publishedDate": "2026-08-16"
+    },
+    {
+      "id": "gb-xbox",
+      "title": "The making of the Xbox (part 2)",
+      "url": "https://gamesbeat.com/?p=18691",
+      "publisher": "GamesBeat (VentureBeat)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Microsoft's Home and Entertainment Group reported a total loss of $4 billion in the four years after launch, mostly from selling each Xbox at a loss.",
+      "publishedDate": "2011-11"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The Xbox launched on November 15, 2001.",
+      "sourceIds": [
+        "wiki-xbox"
+      ],
+      "asOf": "2001"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. PlayStation had a large lead for most of this history; the game keeps them close so both sides are playable.",
+    "Each side is a division of a larger parent company with deep pockets; the game models only the game business.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Xbox x1.20) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2000",
+    "periodEnd": "2002",
+    "summary": "The PS2 launched to enormous demand; the Xbox launched at a loss with Halo and added Xbox Live a year later.",
+    "rounds": {
+      "bb026s1-r1": {
+        "date": "October 2000",
+        "actual": "The PlayStation 2 was released in the U.S. on October 26, 2000, after its March 2000 launch in Japan; it shipped over 100 million units in its first six years.",
+        "sourceIds": [
+          "wiki-sie",
+          "nww-ps3"
+        ]
+      },
+      "bb026s1-r2": {
+        "date": "November 2001",
+        "actual": "The Xbox launched in North America on November 15, 2001, for $299.99 and sold 1.5 million units by year's end, helped by Halo. Microsoft's home entertainment unit reported $4 billion in losses over the next four years, mostly from selling consoles below cost.",
+        "sourceIds": [
+          "wiki-xbox",
+          "national-xbox25",
+          "gb-xbox"
+        ]
+      },
+      "bb026s1-r3": {
+        "date": "November 2002",
+        "actual": "Microsoft launched Xbox Live in North America on November 15, 2002, a fee-based service; it passed one million members in July 2004.",
+        "sourceIds": [
+          "national-xbox25",
+          "wiki-xbox"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2000-10",
+        "event": "PS2 U.S. launch.",
+        "sourceIds": [
+          "wiki-sie"
+        ]
+      },
+      {
+        "date": "2001-11",
+        "event": "Xbox launches with Halo.",
+        "sourceIds": [
+          "wiki-xbox"
+        ]
+      },
+      {
+        "date": "2002-11",
+        "event": "Xbox Live.",
+        "sourceIds": [
+          "national-xbox25"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "PlayStation kept a huge lead; Xbox bought its way in and found an identity in Halo and online play.",
+      "sourceIds": [
+        "nww-ps3",
+        "gb-xbox"
+      ]
+    },
+    "contested": [
+      "Microsoft executives later called the early losses an investment in building the brand."
+    ],
+    "discussion": [
+      "Why would a company sell its product at a loss?",
+      "What did online play give Xbox that hardware couldn't?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2000 the PlayStation 2 is launching to huge demand. Microsoft has decided to build its own console and must win buyers from a standing start.",
+    "challenges": [
+      "Consoles are sold at a loss",
+      "Exclusive games decide which box people buy",
+      "Hardware failures and outages destroy trust"
+    ],
+    "opportunities": [
+      "Online play and subscriptions",
+      "Blockbuster exclusive franchises",
+      "Buying studios and their games"
+    ],
+    "companyNotes": {
+      "xbox": [
+        "The well-funded newcomer",
+        "Online first, later subscription first"
+      ],
+      "playstation": [
+        "The incumbent",
+        "Exclusives and price discipline"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why console makers sell hardware at a loss",
+      "Describe how one launch mistake can hand a rival a generation",
+      "Weigh buying content against building it"
+    ],
+    "vocabulary": {
+      "Loss leader": "A product sold below cost to win customers who spend more later.",
+      "Exclusive": "A game available on only one platform.",
+      "Install base": "The number of consoles in homes.",
+      "Subscription": "A monthly fee for access to services or a library of games."
+    }
+  },
+  "skills": [
+    "Market entry",
+    "Loss leaders"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

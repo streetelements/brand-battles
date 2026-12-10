@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb030-s01-tidal-wave",
+  "slug": "bb030-s01-tidal-wave",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB030",
+  "scenarioId": "BB030-S01",
+  "title": "Tidal Wave",
+  "subtitle": "1994 to 1995: a browser, a memo and the first great Internet IPO.",
+  "industry": "Web browsers",
+  "era": "1994-1995",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "netscape",
+      "name": "Netscape",
+      "tagline": "The startup whose browser opened the web to millions.",
+      "playable": true,
+      "color": "#007A87",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1320000,
+        "capacity": 60000,
+        "awareness": 6400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 6000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "netscape/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "tagline": "The Windows company that decided the Internet mattered most.",
+      "playable": true,
+      "color": "#00A4EF",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 8800,
+        "loyalty": 6200,
+        "trust": 7400,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "microsoft/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other browsers",
+      "tagline": "Mosaic, online services and every other way online.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "home",
+      "name": "Home users going online",
+      "weightBp": 4500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "business",
+      "name": "Businesses",
+      "weightBp": 3000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "developers",
+      "name": "Web developers",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2400000,
+      "target": 6200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10450,
+      "target": 12850,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6500,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb030s1-r1",
+      "title": "Navigator 1.0",
+      "date": "December 1994",
+      "brief": "December 15, 1994. Netscape Navigator 1.0 is released over the Internet.",
+      "sideBriefs": {
+        "netscape": "1994. Your browser is fast and free to try. You just settled a dispute over your old name.",
+        "microsoft": "1994. Windows 95 is your priority. The web is growing fast."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb030s1-r1-net-1",
+          "title": "Download distribution",
+          "text": "Give it away online to individuals, charge businesses.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "download",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fast spread.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-net-2",
+          "title": "Charge everyone",
+          "text": "Licenses.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue. Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-net-3",
+          "title": "Faster releases",
+          "text": "Innovation.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lead.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-net-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-mic-1",
+          "title": "Focus on Windows 95",
+          "text": "Your core.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-mic-2",
+          "title": "License a browser",
+          "text": "Get code fast.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "license",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Catch-up.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-mic-3",
+          "title": "Online service",
+          "text": "Your own network.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Different bet.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r1-mic-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb030s1-r2",
+      "title": "The Memo",
+      "date": "May 26, 1995",
+      "brief": "May 26, 1995. Bill Gates sends 'The Internet Tidal Wave' to senior staff.",
+      "sideBriefs": {
+        "netscape": "1995. Microsoft is waking up.",
+        "microsoft": "1995. You can make the Internet the company's top priority."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb030s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb030s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb030s1-r2-net-1",
+          "title": "Server software",
+          "text": "Sell to businesses.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "servers",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-net-2",
+          "title": "New features",
+          "text": "Stay ahead.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Innovation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-net-3",
+          "title": "Partner with Microsoft",
+          "text": "Alternative history: split the market.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-net-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-mic-1",
+          "title": "Make the Internet top priority",
+          "text": "Reorganize around it.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "memo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Focus.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-mic-2",
+          "title": "Stay with Windows",
+          "text": "Ignore it.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-mic-3",
+          "title": "Buy a browser company",
+          "text": "Fast.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r2-mic-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb030s1-r3",
+      "title": "The IPO",
+      "date": "August 9, 1995",
+      "brief": "August 9, 1995. Netscape goes public at $28 a share.",
+      "sideBriefs": {
+        "netscape": "1995. Demand is so high trading can't open for two hours.",
+        "microsoft": "1995. Windows 95 is weeks away. Your first browser is ready."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb030s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb030s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb030s1-r3-net-1",
+          "title": "Go public",
+          "text": "Raise money at a huge valuation.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1200000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash. A target on your back.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-net-2",
+          "title": "Stay private",
+          "text": "Alternative history.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quiet.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-net-3",
+          "title": "Smaller offering",
+          "text": "Less cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less hype.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-net-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "netscape"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-mic-1",
+          "title": "Ship Internet Explorer",
+          "text": "Bundle it with Windows 95.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ie1",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Distribution.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-mic-2",
+          "title": "Wait for a better browser",
+          "text": "Quality.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-mic-3",
+          "title": "Windows 95 launch",
+          "text": "Huge hype.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        },
+        {
+          "id": "bb030s1-r3-mic-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "microsoft"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "netscape-ads",
+      "label": "Runs a big campaign",
+      "headline": "Netscape launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netscape"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "netscape-launch",
+      "label": "Launches something new",
+      "headline": "Netscape launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netscape"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "netscape-reach",
+      "label": "Expands its reach",
+      "headline": "Netscape expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netscape"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "netscape-price",
+      "label": "Cuts prices",
+      "headline": "Netscape cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netscape"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "netscape-cut",
+      "label": "Trims costs",
+      "headline": "Netscape trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "netscape"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "microsoft-ads",
+      "label": "Runs a big campaign",
+      "headline": "Microsoft launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "microsoft"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "microsoft-launch",
+      "label": "Launches something new",
+      "headline": "Microsoft launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "microsoft"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "microsoft-reach",
+      "label": "Expands its reach",
+      "headline": "Microsoft expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "microsoft"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "microsoft-price",
+      "label": "Cuts prices",
+      "headline": "Microsoft cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "microsoft"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "microsoft-cut",
+      "label": "Trims costs",
+      "headline": "Microsoft trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "microsoft"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Netscape x1.50, Microsoft x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "netscape": 15000,
+        "microsoft": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ebsco-nav",
+      "title": "Release of Netscape Navigator 1.0",
+      "url": "https://ebsco.com/research-starters/computer-science/release-netscape-navigator-10",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Netscape Navigator 1.0 was released on December 15, 1994, distributed over the Internet; critics cite Internet Explorer 3.0 as the point where IE caught up technologically."
+    },
+    {
+      "id": "pm-netscape",
+      "title": "How Netscape Navigator won and then lost the World Wide Web",
+      "url": "https://news.yahoo.com/netscape-navigator-won-then-lost-143000538.html",
+      "publisher": "Popular Mechanics (via Yahoo)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "A December 1994 settlement forced the founders to change the company name to Netscape; days after Netscape's August 1995 IPO, Microsoft launched Internet Explorer 1.0 and bundled it with Windows 95."
+    },
+    {
+      "id": "cybercultural-95",
+      "title": "What the Internet was like in 1995",
+      "url": "https://cybercultural.com/p/internet-1995/",
+      "publisher": "Cybercultural",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Bill Gates sent his 'Internet Tidal Wave' memo on May 26, 1995, naming Netscape as a competitor; Netscape went public on August 9, 1995, and Microsoft released Internet Explorer 1.0 a week later."
+    },
+    {
+      "id": "zme-netscape",
+      "title": "How Netscape lit the web on fire",
+      "url": "https://www.zmescience.com/tech/how-netscape-lit-the-web-on-fire-and-then-watched-the-house-burn-down",
+      "publisher": "ZME Science",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Netscape went public at $28 a share, traded as high as $75 and closed at $58.25, valuing the 16-month-old company at $2.9 billion; Firefox 1.0 shipped in November 2004."
+    },
+    {
+      "id": "aol-ipo",
+      "title": "Netscape: remembering the internet's Big Bang, 30 years later",
+      "url": "https://www.aol.com/news/opinion-netscape-remembering-internet-big-140000148.html",
+      "publisher": "The Hill (via AOL)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Five million shares were offered at $28; trading was delayed nearly two hours by an order imbalance and opened at $71."
+    },
+    {
+      "id": "doj-findings",
+      "title": "Plaintiffs' proposed findings: the success of Microsoft's effort",
+      "url": "https://www.justice.gov/sites/default/files/atr/legacy/2006/04/11/v-h.pdf",
+      "publisher": "U.S. Department of Justice (court filing)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Navigator's share fell from above 80% in January 1996 to 55% in November 1997, while Internet Explorer's rose from about 5% to 36%."
+    },
+    {
+      "id": "chm-browser",
+      "title": "Browser wars",
+      "url": "https://www.computerhistory.org/revolution/the-web/20/389",
+      "publisher": "Computer History Museum",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Internet Explorer came free with Windows 95, which triggered antitrust action and helped it overtake Netscape by 1998; Netscape was partly reincarnated as Firefox."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Netscape went public on August 9, 1995.",
+      "sourceIds": [
+        "aol-ipo"
+      ],
+      "asOf": "1995"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Market share here means browser usage share, a game abstraction for this two-way fight.",
+    "Microsoft's Internet Explorer was given away, so the game models its returns through Windows and influence rather than browser sales.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Netscape x1.50, Microsoft x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1994",
+    "periodEnd": "1995",
+    "summary": "Netscape Navigator became the web's browser; Gates sent his Tidal Wave memo; Netscape's IPO opened at $71.",
+    "rounds": {
+      "bb030s1-r1": {
+        "date": "December 1994",
+        "actual": "Netscape Navigator 1.0 was released on December 15, 1994, and distributed over the Internet; that month a settlement forced the founders to change the company's name to Netscape.",
+        "sourceIds": [
+          "ebsco-nav",
+          "pm-netscape"
+        ]
+      },
+      "bb030s1-r2": {
+        "date": "May 26, 1995",
+        "actual": "Bill Gates sent his 'Internet Tidal Wave' memo on May 26, 1995, calling the Internet the most important development since the IBM PC and naming Netscape as a competitor.",
+        "sourceIds": [
+          "cybercultural-95",
+          "chm-browser"
+        ]
+      },
+      "bb030s1-r3": {
+        "date": "August 9, 1995",
+        "actual": "Netscape went public on August 9, 1995, at $28 a share; trading opened at $71 and closed at $58.25, valuing the 16-month-old company at $2.9 billion. Microsoft released Internet Explorer 1.0 about a week later.",
+        "sourceIds": [
+          "aol-ipo",
+          "zme-netscape",
+          "cybercultural-95"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1994-12",
+        "event": "Navigator 1.0.",
+        "sourceIds": [
+          "ebsco-nav"
+        ]
+      },
+      {
+        "date": "1995-05",
+        "event": "Tidal Wave memo.",
+        "sourceIds": [
+          "cybercultural-95"
+        ]
+      },
+      {
+        "date": "1995-08",
+        "event": "Netscape IPO; IE 1.0.",
+        "sourceIds": [
+          "aol-ipo",
+          "cybercultural-95"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Netscape owned the web; Microsoft decided to come after it.",
+      "sourceIds": [
+        "cybercultural-95",
+        "doj-findings"
+      ]
+    },
+    "contested": [
+      "Reports that Microsoft proposed splitting the browser market with Netscape in June 1995 rest on allegations made later."
+    ],
+    "discussion": [
+      "Why did Netscape's IPO matter beyond Netscape?",
+      "What happens when a giant decides your market is its priority?"
+    ]
+  },
+  "briefing": {
+    "situation": "In late 1994 a young company ships a fast web browser over the Internet. Microsoft has no browser and is focused on Windows 95.",
+    "challenges": [
+      "It is hard to charge for software a rival gives away",
+      "Distribution through PC makers decides who gets installed",
+      "Antitrust law limits what a dominant company may do"
+    ],
+    "opportunities": [
+      "Millions of people going online for the first time",
+      "New web technologies developers want",
+      "Servers and business software"
+    ],
+    "companyNotes": {
+      "netscape": [
+        "The pioneer",
+        "A browser company without an operating system"
+      ],
+      "microsoft": [
+        "The latecomer with Windows",
+        "Near-monopoly on PCs"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how bundling can beat a better product",
+      "Describe what antitrust law forbids a monopoly",
+      "Weigh giving software away against charging for it"
+    ],
+    "vocabulary": {
+      "Bundling": "Selling or shipping one product together with another.",
+      "Tying": "Requiring customers to take one product to get another, illegal for monopolies in some cases.",
+      "Open source": "Software whose code anyone can read, change and share.",
+      "Consent decree": "A settlement in which a company agrees to change its conduct."
+    }
+  },
+  "skills": [
+    "First-mover advantage",
+    "Strategic attention"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

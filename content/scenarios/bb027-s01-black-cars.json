@@ -1,0 +1,1673 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb027-s01-black-cars",
+  "slug": "bb027-s01-black-cars",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB027",
+  "scenarioId": "BB027-S01",
+  "title": "Black Cars and Pink Mustaches",
+  "subtitle": "2010 to 2013: luxury rides, then anyone with a car.",
+  "industry": "Ride-hailing",
+  "era": "2010-2013",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "uber",
+      "name": "Uber",
+      "tagline": "A black-car app that became a global ride-hailing company.",
+      "playable": true,
+      "color": "#111111",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 5600,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 7600,
+        "distribution": 5200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "uber/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "lyft",
+      "name": "Lyft",
+      "tagline": "A carpool startup's friendly, pink-mustached ride app.",
+      "playable": true,
+      "color": "#FF00BF",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1400000,
+        "capacity": 60000,
+        "awareness": 4600,
+        "loyalty": 7600,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 4400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "lyft/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Taxis and other options",
+      "tagline": "Taxis, transit and every other way to get around.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "commuters",
+      "name": "Commuters",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "nightlife",
+      "name": "Nights out and airports",
+      "weightBp": 3500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "values",
+      "name": "Riders who care how a company behaves",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1600000,
+      "target": 4700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10700,
+      "target": 12100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6750,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb027s1-r1",
+      "title": "Black Cars",
+      "date": "2010",
+      "brief": "2010. UberCab goes live in San Francisco.",
+      "sideBriefs": {
+        "uber": "2010. Your app hails a black car at about 1.5 times a taxi fare.",
+        "lyft": "2010. You run Zimride, a carpool service for students."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb027s1-r1-ube-1",
+          "title": "Luxury rides",
+          "text": "Black cars.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "black",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin. Small market.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-ube-2",
+          "title": "New cities",
+          "text": "Expand.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cities",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-ube-3",
+          "title": "Word of mouth",
+          "text": "Tech crowd.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-ube-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-lyf-1",
+          "title": "Mobile app",
+          "text": "Rethink carpooling for phones.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "mobile",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-lyf-2",
+          "title": "Campus community",
+          "text": "Students.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-lyf-3",
+          "title": "Raise money",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r1-lyf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb027s1-r2",
+      "title": "Anyone With a Car",
+      "date": "June 2012",
+      "brief": "June 2012. Lyft launches rides from regular drivers in their own cars.",
+      "sideBriefs": {
+        "uber": "2012. A rival offers cheap rides from ordinary drivers.",
+        "lyft": "2012. Riders sit up front, fist-bump the driver and spot the pink mustache."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb027s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb027s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb027s1-r2-ube-1",
+          "title": "Stay luxury",
+          "text": "Your brand.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin. Share loss.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-ube-2",
+          "title": "Cut fares",
+          "text": "Compete on price.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-ube-3",
+          "title": "More cities",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-ube-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-lyf-1",
+          "title": "Launch peer-to-peer rides",
+          "text": "Friendly, cheap, pink mustaches.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "p2p",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "A new category.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-lyf-2",
+          "title": "Professional drivers",
+          "text": "Safe.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Expensive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-lyf-3",
+          "title": "Lean",
+          "text": "Cash.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r2-lyf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb027s1-r3",
+      "title": "UberX",
+      "date": "July 2012-2013",
+      "brief": "July 2012. Uber announces UberX. By April 2013 regular drivers can join it.",
+      "sideBriefs": {
+        "uber": "2012. A cheaper tier could match Lyft's prices with your network.",
+        "lyft": "2013. Uber is copying you. You're renaming the company Lyft and selling Zimride."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb027s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb027s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb027s1-r3-ube-1",
+          "title": "Launch UberX",
+          "text": "Lower fares, regular drivers.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "uberx",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Takes Lyft's idea.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-ube-2",
+          "title": "Luxury only",
+          "text": "Alternative history.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Narrow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-ube-3",
+          "title": "Subsidize fares",
+          "text": "Cheaper rides.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Burn cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-ube-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "uber"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-lyf-1",
+          "title": "Rename and focus",
+          "text": "Become Lyft; sell Zimride.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "focus",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Focus.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-lyf-2",
+          "title": "New cities",
+          "text": "Race Uber.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-lyf-3",
+          "title": "Community",
+          "text": "Drivers.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        },
+        {
+          "id": "bb027s1-r3-lyf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "lyft"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "uber-ads",
+      "label": "Runs a big campaign",
+      "headline": "Uber launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "uber"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "uber-launch",
+      "label": "Launches something new",
+      "headline": "Uber launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "uber"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "uber-reach",
+      "label": "Expands its reach",
+      "headline": "Uber expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "uber"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "uber-price",
+      "label": "Cuts prices",
+      "headline": "Uber cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "uber"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "uber-cut",
+      "label": "Trims costs",
+      "headline": "Uber trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "uber"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "lyft-ads",
+      "label": "Runs a big campaign",
+      "headline": "Lyft launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lyft"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lyft-launch",
+      "label": "Launches something new",
+      "headline": "Lyft launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lyft"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lyft-reach",
+      "label": "Expands its reach",
+      "headline": "Lyft expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lyft"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lyft-price",
+      "label": "Cuts prices",
+      "headline": "Lyft cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lyft"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "lyft-cut",
+      "label": "Trims costs",
+      "headline": "Lyft trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "lyft"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Uber x1.50, Lyft x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "uber": 15000,
+        "lyft": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-uber",
+      "title": "Uber",
+      "url": "https://en.wikipedia.org/wiki/Uber",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Uber was founded in March 2009 as UberCab; at first its app hailed only black luxury cars at about 1.5 times the price of a taxi."
+    },
+    {
+      "id": "timeline-uber",
+      "title": "Timeline of Uber",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_Uber",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "May 2010: Uber goes live in San Francisco; June 2012: Lyft launches in San Francisco; July 2012: UberX announced; April 2013: UberX adds regular drivers using personal vehicles."
+    },
+    {
+      "id": "brit-uber",
+      "title": "Uber",
+      "url": "https://www.britannica.com/topic/Uber",
+      "publisher": "Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 2012 Uber faced competition from Lyft, which let anyone offer rides as a low-cost alternative to black cars; in July 2012 Uber introduced UberX with hybrid cars at lower fares."
+    },
+    {
+      "id": "wiki-lyft",
+      "title": "Lyft",
+      "url": "https://en.wikipedia.org/wiki/Lyft",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Lyft launched in summer 2012 as a service of Zimride; the company renamed itself Lyft in May 2013 and sold Zimride to Enterprise in July 2013; its marketing used pink mustaches and front-seat fist bumps."
+    },
+    {
+      "id": "tc-lyft",
+      "title": "Zimride's founders and the birth of Lyft",
+      "url": "https://techcrunch.com/?p=1016560",
+      "publisher": "TechCrunch",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "John Zimmer and Logan Green launched Lyft in spring 2012 as a hack-day project after five years building Zimride, a carpooling service for students."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Lyft launched in June 2012.",
+      "sourceIds": [
+        "timeline-uber"
+      ],
+      "asOf": "2012"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Starting positions are game calibration. Uber was much larger and global; the game keeps them close and models only the U.S. contest.",
+    "Both companies lost money for years; Executive play reflects heavy subsidies.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Uber x1.50, Lyft x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2010",
+    "periodEnd": "2013",
+    "summary": "Uber launched black cars, Lyft launched peer-to-peer rides with pink mustaches, and Uber answered with UberX.",
+    "rounds": {
+      "bb027s1-r1": {
+        "date": "2010",
+        "actual": "Uber went live in San Francisco in May 2010; at first its app hailed only black luxury cars, at about 1.5 times the price of a taxi.",
+        "sourceIds": [
+          "timeline-uber",
+          "wiki-uber"
+        ]
+      },
+      "bb027s1-r2": {
+        "date": "June 2012",
+        "actual": "Lyft launched in San Francisco in June 2012 as a Zimride service, letting anyone offer rides as a low-cost alternative to black cars; its marketing used pink mustaches and front-seat fist bumps.",
+        "sourceIds": [
+          "timeline-uber",
+          "brit-uber",
+          "wiki-lyft",
+          "tc-lyft"
+        ]
+      },
+      "bb027s1-r3": {
+        "date": "July 2012-2013",
+        "actual": "Uber announced UberX in July 2012 and added regular drivers using personal vehicles in April 2013. Zimride renamed itself Lyft in May 2013 and sold the Zimride service to Enterprise in July.",
+        "sourceIds": [
+          "timeline-uber",
+          "brit-uber",
+          "wiki-lyft"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2010-05",
+        "event": "Uber live in San Francisco.",
+        "sourceIds": [
+          "timeline-uber"
+        ]
+      },
+      {
+        "date": "2012-06",
+        "event": "Lyft launches.",
+        "sourceIds": [
+          "timeline-uber"
+        ]
+      },
+      {
+        "date": "2012-07",
+        "event": "UberX.",
+        "sourceIds": [
+          "brit-uber"
+        ]
+      },
+      {
+        "date": "2013-05",
+        "event": "Zimride becomes Lyft.",
+        "sourceIds": [
+          "wiki-lyft"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Lyft invented cheap peer rides; Uber adopted the idea and its network made it bigger.",
+      "sourceIds": [
+        "brit-uber",
+        "wiki-lyft"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Who gets credit for an idea, the first mover or the one who scales it?",
+      "Why did a pink mustache matter?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2010 a San Francisco app lets you hail a black car with a tap. In 2012 a carpool startup tries something cheaper: rides from regular people.",
+    "challenges": [
+      "Every ride is subsidized at first",
+      "Drivers and riders can switch apps in seconds",
+      "Regulators decide whether drivers are employees"
+    ],
+    "opportunities": [
+      "Cheap rides from regular drivers",
+      "A friendlier brand",
+      "Public money to fund growth"
+    ],
+    "companyNotes": {
+      "uber": [
+        "The aggressive leader",
+        "Global ambitions"
+      ],
+      "lyft": [
+        "The friendly challenger",
+        "U.S. and Canada only"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how subsidies win both sides of a market",
+      "Describe how company behavior can move market share",
+      "Weigh growth against profit"
+    ],
+    "vocabulary": {
+      "Two-sided market": "A business that must attract both buyers and sellers, here riders and drivers.",
+      "Surge pricing": "Higher prices when demand is high.",
+      "Independent contractor": "A worker who is not an employee and gets fewer legal protections.",
+      "Burn rate": "How fast a company spends cash beyond what it earns."
+    }
+  },
+  "skills": [
+    "Market entry",
+    "Positioning"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}
