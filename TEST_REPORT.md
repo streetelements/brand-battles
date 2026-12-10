@@ -158,3 +158,14 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Phase 4 recheck after backoff (160 runs) | Careful 0% for Netflix, HBO, Taylor Swift, catalog owner, Tonight Show, Late Show, Gibson, Fender. Reckless: HBO 50.6%, catalog owner 33.1%, Gibson 18.1%, Fender 8.8%, Netflix 8.1%, Tonight Show 6.3%, Taylor Swift 3.8%, Late Show 0%. |
 | Playwright full run after the pagination fix | 46 passed, 11 failed, all timeouts or late assertions. Cause found: after an environment restart two full e2e runs ran at once on 2 cores (load average near 10). |
 | Rerun of those 6 tests x 3 sizes on an idle machine | 18/18 pass (G01, G08, G13, Phase 1 pages, Phase 5 and 6 pages, battle art). Combined with the 46: all 57 tests have passed on this build. Note: the main bundle is 11.5 MB (1.37 MB gzipped) with 390 scenarios; splitting content per campaign is a recommended follow-up. |
+
+## 2026-12-10 run (session 14: on-demand content, Executive campaign bridge loans)
+| Suite | Result |
+|---|---|
+| Typecheck | All five packages pass. |
+| Vitest | 542/542 pass. New: catalog equals summarize() of every scenario; the `@bb/content/meta` entry carries no full scenarios; bridge loans only on Executive and Legend, never in a first stage, and match `campaign-loans.json`; loan rules (difficulty loan only in stage 1, bridge loan later, none on top of an unpaid loan, none on Competitor or standalone). One old test asserted "no loan after stage 1" and was updated to the new rule. Golden snapshots unchanged. |
+| Build | Main JS 11,553,491 bytes before; 1,404,710 bytes (309 KB gzipped) after, plus 78 campaign chunks (BB059: 129,597 bytes, 14,707 gzipped) and 5 fictional-scenario chunks. |
+| Page load, Playwright desktop 1440 (goto to network idle) | Before (session 13 build): /battles 5,190 ms, /play 2,215 ms, /campaigns/BB059 2,025 ms. After: / 887 ms, /battles 857 ms, /campaigns/BB059 764 ms, /scenarios 1,095 ms, /daily 734 ms. |
+| Playwright 360/768/1440 | 57/57 pass in one run, 5.9 minutes (previous full runs took 24 to 32 minutes). |
+| Big spender survey, Executive full campaign (`scripts/spender-survey.ts`, 80 runs per side) | Before: 76 of 162 sides failed at least 50%; 22 sides at 0%. After bridge loans: 154 of 162 at least 50% (106 at 80% or more); under 50%: Starbucks 0%, Taco Bell 0%, Hotels 0%, Dannon 0%, Office landlords 0%, PlayStation 37.5%, Southwest 40%, Christie's 25%. |
+| Careful play with bridge loans (`campaign-pressure.ts` verification, 40 runs per tuned side) | At most 2.5% insolvent for all 81 tuned sides. Spot check with `campaign-chain.ts 160` from the files: BB001 Coca-Cola reckless 83.8%, careful 0%; BB007 Apple 95.6%, careful 0%; BB046 Netflix 100%, careful 0%; BB074 Yoplait 100%, careful 0%, Dannon careful 2.5% (unchanged, no loan). |
