@@ -9,7 +9,8 @@ import { startSession, companyName, scenarioById } from '../lib/game';
 import { getProfile, listSessions, type SavedSession } from '../lib/storage';
 import { money, units } from '../lib/format';
 import { forFormat, roundCount } from '@bb/engine';
-import { dailySeed, isPractice, officialAttempt, timeLeft, utcDate } from '../lib/daily';
+import { dailySeed, dailyStreak, isPractice, longestDailyStreak, officialAttempt, timeLeft, utcDate } from '../lib/daily';
+import { SealedDossier } from '../components/Excitement';
 
 export function useSessions(): SavedSession[] {
   const [list, setList] = useState(listSessions);
@@ -181,6 +182,7 @@ export function BattleSelect() {
   const side = playable.some((c) => c.id === sideRaw) ? sideRaw : playable[0]!.id;
   const [difficulty, setDifficulty] = useState<Difficulty>(profile?.defaultDifficulty ?? 'competitor');
   const [formatRaw, setFormat] = useState<'quick' | 'campaign'>('quick');
+  const [blitz, setBlitz] = useState(false);
   const format = formatRaw === 'campaign' && sum.formats.includes('campaign') ? 'campaign' : 'quick';
   const roundsN = format === 'campaign' ? sum.campaignRounds : sum.quickRounds;
   const minutes = Math.round(sum.estimatedMinutes * roundsN / sum.quickRounds);
@@ -196,7 +198,7 @@ export function BattleSelect() {
 
   const launch = () => {
     if (!s) return;
-    const created = startSession(s, { side, difficulty, format });
+    const created = startSession(s, { side, difficulty, format }, blitz ? { blitz: { seconds: BLITZ_SECONDS } } : {});
     if (!created) { setError('Your browser blocked saving. Free up storage or leave private browsing, then try again.'); return; }
     nav(`/session/${created.id}/brief`);
   };
@@ -289,13 +291,17 @@ export function BattleSelect() {
                 ))}
               </div>
               <p className="tiny muted" style={{ margin: 0 }}>{s.difficultyProfiles[difficulty]!.description}</p>
+              <label className="blitz-toggle">
+                <input type="checkbox" checked={blitz} onChange={(e) => setBlitz(e.target.checked)} />
+                <span><strong><Icon name="hourglass" />Blitz mode</strong><span className="tiny muted" style={{ display: 'block' }}>{BLITZ_SECONDS} seconds per decision and faster music. When time runs out, your selected card locks in, or the cheapest move you can afford if none is selected. Off by default.</span></span>
+              </label>
               <dl className="kv">
                 {!s.fictional && <><dt><Icon name="hourglass" />Era</dt><dd>{s.era}</dd></>}
                 <dt><Icon name="calendar" />Format</dt><dd>{format === 'campaign' ? 'Campaign' : 'Quick'}, {roundsN} rounds</dd>
                 <dt><Icon name="hourglass" />Time</dt><dd>About {minutes} min</dd>
                 <dt><Icon name="piggy" />Your own cash</dt><dd>{money(Math.floor(s.companies.find((c) => c.id === side)!.initial.cashCents * s.difficultyProfiles[difficulty]!.startingCashBp / 10000))}</dd>
                 {s.difficultyProfiles[difficulty]!.loan && <><dt><Icon name="scales" />Loan</dt><dd>{money(s.difficultyProfiles[difficulty]!.loan!.principalCents)} due R{s.difficultyProfiles[difficulty]!.loan!.dueRound}</dd></>}
-                <dt><Icon name="person" />Mode</dt><dd>Solo</dd>
+                <dt><Icon name="person" />Mode</dt><dd>Solo{blitz ? ', Blitz' : ''}</dd>
                 <dt><Icon name="book" />Sources</dt><dd>{s.fictional ? 'Fictional, no claims' : `${s.sources.length} cited`}</dd>
               </dl>
               <details>
@@ -316,6 +322,20 @@ export function BattleSelect() {
 
 function InfoTile({ icon, title, text }: { icon: string; title: string; text: string }) {
   return <div className="panel info-tile"><Icon name={icon} /><h3 className="title">{title}</h3><p>{text}</p></div>;
+}
+
+const BLITZ_SECONDS = 45;
+
+/** Daily streak: consecutive days with a finished official run (this browser only). */
+function StreakBar({ streak, best, doneToday }: { streak: number; best: number; doneToday: boolean }) {
+  return (
+    <div className="streak" role="status">
+      <span className="streak-flame" aria-hidden="true"><Icon name="bolt" /></span>
+      <span><strong>{streak === 0 ? 'No streak yet' : `${streak}-day streak`}</strong>{' '}
+        <span className="small muted">{streak === 0 ? 'Finish today\'s official run to start one.' : doneToday ? 'Locked in for today. Come back tomorrow to keep it alive.' : 'Play today to keep it alive.'}{best > streak ? ` Best: ${best} days.` : ''}</span>
+      </span>
+    </div>
+  );
 }
 
 function RivalryHero({ s, selected, onSelect }: { s: ScenarioSummary; selected: boolean; onSelect: () => void }) {
@@ -373,6 +393,8 @@ function DailyInner({ s }: { s: Scenario }) {
         <div className="wrap hero-band-inner"><HeroTitle kicker="Daily briefing" line1="Today's" line2="challenge" sub={`${s.title}, ${date} (UTC). Same market, same rival moves, same events for every player on your difficulty.`} /></div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        <StreakBar streak={dailyStreak(sessions, date)} best={longestDailyStreak(sessions)} doneToday={todays.some((x) => x.status !== 'active' && !isPractice(x, sessions))} />
+        <SealedDossier date={date}>
         <div className="grid-2">
           <section className="panel stack" aria-labelledby="dc-h">
             <div className="panel-head"><Icon name="calendar" /><h2 id="dc-h" className="title">Set up your run</h2><span className="aside">New challenge in {timeLeft()}</span></div>
@@ -408,6 +430,7 @@ function DailyInner({ s }: { s: Scenario }) {
             <p className="tiny muted" style={{ margin: 0 }}>Scores are saved in this browser only. Public daily rankings need server-verified runs and are not live yet.</p>
           </section>
         </div>
+        </SealedDossier>
       </div>
     </>
   );

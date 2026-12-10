@@ -15,6 +15,9 @@ import { sfx, type Cue } from '../lib/audio';
 import { Music } from '../components/Sound';
 import { Beat, BreakingNews, Confetti, LockOverlay, RoundIntro, Shake } from '../components/Cinematic';
 import { ClipCard, clipsFor, DeeperDive } from '../components/Media';
+import { Announcer, BlitzClock, ChallengeFriend, ChallengeResult, RivalTransmission, ShareCard, TrophyUnlocks } from '../components/Excitement';
+import { dailyStreak } from '../lib/daily';
+import { listSessions } from '../lib/storage';
 
 const base = (g: LoadedGame) => `/session/${g.saved.id}`;
 /** In a full campaign, books and long videos wait for the last stage: their titles can give away what comes next. */
@@ -201,6 +204,7 @@ export function WarRoom() {
         {last && (
           <p className="notice small">Last round: you chose <strong>{last.optionTitle}</strong>{last.rivalAction ? <>; {companyName(g.scenario, g.state.rivalId)} <strong>{last.rivalAction.label.replace(/^./, (c) => c.toLowerCase())}</strong></> : ''}{last.event ? <>; market news: {last.event.headline}</> : ''}.</p>
         )}
+        <RivalTransmission g={g} />
         <div className="section-banner"><span>Your executive team</span><span className="magenta">They will not all agree</span></div>
         <ul className="advisors">
           {msgs.map((m) => (
@@ -253,6 +257,8 @@ export function Decision() {
   const [locking, setLocking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submission = useRef(newId());
+  const selectedRef = useRef<string | null>(null);
+  selectedRef.current = selected;
   const views = useMemo(() => (g.state.status === 'active' ? availableOptions(g.scenario, g.state) : []), [g]);
   const profile = g.scenario.difficultyProfiles[g.state.difficulty]!;
   const previews = useMemo(() => {
@@ -263,15 +269,17 @@ export function Decision() {
   const round = g.scenario.rounds[g.state.round]!;
   const me = g.state.companies.find((c) => c.id === g.state.side)!;
   const user = getProfile();
+  // Blitz with nothing selected when time runs out: the cheapest move you can afford (said on screen up front).
+  const blitzFallback = [...views].filter((v) => v.affordable).sort((a, b) => a.option.costCents - b.option.costCents || a.option.id.localeCompare(b.option.id))[0]?.option.id ?? null;
   const profits = [...previews.values()].filter(Boolean).map((p) => p!.operatingProfitCents).sort((a, b) => a - b);
   const median = profits.length ? profits[Math.floor(profits.length / 2)]! : 0;
   const shares = [...previews.values()].filter(Boolean).map((p) => p!.shareBp ?? 0).sort((a, b) => a - b);
   const medianShare = shares.length ? shares[Math.floor(shares.length / 2)]! : 0;
 
-  const lock = () => {
-    if (!selected) return;
+  const lock = (chosen: string | null = selected) => {
+    if (!chosen) return;
     setError(null);
-    const out = lockDecision(g, selected, submission.current);
+    const out = lockDecision(g, chosen, submission.current);
     if (!out.ok) {
       setError(out.reason === 'stale'
         ? 'This battle moved on in another tab or window. The latest saved round has been loaded here; review it and decide again.'
@@ -279,6 +287,7 @@ export function Decision() {
       submission.current = newId();
       return;
     }
+    setSelected(chosen);
     setLocking(true);
     const go = () => nav(`${base(g)}/results`);
     if (prefersReducedMotion()) go(); else setTimeout(go, 950);
@@ -287,7 +296,7 @@ export function Decision() {
   return (
     <>
       {/* Locking saves the decision, so the state already shows the next round: keep this screen's round until we leave. */}
-      {!locking && <Music theme="warroom" level={g.state.round} />}
+      {!locking && <Music theme="warroom" level={g.saved.blitz ? 2 : g.state.round} />}
       {!locking && <RoundIntro id={g.saved.id} round={g.state.round + 1} total={g.state.totalRounds} title={round.title} />}
       <section className="hero-band">
         <ArenaBackdrop variant="short" />
@@ -309,6 +318,7 @@ export function Decision() {
           {profile.estimates === 'directional' && 'Arrows compare each option with the middle of the pack, assuming no rival move or market event.'}
           {profile.estimates === 'hidden' && 'Executive difficulty: no projections. Read the ledger and your advisors.'}
         </p>
+        {g.saved.blitz && <BlitzClock key={g.state.round} seconds={g.saved.blitz.seconds} running={!locking} onExpire={() => lock(selectedRef.current ?? blitzFallback)} />}
         <div className="decision-grid" role="group" aria-label="Strategy options" data-sfx="none">
           {views.map((v) => <StrategyCard key={v.option.id} o={v.option} round={g.state.round + 1} affordable={v.affordable} reason={v.reason} selected={selected === v.option.id} onSelect={() => { if (selected !== v.option.id) sfx('select'); setSelected(v.option.id); }}
             estimate={previews.get(v.option.id) ?? null} mode={profile.estimates} median={median} medianShare={medianShare} />)}
@@ -321,7 +331,7 @@ export function Decision() {
           <div className="stat"><span className="k">Trust</span><span className="v">{index(me.trust)}/100</span></div>
           {g.state.loan && me.debtCents > 0 && <div className="stat"><span className="k">Loan due R{g.state.loan.dueRound}</span><span className="v loss">{money(me.debtCents, { compact: true })}</span></div>}
           <span className="small" aria-live="polite" style={{ flex: '1 1 160px' }}>{selected ? <>Selected: <strong>{round.options.find((o) => o.id === selected)?.title}</strong></> : 'Select a strategy to continue.'}</span>
-          <button className="btn btn-primary" onClick={lock} disabled={!selected || locking} data-sfx="none">Lock decision<Icon name="arrow" /></button>
+          <button className="btn btn-primary" onClick={() => lock()} disabled={!selected || locking} data-sfx="none">Lock decision<Icon name="arrow" /></button>
         </div>
       </div>
       {locking && <LockOverlay option={round.options.find((o) => o.id === selected)?.title ?? ''} />}
@@ -398,6 +408,7 @@ export function Results() {
         </div>
       </section>
       <div className="wrap page stack" style={{ ['--s' as string]: '20px', paddingTop: 8 }}>
+        <Announcer g={g} r={r} />
         {r.event && <BreakingNews headline={r.event.headline} />}
         {r.riskTriggered && <p className="notice notice-warn">Risk hit: {r.riskTriggered.label}.</p>}
         {r.dueEffects.filter((d) => d.actorId === me).map((d) => <p key={d.label} className="notice">Landed this round: {d.label}.</p>)}
@@ -670,6 +681,8 @@ export function Final() {
           </ol>
         </div>
       </section>
+      <TrophyUnlocks g={g} />
+      <ChallengeResult g={g} score={report.score} />
       {g.run && <CampaignNext g={g} />}
       {!spoils(g) && <DeeperDive campaignId={s.campaignId} heading={g.run ? 'Campaign complete: go deeper' : 'Go deeper'} />}
       <div className="row">
@@ -677,6 +690,8 @@ export function Final() {
         <button className="btn btn-secondary" onClick={switchSides}>Switch sides</button>
         <Link className="btn btn-secondary" to={`${base(g)}/history`}>Rewrite history</Link>
         <button className="btn btn-ghost" onClick={share_}>Share score</button>
+        <ChallengeFriend g={g} />
+        <ShareCard g={g} score={report.score} streak={daily ? dailyStreak(listSessions()) : undefined} />
         <Link className="btn btn-ghost" to="/hq">Continue to HQ</Link>
       </div>
       {shared && <p role="status" className="small muted">{shared}</p>}

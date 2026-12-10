@@ -10,6 +10,7 @@ import '@fontsource/manrope/latin-600.css';
 import '@fontsource/manrope/latin-700.css';
 import '@fontsource/manrope/latin-800.css';
 import './styles.css';
+import { ChallengePage } from './routes/challenge';
 import { Layout } from './components/Layout';
 import { SessionShell } from './components/SessionShell';
 import { BattleSelect, Daily, Home, Play } from './routes/public';
@@ -32,6 +33,7 @@ const router = makeRouter([
       { path: '/battles', element: <BattleSelect /> },
       { path: '/battles/:slug/setup', element: <BattleSelect key="setup" /> },
       { path: '/daily', element: <Daily /> },
+      { path: '/challenge/:code', element: <ChallengePage /> },
       { path: '/campaigns', element: <CampaignLibrary /> },
       { path: '/campaigns/:id', element: <CampaignPage /> },
       { path: '/campaigns/:id/run/:runId', element: <CampaignRunPage /> },

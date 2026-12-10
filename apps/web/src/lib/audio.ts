@@ -7,14 +7,14 @@ import { getSettings, saveSettings, type AudioSettings } from './storage';
 
 export type Cue =
   | 'tap' | 'select' | 'lock' | 'round' | 'vs' | 'reveal' | 'gain' | 'loss' | 'cash'
-  | 'news' | 'alarm' | 'victory' | 'defeat' | 'unlock';
+  | 'news' | 'alarm' | 'victory' | 'defeat' | 'unlock' | 'radio' | 'crowd' | 'tick' | 'buzzer';
 export type Theme = 'lobby' | 'warroom' | 'pulse' | null;
 
 const CAPTIONS: Record<Cue, string> = {
   tap: 'Click', select: 'Card snaps into place', lock: 'Whoosh and impact', round: 'Drum hit',
   vs: 'Arena boom', reveal: 'Rising swell and hit', gain: 'Rising chime', loss: 'Falling tones',
   cash: 'Coins', news: 'News sting', alarm: 'Warning pulse', victory: 'Victory fanfare',
-  defeat: 'Low drone', unlock: 'Sparkle',
+  defeat: 'Low drone', unlock: 'Sparkle', radio: 'Radio blip', crowd: 'Crowd roars', tick: 'Clock tick', buzzer: 'Time-up buzzer',
 };
 const THEME_NAMES: Record<Exclude<Theme, null>, string> = { lobby: 'Arena theme', warroom: 'War room tension', pulse: 'Market pulse' };
 
@@ -129,6 +129,10 @@ export function sfx(cue: Cue) {
       kick(d, t + 0.66); snare(d, t + 0.66, 0.4); hiss(d, t + 0.66, 1.2, { vol: 0.1, from: 6000, to: 9000, type: 'highpass', send: 0.5 }); break;
     }
     case 'defeat': tone(d, t, 98, 1.8, { type: 'sawtooth', vol: 0.14, glide: 0.5, cutoff: 500, send: 0.5 }); tone(d, t, 104, 1.8, { type: 'sawtooth', vol: 0.1, glide: 0.5, cutoff: 500 }); kick(d, t + 0.05, 0.7); break;
+    case 'radio': hiss(d, t, 0.12, { vol: 0.08, from: 2500, to: 3500, q: 3 }); tone(d, t + 0.1, 1400, 0.07, { type: 'square', vol: 0.05, cutoff: 3000 }); tone(d, t + 0.2, 1900, 0.07, { type: 'square', vol: 0.05, cutoff: 3000 }); break;
+    case 'crowd': for (let i = 0; i < 4; i++) hiss(d, t + i * 0.05, 1.6, { vol: 0.09, from: 500 + i * 300, to: 900 + i * 400, q: 0.8, send: 0.7 }); tone(d, t + 0.2, 523, 0.5, { type: 'triangle', vol: 0.04, send: 0.6 }); break;
+    case 'tick': tone(d, t, 2000, 0.03, { type: 'square', vol: 0.05, cutoff: 4000 }); break;
+    case 'buzzer': tone(d, t, 140, 0.7, { type: 'sawtooth', vol: 0.18, cutoff: 900 }); tone(d, t, 147, 0.7, { type: 'square', vol: 0.08, cutoff: 900 }); break;
     case 'unlock': [84, 88, 91, 96].forEach((m, i) => tone(d, t + i * 0.05, hz(m), 0.35, { vol: 0.08, send: 0.6 })); break;
   }
 }
