@@ -1,5 +1,5 @@
 /**
- * Brand Battles scenario schema.
+ * Battling Brands scenario schema.
  * Content is data only. Effects are an allowlisted, typed, bounded vocabulary.
  * No user-supplied code, formulas or expressions are ever executed.
  */

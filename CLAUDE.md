@@ -1,9 +1,9 @@
-# CLAUDE.md: Brand Battles
+# CLAUDE.md: Battling Brands
 
 Persistent instructions for every AI development session on this repository. Read this first, then `BUILD_STATUS.md`, then the latest entries in `DECISIONS.md`.
 
 ## What this is
-Brand Battles is a standalone, cinematic business strategy game ("Powered by Better Brand Bureau"). Product owner: David E. Bracken. The authoritative requirements are in `docs/MASTER_BUILD_SPEC.md` (v1.0, Dec 7, 2026), the kickoff in `docs/START_HERE.md`, and the approved visual references in `docs/visuals/01-08` (reference only: never paste them into the UI, never treat their numbers, logos or activity as real). Where this file and the spec disagree, the spec wins unless `DECISIONS.md` records an owner-approved change.
+Battling Brands (renamed from Brand Battles on Dec 10, 2026; domain battlingbrands.com) is a standalone, cinematic business strategy game ("Powered by Better Brand Bureau"). Product owner: David E. Bracken. The authoritative requirements are in `docs/MASTER_BUILD_SPEC.md` (v1.0, Dec 7, 2026), the kickoff in `docs/START_HERE.md`, and the approved visual references in `docs/visuals/01-08` (reference only: never paste them into the UI, never treat their numbers, logos or activity as real). Where this file and the spec disagree, the spec wins unless `DECISIONS.md` records an owner-approved change.
 
 This is a new project. Never modify, overwrite or delete earlier Brand Battles prototypes or any other repository.
 

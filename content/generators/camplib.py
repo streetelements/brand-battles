@@ -1,4 +1,4 @@
-"""Shared builders for Brand Battles campaign scenarios. Every campaign uses the same shapes."""
+"""Shared builders for Battling Brands campaign scenarios. Every campaign uses the same shapes."""
 import json,copy,os
 import os
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'

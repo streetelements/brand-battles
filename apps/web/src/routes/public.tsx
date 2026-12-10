@@ -49,7 +49,7 @@ export function Home() {
           <div className="hero-grid">
             <Can className="hero-can hero-can-l reveal-l" color={a!.color} name={a!.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, a!)} />
             <div className="hero-center reveal-t">
-              <HeroTitle id="hero-title" line1="Brand" line2="Battles" sub="Real companies. Real rivalries. Your decisions." />
+              <HeroTitle id="hero-title" line1="Battling" line2="Brands" sub="Real companies. Real rivalries. Your decisions." />
               <div className="row center" style={{ marginTop: 14 }}><PoweredBy className="powered-hero" /></div>
               <div className="hero-ctas">
                 <Link className="btn btn-primary btn-xl" to={`/battles/${s.slug}/setup`}><Icon name="gamepad" />Play free</Link>

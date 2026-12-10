@@ -1,4 +1,4 @@
-# Brand Battles
+# Battling Brands
 
 A cinematic business strategy game. Real decisions, real tradeoffs, deterministic results. Powered by Better Brand Bureau.
 

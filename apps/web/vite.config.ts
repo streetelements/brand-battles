@@ -25,7 +25,7 @@ const spaFallback = (): Plugin => {
 const previewMeta = (): Plugin => ({
   name: 'bb-preview-meta',
   apply: 'build',
-  transformIndexHtml: (html) => html.replace('</title>', '</title>\n    <meta name="claude:search" content="Brand Battles private preview: a business strategy game where you run a fictional soda brand against a rival over three rounds. Pick a side, consult advisors, choose strategies and read the profit ledger. Neon purple and magenta arena styling, like a sports or esports game." />'),
+  transformIndexHtml: (html) => html.replace('</title>', '</title>\n    <meta name="claude:search" content="Battling Brands private preview: a business strategy game where you run a fictional soda brand against a rival over three rounds. Pick a side, consult advisors, choose strategies and read the profit ledger. Neon purple and magenta arena styling, like a sports or esports game." />'),
 });
 
 export default defineConfig({

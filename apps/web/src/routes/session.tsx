@@ -574,7 +574,7 @@ export function Final() {
   const replaySame = () => again(g.state.side);
   const switchSides = () => again(g.state.rivalId);
   const share_ = async () => {
-    const text = `I scored ${report.score}/1000 running ${companyName(s, me.id)} in ${s.title} on Brand Battles (${s.difficultyProfiles[g.state.difficulty]!.label}).`;
+    const text = `I scored ${report.score}/1000 running ${companyName(s, me.id)} in ${s.title} on Battling Brands (${s.difficultyProfiles[g.state.difficulty]!.label}).`;
     try {
       if (navigator.share) { await navigator.share({ text }); setShared('Shared.'); }
       else { await navigator.clipboard.writeText(text); setShared('Copied to clipboard.'); }

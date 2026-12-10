@@ -1,5 +1,5 @@
 /**
- * Brand Battles API (Cloudflare Workers compatible, not deployed).
+ * Battling Brands API (Cloudflare Workers compatible, not deployed).
  * Milestone A1 scope: read-only scenario catalog and authoritative replay verification.
  * The server never trusts client totals: it rebuilds the game from setup + choices.
  * Persistence (D1), auth, rankings and duels are not implemented yet.

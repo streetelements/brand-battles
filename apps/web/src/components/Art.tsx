@@ -1,5 +1,5 @@
 /**
- * Original SVG artwork for Brand Battles. Fictional brands and fictional people only:
+ * Original SVG artwork for Battling Brands. Fictional brands and fictional people only:
  * no real logos, trademarks or likenesses. Everything is vector, so the first route
  * ships no image downloads.
  */

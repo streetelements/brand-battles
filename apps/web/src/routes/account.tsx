@@ -247,7 +247,7 @@ export function SettingsPage() {
     const blob = new Blob([exportData()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `brand-battles-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `battling-brands-export-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     setMsg('Export downloaded.');
@@ -269,7 +269,7 @@ export function SettingsPage() {
       </fieldset>
       <section className="stack">
         <h2 className="title">Sound</h2>
-        <p className="muted" style={{ margin: 0 }}>Brand Battles currently has no audio. When sound is added it will be off by default, with captions.</p>
+        <p className="muted" style={{ margin: 0 }}>Battling Brands currently has no audio. When sound is added it will be off by default, with captions.</p>
       </section>
       <section className="stack">
         <h2 className="title">Your data</h2>
@@ -332,7 +332,7 @@ export function Terms() {
     <div className="wrap page stack" style={{ maxWidth: 820 }}>
       <h1 className="display h1">Terms</h1>
       <p className="notice">Draft for owner and legal review. Not final terms.</p>
-      <p>Brand Battles is a strategy game. Outcomes are simulated and simplified for learning and play. They are not financial, legal or business advice and are not forecasts for any real company.</p>
+      <p>Battling Brands is a strategy game. Outcomes are simulated and simplified for learning and play. They are not financial, legal or business advice and are not forecasts for any real company.</p>
       <p>Companies in the current battle are fictional. Any resemblance to real brands is unintended, and no affiliation or endorsement is implied. There are no cash prizes or gambling mechanics.</p>
     </div>
   );

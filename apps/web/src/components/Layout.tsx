@@ -18,8 +18,8 @@ export function PoweredBy({ className = '' }: { className?: string }) {
 
 export function Wordmark() {
   return (
-    <NavLink to="/" className="brand" aria-label="Brand Battles home">
-      <span className="wordmark" aria-hidden="true"><span className="w1">Brand</span><span className="w2">Battles</span></span>
+    <NavLink to="/" className="brand" aria-label="Battling Brands home">
+      <span className="wordmark" aria-hidden="true"><span className="w1">Battling</span><span className="w2">Brands</span></span>
       <PoweredBy className="endorse" />
     </NavLink>
   );
