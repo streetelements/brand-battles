@@ -130,3 +130,10 @@ This is not a substitute for the human playtest required before ready_for_approv
 | Executive, standalone (sidetune, 60 seeds) | Careful (informed) play at or below 3.4% insolvent in every Phase 3 company-scenario combination after tuning. Per-scenario values in `content/generators/balance/side-bb026.json` to `side-bb040.json` (first-stage values changed by hand afterwards are noted in each file). |
 | Executive, full campaign, BB026 to BB030 (`campaign-chain.ts`, 40 runs, careful 10) | Careful 0% failed for all 10 companies. Reckless failed: Xbox 100%, PlayStation under 13%; Uber 67.5%, Lyft 57.5%; Facebook 100%, Snapchat 52.5%; TikTok 100%, Instagram 0%; Netscape 17.5%, Microsoft 100%. Not rerun at 160. |
 | Executive, full campaign, BB031 to BB040 (160 runs, careful 40) | Careful 0% failed for all 22 companies. Reckless failed: eBay 100%, PayPal 96.9%; Napster 100%, the Labels 0%; IBM 10%, UNIVAC 23.8%; Tesla 0%, Detroit 14.4%; SpaceX 26.9%, Blue Origin 48.1%; DoorDash 100%, Uber Eats 11.3%, Grubhub 78.1%; Tinder 100%, Bumble 100%, Match 100%; OpenAI 100%, Google 2.5%; Warby Parker 100%, Luxottica 10%; Meta 30.6%, Google 0.6%. The low cases are cash-rich incumbents where no first-stage setting separated reckless from careful play; careful play was kept safe. |
+
+## 2026-12-09 GitHub Pages deployment
+| Check | Result |
+|---|---|
+| Pages source | Set to GitHub Actions in repo settings (by Claude in David's browser, at his request). |
+| Deploy workflow | Run 48456760577 (commit 1d41d52) rerun: success. |
+| Live site | https://streetelements.github.io/brand-battles/ loads the home page (checked in Chrome). |
