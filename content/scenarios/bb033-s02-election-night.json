@@ -1,0 +1,1787 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb033-s02-election-night",
+  "slug": "bb033-s02-election-night",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB033",
+  "scenarioId": "BB033-S02",
+  "title": "Election Night",
+  "subtitle": "1951 to 1952: the first delivery, a defense computer and a prediction on live TV.",
+  "industry": "Mainframe computers",
+  "era": "1951-1952",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "tagline": "The punched-card giant that came late to electronic computers.",
+      "playable": true,
+      "color": "#1F70C1",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 8600,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "ibm/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "univac",
+      "name": "UNIVAC",
+      "tagline": "The first U.S. commercial computer, built by ENIAC's inventors.",
+      "playable": true,
+      "color": "#6B4F2A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 6400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 5600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "univac/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other computer makers",
+      "tagline": "Burroughs, NCR, RCA, GE, Honeywell and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "government",
+      "name": "Government and defense",
+      "weightBp": 3500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 7000
+    },
+    {
+      "id": "business",
+      "name": "Large businesses",
+      "weightBp": 4000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "universities",
+      "name": "Universities and science",
+      "weightBp": 2500,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 13000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1300000,
+      "target": 5400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10500,
+      "target": 12050,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb033s2-r1",
+      "title": "Delivery",
+      "date": "March 31, 1951",
+      "brief": "March 31, 1951. The Census Bureau accepts the first UNIVAC.",
+      "sideBriefs": {
+        "ibm": "1951. A rival has delivered a commercial computer.",
+        "univac": "1951. You are first. Now sell more."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb033s2-r1-ibm-1",
+          "title": "Defense Calculator",
+          "text": "Build for the government.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "701",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Contracts.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-ibm-2",
+          "title": "Cards and calculators",
+          "text": "Profit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-ibm-3",
+          "title": "Customer research",
+          "text": "Ask clients.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Insight.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-ibm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-uni-1",
+          "title": "Sell to business",
+          "text": "Insurance and utilities.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "business",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-uni-2",
+          "title": "Government focus",
+          "text": "Contracts.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-uni-3",
+          "title": "Tape to card converter",
+          "text": "Work with cards.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "converter",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Compatibility.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r1-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb033s2-r2",
+      "title": "The 701",
+      "date": "April 1952",
+      "brief": "April 1952. IBM announces the 701, its first electronic computer.",
+      "sideBriefs": {
+        "ibm": "1952. Your Defense Calculator is now the IBM 701.",
+        "univac": "1952. IBM is entering your market."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb033s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb033s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb033s2-r2-ibm-1",
+          "title": "Launch the 701",
+          "text": "Scientific computer.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ibm701",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Entry.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-ibm-2",
+          "title": "Defense customers",
+          "text": "Contracts.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-ibm-3",
+          "title": "Use your sales force",
+          "text": "Relationships.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sales",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-ibm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-uni-1",
+          "title": "More UNIVACs",
+          "text": "Production.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-uni-2",
+          "title": "Technical lead",
+          "text": "Quality.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-uni-3",
+          "title": "Price cuts",
+          "text": "Volume.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r2-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb033s2-r3",
+      "title": "Election Night",
+      "date": "November 4, 1952",
+      "brief": "November 4, 1952. CBS uses a UNIVAC to forecast the presidential election on live TV.",
+      "sideBriefs": {
+        "ibm": "1952. A rival's machine is on national TV.",
+        "univac": "1952. Your machine predicts a landslide. CBS doubts it."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb033s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb033s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb033s2-r3-ibm-1",
+          "title": "Your own publicity",
+          "text": "Show the 701.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-ibm-2",
+          "title": "Quiet selling",
+          "text": "Sales calls.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-ibm-3",
+          "title": "Business machine",
+          "text": "Commercial computer.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "biz-plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-ibm-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ibm"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-uni-1",
+          "title": "Stand by the prediction",
+          "text": "Trust the machine.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "tv",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fame.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-uni-2",
+          "title": "Let CBS hedge",
+          "text": "Recalculate.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-uni-3",
+          "title": "Stay off TV",
+          "text": "No publicity.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quiet.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        },
+        {
+          "id": "bb033s2-r3-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "univac"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "ibm-ads",
+      "label": "Runs a big campaign",
+      "headline": "IBM launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ibm"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ibm-launch",
+      "label": "Launches something new",
+      "headline": "IBM launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ibm"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ibm-reach",
+      "label": "Expands its reach",
+      "headline": "IBM expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ibm"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ibm-price",
+      "label": "Cuts prices",
+      "headline": "IBM cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ibm"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ibm-cut",
+      "label": "Trims costs",
+      "headline": "IBM trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ibm"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "univac-ads",
+      "label": "Runs a big campaign",
+      "headline": "UNIVAC launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "univac"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "univac-launch",
+      "label": "Launches something new",
+      "headline": "UNIVAC launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "univac"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "univac-reach",
+      "label": "Expands its reach",
+      "headline": "UNIVAC expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "univac"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "univac-price",
+      "label": "Cuts prices",
+      "headline": "UNIVAC cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "univac"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "univac-cut",
+      "label": "Trims costs",
+      "headline": "UNIVAC trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "univac"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (IBM x2.10, UNIVAC x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "ibm": 21000,
+        "univac": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-univac1",
+      "title": "UNIVAC I",
+      "url": "https://en.wikipedia.org/wiki/UNIVAC_I",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "UNIVAC I conception began in April 1946; Eckert-Mauchly secured a Census Bureau contract in 1948; it was sold to Remington Rand in 1950 after cost overruns; the first machine was signed over to the Census Bureau on March 31, 1951; priced at first at $159,000, UNIVAC I rose to $1.25 to $1.5 million; 46 were built."
+    },
+    {
+      "id": "wiki-univac",
+      "title": "UNIVAC",
+      "url": "https://en.wikipedia.org/wiki/UNIVAC",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "After investor Harry Straus died in a plane crash on October 25, 1949, EMCC was sold to Remington Rand on February 15, 1950; UNIVAC was made by Sperry Rand from 1955; Sperry merged with Burroughs in 1986 to become Unisys."
+    },
+    {
+      "id": "ebsco-univac",
+      "title": "UNIVAC I becomes the first commercial electronic computer",
+      "url": "https://www.ebsco.com/research-starters/history/univac-i-becomes-first-commercial-electronic-computer",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On March 31, 1951, the U.S. Census Bureau accepted delivery of the first UNIVAC, after five turbulent years for Eckert-Mauchly."
+    },
+    {
+      "id": "hoi-univac",
+      "title": "Key events in the development of the UNIVAC",
+      "url": "https://historyofinformation.com/detail.php?entryid=839",
+      "publisher": "HistoryofInformation.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On November 4, 1952, UNIVAC I, serial 5, used by CBS in New York, successfully predicted the election."
+    },
+    {
+      "id": "hcc-ibm",
+      "title": "The entrance of IBM, 1952",
+      "url": "https://historyofcomputercommunications.info/section/2.16/The-Entrance-of-IBM-1952/",
+      "publisher": "History of Computer Communications",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "IBM dominated office machinery with about a 90% share; in April 1952 it announced the IBM 701; UNIVAC predicted Eisenhower by 438 electoral votes to 93, and CBS, convinced it was wrong, had operators recalculate; in July 1953 IBM introduced the 650 for delivery in December 1954."
+    },
+    {
+      "id": "cmu-postwar",
+      "title": "Post-war computing (lecture slides)",
+      "url": "https://www.cs.cmu.edu/~15292/assets/slides/06-PostWarComputing.pdf",
+      "publisher": "Carnegie Mellon University",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1950 IBM had a 0% share of the computer market and by 1960 about 70%; by 1954, 20 UNIVACs had been built and delivered for about $1 million each; the IBM 701 was designed to win government contracts during the Korean War."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "UNIVAC predicted the 1952 election on CBS.",
+      "sourceIds": [
+        "hoi-univac"
+      ],
+      "asOf": "1952"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Before 1950 the UNIVAC side plays the Eckert-Mauchly company; from 1950 it is a division of Remington Rand, later Sperry Rand.",
+    "Starting positions are game calibration; IBM was far larger in office equipment throughout.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (IBM x2.10, UNIVAC x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1951",
+    "periodEnd": "1952",
+    "summary": "UNIVAC was delivered to the Census Bureau; IBM announced the 701; UNIVAC predicted Eisenhower's landslide on CBS.",
+    "rounds": {
+      "bb033s2-r1": {
+        "date": "March 31, 1951",
+        "actual": "On March 31, 1951, the Census Bureau accepted delivery of the first UNIVAC I.",
+        "sourceIds": [
+          "ebsco-univac",
+          "wiki-univac1"
+        ]
+      },
+      "bb033s2-r2": {
+        "date": "April 1952",
+        "actual": "IBM announced the IBM 701, previously called the Defense Calculator, at its April 1952 shareholders meeting; it was designed to win government contracts during the Korean War.",
+        "sourceIds": [
+          "hcc-ibm",
+          "cmu-postwar"
+        ]
+      },
+      "bb033s2-r3": {
+        "date": "November 4, 1952",
+        "actual": "On November 4, 1952, a UNIVAC I used by CBS predicted Eisenhower would win 438 electoral votes to 93; CBS doubted the result and had operators recalculate, but the landslide prediction proved correct.",
+        "sourceIds": [
+          "hoi-univac",
+          "hcc-ibm",
+          "wiki-univac1"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1951-03",
+        "event": "First UNIVAC delivered.",
+        "sourceIds": [
+          "ebsco-univac"
+        ]
+      },
+      {
+        "date": "1952-04",
+        "event": "IBM 701.",
+        "sourceIds": [
+          "hcc-ibm"
+        ]
+      },
+      {
+        "date": "1952-11",
+        "event": "UNIVAC on CBS.",
+        "sourceIds": [
+          "hoi-univac"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "UNIVAC became the word for 'computer'; IBM had just started.",
+      "sourceIds": [
+        "wiki-univac",
+        "hcc-ibm"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "What is fame worth if you can't build machines fast enough?",
+      "Why did CBS doubt the computer?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1951 the Census Bureau takes delivery of the first UNIVAC. The Korean War has the government buying computing power.",
+    "challenges": [
+      "Computers cost millions to build",
+      "Customers fear switching machines",
+      "Sales forces matter as much as engineers"
+    ],
+    "opportunities": [
+      "Government and defense contracts",
+      "Business data processing",
+      "Compatible families of machines"
+    ],
+    "companyNotes": {
+      "ibm": [
+        "The incumbent in office machines",
+        "Huge sales force"
+      ],
+      "univac": [
+        "The technical pioneer",
+        "Owned by Remington Rand, then Sperry"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why being first doesn't guarantee winning",
+      "Describe how a sales network can beat better technology",
+      "Explain how compatibility locks in customers"
+    ],
+    "vocabulary": {
+      "Mainframe": "A large central computer serving an organization.",
+      "Punched card": "A card with holes representing data, used before and alongside early computers.",
+      "Compatibility": "Software that runs on many machines without rewriting.",
+      "Installed base": "The machines customers already have."
+    }
+  },
+  "skills": [
+    "Publicity",
+    "Product launch"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Punched cards",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cards",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "Electronic research",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "research",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Bridge calculators",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "calc",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "A computer program",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "program",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "UNIVAC design",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "design",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Census customer",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "census",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Remington Rand",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "rr",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb031-s02-billpoint",
+  "slug": "bb031-s02-billpoint",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB031",
+  "scenarioId": "BB031-S02",
+  "title": "Billpoint",
+  "subtitle": "2000 to 2001: the platform's own payments against the startup users chose.",
+  "industry": "Online marketplaces and payments",
+  "era": "2000-2001",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "tagline": "The online auction marketplace that taught strangers to trade.",
+      "playable": true,
+      "color": "#E53238",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8600,
+        "loyalty": 6200,
+        "trust": 7800,
+        "innovation": 6000,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "ebay/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "tagline": "The email payments startup that eBay users adopted first.",
+      "playable": true,
+      "color": "#003087",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 6600,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8400,
+        "distribution": 7000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "paypal/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other payment and commerce options",
+      "tagline": "Checks, money orders, banks and other marketplaces.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "sellers",
+      "name": "Small online sellers",
+      "weightBp": 3500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "buyers",
+      "name": "Online shoppers",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "merchants",
+      "name": "Merchants beyond eBay",
+      "weightBp": 2500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2000000,
+      "target": 6300000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10550,
+      "target": 12400,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6850,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9300,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb031s2-r1",
+      "title": "Billpoint Launches",
+      "date": "March 1, 2000",
+      "brief": "March 1, 2000. eBay announces Billpoint with Wells Fargo.",
+      "sideBriefs": {
+        "ebay": "2000. You can feature Billpoint across your site.",
+        "paypal": "2000. eBay's own payment service threatens your main source of users."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb031s2-r1-eba-1",
+          "title": "Push Billpoint hard",
+          "text": "Default and promotions.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "push",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control. User backlash risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ],
+          "risk": {
+            "chanceBp": 5000,
+            "label": "Users prefer PayPal",
+            "effects": [
+              {
+                "op": "add",
+                "target": "self",
+                "field": "loyalty",
+                "value": -300
+              }
+            ]
+          }
+        },
+        {
+          "id": "bb031s2-r1-eba-2",
+          "title": "Stay neutral",
+          "text": "Let users choose.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Goodwill.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-eba-3",
+          "title": "Discount fees",
+          "text": "Cheaper.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-eba-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-pay-1",
+          "title": "Merge with X.com",
+          "text": "Combine with Musk's rival.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 800000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "xcom",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital. Culture clash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-pay-2",
+          "title": "Keep it free for buyers",
+          "text": "Growth.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash burn.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-pay-3",
+          "title": "Seller tools",
+          "text": "Make selling easier.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r1-pay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb031s2-r2",
+      "title": "Fraud",
+      "date": "Late 2000",
+      "brief": "Late 2000. Fraud losses threaten PayPal. Its CEO steps down.",
+      "sideBriefs": {
+        "ebay": "2000. Your rival is bleeding from fraud.",
+        "paypal": "2000. Fraud could sink you. Musk is out as CEO; Thiel is in."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb031s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb031s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb031s2-r2-eba-1",
+          "title": "Grow Billpoint",
+          "text": "Push.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-eba-2",
+          "title": "Safety message",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-eba-3",
+          "title": "New features",
+          "text": "Variety.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Menu.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-eba-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-pay-1",
+          "title": "Build fraud detection",
+          "text": "Invest in anti-fraud.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "anti-fraud",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Survival.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-pay-2",
+          "title": "Charge sellers",
+          "text": "Revenue.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fees",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Growth slows.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-pay-3",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r2-pay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb031s2-r3",
+      "title": "Network Effects",
+      "date": "2001",
+      "brief": "2001. PayPal handles about $3.1 billion in payments.",
+      "sideBriefs": {
+        "ebay": "2001. Most of your sellers accept PayPal, not Billpoint.",
+        "paypal": "2001. Your growth is self-sustaining."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb031s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb031s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb031s2-r3-eba-1",
+          "title": "Accept reality",
+          "text": "Support both.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-eba-2",
+          "title": "Restrict PayPal",
+          "text": "Favor Billpoint.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -400
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Backlash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-eba-3",
+          "title": "Explore buying PayPal",
+          "text": "Negotiate.",
+          "tags": [
+            "distribution",
+            "innovation"
+          ],
+          "costCents": 2200000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 900
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "talks",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 220000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-eba-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "ebay"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-pay-1",
+          "title": "Prepare an IPO",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo-plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-pay-2",
+          "title": "Beyond eBay",
+          "text": "Other merchants.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Diversify.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-pay-3",
+          "title": "Seller support",
+          "text": "Loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        },
+        {
+          "id": "bb031s2-r3-pay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "paypal"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "ebay-ads",
+      "label": "Runs a big campaign",
+      "headline": "eBay launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ebay"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ebay-launch",
+      "label": "Launches something new",
+      "headline": "eBay launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ebay"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ebay-reach",
+      "label": "Expands its reach",
+      "headline": "eBay expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ebay"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ebay-price",
+      "label": "Cuts prices",
+      "headline": "eBay cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ebay"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "ebay-cut",
+      "label": "Trims costs",
+      "headline": "eBay trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "ebay"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "paypal-ads",
+      "label": "Runs a big campaign",
+      "headline": "PayPal launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "paypal"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "paypal-launch",
+      "label": "Launches something new",
+      "headline": "PayPal launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "paypal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "paypal-reach",
+      "label": "Expands its reach",
+      "headline": "PayPal expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "paypal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "paypal-price",
+      "label": "Cuts prices",
+      "headline": "PayPal cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "paypal"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "paypal-cut",
+      "label": "Trims costs",
+      "headline": "PayPal trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "paypal"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (eBay x1.65, PayPal x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "ebay": 16500,
+        "paypal": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "tl-paypal",
+      "title": "Timeline of PayPal",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_PayPal",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Confinity was founded in December 1998; X.com launched in January 1999; Confinity identified eBay as its best place to find users; eBay announced Billpoint with Wells Fargo on March 1, 2000; Confinity and X.com merged in March 2000; Musk stepped down as CEO in October 2000; PayPal went public on February 15, 2002."
+    },
+    {
+      "id": "fu-paypal",
+      "title": "PayPal Inc. history",
+      "url": "https://www.fundinguniverse.com/company-histories/paypal-inc-history/",
+      "publisher": "FundingUniverse (International Directory of Company Histories)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Confinity launched PayPal in October 1999 with six employees; PayPal handled about $3.1 billion in payments in 2001."
+    },
+    {
+      "id": "plaid-paypal",
+      "title": "The past, present and future of PayPal",
+      "url": "https://fin.plaid.com/articles/the-past-present-and-future-of-paypal",
+      "publisher": "Plaid",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "eBay bought Billpoint in 1999 to offer integrated payments; PayPal grew by some accounts 7 to 10 percent a day and Billpoint struggled to keep pace despite Wells Fargo and Visa partnerships; fraud nearly sank PayPal."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "eBay announced Billpoint on March 1, 2000.",
+      "sourceIds": [
+        "tl-paypal"
+      ],
+      "asOf": "2000"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "This battle is a rivalry, then a merger, then a separation; the game keeps both as separate companies throughout and models their competing interests.",
+    "Before 1998 the PayPal side plays its founders' plans.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (eBay x1.65, PayPal x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2000",
+    "periodEnd": "2001",
+    "summary": "eBay pushed Billpoint; PayPal merged with X.com, fought fraud and kept growing faster.",
+    "rounds": {
+      "bb031s2-r1": {
+        "date": "March 1, 2000",
+        "actual": "eBay announced Billpoint with Wells Fargo on March 1, 2000; days later Confinity and X.com announced their merger.",
+        "sourceIds": [
+          "tl-paypal"
+        ]
+      },
+      "bb031s2-r2": {
+        "date": "Late 2000",
+        "actual": "Elon Musk stepped down as CEO in October 2000 and Peter Thiel took over; fraud nearly sank PayPal before its anti-fraud measures turned around.",
+        "sourceIds": [
+          "tl-paypal",
+          "plaid-paypal"
+        ]
+      },
+      "bb031s2-r3": {
+        "date": "2001",
+        "actual": "PayPal handled about $3.1 billion in payments in 2001, an average of about 189,000 payments a day; Billpoint struggled to keep pace despite its bank partners.",
+        "sourceIds": [
+          "fu-paypal",
+          "plaid-paypal"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2000-03",
+        "event": "Billpoint; X.com merger.",
+        "sourceIds": [
+          "tl-paypal"
+        ]
+      },
+      {
+        "date": "2000-10",
+        "event": "Thiel becomes CEO.",
+        "sourceIds": [
+          "tl-paypal"
+        ]
+      },
+      {
+        "date": "2001",
+        "event": "$3.1 billion in payments.",
+        "sourceIds": [
+          "fu-paypal"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Users chose the startup over the platform's own payments.",
+      "sourceIds": [
+        "plaid-paypal"
+      ]
+    },
+    "contested": [
+      "Accounts differ on whether X.com acquired Confinity or the two merged as equals."
+    ],
+    "discussion": [
+      "Why didn't owning the marketplace let eBay win payments?",
+      "How do network effects protect a smaller company?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2000 eBay launches Billpoint with Wells Fargo. PayPal is already on thousands of eBay listings.",
+    "challenges": [
+      "A marketplace and its payments are tied together",
+      "Fraud can sink a payments company",
+      "A partner can become a rival or a parent"
+    ],
+    "opportunities": [
+      "Millions of strangers trading online",
+      "Payments anywhere on the web",
+      "Fees on every transaction"
+    ],
+    "companyNotes": {
+      "ebay": [
+        "The marketplace",
+        "Wants control of the checkout"
+      ],
+      "paypal": [
+        "The payment network",
+        "Grew up on eBay, wanted to leave it"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why a platform wants to own its payments",
+      "Describe how network effects beat a better-funded rival",
+      "Weigh buying a rival against competing with it"
+    ],
+    "vocabulary": {
+      "Marketplace": "A platform where many sellers meet many buyers.",
+      "Payment processor": "A company that moves money for a transaction.",
+      "Network effect": "Each new user makes the service more valuable to the others.",
+      "Spin-off": "Separating a business into its own company owned by the parent's shareholders."
+    }
+  },
+  "skills": [
+    "Network effects",
+    "Platform power"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Feedback ratings",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "feedback",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Meg Whitman",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "whitman",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "eBay public",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ebay-ipo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "Billpoint",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "billpoint",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "eBay users first",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ebay-users",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Fraud controls",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fraud",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Email payments",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "email",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

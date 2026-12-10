@@ -1,0 +1,1787 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb032-s03-the-ruling",
+  "slug": "bb032-s03-the-ruling",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB032",
+  "scenarioId": "BB032-S03",
+  "title": "The Ruling",
+  "subtitle": "2001: the appeals court decides and the service goes dark.",
+  "industry": "Recorded music",
+  "era": "2001",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "napster",
+      "name": "Napster",
+      "tagline": "A college student's file-sharing program for MP3s.",
+      "playable": true,
+      "color": "#3E2A5B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "napster/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "labels",
+      "name": "The Major Labels",
+      "tagline": "The five major record companies and their trade group, the RIAA.",
+      "playable": true,
+      "color": "#7A1E1E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 6800,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other ways to get music",
+      "tagline": "Radio, other file-sharing programs and stores.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "students",
+      "name": "College students",
+      "weightBp": 3500,
+      "referencePriceCents": 180,
+      "priceSensitivityBp": 17000
+    },
+    {
+      "id": "fans",
+      "name": "Music fans",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "collectors",
+      "name": "Album buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2500000,
+      "target": 6400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10950,
+      "target": 12450,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 9200,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9700,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb032s3-r1",
+      "title": "The Ninth Circuit",
+      "date": "February 12, 2001",
+      "brief": "February 12, 2001. The appeals court rules for the record labels.",
+      "sideBriefs": {
+        "napster": "2001. You have 26.4 million verified users and a losing ruling.",
+        "labels": "2001. You won. Now the remedy."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb032s3-r1-nap-1",
+          "title": "Offer a large settlement",
+          "text": "License everything.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "offer",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Legitimacy.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-nap-2",
+          "title": "Filter and keep running",
+          "text": "Comply.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "comply",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-nap-3",
+          "title": "Defy",
+          "text": "Keep going.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Legal ruin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-nap-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-lab-1",
+          "title": "Reject the offer",
+          "text": "Finish it.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "reject",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-lab-2",
+          "title": "Take a license deal",
+          "text": "Revenue.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "accept",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Precedent.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-lab-3",
+          "title": "Launch your services",
+          "text": "Alternatives.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Weak.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r1-lab-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb032s3-r2",
+      "title": "Filtering",
+      "date": "March-June 2001",
+      "brief": "Spring 2001. Napster must block copyrighted songs.",
+      "sideBriefs": {
+        "napster": "2001. You can block most songs. The court wants all of them.",
+        "labels": "2001. Every filtered song is a win."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb032s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb032s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb032s3-r2-nap-1",
+          "title": "Build the best filter",
+          "text": "99% blocked.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "filtered",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Not enough.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-nap-2",
+          "title": "Settle with artists",
+          "text": "Metallica and Dr. Dre.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Goodwill.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-nap-3",
+          "title": "Seek a buyer",
+          "text": "Bertelsmann.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lifeline.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-nap-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-lab-1",
+          "title": "Demand 100%",
+          "text": "No exceptions.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Victory.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-lab-2",
+          "title": "Settle partially",
+          "text": "Terms.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-lab-3",
+          "title": "Subscription plans",
+          "text": "Your own.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "subs",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r2-lab-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb032s3-r3",
+      "title": "Offline",
+      "date": "July 2001",
+      "brief": "July 2001. Napster shuts down its file-sharing service.",
+      "sideBriefs": {
+        "napster": "2001. You are offline. Users are moving to other programs.",
+        "labels": "2001. Napster is gone. File sharing is not."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb032s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb032s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb032s3-r3-nap-1",
+          "title": "Settle remaining suits",
+          "text": "Clear the decks.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "settle",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-nap-2",
+          "title": "Plan a legal service",
+          "text": "Relaunch.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Hope.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-nap-3",
+          "title": "Wind down",
+          "text": "Accept it.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "End.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-nap-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "napster"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-lab-1",
+          "title": "Pursue other networks",
+          "text": "More lawsuits.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Whack-a-mole.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-lab-2",
+          "title": "License digital stores",
+          "text": "Alternatives.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "license-stores",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-lab-3",
+          "title": "Protect CDs",
+          "text": "Hold.",
+          "tags": [
+            "brand"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": 8
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Decline.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        },
+        {
+          "id": "bb032s3-r3-lab-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "labels"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "napster-ads",
+      "label": "Runs a big campaign",
+      "headline": "Napster launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "napster"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "napster-launch",
+      "label": "Launches something new",
+      "headline": "Napster launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "napster"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "napster-reach",
+      "label": "Expands its reach",
+      "headline": "Napster expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "napster"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "napster-price",
+      "label": "Cuts prices",
+      "headline": "Napster cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "napster"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "napster-cut",
+      "label": "Trims costs",
+      "headline": "Napster trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "napster"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "labels-ads",
+      "label": "Runs a big campaign",
+      "headline": "The Major Labels launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "labels"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "labels-launch",
+      "label": "Launches something new",
+      "headline": "The Major Labels launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "labels"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "labels-reach",
+      "label": "Expands its reach",
+      "headline": "The Major Labels expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "labels"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "labels-price",
+      "label": "Cuts prices",
+      "headline": "The Major Labels cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "labels"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "labels-cut",
+      "label": "Trims costs",
+      "headline": "The Major Labels trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "labels"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Napster x1.95, The Major Labels x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "napster": 19500,
+        "labels": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-metallica",
+      "title": "Metallica v. Napster, Inc.",
+      "url": "https://en.wikipedia.org/wiki/Metallica_v._Napster,_Inc.",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On July 11, 2000, Metallica drummer Lars Ulrich testified before the Senate Judiciary Committee; Napster settled with Metallica and Dr. Dre on July 12, 2001."
+    },
+    {
+      "id": "history-napster",
+      "title": "The death spiral of Napster begins",
+      "url": "https://www.history.com/this-day-in-history/March-6/the-death-spiral-of-napster-begins",
+      "publisher": "History.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "A&M Records v. Napster was decided in the RIAA's favor on February 12, 2001."
+    },
+    {
+      "id": "unt-napster",
+      "title": "Napster (archived)",
+      "url": "https://webarchive.library.unt.edu/web/20160706103509/https://en.wikipedia.org/wiki/Napster",
+      "publisher": "University of North Texas web archive (Wikipedia)",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Verified Napster use peaked at 26.4 million users worldwide in February 2001; the service operated from June 1999 to July 2001."
+    },
+    {
+      "id": "aol-shutdown",
+      "title": "Napster was forced to shut down by court order 25 years ago",
+      "url": "https://www.aol.com/articles/napster-forced-shut-down-court-195007783.html",
+      "publisher": "AOL",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Napster had no realistic way to filter copyrighted songs and shut down its file-sharing service on July 11, 2001; on some campuses it took as much as half of internet bandwidth."
+    },
+    {
+      "id": "rit-napster",
+      "title": "The rise and fall of Napster",
+      "url": "https://www.csh.rit.edu/~emaxsaun/misc/finalproject/risefall.html",
+      "publisher": "Rochester Institute of Technology (student project)",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Napster screened out 99% of copyrighted songs, but the court required 100% before it could resume."
+    },
+    {
+      "id": "spectrum-25",
+      "title": "Napster at 25",
+      "url": "https://pressreader.com/usa/the-spectrum-daily-news/20240605/281552296001332",
+      "publisher": "Associated Press (via The Spectrum)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Napster paid $26 million to settle suits by music publishers and songwriters; the industry eventually sued about 17,000 individuals.",
+      "publishedDate": "2024-06-05"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The Ninth Circuit ruled against Napster on February 12, 2001.",
+      "sourceIds": [
+        "history-napster"
+      ],
+      "asOf": "2001"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The Major Labels side represents the five major record companies acting together through the RIAA, a game simplification.",
+    "After 2002 the Napster side plays the Napster brand under its new owner, Roxio, as a legal subscription service.",
+    "Market share here means share of how fans get music, a game abstraction.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Napster x1.95, The Major Labels x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2001",
+    "periodEnd": "2001",
+    "summary": "The Ninth Circuit ruled for the labels; Napster tried to filter, could not reach 100%, and shut down in July 2001.",
+    "rounds": {
+      "bb032s3-r1": {
+        "date": "February 12, 2001",
+        "actual": "The Ninth Circuit decided A&M Records v. Napster in the labels' favor on February 12, 2001. Verified Napster use peaked at 26.4 million users worldwide that month.",
+        "sourceIds": [
+          "history-napster",
+          "unt-napster"
+        ]
+      },
+      "bb032s3-r2": {
+        "date": "March-June 2001",
+        "actual": "Napster screened out 99% of copyrighted songs, but the court required 100% before it could resume.",
+        "sourceIds": [
+          "rit-napster"
+        ]
+      },
+      "bb032s3-r3": {
+        "date": "July 2001",
+        "actual": "Napster shut down its file-sharing service in July 2001; it settled with Metallica and Dr. Dre on July 12, 2001, and later paid $26 million to settle suits by publishers and songwriters.",
+        "sourceIds": [
+          "aol-shutdown",
+          "wiki-metallica",
+          "spectrum-25"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2001-02",
+        "event": "Ninth Circuit rules.",
+        "sourceIds": [
+          "history-napster"
+        ]
+      },
+      {
+        "date": "2001-07",
+        "event": "Napster shuts down.",
+        "sourceIds": [
+          "aol-shutdown"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The labels won in court; the behavior Napster taught moved to other networks.",
+      "sourceIds": [
+        "aol-shutdown",
+        "unt-napster"
+      ]
+    },
+    "contested": [
+      "Sources give July 1 and July 11, 2001, as the shutdown date."
+    ],
+    "discussion": [
+      "Can a court ruling stop a behavior?",
+      "Should the labels have taken Napster's settlement offer?"
+    ]
+  },
+  "briefing": {
+    "situation": "In February 2001 Napster is at its peak. The appeals court is about to rule.",
+    "challenges": [
+      "Copyright law is on the labels' side",
+      "Free is hard to compete with",
+      "Suing your customers is unpopular"
+    ],
+    "opportunities": [
+      "Music fans want any song, instantly",
+      "A legal digital store",
+      "Subscriptions"
+    ],
+    "companyNotes": {
+      "napster": [
+        "The disruptor",
+        "Free, illegal and enormously popular"
+      ],
+      "labels": [
+        "The incumbents",
+        "Own the music, sell CDs"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why a free, illegal product can still change an industry",
+      "Describe the costs of suing your own customers",
+      "Weigh fighting a new technology against licensing it"
+    ],
+    "vocabulary": {
+      "Peer-to-peer": "Software that lets users share files directly with each other.",
+      "Copyright infringement": "Using protected work without permission.",
+      "Injunction": "A court order to stop doing something.",
+      "Contributory infringement": "Helping others infringe a copyright."
+    }
+  },
+  "skills": [
+    "Compliance",
+    "Endgames"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Rallying users",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "rally",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Growth",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "growth",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "A media partner",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "partner",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "A paid version",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "paid",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Filtering tech",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "filter",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Artists out front",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "artists",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "The injunction push",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "injunction",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -100
+          }
+        ]
+      },
+      {
+        "note": "Label services",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "label-service",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

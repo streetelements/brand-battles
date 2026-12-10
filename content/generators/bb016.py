@@ -136,7 +136,7 @@ camp={"A":(H_,"Hasbro","A Rhode Island family company that turned a soldier doll
  dict(slug="princesses",title="Princesses",sub="2014 to 2017: a license changes hands, and the smaller company makes an offer.",era="2014-2017",skills=["Licensing","Partnerships"],
   situation="Mattel has made Disney Princess dolls since 1996. Disney is unhappy, and Hasbro wants the license.",
   stats=[{"awareness":8800,"distribution":8800,"innovation":7400},{"awareness":9000,"distribution":9000,"innovation":6800}],
-  entry=entry([("Mattel sold the software business","sold-tlc",[A("trust",200)]),("The Bratz fight drained Mattel","bratz-fight",[A("cashCents",-500000)]),("The Learning Company still haunts Mattel","tlc",[A("trust",-300)])]),
+  entry=entry([("Mattel sold the software business","sold-tlc",[A("trust",200)]),("The Bratz fight drained Mattel","bratz-fight",[A("fixedCostCents",125000)]),("The Learning Company still haunts Mattel","tlc",[A("trust",-300)])]),
   summary="Hasbro won Disney's princess and Frozen dolls from Mattel and later made a takeover offer for its old rival.",
   rounds=[dict(title="The Pitch",date="September 2014",brief="September 2014. Disney is choosing who makes its princess and Frozen dolls from 2016.",
     sb={H_:"2014. Disney's princess dolls are up for grabs.",M_:"2014. You have made Disney's princesses since 1996, and you also sell princess-themed Barbies."},

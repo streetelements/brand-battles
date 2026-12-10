@@ -1,0 +1,1656 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb034-s01-roadster",
+  "slug": "bb034-s01-roadster",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB034",
+  "scenarioId": "BB034-S01",
+  "title": "Roadster",
+  "subtitle": "2008 to 2009: a startup's first car, a financial crisis and two bankruptcies.",
+  "industry": "Automobiles",
+  "era": "2008-2009",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "tagline": "A Silicon Valley startup that only makes electric cars.",
+      "playable": true,
+      "color": "#CC0000",
+      "initial": {
+        "cashCents": 13000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 780000,
+        "capacity": 60000,
+        "awareness": 5200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 3800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "tesla/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "detroit",
+      "name": "Detroit",
+      "tagline": "GM and Ford, the century-old automakers, treated here as one side.",
+      "playable": true,
+      "color": "#2B4C7E",
+      "initial": {
+        "cashCents": 18000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1500000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other automakers",
+      "tagline": "Toyota, Honda, Stellantis and everyone else.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "early",
+      "name": "Early adopters",
+      "weightBp": 2500,
+      "referencePriceCents": 225,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "mainstream",
+      "name": "Mainstream car buyers",
+      "weightBp": 5000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "trucks",
+      "name": "Truck and SUV buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -150,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 4400000,
+      "target": 8800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 12600,
+      "target": 16750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb034s1-r1",
+      "title": "The First Roadster",
+      "date": "February 2008",
+      "brief": "February 2008. The first Tesla Roadster is delivered.",
+      "sideBriefs": {
+        "tesla": "2008. Your sports car proves EVs can be fast. It costs more than you planned.",
+        "detroit": "2008. You sell millions of gas cars and trucks."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb034s1-r1-tes-1",
+          "title": "Deliver Roadsters",
+          "text": "Prove the concept.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "roadster",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Credibility.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-tes-2",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Delay.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-tes-3",
+          "title": "Raise money",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-det-1",
+          "title": "Trucks and SUVs",
+          "text": "Profit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-det-2",
+          "title": "Electric research",
+          "text": "Plug-in hybrid.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "volt-plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-det-3",
+          "title": "Cut costs",
+          "text": "Crisis.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r1-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb034s1-r2",
+      "title": "The Crisis",
+      "date": "Late 2008",
+      "brief": "Late 2008. Credit markets freeze. Tesla is nearly out of money.",
+      "sideBriefs": {
+        "tesla": "2008. Your CEO is out and Musk is in. You must cut staff and raise money.",
+        "detroit": "2008. Sales are collapsing."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb034s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb034s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb034s1-r2-tes-1",
+          "title": "Cut 25% of staff",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cuts",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Painful.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-tes-2",
+          "title": "Founder money",
+          "text": "Musk invests.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "musk",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Survival.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-tes-3",
+          "title": "Sell the company",
+          "text": "Alternative history.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Exit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-det-1",
+          "title": "Cut production",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lost share.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-det-2",
+          "title": "Seek government help",
+          "text": "Bailout.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "bailout",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Survival.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-det-3",
+          "title": "Ride it out",
+          "text": "Hope.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r2-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb034s1-r3",
+      "title": "The Loan",
+      "date": "June 2009",
+      "brief": "June 23, 2009. Tesla is approved for about $465 million in Department of Energy loans.",
+      "sideBriefs": {
+        "tesla": "2009. Federal loans could fund your next car, a sedan.",
+        "detroit": "2009. You are restructuring."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb034s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb034s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb034s1-r3-tes-1",
+          "title": "Take the DOE loan",
+          "text": "Fund the Model S.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1000000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "doe",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital. Obligations.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-tes-2",
+          "title": "Private money only",
+          "text": "Alternative history.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Harder.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-tes-3",
+          "title": "Stay small",
+          "text": "Roadster only.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limited.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-det-1",
+          "title": "Plug-in hybrid",
+          "text": "The Volt.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "volt",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-det-2",
+          "title": "Shed brands",
+          "text": "Focus.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "shed",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-det-3",
+          "title": "Trucks",
+          "text": "Profit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s1-r3-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "tesla-ads",
+      "label": "Runs a big campaign",
+      "headline": "Tesla launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-launch",
+      "label": "Launches something new",
+      "headline": "Tesla launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-reach",
+      "label": "Expands its reach",
+      "headline": "Tesla expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-price",
+      "label": "Cuts prices",
+      "headline": "Tesla cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-cut",
+      "label": "Trims costs",
+      "headline": "Tesla trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "detroit-ads",
+      "label": "Runs a big campaign",
+      "headline": "Detroit launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-launch",
+      "label": "Launches something new",
+      "headline": "Detroit launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-reach",
+      "label": "Expands its reach",
+      "headline": "Detroit expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-price",
+      "label": "Cuts prices",
+      "headline": "Detroit cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-cut",
+      "label": "Trims costs",
+      "headline": "Detroit trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Tesla x1.95, Detroit x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "tesla": 19500,
+        "detroit": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "qz-tesla",
+      "title": "Tesla's history",
+      "url": "https://qz.com/tesla-elon-musk-ev-auto-industry-history-1851366760/slides/3",
+      "publisher": "Quartz",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The first Roadster went to Musk in February 2008; Chrysler and GM were forced into bankruptcy by the 2008-2009 financial crisis, and Ford barely avoided it; Musk invested $40 million and later lent $40 million."
+    },
+    {
+      "id": "wiki-teslahist",
+      "title": "History of Tesla, Inc.",
+      "url": "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc.",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In October 2008 Musk became CEO and cut 25% of staff; a December 2008 round of $40 million avoided bankruptcy; by January 2009 Tesla had delivered 147 cars; the DOE loans were not related to the GM and Chrysler bailouts; Tesla repaid in May 2013 with $12 million in interest."
+    },
+    {
+      "id": "tesla-doe",
+      "title": "Tesla gets loan approval from US Department of Energy",
+      "url": "https://ir.tesla.com/press-release/tesla-gets-loan-approval-us-department-energy",
+      "publisher": "Tesla (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Tesla received approval for about $465 million in low-interest Department of Energy loans to accelerate production of affordable electric vehicles.",
+      "publishedDate": "2009-06-23"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Tesla was approved for about $465 million in DOE loans in June 2009.",
+      "sourceIds": [
+        "tesla-doe"
+      ],
+      "asOf": "2009"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The Detroit side combines GM and Ford into one player, a game simplification; their actual decisions differed.",
+    "Market share here means share of the U.S. electric vehicle market, a game abstraction.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Tesla x1.95, Detroit x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2008",
+    "periodEnd": "2009",
+    "summary": "Tesla nearly ran out of money and was saved by Musk and a $465 million federal loan; GM and Chrysler went bankrupt.",
+    "rounds": {
+      "bb034s1-r1": {
+        "date": "February 2008",
+        "actual": "Tesla delivered its first Roadster, to Elon Musk, in February 2008.",
+        "sourceIds": [
+          "qz-tesla"
+        ]
+      },
+      "bb034s1-r2": {
+        "date": "Late 2008",
+        "actual": "In October 2008 Musk became Tesla's CEO and cut 25% of staff; a December 2008 round of $40 million avoided bankruptcy. GM and Chrysler were forced into bankruptcy by the crisis, and Ford barely avoided it.",
+        "sourceIds": [
+          "wiki-teslahist",
+          "qz-tesla"
+        ]
+      },
+      "bb034s1-r3": {
+        "date": "June 2009",
+        "actual": "Tesla received approval for about $465 million in low-interest Department of Energy loans in June 2009; the loans were not related to the GM and Chrysler bailouts. By January 2009 Tesla had delivered 147 cars.",
+        "sourceIds": [
+          "tesla-doe",
+          "wiki-teslahist"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2008-02",
+        "event": "First Roadster.",
+        "sourceIds": [
+          "qz-tesla"
+        ]
+      },
+      {
+        "date": "2008-10",
+        "event": "Musk becomes CEO.",
+        "sourceIds": [
+          "wiki-teslahist"
+        ]
+      },
+      {
+        "date": "2009-06",
+        "event": "$465 million DOE loan.",
+        "sourceIds": [
+          "tesla-doe"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A tiny startup survived the crisis that bankrupted two of Detroit's three.",
+      "sourceIds": [
+        "qz-tesla",
+        "wiki-teslahist"
+      ]
+    },
+    "contested": [
+      "Critics and supporters still debate the role of government loans in Tesla's survival."
+    ],
+    "discussion": [
+      "Why did a startup survive when giants failed?",
+      "Should governments lend to car companies?"
+    ]
+  },
+  "briefing": {
+    "situation": "In February 2008 Tesla delivers its first Roadster, an electric sports car. Months later the financial crisis hits carmakers everywhere.",
+    "challenges": [
+      "Factories cost billions",
+      "Batteries are expensive",
+      "Profitable gas trucks pay the bills for the incumbents"
+    ],
+    "opportunities": [
+      "Electric cars with long range",
+      "Software and direct sales",
+      "Government loans and credits"
+    ],
+    "companyNotes": {
+      "tesla": [
+        "The disruptor",
+        "Electric only, sells direct"
+      ],
+      "detroit": [
+        "The incumbents",
+        "Dealers, trucks and scale"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why incumbents hesitate to cannibalize profitable products",
+      "Describe how investors value growth over size",
+      "Weigh speed to market against scale"
+    ],
+    "vocabulary": {
+      "Range": "How far an electric car goes on one charge.",
+      "Market capitalization": "The total value of a company's shares.",
+      "Production hell": "Musk's term for the difficulty of scaling a new car's manufacturing.",
+      "Innovator's dilemma": "Why successful companies struggle to adopt new technologies that hurt their current business."
+    }
+  },
+  "skills": [
+    "Survival",
+    "Financing"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

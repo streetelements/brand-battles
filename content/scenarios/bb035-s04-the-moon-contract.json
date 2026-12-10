@@ -1,0 +1,1784 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb035-s04-the-moon-contract",
+  "slug": "bb035-s04-the-moon-contract",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB035",
+  "scenarioId": "BB035-S04",
+  "title": "The Moon Contract",
+  "subtitle": "2020 to 2021: astronauts, a lunar lander award and a protest.",
+  "industry": "Space launch",
+  "era": "2020-2021",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "tagline": "Elon Musk's rocket company, built to cut launch costs.",
+      "playable": true,
+      "color": "#1B1F2A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 7600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "spacex/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "blue-origin",
+      "name": "Blue Origin",
+      "tagline": "Jeff Bezos's rocket company. Step by step, ferociously.",
+      "playable": true,
+      "color": "#1E4FA0",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 4000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "blue-origin/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other launch providers",
+      "tagline": "United Launch Alliance, Orbital, Arianespace and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "government",
+      "name": "NASA and government",
+      "weightBp": 4500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "satellites",
+      "name": "Commercial satellites",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "tourism",
+      "name": "Private passengers",
+      "weightBp": 1500,
+      "referencePriceCents": 240,
+      "priceSensitivityBp": 6000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 900000,
+      "target": 6000000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10350,
+      "target": 12300,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 9000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb035s4-r1",
+      "title": "Astronauts",
+      "date": "May 30, 2020",
+      "brief": "May 30, 2020. SpaceX launches NASA astronauts for the first time.",
+      "sideBriefs": {
+        "spacex": "2020. You are flying people.",
+        "blue-origin": "2020. New Shepard hasn't flown anyone yet."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb035s4-r1-spa-1",
+          "title": "Fly crew",
+          "text": "Demo-2.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "crew",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Trust.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-spa-2",
+          "title": "Private missions",
+          "text": "Customers.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-spa-3",
+          "title": "Starship",
+          "text": "Next rocket.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "starship",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-spa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-blu-1",
+          "title": "Lunar lander team",
+          "text": "National Team.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "lander-bid",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-blu-2",
+          "title": "Prepare crewed New Shepard",
+          "text": "Tourism.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-blu-3",
+          "title": "NASA relationships",
+          "text": "Contracts.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r1-blu-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb035s4-r2",
+      "title": "The Award",
+      "date": "April 2021",
+      "brief": "April 16, 2021. NASA picks SpaceX alone to build the lunar lander, for $2.89 billion.",
+      "sideBriefs": {
+        "spacex": "2021. You won with a bid about half Blue's.",
+        "blue-origin": "2021. NASA picked one lander, not two. Not yours."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb035s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb035s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb035s4-r2-spa-1",
+          "title": "Build Starship's lander",
+          "text": "Deliver.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 800000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hls",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-spa-2",
+          "title": "Mock the protest",
+          "text": "Publicity.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Backlash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-spa-3",
+          "title": "Stay quiet",
+          "text": "Work.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-spa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-blu-1",
+          "title": "Protest to the GAO",
+          "text": "Challenge the award.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "protest",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Delay. Reputation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-blu-2",
+          "title": "Offer to pay more",
+          "text": "Cover costs.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -500000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-blu-3",
+          "title": "Prepare for the next round",
+          "text": "Patience.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "next-round",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r2-blu-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb035s4-r3",
+      "title": "Bezos Flies",
+      "date": "July 20, 2021",
+      "brief": "July 20, 2021. New Shepard carries its first crew, including Jeff Bezos.",
+      "sideBriefs": {
+        "spacex": "2021. Your rival's founder just went to space.",
+        "blue-origin": "2021. Your founder crosses into space on your rocket."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb035s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb035s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb035s4-r3-spa-1",
+          "title": "All-private orbital mission",
+          "text": "Customers.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-spa-2",
+          "title": "Focus on NASA",
+          "text": "Contracts.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-spa-3",
+          "title": "Orbit vs. suborbital",
+          "text": "Message.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-spa-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "spacex"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-blu-1",
+          "title": "Fly paying passengers",
+          "text": "Tourism.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "tourism",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-blu-2",
+          "title": "Focus on New Glenn",
+          "text": "Orbit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-blu-3",
+          "title": "Celebrity flights",
+          "text": "Publicity.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fame.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        },
+        {
+          "id": "bb035s4-r3-blu-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "blue-origin"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "spacex-ads",
+      "label": "Runs a big campaign",
+      "headline": "SpaceX launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "spacex"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "spacex-launch",
+      "label": "Launches something new",
+      "headline": "SpaceX launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "spacex"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "spacex-reach",
+      "label": "Expands its reach",
+      "headline": "SpaceX expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "spacex"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "spacex-price",
+      "label": "Cuts prices",
+      "headline": "SpaceX cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "spacex"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "spacex-cut",
+      "label": "Trims costs",
+      "headline": "SpaceX trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "spacex"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "blue-origin-ads",
+      "label": "Runs a big campaign",
+      "headline": "Blue Origin launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blue-origin"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blue-origin-launch",
+      "label": "Launches something new",
+      "headline": "Blue Origin launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blue-origin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blue-origin-reach",
+      "label": "Expands its reach",
+      "headline": "Blue Origin expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blue-origin"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blue-origin-price",
+      "label": "Cuts prices",
+      "headline": "Blue Origin cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blue-origin"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "blue-origin-cut",
+      "label": "Trims costs",
+      "headline": "Blue Origin trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "blue-origin"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (SpaceX x1.95, Blue Origin x1.35), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "spacex": 19500,
+        "blue-origin": 13500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "space-spacex20",
+      "title": "The 20 most memorable SpaceX missions",
+      "url": "https://www.space.com/spacex-most-memorable-missions-photos",
+      "publisher": "Space.com",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "SpaceX flew a used Falcon 9 first stage for the first time on March 30, 2017, and launched astronauts for the first time on May 30, 2020."
+    },
+    {
+      "id": "axios-hls",
+      "title": "Blue Origin protests NASA's Moon lander contract with SpaceX",
+      "url": "https://www.axios.com/2021/04/27/blue-origin-nasa-spacex-moon-lander-contract",
+      "publisher": "Axios",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "NASA awarded SpaceX the lunar lander contract on April 16, 2021, surprising many who expected two awards; SpaceX's $2.89 billion bid was about half Blue Origin's; Blue Origin protested to the GAO.",
+      "publishedDate": "2021-04-27"
+    },
+    {
+      "id": "yahoo-gao",
+      "title": "GAO denies Blue Origin's protest",
+      "url": "https://news.yahoo.com/gao-denies-blue-origin-protest-185057866.html",
+      "publisher": "GeekWire (via Yahoo)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The GAO ruled NASA was within its rights to award a single $2.9 billion contract to SpaceX.",
+      "publishedDate": "2021-07-30"
+    },
+    {
+      "id": "wiki-bovus",
+      "title": "Blue Origin Federation v. United States",
+      "url": "https://en.wikipedia.org/wiki/Blue_Origin_v._United_States_%26_Space_Exploration_Technologies_Corp.",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "NASA's Inspector General said the protests caused a 4-month delay; Blue Origin sued NASA in August 2021."
+    },
+    {
+      "id": "wiki-blue",
+      "title": "Blue Origin",
+      "url": "https://en.wikipedia.org/wiki/Blue_Origin",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On July 20, 2021, New Shepard flew its first crewed mission, NS-16, with Bezos aboard, crossing the Karman line."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "NASA awarded SpaceX the lunar lander contract on April 16, 2021.",
+      "sourceIds": [
+        "axios-hls"
+      ],
+      "asOf": "2021"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Both companies are private; their finances are estimated for gameplay.",
+    "Market share here means share of contested launch and lander work, a game abstraction.",
+    "The campaign ends with sourced events through November 2025; what happens next is open.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (SpaceX x1.95, Blue Origin x1.35) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2020",
+    "periodEnd": "2021",
+    "summary": "SpaceX flew astronauts and won the $2.89 billion lunar lander contract; Blue Origin protested and lost; Bezos flew on New Shepard.",
+    "rounds": {
+      "bb035s4-r1": {
+        "date": "May 30, 2020",
+        "actual": "SpaceX launched astronauts for the first time on May 30, 2020, on the Crew Dragon Demo-2 mission.",
+        "sourceIds": [
+          "space-spacex20"
+        ]
+      },
+      "bb035s4-r2": {
+        "date": "April 2021",
+        "actual": "NASA awarded SpaceX a single $2.89 billion lunar lander contract on April 16, 2021, about half Blue Origin's bid; Blue Origin protested to the GAO, which ruled in July that NASA was within its rights. Blue Origin then sued; NASA's Inspector General said the protests caused a 4-month delay.",
+        "sourceIds": [
+          "axios-hls",
+          "yahoo-gao",
+          "wiki-bovus"
+        ]
+      },
+      "bb035s4-r3": {
+        "date": "July 20, 2021",
+        "actual": "On July 20, 2021, New Shepard flew its first crewed mission with Bezos aboard, crossing the Karman line.",
+        "sourceIds": [
+          "wiki-blue"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2020-05-30",
+        "event": "SpaceX flies astronauts.",
+        "sourceIds": [
+          "space-spacex20"
+        ]
+      },
+      {
+        "date": "2021-04-16",
+        "event": "SpaceX wins lander.",
+        "sourceIds": [
+          "axios-hls"
+        ]
+      },
+      {
+        "date": "2021-07-20",
+        "event": "Bezos flies.",
+        "sourceIds": [
+          "wiki-blue"
+        ]
+      },
+      {
+        "date": "2021-07-30",
+        "event": "GAO denies protest.",
+        "sourceIds": [
+          "yahoo-gao"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "SpaceX became NASA's ride to orbit and the Moon; Blue Origin flew tourists and fought the award.",
+      "sourceIds": [
+        "axios-hls",
+        "wiki-blue"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Should a losing bidder protest?",
+      "Was NASA right to pick one lander?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2020 SpaceX carries NASA astronauts. In 2021 NASA picks a company to build the lander that will return people to the Moon.",
+    "challenges": [
+      "Rockets explode",
+      "Development takes years",
+      "Government contracts decide winners"
+    ],
+    "opportunities": [
+      "Reusable boosters",
+      "NASA cargo, crew and lunar programs",
+      "Commercial satellites and tourism"
+    ],
+    "companyNotes": {
+      "spacex": [
+        "Moves fast, fails often",
+        "Funded early by NASA contracts"
+      ],
+      "blue-origin": [
+        "Moves step by step",
+        "Funded by its founder"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Compare fast iteration with slow, careful development",
+      "Explain why reusability lowers costs",
+      "Describe how government contracts shape a market"
+    ],
+    "vocabulary": {
+      "Orbit": "Moving fast enough sideways to keep falling around Earth.",
+      "Suborbital": "Reaching space and falling back without orbiting.",
+      "Booster": "A rocket's first stage, which provides the initial thrust.",
+      "Reuse": "Flying the same rocket hardware again."
+    }
+  },
+  "skills": [
+    "Government contracts",
+    "Competitive response"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Reflight",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "reuse",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Reflight preparation",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "prep",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Five flights",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "five",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Tourism plans",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "tourism-plan",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "New Glenn",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "newglenn",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Engine sales",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "engines",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      }
+    ]
+  }
+}

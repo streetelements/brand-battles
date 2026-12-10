@@ -1,0 +1,1773 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb034-s02-silicon-valley",
+  "slug": "bb034-s02-silicon-valley",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB034",
+  "scenarioId": "BB034-S02",
+  "title": "Silicon Valley vs. Detroit",
+  "subtitle": "2010: an IPO, an old Toyota plant and a jab at the Volt.",
+  "industry": "Automobiles",
+  "era": "2010",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "tagline": "A Silicon Valley startup that only makes electric cars.",
+      "playable": true,
+      "color": "#CC0000",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9200,
+        "distribution": 4400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "tesla/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "detroit",
+      "name": "Detroit",
+      "tagline": "GM and Ford, the century-old automakers, treated here as one side.",
+      "playable": true,
+      "color": "#2B4C7E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 6800,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other automakers",
+      "tagline": "Toyota, Honda, Stellantis and everyone else.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "early",
+      "name": "Early adopters",
+      "weightBp": 2500,
+      "referencePriceCents": 225,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "mainstream",
+      "name": "Mainstream car buyers",
+      "weightBp": 5000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "trucks",
+      "name": "Truck and SUV buyers",
+      "weightBp": 2500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2100000,
+      "target": 5600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10600,
+      "target": 12150,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 6800,
+      "target": 8700,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb034s2-r1",
+      "title": "The IPO",
+      "date": "June 2010",
+      "brief": "June 2010. Tesla goes public at $17 a share.",
+      "sideBriefs": {
+        "tesla": "2010. The first U.S. carmaker IPO in decades.",
+        "detroit": "2010. A startup with tiny sales is going public."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb034s2-r1-tes-1",
+          "title": "Go public",
+          "text": "Raise $226 million.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1000000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-tes-2",
+          "title": "Stay private",
+          "text": "Alternative history.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-tes-3",
+          "title": "Partner with a big automaker",
+          "text": "Investment.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Independence.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-det-1",
+          "title": "Rebuild",
+          "text": "Restructure.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "rebuild",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stability.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-det-2",
+          "title": "EV programs",
+          "text": "Future.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Investment.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-det-3",
+          "title": "New GM message",
+          "text": "Comeback.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r1-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb034s2-r2",
+      "title": "Fremont",
+      "date": "2010",
+      "brief": "2010. Tesla takes over a Fremont, California, plant abandoned by Toyota.",
+      "sideBriefs": {
+        "tesla": "2010. You can build the Model S in a full-size car factory.",
+        "detroit": "2010. A startup has a real factory."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb034s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb034s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb034s2-r2-tes-1",
+          "title": "Buy the Fremont plant",
+          "text": "Scale.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fremont",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-tes-2",
+          "title": "Contract manufacturing",
+          "text": "Cheaper.",
+          "tags": [
+            "efficiency"
+          ],
+          "costCents": 600000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "unitCostCents",
+              "value": -6
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-tes-3",
+          "title": "Small factory",
+          "text": "Low risk.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limited.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-det-1",
+          "title": "Close plants",
+          "text": "Efficiency.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-det-2",
+          "title": "EV research",
+          "text": "Future.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Investment.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-det-3",
+          "title": "Trucks",
+          "text": "Profit.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "trucks",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r2-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb034s2-r3",
+      "title": "The Volt",
+      "date": "2010",
+      "brief": "2010. GM's plug-in Chevrolet Volt is coming. Musk calls it 'not very exciting.'",
+      "sideBriefs": {
+        "tesla": "2010. You call yourselves closer to Apple than to GM.",
+        "detroit": "2010. The Volt is your answer to electric cars."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb034s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb034s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb034s2-r3-tes-1",
+          "title": "A tech company that makes cars",
+          "text": "Position against Detroit.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "tech",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Identity.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-tes-2",
+          "title": "Respect the rivals",
+          "text": "Quiet.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Safe.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-tes-3",
+          "title": "Batteries",
+          "text": "Range.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Innovation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-tes-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "tesla"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-det-1",
+          "title": "Launch the Volt",
+          "text": "A plug-in hybrid.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "volt-launch",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Credibility.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-det-2",
+          "title": "Market heritage",
+          "text": "Trust.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-det-3",
+          "title": "Full EV",
+          "text": "Future.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Investment.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        },
+        {
+          "id": "bb034s2-r3-det-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "detroit"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "tesla-ads",
+      "label": "Runs a big campaign",
+      "headline": "Tesla launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-launch",
+      "label": "Launches something new",
+      "headline": "Tesla launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-reach",
+      "label": "Expands its reach",
+      "headline": "Tesla expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-price",
+      "label": "Cuts prices",
+      "headline": "Tesla cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "tesla-cut",
+      "label": "Trims costs",
+      "headline": "Tesla trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "tesla"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "detroit-ads",
+      "label": "Runs a big campaign",
+      "headline": "Detroit launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-launch",
+      "label": "Launches something new",
+      "headline": "Detroit launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-reach",
+      "label": "Expands its reach",
+      "headline": "Detroit expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-price",
+      "label": "Cuts prices",
+      "headline": "Detroit cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "detroit-cut",
+      "label": "Trims costs",
+      "headline": "Detroit trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "detroit"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Tesla x1.50, Detroit x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "tesla": 15000,
+        "detroit": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ap-tesla",
+      "title": "Key events in the history of Tesla Motors",
+      "url": "https://www.yahoo.com/news/key-events-history-tesla-motors-224901012.html",
+      "publisher": "Associated Press (via Yahoo)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "June 2010: Tesla shares rose 40.5% from their $17 IPO price to $23.89, raising $226.1 million; the Model S was to reach first customers on June 22, 2012."
+    },
+    {
+      "id": "nbc-tesla",
+      "title": "Tesla is a new kind of car company, sort of",
+      "url": "https://www.nbcnews.com/id/wbna37983906",
+      "publisher": "Reuters (via NBC News)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Musk said Tesla was closer to Apple or Google than to GM or Ford; he called GM's plug-in Chevrolet Volt 'not very exciting'; Tesla was building the Model S at a Fremont plant abandoned by Toyota.",
+      "publishedDate": "2010-06"
+    },
+    {
+      "id": "wiki-tesla",
+      "title": "Tesla, Inc.",
+      "url": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Tesla opened its Fremont factory in October 2010; it ended Roadster production in January 2012 and launched the Model S in June 2012."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Tesla's IPO was priced at $17 a share in June 2010.",
+      "sourceIds": [
+        "ap-tesla"
+      ],
+      "asOf": "2010"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The Detroit side combines GM and Ford into one player, a game simplification; their actual decisions differed.",
+    "Market share here means share of the U.S. electric vehicle market, a game abstraction.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Tesla x1.50, Detroit x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2010",
+    "periodEnd": "2010",
+    "summary": "Tesla went public at $17 and bought a former Toyota plant; Musk positioned Tesla as a tech company and dismissed the Volt.",
+    "rounds": {
+      "bb034s2-r1": {
+        "date": "June 2010",
+        "actual": "Tesla shares rose 40.5% from their $17 IPO price on their first day in June 2010, raising $226.1 million.",
+        "sourceIds": [
+          "ap-tesla"
+        ]
+      },
+      "bb034s2-r2": {
+        "date": "2010",
+        "actual": "Tesla planned to build the Model S at a Fremont, California, plant abandoned by Toyota, and opened the Tesla Factory there in October 2010.",
+        "sourceIds": [
+          "nbc-tesla",
+          "wiki-tesla"
+        ]
+      },
+      "bb034s2-r3": {
+        "date": "2010",
+        "actual": "Musk said Tesla was closer to Apple or Google than to GM or Ford and dismissed GM's plug-in Chevrolet Volt as 'not very exciting.'",
+        "sourceIds": [
+          "nbc-tesla"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2010-06",
+        "event": "Tesla IPO.",
+        "sourceIds": [
+          "ap-tesla"
+        ]
+      },
+      {
+        "date": "2010-10",
+        "event": "Fremont factory.",
+        "sourceIds": [
+          "wiki-tesla"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Tesla raised public money and a real factory; Detroit came out of bankruptcy with plug-in plans.",
+      "sourceIds": [
+        "ap-tesla",
+        "wiki-tesla"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Is a car company a tech company?",
+      "Why buy a full-size factory so early?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2010 Tesla goes public while the automakers rebuild. GM is preparing its plug-in Chevrolet Volt.",
+    "challenges": [
+      "Factories cost billions",
+      "Batteries are expensive",
+      "Profitable gas trucks pay the bills for the incumbents"
+    ],
+    "opportunities": [
+      "Electric cars with long range",
+      "Software and direct sales",
+      "Government loans and credits"
+    ],
+    "companyNotes": {
+      "tesla": [
+        "The disruptor",
+        "Electric only, sells direct"
+      ],
+      "detroit": [
+        "The incumbents",
+        "Dealers, trucks and scale"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why incumbents hesitate to cannibalize profitable products",
+      "Describe how investors value growth over size",
+      "Weigh speed to market against scale"
+    ],
+    "vocabulary": {
+      "Range": "How far an electric car goes on one charge.",
+      "Market capitalization": "The total value of a company's shares.",
+      "Production hell": "Musk's term for the difficulty of scaling a new car's manufacturing.",
+      "Innovator's dilemma": "Why successful companies struggle to adopt new technologies that hurt their current business."
+    }
+  },
+  "skills": [
+    "Capital markets",
+    "Positioning"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Roadster credibility",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "roadster",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Staff cuts",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "cuts",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      },
+      {
+        "note": "Musk's money",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "musk",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 200000
+          }
+        ]
+      },
+      {
+        "note": "The DOE loan",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "doe",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "Bailout",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "bailout",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": -200
+          }
+        ]
+      },
+      {
+        "note": "Volt plans",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "volt-plan",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "The Volt",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "volt",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Fewer brands",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "shed",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      }
+    ]
+  }
+}

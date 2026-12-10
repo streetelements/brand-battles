@@ -244,6 +244,13 @@ describe('Every playable campaign is five sourced scenarios and a working full c
     expect(CAMPAIGNS.filter((c) => c.phase === 2 && c.status !== 'planned').map((c) => c.id)).toEqual(Array.from({ length: 15 }, (_, i) => `BB0${11 + i}`));
     for (const id of ids) expect(getCampaignDetail(id)).toBeDefined();
   });
+  it('campaign entry rules never take cash, so no stage can open with zero affordable moves', () => {
+    for (const id of ids) for (const { scenario } of campaignScenarios(id)) {
+      for (const a of scenario.campaignEntry?.adjust ?? []) for (const e of a.effects) {
+        expect(JSON.stringify(e).includes('"cashCents"') && 'value' in e && (e as { value: number }).value < 0).toBe(false);
+      }
+    }
+  });
   for (const id of ids) {
     it(`${id}: five scenarios, records cite their own sources, 3+ options per side, full campaign replays for both companies`, () => {
       const detail = getCampaignDetail(id)!;

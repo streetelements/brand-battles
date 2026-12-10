@@ -129,7 +129,7 @@ camp={"A":(V_,"Louis Vuitton","A Paris trunk maker that became the center of a l
  dict(slug="handbag-war",title="The Handbag War",sub="1999 to 2001: a stake, a poison pill, a white knight and a settlement.",era="1999-2001",skills=["Takeovers","Corporate defense"],
   situation="By January 1999 LVMH, Louis Vuitton's parent, owns about a third of Gucci. Gucci's managers want to stay independent.",
   stats=[{"awareness":9000,"distribution":8800,"trust":8200},{"awareness":9000,"distribution":8400,"innovation":8600}],
-  entry=entry([("Marc Jacobs","jacobs",[A("innovation",200)]),("Glamour campaigns","glam",[A("awareness",200)]),("LVMH's stake","stake",[A("cashCents",-300000)]),("Gucci's defenses","defenses",[A("trust",200)])]),
+  entry=entry([("Marc Jacobs","jacobs",[A("innovation",200)]),("Glamour campaigns","glam",[A("awareness",200)]),("LVMH's stake","stake",[A("fixedCostCents",75000)]),("Gucci's defenses","defenses",[A("trust",200)])]),
   summary="Gucci diluted LVMH with new shares sold to PPR for $3 billion; after two years in court, PPR took 53.2% and LVMH took a profit.",
   rounds=[dict(title="A Third of Gucci",date="January 1999",brief="January 1999. LVMH's stake in Gucci reaches 34.4%.",
     sb={V_:"1999. You own a third of your rival. Push for control or negotiate?",G_:"1999. LVMH owns a third of you. Your CEO wants independence."},
