@@ -1,0 +1,1788 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb047-s02-regional",
+  "slug": "bb047-s02-regional",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB047",
+  "scenarioId": "BB047-S02",
+  "title": "Regional",
+  "subtitle": "1996: ESPN joins Disney; Fox builds regional sports networks.",
+  "industry": "Sports media",
+  "era": "1996-2005",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "espn",
+      "name": "ESPN",
+      "tagline": "The first all-sports cable network, owned by Disney from 1996.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 8600,
+        "innovation": 6000,
+        "distribution": 9000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "espn/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "fox-sports",
+      "name": "Fox Sports",
+      "tagline": "Fox's sports division, built on NFL rights from 1994.",
+      "playable": true,
+      "color": "#003F7D",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 7200,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "fox-sports/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other sports networks",
+      "tagline": "CBS, NBC, TNT, regional networks and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Die-hard fans",
+      "weightBp": 4500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "casual",
+      "name": "Casual viewers",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "cutters",
+      "name": "Cord cutters",
+      "weightBp": 2000,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 13000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 2300000,
+      "target": 5400000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10900,
+      "target": 12100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb047s2-r1",
+      "title": "Disney",
+      "date": "February 1996",
+      "brief": "February 9, 1996. Disney completes its purchase of Capital Cities/ABC, ESPN's owner.",
+      "sideBriefs": {
+        "espn": "1996. Your new parent is Disney.",
+        "fox-sports": "1996. ESPN has a giant behind it."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb047s2-r1-esp-1",
+          "title": "Use Disney's reach",
+          "text": "Cross-promotion.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "disney",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-esp-2",
+          "title": "Stay independent-minded",
+          "text": "Culture.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-esp-3",
+          "title": "New channels",
+          "text": "ESPNews.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "channels",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-esp-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-fox-1",
+          "title": "Plan a cable network",
+          "text": "Answer ESPN.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "plan",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-fox-2",
+          "title": "Partner with Liberty",
+          "text": "Regional channels.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "liberty",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shared control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-fox-3",
+          "title": "Promote NFL",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r1-fox-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb047s2-r2",
+      "title": "Fox Sports Net",
+      "date": "November 1996",
+      "brief": "November 1, 1996. Fox Sports Net launches, built from regional sports channels.",
+      "sideBriefs": {
+        "espn": "1996. Fox is going local.",
+        "fox-sports": "1996. Local teams in every big market."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb047s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb047s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb047s2-r2-esp-1",
+          "title": "National focus",
+          "text": "Big events.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-esp-2",
+          "title": "Regional college games",
+          "text": "Depth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-esp-3",
+          "title": "SportsCenter",
+          "text": "Brand.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-esp-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-fox-1",
+          "title": "Launch Fox Sports Net",
+          "text": "Regional networks.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fsn",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Local loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-fox-2",
+          "title": "National channel",
+          "text": "Head to head.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-fox-3",
+          "title": "Fewer markets",
+          "text": "Savings.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r2-fox-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb047s2-r3",
+      "title": "Local or National",
+      "date": "Late 1990s",
+      "brief": "Late 1990s. Fox tries to tie its regional channels into a national network.",
+      "sideBriefs": {
+        "espn": "Late 1990s. Fox wants a national network too.",
+        "fox-sports": "Late 1990s. Can regional channels act national?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb047s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb047s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb047s2-r3-esp-1",
+          "title": "More rights",
+          "text": "Depth.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "rights",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-esp-2",
+          "title": "Studio shows",
+          "text": "Brand.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-esp-3",
+          "title": "Raise carriage fees",
+          "text": "Revenue.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "fees",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cable pushback.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-esp-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "espn"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-fox-1",
+          "title": "Stay regional",
+          "text": "Local teams.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "regional",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limited.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-fox-2",
+          "title": "National studio show",
+          "text": "Compete.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-fox-3",
+          "title": "Market FSN",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        },
+        {
+          "id": "bb047s2-r3-fox-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "fox-sports"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "espn-ads",
+      "label": "Runs a big campaign",
+      "headline": "ESPN launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "espn"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "espn-launch",
+      "label": "Launches something new",
+      "headline": "ESPN launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "espn"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "espn-reach",
+      "label": "Expands its reach",
+      "headline": "ESPN expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "espn"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "espn-price",
+      "label": "Cuts prices",
+      "headline": "ESPN cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "espn"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "espn-cut",
+      "label": "Trims costs",
+      "headline": "ESPN trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "espn"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "fox-sports-ads",
+      "label": "Runs a big campaign",
+      "headline": "Fox Sports launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fox-sports"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fox-sports-launch",
+      "label": "Launches something new",
+      "headline": "Fox Sports launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fox-sports"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fox-sports-reach",
+      "label": "Expands its reach",
+      "headline": "Fox Sports expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fox-sports"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fox-sports-price",
+      "label": "Cuts prices",
+      "headline": "Fox Sports cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fox-sports"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "fox-sports-cut",
+      "label": "Trims costs",
+      "headline": "Fox Sports trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "fox-sports"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (ESPN x1.95, Fox Sports x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "espn": 19500,
+        "fox-sports": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "espn-ms",
+      "title": "ESPN milestones",
+      "url": "https://espnpressroom.com/us/espn-milestones/",
+      "publisher": "ESPN Press Room",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "ESPN launched September 7, 1979; ESPN2 launched October 1, 1993, in 10 million homes; Disney completed its acquisition of Capital Cities/ABC, which owned ESPN, on February 9, 1996."
+    },
+    {
+      "id": "wiki-fsn",
+      "title": "Fox Sports Networks",
+      "url": "https://en.wikipedia.org/wiki/Fox_Sports_Networks",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Fox Sports Net regional channels launched November 1, 1996, to compete with ESPN; Disney acquired them with 21st Century Fox on March 20, 2019, was required by the Justice Department to sell them, and sold them to Sinclair on August 22, 2019."
+    },
+    {
+      "id": "npr-fs1",
+      "title": "New Fox Sports network hopes to challenge ESPN's cable dominance",
+      "url": "https://www.npr.org/2013/03/05/173559222/new-fox-sports-network-hopes-to-challenge-espns-cable-dominance",
+      "publisher": "NPR",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "ESPN took in one of every $4 earned by U.S. cable stations; Fox announced Fox Sports 1 to compete head to head, after trying to build a national network from its regional channels in the 1990s.",
+      "publishedDate": "2013-03-05"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Fox Sports Net launched November 1, 1996.",
+      "sourceIds": [
+        "wiki-fsn"
+      ],
+      "asOf": "1996"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Rights fees are reported figures; subscriber counts come from research firms.",
+    "The Fox Sports side belongs to News Corp, then 21st Century Fox, then Fox Corporation.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (ESPN x1.95, Fox Sports x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1996",
+    "periodEnd": "2005",
+    "summary": "Disney completed its Capital Cities/ABC purchase in February 1996; Fox Sports Net launched November 1, 1996, built from regional channels.",
+    "rounds": {
+      "bb047s2-r1": {
+        "date": "February 1996",
+        "actual": "Disney completed its acquisition of Capital Cities/ABC, ESPN's owner, on February 9, 1996.",
+        "sourceIds": [
+          "espn-ms"
+        ]
+      },
+      "bb047s2-r2": {
+        "date": "November 1996",
+        "actual": "Fox Sports Net launched on November 1, 1996, from regional sports channels formed to compete with ESPN.",
+        "sourceIds": [
+          "wiki-fsn"
+        ]
+      },
+      "bb047s2-r3": {
+        "date": "Late 1990s",
+        "actual": "Fox tried in the 1990s to create a national network by binding together its regional sports channels.",
+        "sourceIds": [
+          "npr-fs1"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1996-02-09",
+        "event": "Disney buys ESPN's parent.",
+        "sourceIds": [
+          "espn-ms"
+        ]
+      },
+      {
+        "date": "1996-11-01",
+        "event": "Fox Sports Net launches.",
+        "sourceIds": [
+          "wiki-fsn"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Fox won local fans; ESPN kept the national stage.",
+      "sourceIds": [
+        "wiki-fsn",
+        "npr-fs1"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Is local loyalty stronger than national reach?",
+      "What did Disney add to ESPN?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1996 Disney buys ESPN's parent. Fox wants a cable answer to ESPN.",
+    "challenges": [
+      "League rights cost billions",
+      "Cable homes are shrinking",
+      "Fans follow games, not channels"
+    ],
+    "opportunities": [
+      "Live sports draw ads",
+      "Fees from every cable home",
+      "Streaming direct to fans"
+    ],
+    "companyNotes": {
+      "espn": [
+        "Cable fees from nearly every home",
+        "Highlights and studio shows"
+      ],
+      "fox-sports": [
+        "Broadcast network reach",
+        "Bold bids for rights"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why live sports rights are so valuable",
+      "Compare cable carriage fees with advertising",
+      "Describe how cord cutting pushes rivals to cooperate"
+    ],
+    "vocabulary": {
+      "Rights fee": "What a network pays a league to air its games.",
+      "Carriage fee": "What cable companies pay per subscriber to carry a channel.",
+      "Regional sports network": "A channel built around local teams.",
+      "Direct to consumer": "Selling a service straight to viewers, not through cable."
+    }
+  },
+  "skills": [
+    "Local vs national",
+    "Ownership"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "ESPN2",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "espn2",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Sunday nights",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "sunday",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "International",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "intl",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "NFL study",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "study",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Affiliates",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "affiliates",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "NFC",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "nfc",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Division",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "division",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Graphics",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "graphics",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

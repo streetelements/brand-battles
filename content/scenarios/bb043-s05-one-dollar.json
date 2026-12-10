@@ -1,0 +1,1750 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb043-s05-one-dollar",
+  "slug": "bb043-s05-one-dollar",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB043",
+  "scenarioId": "BB043-S05",
+  "title": "One Dollar",
+  "subtitle": "1986: a monopoly verdict, $1 in damages and the end of the league.",
+  "industry": "Professional sports",
+  "era": "1986",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "nfl",
+      "name": "NFL",
+      "tagline": "The established league with all three network contracts.",
+      "playable": true,
+      "color": "#013369",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 9600,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "usfl",
+      "name": "USFL",
+      "tagline": "A new league playing football in the spring.",
+      "playable": true,
+      "color": "#B22234",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8000,
+        "distribution": 4000,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other leagues and sports",
+      "tagline": "College football, baseball and the rest of the sports calendar.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Football fans",
+      "weightBp": 4500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "tv",
+      "name": "TV networks and advertisers",
+      "weightBp": 3500,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 8000
+    },
+    {
+      "id": "talent",
+      "name": "Top college players",
+      "weightBp": 2000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1800000,
+      "target": 7100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10700,
+      "target": 12750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7100,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb043s5-r1",
+      "title": "The Trial",
+      "date": "July 1986",
+      "brief": "July 1986. The USFL argues the NFL's network contracts lock it out.",
+      "sideBriefs": {
+        "nfl": "1986. Your network contracts total $2.1 billion over five years.",
+        "usfl": "1986. You need damages to survive."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb043s5-r1-nfl-1",
+          "title": "Argue they hurt themselves",
+          "text": "Their choices.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "argue",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Defense.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-nfl-2",
+          "title": "Settle",
+          "text": "Merger.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-nfl-3",
+          "title": "Public case",
+          "text": "Reputation.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-nfl-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-usf-1",
+          "title": "Ask for $1.7 billion",
+          "text": "Big damages.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "big",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "All or nothing.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-usf-2",
+          "title": "Settle for less",
+          "text": "Survival.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-usf-3",
+          "title": "Ask for network access",
+          "text": "Remedy.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r1-usf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb043s5-r2",
+      "title": "The Verdict",
+      "date": "July 29, 1986",
+      "brief": "July 29, 1986. The jury finds the NFL acted as a monopoly and awards $1.",
+      "sideBriefs": {
+        "nfl": "1986. Guilty, and owing $1, trebled to $3.",
+        "usfl": "1986. You won and got nothing."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "bb043s5-r2-hist",
+          "headline": "A $1 verdict",
+          "body": "Historical: the jury found the NFL violated antitrust law but awarded the USFL $1.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb043s5-r2-nfl-1",
+          "title": "Pay and move on",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "pay",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-nfl-2",
+          "title": "Sign their players",
+          "text": "Talent.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-nfl-3",
+          "title": "Message",
+          "text": "Reputation.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-nfl-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-usf-1",
+          "title": "Appeal",
+          "text": "Fight on.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "appeal",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-usf-2",
+          "title": "Suspend play",
+          "text": "Stop losses.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "suspend",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "End.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-usf-3",
+          "title": "Seek a buyer",
+          "text": "Exit.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r2-usf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb043s5-r3",
+      "title": "Suspended",
+      "date": "August 1986",
+      "brief": "August 4, 1986. The USFL cancels its fall season.",
+      "sideBriefs": {
+        "nfl": "1986. More than 200 USFL players will play in the NFL.",
+        "usfl": "1986. The league stops. Players are released."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb043s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb043s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb043s5-r3-nfl-1",
+          "title": "Sign USFL players",
+          "text": "Talent.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sign",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Strength.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-nfl-2",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-nfl-3",
+          "title": "Cost control",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-nfl-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-usf-1",
+          "title": "Release players",
+          "text": "End contracts.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "release",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Close.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-usf-2",
+          "title": "Keep appealing",
+          "text": "Hope.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Costs.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-usf-3",
+          "title": "Sell assets",
+          "text": "Recover something.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        },
+        {
+          "id": "bb043s5-r3-usf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "usfl"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "nfl-ads",
+      "label": "Runs a big campaign",
+      "headline": "NFL launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nfl"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nfl-launch",
+      "label": "Launches something new",
+      "headline": "NFL launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nfl"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nfl-reach",
+      "label": "Expands its reach",
+      "headline": "NFL expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nfl"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nfl-price",
+      "label": "Cuts prices",
+      "headline": "NFL cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nfl"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nfl-cut",
+      "label": "Trims costs",
+      "headline": "NFL trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nfl"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "usfl-ads",
+      "label": "Runs a big campaign",
+      "headline": "USFL launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "usfl"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "usfl-launch",
+      "label": "Launches something new",
+      "headline": "USFL launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "usfl"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "usfl-reach",
+      "label": "Expands its reach",
+      "headline": "USFL expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "usfl"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "usfl-price",
+      "label": "Cuts prices",
+      "headline": "USFL cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "usfl"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "usfl-cut",
+      "label": "Trims costs",
+      "headline": "USFL trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "usfl"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (NFL x2.10, USFL x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "nfl": 21000,
+        "usfl": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-usfl",
+      "title": "United States Football League",
+      "url": "https://en.wikipedia.org/wiki/United_States_Football_League",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1983 the USFL signed with ABC and four-year-old ESPN; the deals yielded roughly $13 million in 1983 and $16 million in 1984; in August 1984 it voted to move to the fall in 1986; it never played that season and had lost over $163 million when it folded."
+    },
+    {
+      "id": "wiki-usfltv",
+      "title": "United States Football League on television",
+      "url": "https://en.wikipedia.org/wiki/United_States_Football_League_on_television",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The USFL agreed TV terms with ABC and ESPN on May 24, 1982; ABC televised three games on March 6, 1983; ABC offered a 4-year, $175 million deal to play in the spring in 1986 while ESPN offered $70 million over 3 years; the USFL sought $567 million in damages, trebled to $1.7 billion."
+    },
+    {
+      "id": "mf-usfl",
+      "title": "The fumbled story of the United States Football League",
+      "url": "https://www.mentalfloss.com/sports/football/fumbled-story-united-states-football-league",
+      "publisher": "Mental Floss",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Walker signed a three-year, $5 million deal; the NFL held contracts with all three major networks; the jury awarded $1, trebled to $3; the NFL paid $3.76 and was also ordered to pay $5.5 million in legal fees."
+    },
+    {
+      "id": "upi-trial",
+      "title": "USFL-NFL trial reaches showdown",
+      "url": "https://www.upi.com/Archives/1986/07/23/USFL-NFL-trial-reaches-showdown/6729522475200/",
+      "publisher": "UPI",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The USFL showed the NFL's network contracts, totaling $2.1 billion over five years, posed a barrier to getting a fall network deal.",
+      "publishedDate": "1986-07-23"
+    },
+    {
+      "id": "espn-verdict",
+      "title": "The $3.76 antitrust lawsuit",
+      "url": "https://www.espn.com/nfl/columns/lawsuit/1518733.html",
+      "publisher": "ESPN",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "On July 29, 1986, a jury found the NFL guilty of acting as a monopoly but agreed the USFL had done itself more damage, awarding a symbolic $1, trebled to $3."
+    },
+    {
+      "id": "wiki-usfl86",
+      "title": "1986 USFL season",
+      "url": "https://en.wikipedia.org/wiki/1986_USFL_season",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On August 4, 1986, the season was canceled; on August 7 all players were released from their contracts."
+    },
+    {
+      "id": "gmp-usfl",
+      "title": "Greed stopped the USFL's forward progress",
+      "url": "https://goodmenproject.com/sports/greed-stopped-usfls-forward-progress/",
+      "publisher": "The Good Men Project",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "More than 200 players went on to the NFL after the USFL folded, including future Hall of Famers Jim Kelly, Reggie White and Steve Young."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "The jury awarded the USFL $1 on July 29, 1986.",
+      "sourceIds": [
+        "espn-verdict"
+      ],
+      "asOf": "1986"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Donald Trump appears in his role as a USFL team owner in 1983 to 1986; this campaign makes no judgment about later events.",
+    "How much the move to the fall caused the league's collapse is debated; the campaign labels it as contested.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (NFL x2.10, USFL x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1986",
+    "periodEnd": "1986",
+    "summary": "A jury found the NFL had violated antitrust law but awarded $1, trebled to $3; the USFL suspended play and folded after losing over $163 million.",
+    "rounds": {
+      "bb043s5-r1": {
+        "date": "July 1986",
+        "actual": "The USFL showed the NFL's network contracts, totaling $2.1 billion over five years, posed a barrier to a fall network deal; it sought $567 million, trebled to $1.7 billion.",
+        "sourceIds": [
+          "upi-trial",
+          "wiki-usfltv"
+        ]
+      },
+      "bb043s5-r2": {
+        "date": "July 29, 1986",
+        "actual": "On July 29, 1986, a jury found the NFL guilty of acting as a monopoly but agreed the USFL had done itself more damage, awarding $1, trebled to $3; the NFL was also ordered to pay $5.5 million in legal fees.",
+        "sourceIds": [
+          "espn-verdict",
+          "mf-usfl"
+        ]
+      },
+      "bb043s5-r3": {
+        "date": "August 1986",
+        "actual": "On August 4, 1986, the USFL canceled its season and on August 7 released all players; the league had lost over $163 million, and more than 200 of its players went on to the NFL, including Jim Kelly, Reggie White and Steve Young.",
+        "sourceIds": [
+          "wiki-usfl86",
+          "wiki-usfl",
+          "gmp-usfl"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1986-07-29",
+        "event": "$1 verdict.",
+        "sourceIds": [
+          "espn-verdict"
+        ]
+      },
+      {
+        "date": "1986-08-04",
+        "event": "Season canceled.",
+        "sourceIds": [
+          "wiki-usfl86"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The USFL proved the NFL was a monopoly and still lost everything.",
+      "sourceIds": [
+        "espn-verdict",
+        "wiki-usfl"
+      ]
+    },
+    "contested": [
+      "How much the move to the fall, as opposed to overspending or the NFL's conduct, caused the collapse is debated."
+    ],
+    "discussion": [
+      "How can you win a case and still lose?",
+      "Was the USFL beaten by the NFL or by its own decisions?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1986 the antitrust case goes to trial. The USFL seeks $567 million, trebled to $1.7 billion.",
+    "challenges": [
+      "TV contracts pay the bills",
+      "Star salaries can bankrupt a league",
+      "Owners disagree on strategy"
+    ],
+    "opportunities": [
+      "Football in the spring",
+      "Signing stars the NFL can't",
+      "Antitrust law"
+    ],
+    "companyNotes": {
+      "nfl": [
+        "The incumbent",
+        "Contracts with ABC, CBS and NBC"
+      ],
+      "usfl": [
+        "The challenger",
+        "Owners with very different budgets"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain why a challenger avoided head-to-head competition at first",
+      "Describe how player costs can sink a league",
+      "Explain the difference between winning a lawsuit and winning damages"
+    ],
+    "vocabulary": {
+      "Antitrust": "Laws against companies using monopoly power unfairly.",
+      "Treble damages": "Antitrust damages are tripled by law.",
+      "Rights fee": "What a network pays to televise games.",
+      "Salary cap": "A limit on what a team can spend on players."
+    }
+  },
+  "skills": [
+    "Legal risk",
+    "Endgames"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Defense",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "defend",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Talent plans",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "talent",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Lawsuit",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "sue",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "ABC deal",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "abc",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 300000
+          }
+        ]
+      },
+      {
+        "note": "Fall commitment",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "stick",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Mergers",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "merge",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      }
+    ]
+  }
+}

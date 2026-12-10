@@ -1,0 +1,1688 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb052-s01-the-world",
+  "slug": "bb052-s01-the-world",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB052",
+  "scenarioId": "BB052-S01",
+  "title": "The World",
+  "subtitle": "1883 to 1895: Pulitzer builds the leader; Hearst arrives.",
+  "industry": "Newspapers",
+  "era": "1883-1895",
+  "jurisdiction": "United States (New York City)",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "hearst-journal",
+      "name": "Hearst's New York Journal",
+      "tagline": "The paper Hearst bought in 1895 with family money.",
+      "playable": true,
+      "color": "#5C1A1A",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1300000,
+        "capacity": 60000,
+        "awareness": 3000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 3000,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "pulitzer-world",
+      "name": "Pulitzer's New York World",
+      "tagline": "The best-selling paper in the city when Hearst arrived.",
+      "playable": true,
+      "color": "#1A2E4A",
+      "initial": {
+        "cashCents": 22000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1400000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8400,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other New York papers",
+      "tagline": "The Times, the Herald, the Sun and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "workers",
+      "name": "Working-class readers",
+      "weightBp": 5000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 14000
+    },
+    {
+      "id": "middle",
+      "name": "Middle-class readers",
+      "weightBp": 3000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 9000
+    },
+    {
+      "id": "advertisers",
+      "name": "Advertisers",
+      "weightBp": 2000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 10000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": 0,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": -200000,
+      "target": 6800000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 9700,
+      "target": 13100,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb052s1-r1",
+      "title": "Turnaround",
+      "date": "1883",
+      "brief": "1883. Pulitzer buys the World, losing $40,000 a year, for $346,000.",
+      "sideBriefs": {
+        "hearst-journal": "1880s. You're running your father's San Francisco paper.",
+        "pulitzer-world": "1883. A losing paper. Make it the people's paper?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb052s1-r1-hea-1",
+          "title": "Learn in San Francisco",
+          "text": "Experience.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sf",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-hea-2",
+          "title": "Stay West",
+          "text": "Safe.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-hea-3",
+          "title": "Study the World",
+          "text": "Copy what works.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "study",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-hea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-pul-1",
+          "title": "Crusades and stunts",
+          "text": "Readers.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "crusades",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-pul-2",
+          "title": "Cheap price",
+          "text": "Mass market.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-pul-3",
+          "title": "Serious paper",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r1-pul-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb052s1-r2",
+      "title": "Evening World",
+      "date": "1887",
+      "brief": "1887. Pulitzer launches the Evening World.",
+      "sideBriefs": {
+        "hearst-journal": "1887. You take over the Examiner.",
+        "pulitzer-world": "1887. A second edition for evening readers."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb052s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb052s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb052s1-r2-hea-1",
+          "title": "Copy Pulitzer's style",
+          "text": "Proven.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "copy",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Not original.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-hea-2",
+          "title": "Local focus",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-hea-3",
+          "title": "Promote",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-hea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-pul-1",
+          "title": "Evening World",
+          "text": "More readers.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "evening",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-pul-2",
+          "title": "One edition",
+          "text": "Focus.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-pul-3",
+          "title": "Sunday features",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sunday",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r2-pul-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb052s1-r3",
+      "title": "The Journal",
+      "date": "1895",
+      "brief": "1895. Hearst buys the ailing New York Morning Journal for $180,000.",
+      "sideBriefs": {
+        "hearst-journal": "1895. A weak paper in the biggest market.",
+        "pulitzer-world": "1895. A rich newcomer bought a rival."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb052s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb052s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb052s1-r3-hea-1",
+          "title": "Buy the Journal",
+          "text": "Enter New York.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "journal",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Losses.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-hea-2",
+          "title": "Wait",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Miss it.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-hea-3",
+          "title": "Partner",
+          "text": "Share.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-hea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "hearst-journal"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-pul-1",
+          "title": "Ignore him",
+          "text": "Leader.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ignore",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Complacency.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-pul-2",
+          "title": "Defend on price",
+          "text": "Block.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-pul-3",
+          "title": "Promote",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        },
+        {
+          "id": "bb052s1-r3-pul-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pulitzer-world"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "hearst-journal-ads",
+      "label": "Runs a big campaign",
+      "headline": "Hearst's New York Journal launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hearst-journal"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hearst-journal-launch",
+      "label": "Launches something new",
+      "headline": "Hearst's New York Journal launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hearst-journal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hearst-journal-reach",
+      "label": "Expands its reach",
+      "headline": "Hearst's New York Journal expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hearst-journal"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hearst-journal-price",
+      "label": "Cuts prices",
+      "headline": "Hearst's New York Journal cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hearst-journal"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "hearst-journal-cut",
+      "label": "Trims costs",
+      "headline": "Hearst's New York Journal trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "hearst-journal"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "pulitzer-world-ads",
+      "label": "Runs a big campaign",
+      "headline": "Pulitzer's New York World launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pulitzer-world"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pulitzer-world-launch",
+      "label": "Launches something new",
+      "headline": "Pulitzer's New York World launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pulitzer-world"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pulitzer-world-reach",
+      "label": "Expands its reach",
+      "headline": "Pulitzer's New York World expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pulitzer-world"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pulitzer-world-price",
+      "label": "Cuts prices",
+      "headline": "Pulitzer's New York World cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pulitzer-world"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pulitzer-world-cut",
+      "label": "Trims costs",
+      "headline": "Pulitzer's New York World trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pulitzer-world"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Hearst's New York Journal x1.05, Pulitzer's New York World x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 12750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "hearst-journal": 10500,
+        "pulitzer-world": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "nwe-pulitzer",
+      "title": "Joseph Pulitzer",
+      "url": "https://www.newworldencyclopedia.org/entry/Joseph_Pulitzer",
+      "publisher": "New World Encyclopedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Pulitzer bought the New York World, which had been losing $40,000 a year, from Jay Gould for $346,000; he died aboard his yacht in Charleston on October 29, 1911."
+    },
+    {
+      "id": "ebsco-war",
+      "title": "Hearst-Pulitzer circulation war",
+      "url": "https://www.ebsco.com/research-starters/history/hearst-pulitzer-circulation-war",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Pulitzer bought the World in 1883 and founded the Evening World in 1887; in 1895 Hearst bought the Morning Journal, hired talent at any cost, and grew circulation so fast that Pulitzer cut his morning price to one cent; Hearst founded the Evening Journal in 1896."
+    },
+    {
+      "id": "enc-yellow",
+      "title": "Yellow journalism and the circulation war of 1896",
+      "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/yellow-journalism",
+      "publisher": "Encyclopedia.com",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Hearst bought the ailing Journal for $180,000 in 1895 and tried to buy the World's Sunday staff; in 1896 the Journal passed 150,000 at a penny, so Pulitzer cut his two-cent price in half; Arthur Brisbane drove the World past 600,000."
+    },
+    {
+      "id": "brit-hearst",
+      "title": "William Randolph Hearst",
+      "url": "https://www.britannica.com/money/William-Randolph-Hearst",
+      "publisher": "Encyclopaedia Britannica",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Hearst entered New York in 1895 by buying the unsuccessful Morning Journal, hired writers such as Stephen Crane, raided the World for staff, and cut the Journal's price to one cent."
+    },
+    {
+      "id": "ebsco-hearst",
+      "title": "William Randolph Hearst",
+      "url": "https://www.ebsco.com/research-starters/history/william-randolph-hearst",
+      "publisher": "EBSCO Research Starters",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 1887 Hearst took over the San Francisco Examiner; in New York he hired away the entire Sunday World staff, and when Pulitzer won them back with a raise, Hearst topped the offer the next day."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Hearst bought the Journal in 1895.",
+      "sourceIds": [
+        "enc-yellow"
+      ],
+      "asOf": "1895"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Historic battle from 1883 to 1931; logos are not shown.",
+    "Circulation figures are historical estimates.",
+    "No option involves inventing news; sensational coverage carries trust costs, as it did historically.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Hearst's New York Journal x1.05, Pulitzer's New York World x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1883",
+    "periodEnd": "1895",
+    "summary": "Pulitzer bought the World in 1883 and founded the Evening World in 1887; Hearst bought the Morning Journal in 1895 for $180,000.",
+    "rounds": {
+      "bb052s1-r1": {
+        "date": "1883",
+        "actual": "Pulitzer bought the New York World, which had been losing $40,000 a year, from Jay Gould for $346,000.",
+        "sourceIds": [
+          "nwe-pulitzer",
+          "ebsco-war"
+        ]
+      },
+      "bb052s1-r2": {
+        "date": "1887",
+        "actual": "Pulitzer founded the Evening World in 1887; Hearst took over the San Francisco Examiner that year.",
+        "sourceIds": [
+          "ebsco-war",
+          "ebsco-hearst"
+        ]
+      },
+      "bb052s1-r3": {
+        "date": "1895",
+        "actual": "Hearst bought the ailing Journal for $180,000 in 1895.",
+        "sourceIds": [
+          "enc-yellow",
+          "brit-hearst"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1883",
+        "event": "Pulitzer buys the World.",
+        "sourceIds": [
+          "nwe-pulitzer"
+        ]
+      },
+      {
+        "date": "1887",
+        "event": "Evening World.",
+        "sourceIds": [
+          "ebsco-war"
+        ]
+      },
+      {
+        "date": "1895",
+        "event": "Hearst buys the Journal.",
+        "sourceIds": [
+          "enc-yellow"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The leader built the playbook; the challenger bought a seat at the table.",
+      "sourceIds": [
+        "ebsco-war"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why did Pulitzer's approach work?",
+      "What does a rich challenger change?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1883 Pulitzer buys a money-losing New York paper. By 1895 it leads the city, and a rich young publisher from San Francisco wants in.",
+    "challenges": [
+      "Readers buy one paper a day on the street",
+      "Price wars cut margins",
+      "Sensational stories sell but cost trust"
+    ],
+    "opportunities": [
+      "Color printing and comics",
+      "Sunday editions",
+      "Advertisers chasing circulation"
+    ],
+    "companyNotes": {
+      "hearst-journal": [
+        "A family fortune to spend",
+        "Willing to pay any price for talent"
+      ],
+      "pulitzer-world": [
+        "The circulation leader",
+        "Invented many techniques Hearst copied"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a price war affects both companies",
+      "Describe the long-term cost of trading accuracy for attention",
+      "Explain why talent can be a competitive weapon"
+    ],
+    "vocabulary": {
+      "Circulation": "How many copies a paper sells.",
+      "Yellow journalism": "Sensational reporting that favors excitement over accuracy.",
+      "Newsboy": "A young street seller who bought papers wholesale to resell.",
+      "Sunday edition": "A larger weekend paper with features and color."
+    }
+  },
+  "skills": [
+    "Turnarounds",
+    "Market entry"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

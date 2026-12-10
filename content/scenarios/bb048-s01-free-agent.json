@@ -1,0 +1,1627 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb048-s01-free-agent",
+  "slug": "bb048-s01-free-agent",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB048",
+  "scenarioId": "BB048-S01",
+  "title": "Free Agent",
+  "subtitle": "2018: the contract ends and the artist chooses a new label.",
+  "industry": "Recorded music",
+  "era": "2018",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "taylor-swift",
+      "name": "Taylor Swift",
+      "tagline": "The artist and her own rights company, recording for Republic from 2018.",
+      "playable": true,
+      "color": "#7A4E9E",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 9200,
+        "trust": 7000,
+        "innovation": 6000,
+        "distribution": 8000,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "catalog-owner",
+      "name": "The Big Machine catalog",
+      "tagline": "Owner of Swift's first six masters: Big Machine, then Ithaca Holdings (2019), then Shamrock Capital (2020).",
+      "playable": true,
+      "color": "#3A3A3A",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 8000,
+        "innovation": 6000,
+        "distribution": 9200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other music",
+      "tagline": "Every other artist competing for listening time.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Devoted fans",
+      "weightBp": 5000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 6000
+    },
+    {
+      "id": "casual",
+      "name": "Casual listeners",
+      "weightBp": 3500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "licensing",
+      "name": "Film, TV and ad licensing",
+      "weightBp": 1500,
+      "referencePriceCents": 230,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3400000,
+      "target": 7200000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11400,
+      "target": 13600,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 9600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 7000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb048s1-r1",
+      "title": "The Offer",
+      "date": "2018",
+      "brief": "2018. Big Machine offers a new deal in which old albums can be earned back one at a time.",
+      "sideBriefs": {
+        "taylor-swift": "2018. Re-sign and earn back old albums, or leave?",
+        "catalog-owner": "2018. Your biggest artist's contract is ending."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb048s1-r1-tay-1",
+          "title": "Leave for a new label",
+          "text": "Own future masters.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "leave",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Old masters stay.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-tay-2",
+          "title": "Re-sign",
+          "text": "Earn albums back.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Years.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-tay-3",
+          "title": "Negotiate harder",
+          "text": "Better terms.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-tay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-cat-1",
+          "title": "Hold the masters",
+          "text": "Asset value.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hold",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lose the artist.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-cat-2",
+          "title": "Sweeten the offer",
+          "text": "Keep her.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-cat-3",
+          "title": "Promote the catalog",
+          "text": "Value.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r1-cat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb048s1-r2",
+      "title": "Republic",
+      "date": "November 2018",
+      "brief": "November 2018. Swift signs with Republic Records and owns her new masters.",
+      "sideBriefs": {
+        "taylor-swift": "2018. New label, new masters that belong to you.",
+        "catalog-owner": "2018. You keep six albums of hits."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb048s1-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb048s1-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb048s1-r2-tay-1",
+          "title": "Plan a new album",
+          "text": "Fresh music.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "album",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-tay-2",
+          "title": "Fan connection",
+          "text": "Loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-tay-3",
+          "title": "Global reach",
+          "text": "Universal's network.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "global",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-tay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-cat-1",
+          "title": "License the catalog",
+          "text": "Revenue.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "license",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-cat-2",
+          "title": "Maximize streams",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-cat-3",
+          "title": "Explore a sale",
+          "text": "Value.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sale",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r2-cat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb048s1-r3",
+      "title": "Six Albums",
+      "date": "2018",
+      "brief": "2018. Six albums, from the 2006 debut to 2017's Reputation, remain with Big Machine.",
+      "sideBriefs": {
+        "taylor-swift": "2018. Your old songs still earn money for someone else.",
+        "catalog-owner": "2018. A catalog worth about $140 million."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb048s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb048s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb048s1-r3-tay-1",
+          "title": "Study re-recording",
+          "text": "Contracts allow it later.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "study",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-tay-2",
+          "title": "Focus on new music",
+          "text": "Forward.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-tay-3",
+          "title": "Fan messaging",
+          "text": "Loyalty.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-tay-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "taylor-swift"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-cat-1",
+          "title": "Keep streaming",
+          "text": "Income.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-cat-2",
+          "title": "More licensing",
+          "text": "Revenue.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-cat-3",
+          "title": "Premium licensing",
+          "text": "Margin.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fewer deals.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        },
+        {
+          "id": "bb048s1-r3-cat-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "catalog-owner"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "taylor-swift-ads",
+      "label": "Runs a big campaign",
+      "headline": "Taylor Swift launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taylor-swift"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taylor-swift-launch",
+      "label": "Launches something new",
+      "headline": "Taylor Swift launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taylor-swift"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taylor-swift-reach",
+      "label": "Expands its reach",
+      "headline": "Taylor Swift expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taylor-swift"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taylor-swift-price",
+      "label": "Cuts prices",
+      "headline": "Taylor Swift cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taylor-swift"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "taylor-swift-cut",
+      "label": "Trims costs",
+      "headline": "Taylor Swift trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "taylor-swift"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "catalog-owner-ads",
+      "label": "Runs a big campaign",
+      "headline": "The Big Machine catalog launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "catalog-owner"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "catalog-owner-launch",
+      "label": "Launches something new",
+      "headline": "The Big Machine catalog launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "catalog-owner"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "catalog-owner-reach",
+      "label": "Expands its reach",
+      "headline": "The Big Machine catalog expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "catalog-owner"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "catalog-owner-price",
+      "label": "Cuts prices",
+      "headline": "The Big Machine catalog cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "catalog-owner"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "catalog-owner-cut",
+      "label": "Trims costs",
+      "headline": "The Big Machine catalog trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "catalog-owner"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Taylor Swift x1.50, The Big Machine catalog x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "taylor-swift": 15000,
+        "catalog-owner": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "variety-140",
+      "title": "Scooter Braun sells Taylor Swift's Big Machine masters",
+      "url": "https://news.yahoo.com/scooter-braun-sells-taylor-swift-200127092.html",
+      "publisher": "Variety (via Yahoo)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Ithaca bought Big Machine in June 2019 for just over $300 million; Swift's catalog, from her 2006 debut to 2017's Reputation, was believed to be worth about $140 million.",
+      "publishedDate": "2020-11-16"
+    },
+    {
+      "id": "globe-2018",
+      "title": "Taylor Swift buys back her masters",
+      "url": "https://www.bostonglobe.com/2025/05/30/business/taylor-swift-re-recording-taylors-version-letter/",
+      "publisher": "New York Times (via Boston Globe)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "In 2018 Swift signed with Universal Music Group and Republic Records; she had said Big Machine offered to let her earn back one old album for each new one she delivered; Shamrock had paid more than $300 million.",
+      "publishedDate": "2025-05-30"
+    },
+    {
+      "id": "mbw-bmlg",
+      "title": "Big Machine Label Group",
+      "url": "https://www.musicbusinessworldwide.com/companies/big-machine-label-group/",
+      "publisher": "Music Business Worldwide",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Big Machine Records, founded in 2004, released Swift's first six studio albums; Ithaca Holdings acquired Big Machine Label Group in June 2019 for a reported $300 million; Swift vowed to re-record."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Swift signed with Republic Records in 2018.",
+      "sourceIds": [
+        "globe-2018"
+      ],
+      "asOf": "2018"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "This campaign covers only business transactions and public statements; it takes no side in the personal dispute.",
+    "Logos are not shown; names are typeset.",
+    "Stream counts differ by source and date; see contested points.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Taylor Swift x1.50, The Big Machine catalog x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2018",
+    "periodEnd": "2018",
+    "summary": "Swift signed with Universal Music Group and Republic Records in 2018; she said Big Machine had offered to let her earn back one old album for each new one.",
+    "rounds": {
+      "bb048s1-r1": {
+        "date": "2018",
+        "actual": "Swift said Big Machine offered to let her earn back one old album for each new one she delivered; in 2018 she signed with Universal Music Group and Republic Records.",
+        "sourceIds": [
+          "globe-2018"
+        ]
+      },
+      "bb048s1-r2": {
+        "date": "November 2018",
+        "actual": "Swift left Big Machine in November 2018 and signed with Republic Records; Big Machine had released her first six albums.",
+        "sourceIds": [
+          "globe-2018",
+          "mbw-bmlg"
+        ]
+      },
+      "bb048s1-r3": {
+        "date": "2018",
+        "actual": "Swift's catalog, from her 2006 debut to 2017's Reputation, was believed to be worth about $140 million.",
+        "sourceIds": [
+          "variety-140"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2018-11",
+        "event": "Swift signs with Republic.",
+        "sourceIds": [
+          "globe-2018"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The artist left; the six albums stayed.",
+      "sourceIds": [
+        "globe-2018"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Who should own a recording: the artist or the label that paid for it?",
+      "Was leaving worth losing the old masters?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2018 Swift's Big Machine contract ends. Her first six albums' masters stay with Big Machine.",
+    "challenges": [
+      "Masters belong to whoever owns the contract",
+      "Fans and licensers choose which version to use",
+      "Catalog prices depend on future listening"
+    ],
+    "opportunities": [
+      "Re-recording songs the artist wrote",
+      "Fan loyalty",
+      "Touring and new albums"
+    ],
+    "companyNotes": {
+      "taylor-swift": [
+        "Wrote the songs",
+        "Fans follow her lead"
+      ],
+      "catalog-owner": [
+        "Owns the original recordings",
+        "Can sell or license them"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain the difference between owning a song and owning its recording",
+      "Describe how re-recording changed the value of a catalog",
+      "Explain how fan loyalty can shift market demand"
+    ],
+    "vocabulary": {
+      "Master": "The original recording of a song, usually owned by the label.",
+      "Re-recording": "A new recording of the same song, made by the artist.",
+      "Catalog": "A collection of older recordings that keeps earning money.",
+      "Sync license": "Permission to use a recording in film, TV or ads."
+    }
+  },
+  "skills": [
+    "Negotiation",
+    "Ownership"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

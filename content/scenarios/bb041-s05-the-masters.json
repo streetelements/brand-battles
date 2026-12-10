@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb041-s05-the-masters",
+  "slug": "bb041-s05-the-masters",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB041",
+  "scenarioId": "BB041-S05",
+  "title": "The Masters",
+  "subtitle": "2002 to 2022: bankruptcy, auctions and who ends up owning the music.",
+  "industry": "Recorded music",
+  "era": "2002-2022",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "death-row",
+      "name": "Death Row Records",
+      "tagline": "The Los Angeles label behind The Chronic and Doggystyle.",
+      "playable": true,
+      "color": "#8C1C13",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8000,
+        "distribution": 4000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "death-row-records/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "bad-boy",
+      "name": "Bad Boy Records",
+      "tagline": "Sean Combs's New York label, in partnership with Arista.",
+      "playable": true,
+      "color": "#B8860B",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8600,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8400,
+        "distribution": 6400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "bad-boy-records/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other labels",
+      "tagline": "Def Jam, Ruthless, Uptown and the major labels.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "core",
+      "name": "Core hip-hop fans",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "pop",
+      "name": "Pop and radio listeners",
+      "weightBp": 4000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "industry",
+      "name": "Retail and radio buyers",
+      "weightBp": 2000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 200,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1900000,
+      "target": 7600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10750,
+      "target": 12950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8700,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 8000,
+      "target": 9400,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb041s5-r1",
+      "title": "Leaving Arista",
+      "date": "2002",
+      "brief": "2002. Bad Boy's partnership with Arista ends. Combs keeps his roster and catalog.",
+      "sideBriefs": {
+        "death-row": "2002. Your distributor is gone and your label is shrinking.",
+        "bad-boy": "2002. You own your roster and catalog. Who distributes you now?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb041s5-r1-dea-1",
+          "title": "Small distributors",
+          "text": "Keep releasing.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "small",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Limited.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-dea-2",
+          "title": "Live on the catalog",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shrinking.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-dea-3",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-dea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-bad-1",
+          "title": "Sign with Universal",
+          "text": "About $10 million.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 400000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "universal",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Distribution.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-bad-2",
+          "title": "Stay independent",
+          "text": "Control.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-bad-3",
+          "title": "Shop to all majors",
+          "text": "Leverage.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r1-bad-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb041s5-r2",
+      "title": "Bankruptcy",
+      "date": "2005-2009",
+      "brief": "2005. Warner buys half of Bad Boy. 2006. Death Row files for bankruptcy.",
+      "sideBriefs": {
+        "death-row": "2006. Debts far exceed assets. The masters could be auctioned.",
+        "bad-boy": "2005. Warner offers about $30 million for half of Bad Boy."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb041s5-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb041s5-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb041s5-r2-dea-1",
+          "title": "File for bankruptcy",
+          "text": "Protection.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ch11",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loss of control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-dea-2",
+          "title": "Sell the catalog",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lose the legacy.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-dea-3",
+          "title": "Fight creditors",
+          "text": "Alternative history.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-dea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-bad-1",
+          "title": "Sell half to Warner",
+          "text": "About $30 million.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "warner",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Capital. Shared control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-bad-2",
+          "title": "Keep full ownership",
+          "text": "Control.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less capital.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-bad-3",
+          "title": "New artists",
+          "text": "Growth.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r2-bad-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb041s5-r3",
+      "title": "Snoop's Label",
+      "date": "February 2022",
+      "brief": "February 9, 2022. Snoop Dogg buys the Death Row Records brand.",
+      "sideBriefs": {
+        "death-row": "2022. The artist the label launched now owns its name.",
+        "bad-boy": "2022. Your rival has a new owner."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb041s5-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb041s5-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb041s5-r3-dea-1",
+          "title": "Relaunch the brand",
+          "text": "Snoop's vision.",
+          "tags": [
+            "marketing",
+            "brand",
+            "loyalty"
+          ],
+          "costCents": 750000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 700
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 600
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "relaunch",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fresh start.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-dea-2",
+          "title": "New releases",
+          "text": "Momentum.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-dea-3",
+          "title": "Honor the catalog",
+          "text": "Legacy.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-dea-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "death-row"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-bad-1",
+          "title": "Catalog",
+          "text": "Legacy.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-bad-2",
+          "title": "New partnerships",
+          "text": "Distribution.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-bad-3",
+          "title": "New artists",
+          "text": "Growth.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        },
+        {
+          "id": "bb041s5-r3-bad-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "bad-boy"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "death-row-ads",
+      "label": "Runs a big campaign",
+      "headline": "Death Row Records launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "death-row"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "death-row-launch",
+      "label": "Launches something new",
+      "headline": "Death Row Records launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "death-row"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "death-row-reach",
+      "label": "Expands its reach",
+      "headline": "Death Row Records expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "death-row"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "death-row-price",
+      "label": "Cuts prices",
+      "headline": "Death Row Records cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "death-row"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "death-row-cut",
+      "label": "Trims costs",
+      "headline": "Death Row Records trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "death-row"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "bad-boy-ads",
+      "label": "Runs a big campaign",
+      "headline": "Bad Boy Records launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "bad-boy"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "bad-boy-launch",
+      "label": "Launches something new",
+      "headline": "Bad Boy Records launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "bad-boy"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "bad-boy-reach",
+      "label": "Expands its reach",
+      "headline": "Bad Boy Records expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "bad-boy"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "bad-boy-price",
+      "label": "Cuts prices",
+      "headline": "Bad Boy Records cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "bad-boy"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "bad-boy-cut",
+      "label": "Trims costs",
+      "headline": "Bad Boy Records trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "bad-boy"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Death Row Records x1.50, Bad Boy Records x1.80), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 16500,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "death-row": 15000,
+        "bad-boy": 18000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-dr",
+      "title": "Death Row Records",
+      "url": "https://en.wikipedia.org/wiki/Death_Row_Records",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Founded in 1991 by The D.O.C., Suge Knight, Dr. Dre and Dick Griffey; Interscope financed and distributed it in a 1992 $10 million deal; The Chronic came out December 15, 1992, and Doggystyle November 23, 1993; bankrupt in 2006, it was auctioned for $18 million on January 15, 2009."
+    },
+    {
+      "id": "pollstar-bb",
+      "title": "WMG's Bad Boy",
+      "url": "https://news.pollstar.com/2005/04/20/wmgs-bad-boy",
+      "publisher": "Pollstar",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Combs formed Bad Boy as a 50/50 venture with Arista; he left with 100% of the roster in 2002 and signed with Universal; in 2005 Warner Music Group took 50% of Bad Boy in a deal reportedly worth $30 million.",
+      "publishedDate": "2005-04-20"
+    },
+    {
+      "id": "fox-bb",
+      "title": "P. Diddy, Warner Music ink joint venture",
+      "url": "https://www.foxnews.com/story/p-diddy-warner-music-ink-joint-venture",
+      "publisher": "Associated Press (via Fox News)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "The Arista partnership ended in 2002 with Combs keeping his roster and catalog rights; he then signed a Universal distribution deal for about $10 million.",
+      "publishedDate": "2005-04"
+    },
+    {
+      "id": "cnw-dr",
+      "title": "Death Row Records bankruptcy",
+      "url": "https://www.celebritynetworth.com/articles/music-news/death-row-records-bankruptcy/",
+      "publisher": "Celebrity Net Worth",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Death Row declared bankruptcy in April 2006 with debts listed as high as $137.4 million against $4.4 million in assets."
+    },
+    {
+      "id": "pbs-snoop",
+      "title": "Snoop Dogg takes over Death Row Records brand as owner",
+      "url": "https://www.pbs.org/newshour/arts/snoop-dogg-takes-over-death-row-records-brand-as-owner",
+      "publisher": "Associated Press (via PBS NewsHour)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Snoop Dogg acquired the Death Row Records brand from MNRK Music Group, controlled by a Blackstone fund.",
+      "publishedDate": "2022-02-09"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Snoop Dogg bought the Death Row brand on February 9, 2022.",
+      "sourceIds": [
+        "pbs-snoop"
+      ],
+      "asOf": "2022"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "The violence around this rivalry, including the killings of Tupac Shakur in 1996 and the Notorious B.I.G. in 1997, appears only as sourced historical fact. No option in this campaign involves violence or crime, and these events do not change gameplay.",
+    "The campaign covers the labels as businesses from 1991 to 2022; later legal cases involving people in this story are outside its scope.",
+    "Sales and revenue figures come from press reports and are estimates.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Death Row Records x1.50, Bad Boy Records x1.80) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2002",
+    "periodEnd": "2022",
+    "summary": "Combs left Arista with his catalog and later sold half of Bad Boy to Warner; Death Row went bankrupt and was auctioned; in 2022 Snoop Dogg bought the Death Row brand.",
+    "rounds": {
+      "bb041s5-r1": {
+        "date": "2002",
+        "actual": "Bad Boy's partnership with Arista ended in 2002, with Combs keeping his roster and catalog rights; he then signed a Universal distribution deal for about $10 million.",
+        "sourceIds": [
+          "fox-bb",
+          "pollstar-bb"
+        ]
+      },
+      "bb041s5-r2": {
+        "date": "2005-2009",
+        "actual": "Warner Music Group took 50% of Bad Boy in 2005 in a deal reportedly worth $30 million. Death Row filed for bankruptcy in 2006 and was auctioned to WIDEawake Entertainment for $18 million on January 15, 2009.",
+        "sourceIds": [
+          "pollstar-bb",
+          "wiki-dr",
+          "cnw-dr"
+        ]
+      },
+      "bb041s5-r3": {
+        "date": "February 2022",
+        "actual": "Snoop Dogg acquired the Death Row Records brand from MNRK Music Group, controlled by a Blackstone fund, on February 9, 2022.",
+        "sourceIds": [
+          "pbs-snoop"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2002",
+        "event": "Bad Boy leaves Arista with its catalog.",
+        "sourceIds": [
+          "fox-bb"
+        ]
+      },
+      {
+        "date": "2005",
+        "event": "Warner buys half of Bad Boy.",
+        "sourceIds": [
+          "pollstar-bb"
+        ]
+      },
+      {
+        "date": "2009-01-15",
+        "event": "Death Row auctioned.",
+        "sourceIds": [
+          "wiki-dr"
+        ]
+      },
+      {
+        "date": "2022-02-09",
+        "event": "Snoop Dogg buys Death Row.",
+        "sourceIds": [
+          "pbs-snoop"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "The label that owned its catalog kept its value; the one that lost control was auctioned, then bought back by its own artist.",
+      "sourceIds": [
+        "pollstar-bb",
+        "wiki-dr",
+        "pbs-snoop"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why are master recordings so valuable?",
+      "What does it mean that an artist bought his first label?"
+    ]
+  },
+  "briefing": {
+    "situation": "By 2002 the 1990s boom is over. Both labels' futures depend on who controls their catalogs.",
+    "challenges": [
+      "Distributors decide what reaches stores",
+      "Political pressure on explicit lyrics",
+      "Labels depend on a few star artists"
+    ],
+    "opportunities": [
+      "Hip-hop moving into the pop mainstream",
+      "Soundtracks and radio",
+      "Owning master recordings"
+    ],
+    "companyNotes": {
+      "death-row": [
+        "Built on star producers and artists",
+        "Distributed by Interscope"
+      ],
+      "bad-boy": [
+        "A producer-run label inside a major's system",
+        "Hit singles and radio"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how distribution and ownership shape a label's power",
+      "Describe why depending on a few stars is risky",
+      "Explain why owning masters matters"
+    ],
+    "vocabulary": {
+      "Distribution deal": "An agreement for a larger company to manufacture, ship and sell a label's records.",
+      "Master recording": "The original recording that a label usually owns.",
+      "Joint venture": "Two companies sharing ownership of a business.",
+      "Catalog": "A label's collection of past recordings, which keeps earning money."
+    }
+  },
+  "skills": [
+    "Asset value",
+    "Ownership"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Legacy",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "legacy",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Stabilized",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "stabilize",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": -100000
+          }
+        ]
+      },
+      {
+        "note": "Catalog",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "catalog",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Catalog sales",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "catalog2",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Peace",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "peace",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Life After Death",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "lad",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Tribute",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "tribute",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "No Way Out",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "nwo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

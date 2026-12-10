@@ -1,0 +1,1612 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb053-s01-indianapolis",
+  "slug": "bb053-s01-indianapolis",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB053",
+  "scenarioId": "BB053-S01",
+  "title": "Indianapolis",
+  "subtitle": "2005: six cars start the U.S. Grand Prix.",
+  "industry": "Motorsport",
+  "era": "2005-2012",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "formula-one",
+      "name": "Formula 1",
+      "tagline": "The global series trying to win over the United States.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 20000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1200000,
+        "capacity": 60000,
+        "awareness": 5200,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9000,
+        "distribution": 4000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "formula-one/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "nascar",
+      "name": "NASCAR",
+      "tagline": "America's stock car series.",
+      "playable": true,
+      "color": "#1C1C1C",
+      "initial": {
+        "cashCents": 24000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1400000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8800,
+        "innovation": 6000,
+        "distribution": 9400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "nascar/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other motorsport",
+      "tagline": "IndyCar and other series.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "core",
+      "name": "Longtime race fans",
+      "weightBp": 4500,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "new",
+      "name": "New and younger fans",
+      "weightBp": 3500,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "sponsors",
+      "name": "Sponsors",
+      "weightBp": 2000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 250,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1900000,
+      "target": 6600000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10700,
+      "target": 12750,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 9000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb053s1-r1",
+      "title": "The Tires",
+      "date": "June 2005",
+      "brief": "June 2005. Michelin says its tires aren't safe for Indianapolis's final corner.",
+      "sideBriefs": {
+        "formula-one": "2005. Fourteen cars may not race.",
+        "nascar": "2005. Your fans are watching F1 struggle."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb053s1-r1-for-1",
+          "title": "Find a compromise",
+          "text": "Fix the corner.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "compromise",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Rules dispute.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-for-2",
+          "title": "Race anyway",
+          "text": "Six cars.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fan anger.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-for-3",
+          "title": "Explain to fans",
+          "text": "Trust.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-for-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-nas-1",
+          "title": "Stay focused",
+          "text": "Your season.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "focus",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-nas-2",
+          "title": "Promote your racing",
+          "text": "Contrast.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-nas-3",
+          "title": "Grow TV",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r1-nas-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb053s1-r2",
+      "title": "Six Cars",
+      "date": "June 19, 2005",
+      "brief": "June 19, 2005. All 14 Michelin cars pull into the pits after the formation lap. Six cars race.",
+      "sideBriefs": {
+        "formula-one": "2005. The crowd is booing.",
+        "nascar": "2005. A gift to your brand."
+      },
+      "quietWeight": 0,
+      "events": [
+        {
+          "id": "bb053s1-r2-hist",
+          "headline": "Six-car race",
+          "body": "Historical: only six cars started the 2005 U.S. Grand Prix.",
+          "weight": 10000,
+          "requirements": [],
+          "effects": [],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb053s1-r2-for-1",
+          "title": "Refund and apologize",
+          "text": "Trust.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -300000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "refund",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-for-2",
+          "title": "Say nothing",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reputation.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-for-3",
+          "title": "Leave the U.S.",
+          "text": "Save.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lose the market.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-for-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-nas-1",
+          "title": "Promote real racing",
+          "text": "Contrast.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "contrast",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-nas-2",
+          "title": "Stay classy",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-nas-3",
+          "title": "More markets",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r2-nas-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb053s1-r3",
+      "title": "Austin",
+      "date": "2012",
+      "brief": "2012. F1 returns to the U.S. at a new Austin track built for it.",
+      "sideBriefs": {
+        "formula-one": "2012. A purpose-built American home.",
+        "nascar": "2012. F1 is back."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb053s1-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb053s1-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb053s1-r3-for-1",
+          "title": "Race in Austin",
+          "text": "New track.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "austin",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-for-2",
+          "title": "Skip the U.S.",
+          "text": "Safe.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Small.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-for-3",
+          "title": "Market heavily",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-for-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "formula-one"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-nas-1",
+          "title": "Your fans",
+          "text": "Loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-nas-2",
+          "title": "Young fans",
+          "text": "Reach.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "young",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-nas-3",
+          "title": "Cheaper tickets",
+          "text": "Attendance.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        },
+        {
+          "id": "bb053s1-r3-nas-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "nascar"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "formula-one-ads",
+      "label": "Runs a big campaign",
+      "headline": "Formula 1 launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "formula-one"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "formula-one-launch",
+      "label": "Launches something new",
+      "headline": "Formula 1 launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "formula-one"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "formula-one-reach",
+      "label": "Expands its reach",
+      "headline": "Formula 1 expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "formula-one"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "formula-one-price",
+      "label": "Cuts prices",
+      "headline": "Formula 1 cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "formula-one"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "formula-one-cut",
+      "label": "Trims costs",
+      "headline": "Formula 1 trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "formula-one"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "nascar-ads",
+      "label": "Runs a big campaign",
+      "headline": "NASCAR launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nascar"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nascar-launch",
+      "label": "Launches something new",
+      "headline": "NASCAR launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nascar"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nascar-reach",
+      "label": "Expands its reach",
+      "headline": "NASCAR expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nascar"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nascar-price",
+      "label": "Cuts prices",
+      "headline": "NASCAR cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nascar"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "nascar-cut",
+      "label": "Trims costs",
+      "headline": "NASCAR trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "nascar"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Formula 1 x1.50, NASCAR x1.50), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 15000,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "formula-one": 15000,
+        "nascar": 15000
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "news24-2005",
+      "title": "Remembering the 2005 US Grand Prix",
+      "url": "https://www.news24.com/sport/motorsport/formula-one/this-is-crazy-remembering-the-2005-us-grand-prix-the-biggest-farce-in-f1-history-20221019",
+      "publisher": "News24",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "On June 19, 2005, only six cars lined up for the U.S. Grand Prix at Indianapolis because the final corner put too much stress on Michelin's tires.",
+      "publishedDate": "2022-10-19"
+    },
+    {
+      "id": "williams-usa",
+      "title": "A beginner's guide to Formula 1 in the USA",
+      "url": "https://www.williamsf1.com/articles/c7c4107e-7c79-4faa-a0d5-d658f931bea3/a-beginners-guide-to-formula-1-in-the-usa",
+      "publisher": "Williams Racing",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "The 14 Michelin cars withdrew after the formation lap amid booing, an incident that ruined the sport's reputation in the U.S.; Austin later built a new track with F1 in mind instead of racing in the shadow of NASCAR and IndyCar.",
+      "publishedDate": "2023"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Only six cars started the 2005 U.S. Grand Prix.",
+      "sourceIds": [
+        "news24-2005"
+      ],
+      "asOf": "2005"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Viewer and rights figures are press reports; deal terms are often undisclosed.",
+    "The battle covers the U.S. market.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Formula 1 x1.50, NASCAR x1.50) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2005",
+    "periodEnd": "2012",
+    "summary": "Only six cars started the June 19, 2005, U.S. Grand Prix after Michelin teams withdrew; F1 later returned with a purpose-built track in Austin.",
+    "rounds": {
+      "bb053s1-r1": {
+        "date": "June 2005",
+        "actual": "Michelin's tires could not safely handle the final corner at Indianapolis in June 2005.",
+        "sourceIds": [
+          "news24-2005"
+        ]
+      },
+      "bb053s1-r2": {
+        "date": "June 19, 2005",
+        "actual": "The 14 Michelin cars withdrew after the formation lap amid booing, leaving six cars; the incident ruined F1's reputation in the U.S.",
+        "sourceIds": [
+          "williams-usa",
+          "news24-2005"
+        ]
+      },
+      "bb053s1-r3": {
+        "date": "2012",
+        "actual": "Austin built a new track with F1 in mind rather than racing in the shadow of NASCAR and IndyCar.",
+        "sourceIds": [
+          "williams-usa"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2005-06-19",
+        "event": "Six-car U.S. Grand Prix.",
+        "sourceIds": [
+          "news24-2005"
+        ]
+      },
+      {
+        "date": "2012",
+        "event": "Austin.",
+        "sourceIds": [
+          "williams-usa"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "F1 damaged its U.S. reputation, then started over in Texas.",
+      "sourceIds": [
+        "williams-usa"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "How should a sport handle a safety crisis on race day?",
+      "Can a brand recover from a public embarrassment?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2005 Formula 1 races at Indianapolis. NASCAR is America's motorsport.",
+    "challenges": [
+      "Fans follow drivers they know",
+      "TV rights pay the bills",
+      "Races are expensive to stage"
+    ],
+    "opportunities": [
+      "Streaming documentaries",
+      "Street races in big cities",
+      "Bigger media deals"
+    ],
+    "companyNotes": {
+      "formula-one": [
+        "Global glamour",
+        "Few U.S. races and drivers"
+      ],
+      "nascar": [
+        "Deep American roots",
+        "Many races on U.S. TV every year"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how storytelling can grow a sport's audience",
+      "Compare media-rights strategies",
+      "Describe how a challenger enters a market a leader dominates"
+    ],
+    "vocabulary": {
+      "Grand Prix": "A Formula 1 race.",
+      "Street circuit": "A race track laid out on city streets.",
+      "Media rights": "Payments from broadcasters to air races.",
+      "Promoter": "The company that stages a race and sells tickets."
+    }
+  },
+  "skills": [
+    "Crisis management",
+    "Reputation"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public"
+}

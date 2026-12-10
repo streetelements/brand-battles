@@ -1,0 +1,1802 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb042-s02-nitro",
+  "slug": "bb042-s02-nitro",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB042",
+  "scenarioId": "BB042-S02",
+  "title": "Nitro",
+  "subtitle": "1995 to 1996: head-to-head on Monday nights.",
+  "industry": "Professional wrestling and TV",
+  "era": "1995-1996",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "wwf",
+      "name": "WWF",
+      "tagline": "Vince McMahon's World Wrestling Federation, later WWE.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8400,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "wwe/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "wcw",
+      "name": "WCW",
+      "tagline": "Ted Turner's World Championship Wrestling.",
+      "playable": true,
+      "color": "#1C3F94",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7800,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8400,
+        "distribution": 7600,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "world-championship-wrestling/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other promotions",
+      "tagline": "ECW and regional promotions.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "fans",
+      "name": "Core wrestling fans",
+      "weightBp": 4000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 10000
+    },
+    {
+      "id": "tv",
+      "name": "Casual TV viewers",
+      "weightBp": 4000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "ppv",
+      "name": "Pay-per-view buyers",
+      "weightBp": 2000,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 350,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1800000,
+      "target": 5100000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10700,
+      "target": 11950,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8600,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 8400,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb042s2-r1",
+      "title": "The Mall of America",
+      "date": "September 4, 1995",
+      "brief": "September 4, 1995. WCW Monday Nitro debuts live on TNT from the Mall of America.",
+      "sideBriefs": {
+        "wwf": "1995. Your Monday show now has a live competitor.",
+        "wcw": "1995. Live every week, head-to-head with Raw."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb042s2-r1-wwf-1",
+          "title": "Keep taping Raw",
+          "text": "Efficient.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "taped",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Stale.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wwf-2",
+          "title": "Go live",
+          "text": "Match them.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wwf-3",
+          "title": "Promote harder",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wwf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wcw-1",
+          "title": "Launch Nitro live",
+          "text": "Head-to-head.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "nitro",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Ratings war.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wcw-2",
+          "title": "Different night",
+          "text": "Avoid the fight.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wcw-3",
+          "title": "Give away Raw results",
+          "text": "Spoil taped shows.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "spoil",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Aggressive.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r1-wcw-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb042s2-r2",
+      "title": "The Lead",
+      "date": "June 1996",
+      "brief": "June 10, 1996. Nitro beats Raw in the ratings.",
+      "sideBriefs": {
+        "wwf": "1996. You're losing Monday nights.",
+        "wcw": "1996. You're winning. Raid more talent?"
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb042s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb042s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb042s2-r2-wwf-1",
+          "title": "New characters",
+          "text": "Younger stars.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "young",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Future.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wwf-2",
+          "title": "Loyal talent",
+          "text": "Contracts.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wwf-3",
+          "title": "Cut costs",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Weaker.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wwf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wcw-1",
+          "title": "Sign WWF stars",
+          "text": "Raid the roster.",
+          "tags": [
+            "marketing",
+            "innovation",
+            "brand"
+          ],
+          "costCents": 1500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 600
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": -500000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "raid",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Ratings. Payroll.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wcw-2",
+          "title": "Develop talent",
+          "text": "Future.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slow.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wcw-3",
+          "title": "Promote",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r2-wcw-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb042s2-r3",
+      "title": "The nWo",
+      "date": "July 1996",
+      "brief": "July 7, 1996. At Bash at the Beach, Hulk Hogan joins the New World Order.",
+      "sideBriefs": {
+        "wwf": "1996. WCW's storyline has fans talking.",
+        "wcw": "1996. Your biggest star turns villain. Fans are hooked."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb042s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb042s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb042s2-r3-wwf-1",
+          "title": "Edgier stories",
+          "text": "Change tone.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "edgy",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wwf-2",
+          "title": "Family-friendly",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Behind.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wwf-3",
+          "title": "International",
+          "text": "New markets.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wwf-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wwf"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wcw-1",
+          "title": "Run the nWo storyline",
+          "text": "Big swing.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 400
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "nwo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Ratings.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wcw-2",
+          "title": "Classic booking",
+          "text": "Safe.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less buzz.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wcw-3",
+          "title": "Merch",
+          "text": "nWo shirts.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        },
+        {
+          "id": "bb042s2-r3-wcw-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "wcw"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "wwf-ads",
+      "label": "Runs a big campaign",
+      "headline": "WWF launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wwf"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wwf-launch",
+      "label": "Launches something new",
+      "headline": "WWF launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wwf"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wwf-reach",
+      "label": "Expands its reach",
+      "headline": "WWF expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wwf"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wwf-price",
+      "label": "Cuts prices",
+      "headline": "WWF cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wwf"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wwf-cut",
+      "label": "Trims costs",
+      "headline": "WWF trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wwf"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "wcw-ads",
+      "label": "Runs a big campaign",
+      "headline": "WCW launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wcw"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wcw-launch",
+      "label": "Launches something new",
+      "headline": "WCW launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wcw"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wcw-reach",
+      "label": "Expands its reach",
+      "headline": "WCW expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wcw"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wcw-price",
+      "label": "Cuts prices",
+      "headline": "WCW cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wcw"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "wcw-cut",
+      "label": "Trims costs",
+      "headline": "WCW trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "wcw"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (WWF x1.80, WCW x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "wwf": 18000,
+        "wcw": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wwe-wcwhist",
+      "title": "The History of WCW",
+      "url": "https://www.wwe.com/classics/wcw/history-of-wcw",
+      "publisher": "WWE",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 1988, with Crockett's company in financial trouble, Turner bought it and formed what became WCW; Nitro debuted live from the Mall of America on September 4, 1995; at Bash at the Beach on July 7, 1996, Hulk Hogan joined Hall and Nash; Goldberg began a long undefeated streak."
+    },
+    {
+      "id": "wiki-raw",
+      "title": "WWE Raw",
+      "url": "https://en.wikipedia.org/wiki/WWE_Raw",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Raw debuted January 11, 1993, on the USA Network, replacing Prime Time Wrestling; the WWF taped weeks of Raw at a time in 1993; WCW's Nitro, live each week on TNT, began September 4, 1995."
+    },
+    {
+      "id": "wiki-nitro",
+      "title": "WCW Monday Nitro",
+      "url": "https://en.wikipedia.org/wiki/WCW_Monday_Nitro",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Created by Eric Bischoff and Ted Turner, Nitro ran from September 4, 1995, to March 26, 2001; from June 1996 it beat Raw in the ratings for 83 straight weeks, forcing McMahon to usher in the more adult 'Attitude Era'; in April 1998 Raw won again; TNT canceled the show in March 2001."
+    },
+    {
+      "id": "complex-nitro",
+      "title": "WCW Nitro's craziest moments",
+      "url": "https://www.complex.com/sports/a/thomas-golianopoulos/wcw-nitro-craziest-moments",
+      "publisher": "Complex",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Nitro passed Raw in the ratings on June 10, 1996, and stayed ahead for 83 weeks until April 13, 1998."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Nitro debuted September 4, 1995.",
+      "sourceIds": [
+        "wiki-nitro"
+      ],
+      "asOf": "1995"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Wrestling outcomes are scripted; the business competition was real. This campaign covers the business.",
+    "Ratings figures are reported differently by different sources (83 or 84 weeks).",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (WWF x1.80, WCW x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1995",
+    "periodEnd": "1996",
+    "summary": "Nitro debuted live opposite Raw; it took the ratings lead in June 1996; Hogan joined the nWo.",
+    "rounds": {
+      "bb042s2-r1": {
+        "date": "September 4, 1995",
+        "actual": "Created by Eric Bischoff and Ted Turner, Nitro debuted live on TNT from the Mall of America on September 4, 1995; Raw was often taped weeks in advance.",
+        "sourceIds": [
+          "wiki-nitro",
+          "wwe-wcwhist",
+          "wiki-raw"
+        ]
+      },
+      "bb042s2-r2": {
+        "date": "June 1996",
+        "actual": "Nitro passed Raw in the ratings on June 10, 1996, beginning a long streak.",
+        "sourceIds": [
+          "complex-nitro",
+          "wiki-nitro"
+        ]
+      },
+      "bb042s2-r3": {
+        "date": "July 1996",
+        "actual": "At Bash at the Beach on July 7, 1996, Hulk Hogan joined Scott Hall and Kevin Nash, forming the New World Order.",
+        "sourceIds": [
+          "wwe-wcwhist"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1995-09-04",
+        "event": "Nitro debuts.",
+        "sourceIds": [
+          "wiki-nitro"
+        ]
+      },
+      {
+        "date": "1996-06-10",
+        "event": "Nitro takes the lead.",
+        "sourceIds": [
+          "complex-nitro"
+        ]
+      },
+      {
+        "date": "1996-07-07",
+        "event": "nWo.",
+        "sourceIds": [
+          "wwe-wcwhist"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "A live show and a raided roster put WCW on top.",
+      "sourceIds": [
+        "wiki-nitro"
+      ]
+    },
+    "contested": [
+      "Sources count the ratings streak as 83 or 84 weeks."
+    ],
+    "discussion": [
+      "Why did live TV matter?",
+      "Can you win by hiring your rival's stars?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 1995 Turner gives WCW a live Monday night show on TNT, opposite Raw.",
+    "challenges": [
+      "Stars can jump to the rival",
+      "TV time slots decide reach",
+      "Storylines go stale"
+    ],
+    "opportunities": [
+      "Live weekly TV",
+      "Pay-per-view",
+      "Merchandise and licensing"
+    ],
+    "companyNotes": {
+      "wwf": [
+        "A family-run promotion",
+        "Lives on wrestling income"
+      ],
+      "wcw": [
+        "Owned by a media company",
+        "Deep pockets, corporate oversight"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain head-to-head competition on TV",
+      "Describe why talent raids work only for a while",
+      "Explain how a weaker rival can buy a fallen one cheaply"
+    ],
+    "vocabulary": {
+      "Ratings": "Estimates of how many households watched a show.",
+      "Pay-per-view": "Events viewers pay for individually.",
+      "Head-to-head": "Two shows airing at the same time, competing for viewers.",
+      "Brand": "A promotion's identity and the shows that carry it."
+    }
+  },
+  "skills": [
+    "Head-to-head competition",
+    "Talent raids"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Sold slot",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "sold",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "cashCents",
+            "value": 200000
+          }
+        ]
+      },
+      {
+        "note": "Syndication",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "synd",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Big events",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "events",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Raw",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "raw",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "New stars",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "newstars",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "TBS",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "tbs",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "WCW",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "wcw",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Hogan",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hogan",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      }
+    ]
+  }
+}

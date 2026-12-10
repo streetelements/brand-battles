@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb045-s02-a-second-gate",
+  "slug": "bb045-s02-a-second-gate",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB045",
+  "scenarioId": "BB045-S02",
+  "title": "A Second Gate",
+  "subtitle": "1990s: Universal plans a resort and opens Islands of Adventure.",
+  "industry": "Theme parks",
+  "era": "1991-1999",
+  "jurisdiction": "United States (Orlando)",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "disney-parks",
+      "name": "Walt Disney World",
+      "tagline": "Disney's Florida resort.",
+      "playable": true,
+      "color": "#1A3A8A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9600,
+        "loyalty": 6200,
+        "trust": 8800,
+        "innovation": 6000,
+        "distribution": 9600,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "universal-parks",
+      "name": "Universal Orlando",
+      "tagline": "Universal's Florida resort, owned by Comcast from 2011.",
+      "playable": true,
+      "color": "#0B4F6C",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 7400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 4200,
+        "risk": 5000
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other Orlando attractions",
+      "tagline": "SeaWorld, Legoland and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families",
+      "weightBp": 5000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "teens",
+      "name": "Teens and thrill seekers",
+      "weightBp": 2500,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "fans",
+      "name": "Franchise fans",
+      "weightBp": 2500,
+      "referencePriceCents": 220,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -50,
+      "target": 300,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 1200000,
+      "target": 5900000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 10450,
+      "target": 12250,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb045s2-r1",
+      "title": "A Partner",
+      "date": "1990s",
+      "brief": "1990s. Universal forms a joint venture with Blackstone to build a destination resort.",
+      "sideBriefs": {
+        "disney-parks": "1990s. Universal wants to keep guests for days.",
+        "universal-parks": "1990s. One park is a day trip. You need a resort."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb045s2-r1-dis-1",
+          "title": "More resort hotels",
+          "text": "Keep guests.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "hotels",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-dis-2",
+          "title": "Guest service",
+          "text": "Loyalty.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-dis-3",
+          "title": "Multi-day tickets",
+          "text": "Lock in days.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "multiday",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-dis-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-uni-1",
+          "title": "Partner with Blackstone",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "blackstone",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Shared control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-uni-2",
+          "title": "Grow slowly",
+          "text": "Single park.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-uni-3",
+          "title": "Hotels",
+          "text": "Stays.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r1-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb045s2-r2",
+      "title": "Licensed Worlds",
+      "date": "Late 1990s",
+      "brief": "Late 1990s. Universal plans a park built on Dr. Seuss, Marvel heroes and its own Jurassic Park.",
+      "sideBriefs": {
+        "disney-parks": "1990s. Universal is licensing characters you don't own.",
+        "universal-parks": "1990s. You don't own Mickey. You can rent other famous worlds."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb045s2-r2-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb045s2-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb045s2-r2-dis-1",
+          "title": "New Disney lands",
+          "text": "Your characters.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "lands",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-dis-2",
+          "title": "Classic parks",
+          "text": "Steady.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Calm.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-dis-3",
+          "title": "Hotels",
+          "text": "Stays.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-dis-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-uni-1",
+          "title": "License famous worlds",
+          "text": "Seuss and Marvel, plus Jurassic Park.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "license",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Appeal. Royalties.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-uni-2",
+          "title": "Original themes",
+          "text": "Own it.",
+          "tags": [
+            "innovation"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 900
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less pull.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-uni-3",
+          "title": "Smaller park",
+          "text": "Cheaper.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less impact.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r2-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb045s2-r3",
+      "title": "Islands of Adventure",
+      "date": "May 1999",
+      "brief": "May 28, 1999. Islands of Adventure and CityWalk open, turning Universal into a resort.",
+      "sideBriefs": {
+        "disney-parks": "1999. Universal has two parks now.",
+        "universal-parks": "1999. Two parks, an entertainment district, rave reviews."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb045s2-r3-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb045s2-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb045s2-r3-dis-1",
+          "title": "Defend length of stay",
+          "text": "Packages.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Loyalty.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-dis-2",
+          "title": "Discounts",
+          "text": "Value.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-dis-3",
+          "title": "Brand",
+          "text": "Awareness.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-dis-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "disney-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-uni-1",
+          "title": "Open Islands of Adventure",
+          "text": "Second gate.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 400
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ioa",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Resort.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-uni-2",
+          "title": "Promote thrills",
+          "text": "Teens.",
+          "tags": [
+            "marketing"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Awareness.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-uni-3",
+          "title": "Resort packages",
+          "text": "Stays.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Reach.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        },
+        {
+          "id": "bb045s2-r3-uni-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "universal-parks"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "disney-parks-ads",
+      "label": "Runs a big campaign",
+      "headline": "Walt Disney World launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "disney-parks"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "disney-parks-launch",
+      "label": "Launches something new",
+      "headline": "Walt Disney World launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "disney-parks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "disney-parks-reach",
+      "label": "Expands its reach",
+      "headline": "Walt Disney World expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "disney-parks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "disney-parks-price",
+      "label": "Cuts prices",
+      "headline": "Walt Disney World cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "disney-parks"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "disney-parks-cut",
+      "label": "Trims costs",
+      "headline": "Walt Disney World trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "disney-parks"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "universal-parks-ads",
+      "label": "Runs a big campaign",
+      "headline": "Universal Orlando launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "universal-parks"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "universal-parks-launch",
+      "label": "Launches something new",
+      "headline": "Universal Orlando launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "universal-parks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "universal-parks-reach",
+      "label": "Expands its reach",
+      "headline": "Universal Orlando expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "universal-parks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "universal-parks-price",
+      "label": "Cuts prices",
+      "headline": "Universal Orlando cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "universal-parks"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "universal-parks-cut",
+      "label": "Trims costs",
+      "headline": "Universal Orlando trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "universal-parks"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Walt Disney World x2.10, Universal Orlando x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "disney-parks": 21000,
+        "universal-parks": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "wiki-uor",
+      "title": "Universal Orlando",
+      "url": "https://en.wikipedia.org/wiki/Universal_Orlando",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "After Universal Studios Florida opened on June 7, 1990, Universal formed a joint venture with Blackstone and planned an expansion into a multi-day destination resort; Islands of Adventure opened May 28, 1999."
+    },
+    {
+      "id": "wiki-ioa",
+      "title": "Universal Islands of Adventure",
+      "url": "https://en.wikipedia.org/wiki/Universal_Islands_of_Adventure",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Islands of Adventure opened May 28, 1999, with CityWalk, converting Universal Studios Florida into a resort meant to compete with Walt Disney World; the Harry Potter area added in 2010 was Universal's largest investment since 1990 and notably increased attendance."
+    },
+    {
+      "id": "tpi-ioa",
+      "title": "A short history of Universal's Islands of Adventure",
+      "url": "https://www.themeparkinsider.com/flume/201308/3637/",
+      "publisher": "Theme Park Insider",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Islands of Adventure opened to rave reviews in 1999; Universal later won the Harry Potter theme park rights for a June 2010 debut.",
+      "publishedDate": "2013-08"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Islands of Adventure opened May 28, 1999.",
+      "sourceIds": [
+        "wiki-ioa"
+      ],
+      "asOf": "1999"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Logos are not shown for this campaign; resort names are typeset.",
+    "Attendance and spending figures are estimates from industry reports and company filings.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Walt Disney World x2.10, Universal Orlando x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "1991",
+    "periodEnd": "1999",
+    "summary": "Universal formed a joint venture with Blackstone and opened Islands of Adventure and CityWalk in 1999, becoming a resort.",
+    "rounds": {
+      "bb045s2-r1": {
+        "date": "1990s",
+        "actual": "After Universal Studios Florida opened in 1990, Universal formed a joint venture with Blackstone and planned an expansion that would turn the single park into a multi-day destination resort.",
+        "sourceIds": [
+          "wiki-uor"
+        ]
+      },
+      "bb045s2-r2": {
+        "date": "Late 1990s",
+        "actual": "Islands of Adventure opened with themed islands including Seuss Landing, Jurassic Park and Marvel Super Hero Island.",
+        "sourceIds": [
+          "wiki-uor",
+          "tpi-ioa"
+        ]
+      },
+      "bb045s2-r3": {
+        "date": "May 1999",
+        "actual": "Islands of Adventure opened May 28, 1999, with CityWalk, converting Universal Studios Florida into a resort meant to compete with Walt Disney World; it opened to rave reviews.",
+        "sourceIds": [
+          "wiki-ioa",
+          "tpi-ioa"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "1990s",
+        "event": "Universal-Blackstone venture.",
+        "sourceIds": [
+          "wiki-uor"
+        ]
+      },
+      {
+        "date": "1999-05-28",
+        "event": "Islands of Adventure opens.",
+        "sourceIds": [
+          "wiki-ioa"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Universal became a resort by renting other companies' stories.",
+      "sourceIds": [
+        "wiki-ioa"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Can licensed characters compete with owned ones?",
+      "Why does length of stay matter so much?"
+    ]
+  },
+  "briefing": {
+    "situation": "Through the 1990s Universal is a one-park stop on the way to Disney. It wants guests to stay for days.",
+    "challenges": [
+      "New lands cost billions",
+      "Visitors choose how many days to give each resort",
+      "Rides must work on opening day"
+    ],
+    "opportunities": [
+      "Famous film franchises",
+      "Hotels and multi-day stays",
+      "Thrill rides for older guests"
+    ],
+    "companyNotes": {
+      "disney-parks": [
+        "The dominant resort since 1971",
+        "Owns its characters"
+      ],
+      "universal-parks": [
+        "The challenger down the road",
+        "Licenses franchises such as Harry Potter"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how intellectual property drives theme park attendance",
+      "Describe how a challenger can win by licensing others' stories",
+      "Explain why each new park is a multi-billion-dollar bet"
+    ],
+    "vocabulary": {
+      "Gate": "A separately ticketed theme park.",
+      "Intellectual property (IP)": "Characters and stories a company owns or licenses.",
+      "Land": "A themed area inside a park.",
+      "Length of stay": "How many days a guest spends at a resort."
+    }
+  },
+  "skills": [
+    "Destination strategy",
+    "Partnerships"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Accelerated",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "rush",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Disney-MGM",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "mgm",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Reliability",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "reliable",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Ambitious rides",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ambitious",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Film tie-ins",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "films",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Bigger attractions",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "bigger",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Fixed rides",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "fix",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

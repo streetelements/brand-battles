@@ -1136,3 +1136,295 @@ Each campaign is five 3-round scenarios. Every round's historical record cites s
 - BB038 notes that Anthropic, maker of Claude (used to help build this game), also competes in the AI market but is not a side.
 - Several sources are rated low (a course page on UNIVAC, Productmint, Momentic, VR AR Wiki) and back only minor dates or details; each has a higher-rated source alongside it in the same round or is flagged for the human fact-check.
 - Road to VR reports EssilorLuxottica's 2025 smart-glasses total from its fourth-quarter 2025 results; the exact publication date was not captured in the source record.
+
+## Phase 4 campaigns BB041 to BB055: Culture Controls Everything (2026-12-09)
+
+Every round record cites sources stored in its own scenario. Sources are listed once per campaign. Reliability is Claude's rating; all are pending the human fact-check.
+
+### BB041 Death Row Records vs. Bad Boy Records
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Death Row Records | Wikipedia | medium | https://en.wikipedia.org/wiki/Death_Row_Records |
+| Death Row Records | International Directory of Company Histories (Encyclopedia.com) | medium | https://www.encyclopedia.com/books/politics-and-business-magazines/death-row-records |
+| Hip Hop History Month: The House That Death Row Built | BlackAmericaWeb | medium | https://blackamericaweb.com/playlist/hip-hop-history-month-death-row/4/ |
+| Snoop Dogg and Death Row | AfroTech | medium | https://afrotech.com/listicle/snoop-dogg-death-row/ |
+| Bad Boy Records | Wikipedia | medium | https://en.wikipedia.org/wiki/Bad_Boy_Records |
+| Bad Boy Worldwide Entertainment Group | International Directory of Company Histories (Encyclopedia.com) | medium | https://www.encyclopedia.com/books/politics-and-business-magazines/bad-boy-worldwide-entertainment-group |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Interscope Records | Wikipedia | medium | https://en.wikipedia.org/wiki/Interscope_Records |
+| Suge Knight | Wikipedia | medium | https://en.wikipedia.org/wiki/Suge_Knight |
+| A short timeline in Death Row Records' history | BET | medium | https://www.bet.com/article/dkfycy/tbt-a-short-timeline-in-death-row-records-loaded-history |
+| Rapper Notorious B.I.G. is killed in Los Angeles | HISTORY (A&E Networks) | high | https://www.history.com/this-day-in-history/March-9/rapper-notorious-b-i-g-is-killed-in-los-angeles |
+| Bad Boy Records | Wikipedia (archived copy) | medium | https://en.wikipedia-on-ipfs.org/wiki/Bad_Boy_Records |
+| WMG's Bad Boy | Pollstar | high | https://news.pollstar.com/2005/04/20/wmgs-bad-boy |
+| P. Diddy, Warner Music ink joint venture | Associated Press (via Fox News) | high | https://www.foxnews.com/story/p-diddy-warner-music-ink-joint-venture |
+| Death Row Records bankruptcy | Celebrity Net Worth | low | https://www.celebritynetworth.com/articles/music-news/death-row-records-bankruptcy/ |
+| Snoop Dogg takes over Death Row Records brand as owner | Associated Press (via PBS NewsHour) | high | https://www.pbs.org/newshour/arts/snoop-dogg-takes-over-death-row-records-brand-as-owner |
+
+### BB042 WWE vs. WCW
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| History of World Championship Wrestling | Wikipedia | medium | https://en.wikipedia.org/wiki/History_of_World_Championship_Wrestling |
+| The History of WCW | WWE | medium | https://www.wwe.com/classics/wcw/history-of-wcw |
+| WWE Raw | Wikipedia | medium | https://en.wikipedia.org/wiki/WWE_Raw |
+| History of WWE | Sportskeeda | low | https://www.sportskeeda.com/wwe/history-of-wwe |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| WCW Monday Nitro | Wikipedia | medium | https://en.wikipedia.org/wiki/WCW_Monday_Nitro |
+| WCW Nitro's craziest moments | Complex | medium | https://www.complex.com/sports/a/thomas-golianopoulos/wcw-nitro-craziest-moments |
+| List of WCW Monday Nitro episodes | Wikiwand (Wikipedia) | medium | https://wikiwand.com/en/articles/WCW_Monday_Nitro |
+| WCW Monday Nitro | TVmaze | low | https://www.tvmaze.com/shows/9394/wcw-monday-nitro |
+| 25 biggest moments in WWE's Wall Street history | Benzinga | medium | https://benzinga.com/z/11050875 |
+| Five days that changed WWE forever | NewsBytes | low | https://www.newsbytesapp.com/news/sports/the-most-important-days-in-wwe-s-history/story |
+| WWF buys WCW from Turner | CBC Sports | high | https://www.cbc.ca/sports/wwf-buys-wcw-from-turner-1.274108 |
+| WWE Entertainment buys WCW | WWE (press release) | high | https://corporate.wwe.com/about/news/2001/03-23-2001 |
+| WWF pinned WCW deal on the cheap | Broadcasting & Cable | high | https://www.nexttv.com/news/wwf-pinned-wcw-deal-cheap-142342 |
+| WWF buys rival WCW | CNNfn | high | https://money.cnn.com/2001/03/23/deals/wwf/ |
+| World Wrestling Federation | EBSCO Research Starters | medium | https://www.ebsco.com/research-starters/sports-and-leisure/world-wrestling-federation |
+| This day in wrestling history: May 5 | Pro Wrestling Torch | medium | https://pwtorch.com/artman2/publish/Torch_Today_2/article_77752.shtml |
+
+### BB043 NFL vs. USFL
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| United States Football League on television | Wikipedia | medium | https://en.wikipedia.org/wiki/United_States_Football_League_on_television |
+| The USFL history (1983-1985) | OurSports Central | medium | https://www.oursportscentral.com/guides/usfl-history/ |
+| The fumbled story of the United States Football League | Mental Floss | medium | https://www.mentalfloss.com/sports/football/fumbled-story-united-states-football-league |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| United States Football League | Wikipedia | medium | https://en.wikipedia.org/wiki/United_States_Football_League |
+| Donald Trump, the USFL fall guy? | Philadelphia Inquirer | high | https://www.inquirer.com/philly/sports/20160715_Donald_Trump__The_USFL_fall_guy_.html |
+| How Donald Trump took on the NFL | ESPN | high | https://www.espn.com/nfl/columns/trump/1518592.html |
+| Steve Young and the USFL | ESPN | high | https://www.espn.com/nfl/columns/young/1518433.html |
+| How Donald Trump, with pizazz and bluster, took on the NFL | ESPN | high | https://www.espn.com/nfl/story?id=14739802 |
+| USFL-NFL trial reaches showdown | UPI | high | https://www.upi.com/Archives/1986/07/23/USFL-NFL-trial-reaches-showdown/6729522475200/ |
+| The $3.76 antitrust lawsuit | ESPN | high | https://www.espn.com/nfl/columns/lawsuit/1518733.html |
+| 1986 USFL season | Wikipedia | medium | https://en.wikipedia.org/wiki/1986_USFL_season |
+| Greed stopped the USFL's forward progress | The Good Men Project | low | https://goodmenproject.com/sports/greed-stopped-usfls-forward-progress/ |
+
+### BB044 Disney-Pixar vs. DreamWorks
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Disney to acquire Pixar | The Walt Disney Company (press release) | high | https://thewaltdisneycompany.com/press-releases/disney-to-acquire-pixar/ |
+| Toy Story at 20 | TIME | high | https://time.com/4118006/20-years-toy-story-pixar/ |
+| Disney to buy Pixar for $7.4B | Associated Press (via Fox News) | high | https://www.foxnews.com/story/disney-to-buy-pixar-for-7-4b |
+| DreamWorks Pictures | Wikipedia | medium | https://en.wikipedia.org/wiki/DreamWorks_Pictures |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| DreamWorks SKG | International Directory of Company Histories (Encyclopedia.com) | medium | https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/dreamworks-llc |
+| DreamWorks Animation history: from Antz to Shrek to Comcast | TheWrap | high | https://www.thewrap.com/dreamworks-animation-history-from-antz-to-shrek-to-comcast |
+| DreamWorks Animation | Wikipedia | medium | https://en.wikipedia.org/wiki/DreamWorks_Animation |
+| Walt Disney announces $7.4 billion purchase of Pixar | HISTORY (A&E Networks) | high | https://www.history.com/this-day-in-history/january-24/walt-disney-announces-7-4-billion-purchase-of-pixar |
+| DreamWorks Animation | Syracuse University (student course blog) | low | https://bejone03.expressions.syr.edu/trf235/2012/04/06/dreamworks-4/ |
+| Jeffrey Katzenberg | Computer History Museum | high | https://computerhistory.org/?p=4491 |
+| Toy Story turns 25 | Entrepreneur | medium | https://www.entrepreneur.com/article/360028 |
+
+### BB045 Disney vs. Universal: Theme Parks
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Disney's Hollywood Studios | Google Arts & Culture (Wikipedia-sourced) | medium | https://artsandculture.google.com/entity/m02mv7g |
+| Happy birthday to Disney's Hollywood Studios | Theme Park Insider | medium | https://themeparkinsider.com/flume/202305/9526 |
+| Universal Orlando | Wikipedia | medium | https://en.wikipedia.org/wiki/Universal_Orlando |
+| List of Universal Orlando Resort attractions | Wikipedia | medium | https://en.wikipedia.org/wiki/List_of_Universal_Orlando_Resort_attractions |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Universal Islands of Adventure | Wikipedia | medium | https://en.wikipedia.org/wiki/Universal_Islands_of_Adventure |
+| A short history of Universal's Islands of Adventure | Theme Park Insider | medium | https://www.themeparkinsider.com/flume/201308/3637/ |
+| The Wizarding World of Harry Potter (Universal Orlando Resort) | Wikipedia | medium | https://en.wikipedia.org/wiki/The_Wizarding_World_of_Harry_Potter_(Universal_Orlando_Resort) |
+| Theme park wizards | Florida Trend | medium | https://www.floridatrend.com/article/18045/theme-park-wizards?page=2 |
+| Universal's new Epic Universe park challenges Disney in Florida | Reuters (via bdnews24) | high | https://bdnews24.com/lifestyle/be56350eb8ec |
+| Orlando dateline | Frommer's | medium | https://www.frommers.com/destinations/orlando/in-depth/dateline |
+| New attractions ramp up Central Florida's theme-park wars | Orlando Sentinel (via PressReader) | high | https://www.pressreader.com/usa/orlando-sentinel/20180505/281505046846399 |
+| Disney doubles investments in its parks to $60 billion | Fortune | high | https://fortune.com/2023/09/19/disney-doubles-theme-park-investment-60-billion |
+| Why the battle between Disney and Universal rages on | TheWrap | high | https://www.thewrap.com/disney-versus-universal-war-orlando-florida |
+| Universal leans into theme parks with Epic Universe | CNBC (via NBC Washington) | high | https://www.nbcwashington.com/news/business/money-report/universal-leans-into-theme-parks-with-multibillion-dollar-epic-universe-even-as-economic-uncertainty-looms/3919823/ |
+
+### BB046 Netflix vs. HBO
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Timeline of Netflix | Wikipedia | medium | https://en.wikipedia.org/wiki/Timeline_of_Netflix |
+| HBO: content now or on the go | Harvard Business School Digital Initiative | medium | https://d3.harvard.edu/platform-digit/submission/hbo-content-now-or-on-the-go/ |
+| Netflix in two acts | Saylor Academy (open textbook) | medium | https://saylordotorg.github.io/text_information-systems-a-managers-guide-to-harnessing-technology-v2.0/s08-netflix-in-two-acts-the-making.html |
+| Netflix's House of Cards vs. HBO | TV Technology | medium | https://tvtechnology.com/be-blogs/2864 |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| HBO vs Netflix | AVC (Fred Wilson) | medium | https://avc.com/2013/02/hbo-vs-netflix/ |
+| How Netflix came back from the dead and beat HBO | The Week | high | https://theweek.com/articles/465224/how-netflix-came-back-from-dead-beat-hbo |
+| How Netflix could finally beat HBO | The Week | high | https://theweek.com/uk/articles/458396/how-netflix-could-finally-beat-hbo |
+| HBO Now | Wikipedia | medium | https://en.wikipedia.org/wiki/HBO_Now |
+| AT&T bets on HBO Max | Los Angeles Times (via TribLive) | high | https://naviga.triblive.com/?p=2430608 |
+| Netflix ends HBO's 17-year streak with the most Emmy nominations | Fortune | high | https://fortune.com/2018/07/12/netflix-emmy-nominations-hbo/ |
+| Netflix makes Emmy history | Benzinga | medium | https://feeds2.benzinga.com/news/18/07/12013500/netflix-makes-emmy-history |
+| HBO Max launch | Fortune | high | https://fortune.com/2020/05/27/hbo-max-launch-warnermedia-streaming-future-bet/ |
+| Netflix to buy Warner Bros' film and streaming businesses for $72 billion | AFP (via Times of Israel) | high | https://www.timesofisrael.com/netflix-to-buy-warner-bros-film-and-streaming-businesses-for-72-billion/ |
+| How Netflix and Paramount sparked a $108 billion media war | Benzinga (via AOL) | medium | https://www.aol.com/articles/netflix-paramount-sparked-108-billion-003120583.html |
+| Paramount to buy Warner Bros Discovery in $110bn deal | Reuters (via RTE) | high | https://www.rte.ie/news/business/2026/0228/1560892-paramount-warner-bros |
+| Warner Bros. Discovery deems Paramount bid superior | Anime News Network | medium | https://www.animenewsnetwork.com/cms/.234644 |
+| Paramount completes its takeover of Warner Bros | Associated Press (via ABC News) | high | https://abcnews.com/Business/wireStory/paramount-warner-bros-now-hollywood-giant-skydance-137031062 |
+
+### BB047 ESPN vs. Fox Sports
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| ESPN milestones | ESPN Press Room | high | https://espnpressroom.com/us/espn-milestones/ |
+| NFL TV deal | Associated Press (via Roanoke Times) | high | https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1993/rt9312/931221/12210093.htm |
+| How Fox's 25 seasons of covering the NFL changed the game | Associated Press (via Fox News) | medium | https://foxnews.com/entertainment/how-foxs-25-seasons-of-covering-the-nfl-changed-the-game.amp |
+| Fox Sports (United States) | Wikipedia | medium | https://en.wikipedia.org/wiki/Fox_Sports_(United_States) |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Fox Sports Networks | Wikipedia | medium | https://en.wikipedia.org/wiki/Fox_Sports_Networks |
+| New Fox Sports network hopes to challenge ESPN's cable dominance | NPR | high | https://www.npr.org/2013/03/05/173559222/new-fox-sports-network-hopes-to-challenge-espns-cable-dominance |
+| Fox Sports 1 | Wikipedia | medium | https://en.wikipedia.org/wiki/Fox_Sports_1 |
+| Venu Sports will be discontinued | Warner Bros. Discovery (press release) | high | https://ir.corporate.discovery.com/news-and-events/financial-news/financial-news-details/2025/Venu-Sports-Will-Be-Discontinued-2025-n7vOOult0t/default.aspx |
+| Venu Sports axed | Washington Times | medium | https://m.washingtontimes.com/news/2025/jan/10/venu-sports-streaming-venture-would-hosted-espn-fo/ |
+| ESPN and Fox streaming bundle | Fortune | high | https://fortune.com/2025/08/11/espn-fox-sports-streaming-bundle-disney-price |
+
+### BB048 Taylor Swift vs. Scooter Braun
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Scooter Braun sells Taylor Swift's Big Machine masters | Variety (via Yahoo) | high | https://news.yahoo.com/scooter-braun-sells-taylor-swift-200127092.html |
+| Taylor Swift buys back her masters | New York Times (via Boston Globe) | high | https://www.bostonglobe.com/2025/05/30/business/taylor-swift-re-recording-taylors-version-letter/ |
+| Big Machine Label Group | Music Business Worldwide | high | https://www.musicbusinessworldwide.com/companies/big-machine-label-group/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Taylor Swift buys back her catalog: a timeline | The Hollywood Reporter | high | https://www.hollywoodreporter.com/news/music-news/taylor-swift-buys-back-her-catalog-explainer-1236233783/ |
+| Scooter Braun sells Taylor Swift masters to Shamrock Capital | Axios | high | https://www.axios.com/2020/11/16/scooter-braun-sells-taylor-swift-masters-to-shamrock-capital |
+| Taylor Swift compra sus masters | Billboard (Spanish edition) | high | https://www.billboard.com/espanol/negocios/taylor-swift-compra-sus-masters-recupera-primeros-6-albumes-1235986708 |
+| Taylor Swift buys back her masters | MusicRow | medium | https://musicrow.com/2025/05/taylor-swift-buys-back-her-masters-reclaiming-first-six-albums/ |
+| Taylor Swift's re-recorded albums are outstreaming the originals | The Fader | medium | https://www.thefader.com/2023/07/07/report-taylor-swift-re-recorded-albums-outstreaming-taylors-version-speak-now |
+| 1989 (Taylor's Version) | Wikipedia | medium | https://en.wikipedia.org/wiki/1989_(Taylor%27s_Version) |
+| 1989 (Taylor's Version) debut | Variety | high | https://variety.com/2023/music/news/taylor-swift-number-one-1989-taylors-version-her-best-first-week-ever-1235780769/ |
+| Taylor Swift regains control of her music | Associated Press (via CBC) | high | https://www.cbc.ca/lite/story/1.7548304 |
+| Taylor Swift reclaims her masters | ABC News (Good Morning America) | high | https://www.goodmorningamerica.com/culture/story/taylor-swift-reclaims-her-masters-shares-powerful-letter-my-greatest-dream-come-true-122348547 |
+| How much Taylor Swift paid for her masters | Billboard report (via AOL) | medium | https://www.aol.com/youre-not-prepared-much-taylor-132400767.html |
+
+### BB049 The Tonight Show vs. The Late Show
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| The Tonight Show with Jay Leno | Wikipedia | medium | https://en.wikipedia.org/wiki/The_Tonight_Show_with_Jay_Leno |
+| Late Show with David Letterman at 33 | TVLine | medium | https://tvline.com/2246748/late-night-show-with-david-letterman-33-year-anniversary/ |
+| Late Show with David Letterman | Television Academy Foundation | high | https://interviews.televisionacademy.com/shows/late-night-with-david-letterman |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Leno roars to first ratings victory | Dallas Morning News (via Spokesman-Review) | high | https://www.spokesman.com/stories/1995/jul/19/leno-roars-to-1st-ratings-victory-grant |
+| The Tonight Show | Encyclopaedia Britannica | high | https://www.britannica.com/topic/The-Tonight-Show |
+| 2010 Tonight Show conflict | Wikipedia | medium | https://en.wikipedia.org/wiki/2010_Tonight_Show_conflict |
+| Conan O'Brien, NBC seal Tonight Show exit deal | Associated Press (via Fox News) | high | https://www.foxnews.com/entertainment/conan-obrien-nbc-seal-tonight-show-exit-deal.print |
+| The Late Show with Stephen Colbert to end in May 2026 | CBS News | high | https://www.cbsnews.com/news/the-late-show-stephen-colbert-end-may-2026 |
+| Stephen Colbert's Late Show ends | NPR | high | https://www.npr.org/2026/05/22/nx-s1-5815319/colbert-last-show |
+| Stephen Colbert signs off The Late Show | CBS News | high | https://www.cbsnews.com/news/stephen-colbert-the-late-show-finale/ |
+
+### BB050 Gibson vs. Fender
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Gibson Brands | Wikipedia | medium | https://en.wikipedia.org/wiki/Gibson_Brands |
+| Fender Musical Instruments Corporation | Wikipedia | medium | https://en.wikipedia.org/wiki/Fender_Musical_Instruments_Corporation |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Fender and the CBS takeover | Reverb | medium | https://reverb.com/news/fender-and-the-cbs-takeover |
+| CBS era | Sweetwater | medium | https://www.sweetwater.com/insync/cbs-era/ |
+| Fender timeline | Sound Unlimited (Medium) | low | https://medium.com/@soundunlimited/fender-timeline-aa4572d3ffb7 |
+| Gibson files for Chapter 11 | iHeartRadio | medium | https://www.iheart.com/content/2018-05-01-gibson-guitars-files-for-chapter-11-bankruptcy-protection |
+| Guitars are getting more popular | Rolling Stone | high | https://www.rollingstone.com/pro/news/guitars-are-getting-more-popular-so-why-do-we-think-theyre-dying-630446/ |
+| Fender introduces Fender Play | Fender (press release) | high | https://www.fender.com/newsroom/271772-fender-introduces-digital-learning-platform-fender-play/ |
+| Fender guitar apps | Fortune | high | https://fortune.com/2017/11/19/fender-guitar-apps/ |
+| Gibson files for bankruptcy | MusicRadar | medium | https://musicradar.com/news/gibson-files-for-bankruptcy |
+| Gibson files for bankruptcy, secures $135M | CE Pro | medium | https://www.cepro.com/news/gibson_files_for_bankruptcy/ |
+
+### BB051 Hallmark vs. Lifetime
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Hallmark Channel | Wikipedia | medium | https://en.wikipedia.org/wiki/Hallmark_Channel |
+| Lifetime (TV network) | Wikipedia | medium | https://en.wikipedia.org/wiki/Lifetime_(TV_network) |
+| History of Hallmark movies | Fortune | high | https://fortune.com/2025/12/22/history-of-hallmark-movies-tv-opera-now-watched-by-millions/ |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Holiday movies: Netflix, Hallmark, Lifetime | Fortune | high | https://fortune.com/2019/12/17/holiday-movies-netflix-hallmark-channel-lifetime-uptv |
+| Lifetime announces 30 Christmas movies | USA Today (via Yahoo) | medium | https://news.yahoo.com/lifetime-announces-30-christmas-movies-192248415.html |
+| Hallmark pulls Zola ads | WRAL (AP) | high | https://www.wral.com/archive/18903482/ |
+| Hallmark Channel reinstates Zola ad | Associated Press (via Fortune) | high | https://fortune.com/2019/12/16/hallmark-channel-zola-two-women-kissing-commercial |
+| Lifetime sets expanded holiday slate | Deadline (via IMDb) | medium | https://m.imdb.com/news/ni62974430 |
+| Hallmark media CEO leaves | Associated Press (via Fortune) | high | https://fortune.com/2020/01/22/hallmark-crown-media-ceo-bill-abbott-leaves/ |
+| Great American Family channel | Variety | high | https://variety.com/2022/tv/news/great-american-family-channel-gac-1235453329 |
+| Hallmark harnesses the power of its brand with Hallmark+ | Hallmark (press release) | high | https://corporate.hallmark.com/news-article/hallmark-harnesses-the-power-of-its-brand-with-hallmark/ |
+| Hallmark rebrands streamer | MediaPost | medium | https://www.mediapost.com/publications/article/397591/hallmark-rebrands-streamer-hallmark-to-debut.html |
+
+### BB052 Hearst vs. Pulitzer
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Joseph Pulitzer | New World Encyclopedia | medium | https://www.newworldencyclopedia.org/entry/Joseph_Pulitzer |
+| Hearst-Pulitzer circulation war | EBSCO Research Starters | high | https://www.ebsco.com/research-starters/history/hearst-pulitzer-circulation-war |
+| Yellow journalism and the circulation war of 1896 | Encyclopedia.com | medium | https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/yellow-journalism |
+| William Randolph Hearst | Encyclopaedia Britannica | high | https://www.britannica.com/money/William-Randolph-Hearst |
+| William Randolph Hearst | EBSCO Research Starters | high | https://www.ebsco.com/research-starters/history/william-randolph-hearst |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| U.S. diplomacy and yellow journalism | U.S. Department of State, Office of the Historian | high | https://history.state.gov/milestones/1866-1898/yellow-journalism |
+| New York World | Encyclopaedia Britannica | high | https://www.britannica.com/topic/New-York-World |
+| New York World | Wikipedia | medium | https://en.wikipedia.org/wiki/New_York_World |
+| Joseph Pulitzer biography | The Pulitzer Prizes | high | https://www.pulitzer.org/page/biography-joseph-pulitzer |
+| The newspaper wars: Pulitzer vs Hearst | Everything Everywhere | low | https://everything-everywhere.com/the-newspaper-wars-pulitzer-vs-hearst/ |
+| New York Journal-American | Wikipedia | medium | https://en.wikipedia.org/wiki/New_York_Journal-American |
+
+### BB053 Formula 1 vs. NASCAR
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Remembering the 2005 US Grand Prix | News24 | medium | https://www.news24.com/sport/motorsport/formula-one/this-is-crazy-remembering-the-2005-us-grand-prix-the-biggest-farce-in-f1-history-20221019 |
+| A beginner's guide to Formula 1 in the USA | Williams Racing | medium | https://www.williamsf1.com/articles/c7c4107e-7c79-4faa-a0d5-d658f931bea3/a-beginners-guide-to-formula-1-in-the-usa |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| From ruin to revival: 20 years since F1's darkest day in America | Speedcafe | medium | https://speedcafe.com/f1-news-2025-twenty-years-on-usa-grand-prix-america-f1-recovery/ |
+| Liberty completes F1 acquisition | Formula 1 (press release) | high | https://www.formula1.com/en/latest/article/liberty-completes-f1-acquisition.3zzGTfOwC4OkEc8EAKMKKw |
+| Apple becomes exclusive broadcast partner for F1 in the United States | SportCal | medium | https://www.sportcal.com/analyst-comment/apple-becomes-exclusive-broadcast-partner-for-f1-in-the-united-states/ |
+| How a Netflix show helped bring F1 back to Las Vegas | Las Vegas Review-Journal | high | https://www.reviewjournal.com/sports/how-a-netflix-show-helped-bring-formula-one-back-to-las-vegas-2651147 |
+| Why Vegas is the ultimate differentiator for F1 in the US | Autosport | high | https://www.autosport.com/f1/news/why-vegas-is-the-ultimate-differentiator-for-f1-in-the-us/10447298/ |
+| How Drive to Survive is helping F1 gain US fans | Euronews (via PressReader) | medium | https://www.pressreader.com/france/euronews-english-edition/20220518/282097755309687 |
+| The biggest motorsport stories of 2023 | Jalopnik | medium | https://jalopnik.com/these-were-the-biggest-motorsport-stories-of-2023-1851103740 |
+| NASCAR announces historic media rights agreements | NASCAR (press release) | high | https://www.nascar.com/news-media/2023/11/29/nascar-announces-historic-media-rights-agreements/ |
+| NASCAR announces new media rights deal | CBS Sports | high | https://www.cbssports.com/nascar/news/nascar-announces-new-media-rights-deal-for-2025-and-beyond |
+| F1 intends to see Apple deal through 2030 | Axios | high | https://axios.com/2026/10/27/f1-apple-deal-liberty-media-derek-chang |
+
+### BB054 Toys R Us vs. KB Toys
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| KB Toys | Encyclopedia.com | medium | https://encyclopedia.com/books/politics-and-business-magazines/kb-toys |
+| KB Toys company history | Reference for Business | medium | https://www.referenceforbusiness.com/history2/43/KB-Toys.html |
+| KB Toys | Wikipedia | medium | https://en.wikipedia.org/wiki/KB_Toys |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| KB Toys under Bain Capital | Cavacopedia (Wikipedia mirror) | low | https://cavac.at/cavacopedia/KB%20Toys |
+| Toys R Us | Wikipedia | medium | https://en.wikipedia.org/wiki/Toys_%22R%22_Us |
+| Toys R Us: what went wrong? | Retail Gazette | medium | https://www.retailgazette.co.uk/blog/2018/03/toys-r-us-went-wrong-part-1/ |
+| Prentice-backed KB Toys files bankruptcy | Private Equity Real Estate News | medium | https://www.perenews.com/prentice-backed-kb-toys-files-bankruptcy/ |
+| Whatever happened to Kay-Bee Toy and Hobby? | Remind Magazine | low | https://www.remindmagazine.com/article/38097/kb-toys-whatever-happened-mall-store/ |
+| KB Toys fully liquidating its 431 stores | CoStar | high | https://costar.com/article/83815/kb-toys-fully-liquidating-its-431-stores-in-bankruptcy-again |
+| Toys R Us has 15% of the toy market and is still going under | Fortune | high | https://fortune.com/2018/03/09/toys-r-us-bankruptcy-why/ |
+| Who broke Toys R Us? | Reuters Breakingviews (via Zawya) | high | https://www.zawya.com/en/business/who-broke-toys-r-us-toys-r-us-did-fyzfxfne |
+
+### BB055 Paramount Pictures: Battle for Control
+
+| Source | Publisher | Reliability | Link |
+|---|---|---|---|
+| Paramount Communications Schedule 14D-9/A | Paramount Communications (SEC filing) | high | https://www.sec.gov/Archives/edgar/data/0000044482/000095011294000385/0000950112-94-000385.txt/seq-2 |
+| QVC's bid for Paramount | Associated Press (via Roanoke Times) | high | https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1993/rt9312/931222/12220107.htm |
+| Viacom wins Paramount | Associated Press (via Roanoke Times) | high | https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1994/rt9402/940216/02160147.htm |
+| The deal that forced Diller to fold | TIME | high | https://content.time.com/time/subscriber/article/0,33009,980239-1,00.html |
+| Business Wars (podcast) | Wondery | low | https://podcasts.apple.com/us/podcast/business-wars/id1335814741 |
+| Split of CBS Corporation and Viacom | Wikipedia | medium | https://en.wikipedia.org/wiki/Split_of_CBS_Corporation_and_Viacom |
+| 2019 merger of CBS and Viacom | Wikipedia | medium | https://en.wikipedia.org/wiki/2019_merger_of_CBS_and_Viacom |
+| Paramount Global | Wikipedia | medium | https://en.wikipedia.org/wiki/Paramount_Global |
+| The long road to the Paramount-Skydance merger | NewscastStudio | medium | https://www.newscaststudio.com/2025/08/07/paramount-skydance-merger-timeline/ |
+| Skydance Media acquires Paramount Global | Canadian Lawyer | medium | https://www.canadianlawyermag.com/cl-plus/deals/1795 |
+| Paramount and Skydance close their $8 billion merger | Associated Press (via Yahoo) | high | https://www.yahoo.com/entertainment/articles/paramount-skydance-close-8-billion-175433789.html |
+| Netflix to buy Warner Bros' film and streaming businesses | AFP (via Times of Israel) | high | https://www.timesofisrael.com/netflix-to-buy-warner-bros-film-and-streaming-businesses-for-72-billion/ |
+| How Netflix and Paramount sparked a $108 billion media war | Benzinga (via AOL) | medium | https://www.aol.com/articles/netflix-paramount-sparked-108-billion-003120583.html |
+| Paramount to buy Warner Bros Discovery in $110bn deal | Reuters (via RTE) | high | https://www.rte.ie/news/business/2026/0228/1560892-paramount-warner-bros |
+| Paramount closes Warner merger | Bloomberg Government | high | https://news.bgov.com/mergers-and-acquisitions/paramount-closes-warner-bros-merger-in-historic-hollywood-deal |
+
+### Phase 4 caveats
+
+- BB041 reports the killings of Tupac Shakur and the Notorious B.I.G. as sourced fixed events only; no option involves violence or crime, and every decision is a business decision.
+- BB048, BB049, BB051 and BB055 touch public disputes (the masters sale, the Late Show cancellation, the 2019 Hallmark ad decision, the 2025 Paramount settlement). Records state sourced facts and both sides' public positions; the campaigns take no side.
+- BB048 plays the catalog owner as one side across Big Machine, Ithaca Holdings and Shamrock Capital; BB055 plays 'The challengers' as one side across QVC, CBS's board, rival bidders and Netflix. Both are labeled simplifications.
+- Sources disagree on some details, flagged as contested in the scenarios: the first year of Hallmark's Countdown to Christmas (2009 or 2010), stream comparisons between Swift's originals and re-recordings, and the reported price of her 2025 buyback.
+- Several sources are rated low (a Medium Fender timeline, a Wikipedia mirror for the KB Toys dividend, Remind Magazine, Everything Everywhere); each is backed by a higher-rated source in the same campaign or flagged for the human fact-check.
+- BB046 and BB055 include events through October 2026 (Paramount's purchase of Warner Bros. Discovery). Campaigns that end in 2025 or 2026 label what follows as open.

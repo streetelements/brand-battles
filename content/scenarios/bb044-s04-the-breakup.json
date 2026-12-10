@@ -1,0 +1,1827 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb044-s04-the-breakup",
+  "slug": "bb044-s04-the-breakup",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB044",
+  "scenarioId": "BB044-S04",
+  "title": "The Breakup",
+  "subtitle": "2004 to 2006: Pixar walks away from Disney talks, DreamWorks goes public, Disney buys Pixar.",
+  "industry": "Animated films",
+  "era": "2004-2006",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "pixar",
+      "name": "Pixar",
+      "tagline": "The computer-animation studio, partnered with Disney.",
+      "playable": true,
+      "color": "#1E88E5",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9400,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 9400,
+        "distribution": 7000,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "pixar/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "dreamworks",
+      "name": "DreamWorks Animation",
+      "tagline": "Jeffrey Katzenberg's animation studio inside DreamWorks SKG.",
+      "playable": true,
+      "color": "#3D7A3A",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8600,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8800,
+        "distribution": 6400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "dreamworks-animation/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other animation studios",
+      "tagline": "Disney's own animation, Blue Sky, Illumination and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "families",
+      "name": "Families",
+      "weightBp": 5000,
+      "referencePriceCents": 205,
+      "priceSensitivityBp": 11000
+    },
+    {
+      "id": "teens",
+      "name": "Teens and adults",
+      "weightBp": 3000,
+      "referencePriceCents": 210,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "licensing",
+      "name": "Toys and licensing",
+      "weightBp": 2000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 9000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3300000,
+      "target": 8700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11000,
+      "target": 13300,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 8700,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 8800,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb044s4-r1",
+      "title": "Talks End",
+      "date": "January 2004",
+      "brief": "January 2004. Jobs breaks off talks with Disney and says Pixar will talk to other studios.",
+      "sideBriefs": {
+        "pixar": "2004. Disney takes a big share of your profits.",
+        "dreamworks": "2004. Pixar may need a new distributor."
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb044s4-r1-pix-1",
+          "title": "Walk away",
+          "text": "Shop to other studios.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "walk",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Leverage.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-pix-2",
+          "title": "Accept Disney's terms",
+          "text": "Stability.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Less profit.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-pix-3",
+          "title": "Distribute yourselves",
+          "text": "Alternative history.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-pix-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-dre-1",
+          "title": "Go public",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dwaipo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scrutiny.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-dre-2",
+          "title": "Court Pixar",
+          "text": "Alternative history.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Unlikely.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-dre-3",
+          "title": "More films",
+          "text": "Volume.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r1-dre-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb044s4-r2",
+      "title": "Public",
+      "date": "October 2004",
+      "brief": "October 2004. DreamWorks Animation becomes a public company.",
+      "sideBriefs": {
+        "pixar": "2004. Your rival has public money.",
+        "dreamworks": "2004. Spun off and listed."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb044s4-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb044s4-r2-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb044s4-r2-pix-1",
+          "title": "Wait for a new Disney CEO",
+          "text": "Patience.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "wait",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Time.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-pix-2",
+          "title": "Other distributors",
+          "text": "Options.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-pix-3",
+          "title": "Cars",
+          "text": "Next film.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "cars",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Revenue.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-pix-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-dre-1",
+          "title": "IPO",
+          "text": "Capital.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 800000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "ipo2",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quarterly pressure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-dre-2",
+          "title": "Two films a year",
+          "text": "Volume.",
+          "tags": [
+            "innovation",
+            "marketing"
+          ],
+          "costCents": 1050000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "innovation",
+              "value": 1000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 500
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "twoayear",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Quality risk.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-dre-3",
+          "title": "One great film a year",
+          "text": "Quality.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Slower.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r2-dre-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb044s4-r3",
+      "title": "$7.4 Billion",
+      "date": "January 2006",
+      "brief": "January 24, 2006. Disney agrees to buy Pixar for $7.4 billion. A week later DreamWorks Animation signs with Paramount.",
+      "sideBriefs": {
+        "pixar": "2006. Disney's new CEO wants to buy you.",
+        "dreamworks": "2006. Your old parent's studio was sold to Paramount. You need a distributor."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb044s4-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb044s4-r3-downturn",
+          "headline": "Recession cools demand (simulated event)",
+          "body": "Simulated: shoppers pull back.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": -600
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb044s4-r3-pix-1",
+          "title": "Sell to Disney",
+          "text": "$7.4 billion; keep Pixar's culture.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 600000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "sold",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Scale. Independence.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-pix-2",
+          "title": "Stay independent",
+          "text": "Alternative history.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Freedom.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-pix-3",
+          "title": "Another studio",
+          "text": "Alternative history.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-pix-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "pixar"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-dre-1",
+          "title": "Sign with Paramount",
+          "text": "Distribution.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 300
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "paramount",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Fees.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-dre-2",
+          "title": "Self-distribute",
+          "text": "Control.",
+          "tags": [
+            "capacity",
+            "distribution"
+          ],
+          "costCents": 1600000,
+          "costKind": "capex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "capacity",
+              "value": 8000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 500
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 160000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-dre-3",
+          "title": "Short-term deal",
+          "text": "Flexibility.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Uncertain.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        },
+        {
+          "id": "bb044s4-r3-dre-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "dreamworks"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "pixar-ads",
+      "label": "Runs a big campaign",
+      "headline": "Pixar launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pixar"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pixar-launch",
+      "label": "Launches something new",
+      "headline": "Pixar launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pixar"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pixar-reach",
+      "label": "Expands its reach",
+      "headline": "Pixar expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pixar"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pixar-price",
+      "label": "Cuts prices",
+      "headline": "Pixar cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pixar"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "pixar-cut",
+      "label": "Trims costs",
+      "headline": "Pixar trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "pixar"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "dreamworks-ads",
+      "label": "Runs a big campaign",
+      "headline": "DreamWorks Animation launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dreamworks"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dreamworks-launch",
+      "label": "Launches something new",
+      "headline": "DreamWorks Animation launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dreamworks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dreamworks-reach",
+      "label": "Expands its reach",
+      "headline": "DreamWorks Animation expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dreamworks"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dreamworks-price",
+      "label": "Cuts prices",
+      "headline": "DreamWorks Animation cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dreamworks"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "dreamworks-cut",
+      "label": "Trims costs",
+      "headline": "DreamWorks Animation trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "dreamworks"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Pixar x1.80, DreamWorks Animation x1.65), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 17250,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "pixar": 18000,
+        "dreamworks": 16500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "disney-pr",
+      "title": "Disney to acquire Pixar",
+      "url": "https://thewaltdisneycompany.com/press-releases/disney-to-acquire-pixar/",
+      "publisher": "The Walt Disney Company (press release)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Disney first entered a feature film agreement with Pixar in 1991, leading to Toy Story in November 1995; the 2006 transaction was valued at $7.4 billion, with 2.3 Disney shares per Pixar share; Jobs owned about 50.6% of Pixar.",
+      "publishedDate": "2006-01-24"
+    },
+    {
+      "id": "fox-pixar",
+      "title": "Disney to buy Pixar for $7.4B",
+      "url": "https://www.foxnews.com/story/disney-to-buy-pixar-for-7-4b",
+      "publisher": "Associated Press (via Fox News)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "Toy Story was the highest-grossing film of 1995, and Pixar raised $140 million in an IPO the same year; Disney received 60% of profits under the distribution deal; in 2004 Jobs broke off talks with Disney.",
+      "publishedDate": "2006-01-24"
+    },
+    {
+      "id": "wiki-dwa",
+      "title": "DreamWorks Animation",
+      "url": "https://en.wikipedia.org/wiki/DreamWorks_Animation",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "Shrek won the first Academy Award for Best Animated Feature; on January 31, 2006, DWA signed a distribution deal with Paramount; NBCUniversal acquired DreamWorks Animation for $3.8 billion in 2016."
+    },
+    {
+      "id": "chm-katz",
+      "title": "Jeffrey Katzenberg",
+      "url": "https://computerhistory.org/?p=4491",
+      "publisher": "Computer History Museum",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "DreamWorks Animation was a division of DreamWorks SKG until October 2004, when it became a publicly traded company."
+    },
+    {
+      "id": "history-pixar",
+      "title": "Walt Disney announces $7.4 billion purchase of Pixar",
+      "url": "https://www.history.com/this-day-in-history/january-24/walt-disney-announces-7-4-billion-purchase-of-pixar",
+      "publisher": "HISTORY (A&E Networks)",
+      "accessDate": "2026-12-09",
+      "confidence": "high",
+      "excerpt": "By 2005 Pixar had hits including Toy Story, A Bug's Life, Monsters, Inc., Finding Nemo and The Incredibles; in January 2004 Jobs announced Pixar would talk to other distributors; the deal closed May 5, 2006."
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Disney agreed to buy Pixar on January 24, 2006.",
+      "sourceIds": [
+        "disney-pr"
+      ],
+      "asOf": "2006"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Box office figures are reported grosses, not profits.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Pixar x1.80, DreamWorks Animation x1.65) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2004",
+    "periodEnd": "2006",
+    "summary": "Jobs broke off Disney talks in January 2004; DreamWorks Animation went public in October 2004; Disney agreed to buy Pixar for $7.4 billion in January 2006, and DreamWorks Animation signed with Paramount.",
+    "rounds": {
+      "bb044s4-r1": {
+        "date": "January 2004",
+        "actual": "In January 2004 Jobs broke off talks with Disney and said Pixar would talk to other studios after clashing with Disney's CEO, Michael Eisner.",
+        "sourceIds": [
+          "fox-pixar",
+          "history-pixar"
+        ]
+      },
+      "bb044s4-r2": {
+        "date": "October 2004",
+        "actual": "DreamWorks Animation was a division of DreamWorks SKG until October 2004, when it became a publicly traded company.",
+        "sourceIds": [
+          "chm-katz"
+        ]
+      },
+      "bb044s4-r3": {
+        "date": "January 2006",
+        "actual": "Disney agreed on January 24, 2006, to buy Pixar for $7.4 billion in stock, making Jobs its largest shareholder; on January 31, 2006, DreamWorks Animation signed a distribution deal with Paramount.",
+        "sourceIds": [
+          "disney-pr",
+          "fox-pixar",
+          "wiki-dwa"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2004-01",
+        "event": "Pixar ends Disney talks.",
+        "sourceIds": [
+          "fox-pixar"
+        ]
+      },
+      {
+        "date": "2004-10",
+        "event": "DreamWorks Animation goes public.",
+        "sourceIds": [
+          "chm-katz"
+        ]
+      },
+      {
+        "date": "2006-01-24",
+        "event": "Disney to buy Pixar.",
+        "sourceIds": [
+          "disney-pr"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Pixar's partner became its owner; DreamWorks Animation stayed independent and public.",
+      "sourceIds": [
+        "disney-pr",
+        "wiki-dwa"
+      ]
+    },
+    "contested": [],
+    "discussion": [
+      "Why would a partner pay $7.4 billion for what it already distributed?",
+      "Is independence worth less scale?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2004 Pixar's distribution deal with Disney nears its end. Steve Jobs and Disney's CEO have clashed.",
+    "challenges": [
+      "A feature takes years and huge budgets",
+      "One flop can hurt a studio",
+      "Distributors take a big share of profits"
+    ],
+    "opportunities": [
+      "Computer animation",
+      "Franchises and sequels",
+      "Merchandise"
+    ],
+    "companyNotes": {
+      "pixar": [
+        "Technology and story first",
+        "Distributed by Disney"
+      ],
+      "dreamworks": [
+        "Celebrity voices and comedy",
+        "Run by a former Disney studio chief"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how a partner can become a buyer",
+      "Compare two creative strategies in the same market",
+      "Describe how franchises drive a studio's value"
+    ],
+    "vocabulary": {
+      "Computer animation": "Films made with 3D computer models instead of hand drawings.",
+      "Distribution deal": "A studio that markets and releases another studio's films, taking a share.",
+      "Franchise": "A series of films built on the same characters.",
+      "Box office": "Ticket sales."
+    }
+  },
+  "skills": [
+    "Negotiation",
+    "Independence"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Heart",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "heart",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Monsters, Inc.",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "monsters",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Nemo",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "nemo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Hits",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "hits",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Shrek",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "shrek",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "awareness",
+            "value": 300
+          }
+        ]
+      },
+      {
+        "note": "Shrek 2",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "shrek2",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Volume",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "volume",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      }
+    ]
+  }
+}

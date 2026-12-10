@@ -365,3 +365,17 @@ test('Phase 3: Disrupt or Be Disrupted campaign pages are playable and accessibl
   await page.getByRole('button', { name: 'Start full campaign' }).click();
   for (const name of ['DoorDash', 'Uber Eats', 'Grubhub']) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
 });
+
+test('Phase 4: Culture Controls Everything campaign pages are playable and accessible', async ({ page }) => {
+  test.setTimeout(180_000); // many pages, each with an axe scan
+  for (const id of Array.from({ length: 15 }, (_, i) => `BB0${41 + i}`)) {
+    await page.goto(`/campaigns/${id}`);
+    await expect(page.getByRole('button', { name: 'Start full campaign' })).toBeVisible();
+    await expect(page.getByText(/not playable yet/)).toHaveCount(0);
+    await noOverflow(page); await axe(page, `campaign ${id}`);
+  }
+  // A historic battle without logo files shows typeset company names.
+  await page.goto('/campaigns/BB052');
+  await page.getByRole('button', { name: 'Start full campaign' }).click();
+  for (const name of ["Hearst's New York Journal", "Pulitzer's New York World"]) await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+});

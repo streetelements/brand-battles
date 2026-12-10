@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "bb054-s03-debt",
+  "slug": "bb054-s03-debt",
+  "version": 1,
+  "status": "published",
+  "mode": "historic",
+  "fictional": false,
+  "campaignId": "BB054",
+  "scenarioId": "BB054-S03",
+  "title": "Debt",
+  "subtitle": "2002 to 2006: a dividend, a bankruptcy and a $6.6 billion buyout.",
+  "industry": "Toy retail",
+  "era": "2002-2006",
+  "jurisdiction": "United States",
+  "currency": "USD",
+  "estimatedMinutes": 10,
+  "formats": [
+    "quick"
+  ],
+  "companies": [
+    {
+      "id": "toys-r-us",
+      "name": "Toys R Us",
+      "tagline": "The big-box toy superstore chain.",
+      "playable": true,
+      "color": "#0C4DA2",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 9200,
+        "loyalty": 6200,
+        "trust": 8400,
+        "innovation": 6000,
+        "distribution": 8800,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "toys-r-us/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "kb-toys",
+      "name": "KB Toys",
+      "tagline": "The mall toy chain that began as Kay-Bee.",
+      "playable": true,
+      "color": "#C8102E",
+      "initial": {
+        "cashCents": 26000000,
+        "debtCents": 0,
+        "priceCents": 200,
+        "unitCostCents": 100,
+        "fixedCostCents": 1560000,
+        "capacity": 60000,
+        "awareness": 8000,
+        "loyalty": 6200,
+        "trust": 7000,
+        "innovation": 8200,
+        "distribution": 8400,
+        "risk": 5000
+      },
+      "logo": {
+        "file": "kb-toys/original.svg",
+        "rights": "pending"
+      }
+    },
+    {
+      "id": "others",
+      "name": "Other toy sellers",
+      "tagline": "Walmart, Target, Amazon and others.",
+      "playable": false,
+      "color": "#9A95A8",
+      "initial": {
+        "cashCents": 100000000,
+        "debtCents": 0,
+        "priceCents": 185,
+        "unitCostCents": 85,
+        "fixedCostCents": 1300000,
+        "capacity": 110000,
+        "awareness": 8200,
+        "loyalty": 6000,
+        "trust": 6500,
+        "innovation": 5800,
+        "distribution": 9000,
+        "risk": 5000
+      }
+    }
+  ],
+  "segments": [
+    {
+      "id": "parents",
+      "name": "Parents shopping for gifts",
+      "weightBp": 5000,
+      "referencePriceCents": 200,
+      "priceSensitivityBp": 12000
+    },
+    {
+      "id": "impulse",
+      "name": "Mall and impulse shoppers",
+      "weightBp": 3000,
+      "referencePriceCents": 195,
+      "priceSensitivityBp": 13000
+    },
+    {
+      "id": "collectors",
+      "name": "Collectors and hobbyists",
+      "weightBp": 2000,
+      "referencePriceCents": 215,
+      "priceSensitivityBp": 8000
+    }
+  ],
+  "market": {
+    "baseDemandUnits": 100000,
+    "interestRateBpPerRound": 200,
+    "attractionExponent": 2
+  },
+  "objectives": [
+    {
+      "metric": "shareGainBp",
+      "label": "Market share gained",
+      "baseline": -100,
+      "target": 150,
+      "direction": "higher",
+      "weight": 25
+    },
+    {
+      "metric": "cumulativeOperatingProfitCents",
+      "label": "Operating profit",
+      "baseline": 3400000,
+      "target": 6700000,
+      "direction": "higher",
+      "weight": 30
+    },
+    {
+      "metric": "cashRetainedBp",
+      "label": "Cash resilience (net of debt)",
+      "baseline": 11300,
+      "target": 12550,
+      "direction": "higher",
+      "weight": 15
+    },
+    {
+      "metric": "finalTrust",
+      "label": "Brand trust",
+      "baseline": 7000,
+      "target": 10000,
+      "direction": "higher",
+      "weight": 20
+    },
+    {
+      "metric": "finalInnovation",
+      "label": "Product edge",
+      "baseline": 6000,
+      "target": 8200,
+      "direction": "higher",
+      "weight": 10
+    }
+  ],
+  "rounds": [
+    {
+      "id": "bb054s3-r1",
+      "title": "The Dividend",
+      "date": "April 2002",
+      "brief": "April 2002. KB pays its owners an $85 million dividend, funded with $66 million in loans.",
+      "sideBriefs": {
+        "toys-r-us": "2002. Your rival is borrowing to pay its owners.",
+        "kb-toys": "2002. Take a dividend with borrowed money?"
+      },
+      "quietWeight": 10000,
+      "events": [],
+      "options": [
+        {
+          "id": "bb054s3-r1-toy-1",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-toy-2",
+          "title": "Holiday pricing",
+          "text": "Share.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "holiday",
+              "on": true
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-toy-3",
+          "title": "More exclusives",
+          "text": "Loyalty.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-toy-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-kb--1",
+          "title": "Pay the dividend",
+          "text": "Owners paid.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "dividend",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "More debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-kb--2",
+          "title": "Invest in stores",
+          "text": "Health.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "invest",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Owners unhappy.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-kb--3",
+          "title": "Pay down debt",
+          "text": "Safety.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "No payout.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r1-kb--hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb054s3-r2",
+      "title": "Bankruptcy",
+      "date": "January 2004",
+      "brief": "January 2004. KB files for bankruptcy and closes hundreds of stores.",
+      "sideBriefs": {
+        "toys-r-us": "2004. KB is shrinking.",
+        "kb-toys": "2004. Too much debt, falling mall traffic."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb054s3-r2-press",
+          "headline": "A wave of press coverage (simulated event)",
+          "body": "Simulated: media attention lifts both brands.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "awareness",
+              "value": 300
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb054s3-r2-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb054s3-r2-toy-1",
+          "title": "Win KB shoppers",
+          "text": "Share.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "win",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-toy-2",
+          "title": "Steady",
+          "text": "Calm.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Steady.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-toy-3",
+          "title": "Cut costs",
+          "text": "Margin.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Thin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-toy-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-kb--1",
+          "title": "Close stores",
+          "text": "Survive.",
+          "tags": [
+            "efficiency",
+            "conserve"
+          ],
+          "costCents": 400000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": -150000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "close",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-kb--2",
+          "title": "Find a buyer",
+          "text": "Prentice.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "prentice",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Control.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-kb--3",
+          "title": "Keep stores",
+          "text": "Hope.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cash.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r2-kb--hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bb054s3-r3",
+      "title": "$6.6 Billion",
+      "date": "March 2005",
+      "brief": "March 17, 2005. Bain Capital, KKR and Vornado agree to buy Toys R Us for $6.6 billion.",
+      "sideBriefs": {
+        "toys-r-us": "2005. A buyout that leaves you with billions in debt.",
+        "kb-toys": "2005. Your rival is now leveraged too."
+      },
+      "quietWeight": 3000,
+      "events": [
+        {
+          "id": "bb054s3-r3-boom",
+          "headline": "Consumer spending rises (simulated event)",
+          "body": "Simulated: demand grows across the market.",
+          "weight": 3000,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "market",
+              "field": "demandModifierBp",
+              "value": 700
+            }
+          ],
+          "once": true
+        },
+        {
+          "id": "bb054s3-r3-squeeze",
+          "headline": "Costs rise across the industry (simulated event)",
+          "body": "Simulated: supplier costs climb for everyone.",
+          "weight": 2500,
+          "requirements": [],
+          "effects": [
+            {
+              "op": "add",
+              "target": "all_brands",
+              "field": "unitCostCents",
+              "value": 5
+            }
+          ],
+          "once": true
+        }
+      ],
+      "options": [
+        {
+          "id": "bb054s3-r3-toy-1",
+          "title": "Accept the buyout",
+          "text": "Private.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "fixedCostCents",
+              "value": 200000
+            },
+            {
+              "op": "setFlag",
+              "target": "self",
+              "flag": "tlbo",
+              "on": true
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Billions in debt.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-toy-2",
+          "title": "Stay public",
+          "text": "Flexible.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Pressure.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-toy-3",
+          "title": "Sell assets",
+          "text": "Cash.",
+          "tags": [
+            "conserve"
+          ],
+          "costCents": 500000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "cashCents",
+              "value": 1800000
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 100
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Smaller.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-toy-hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "toys-r-us"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-kb--1",
+          "title": "Rebuild",
+          "text": "Stores.",
+          "tags": [
+            "trust",
+            "quality"
+          ],
+          "costCents": 900000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": 800
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": 200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-kb--2",
+          "title": "Closeouts",
+          "text": "Value.",
+          "tags": [
+            "price"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "priceCents",
+              "value": -10
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "awareness",
+              "value": 200
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "trust",
+              "value": -250
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "loyalty",
+              "value": -200
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Margin.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-kb--3",
+          "title": "Online",
+          "text": "Future.",
+          "tags": [
+            "distribution"
+          ],
+          "costCents": 1100000,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "add",
+              "target": "self",
+              "field": "distribution",
+              "value": 1000
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Cost.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        },
+        {
+          "id": "bb054s3-r3-kb--hold",
+          "title": "Hold course and protect cash",
+          "text": "Trim overhead 1.5% and keep spending flat.",
+          "tags": [
+            "conserve",
+            "efficiency"
+          ],
+          "costCents": 0,
+          "costKind": "opex",
+          "effects": [
+            {
+              "op": "multiply",
+              "target": "self",
+              "field": "fixedCostCents",
+              "factorBp": 9850
+            },
+            {
+              "op": "add",
+              "target": "self",
+              "field": "risk",
+              "value": -500
+            }
+          ],
+          "requirements": [],
+          "tradeoff": "Lowest risk. Your rival gets a free move.",
+          "advisorNotes": {},
+          "timeToImpact": "immediate",
+          "reversible": true,
+          "sides": [
+            "kb-toys"
+          ]
+        }
+      ]
+    }
+  ],
+  "rivalPolicy": [
+    {
+      "id": "hold",
+      "label": "Holds course",
+      "headline": "Rival sticks with its plan",
+      "tags": [
+        "conserve"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [],
+      "requirements": [],
+      "baseWeight": 2000,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "toys-r-us-ads",
+      "label": "Runs a big campaign",
+      "headline": "Toys R Us launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "toys-r-us"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "toys-r-us-launch",
+      "label": "Launches something new",
+      "headline": "Toys R Us launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "toys-r-us"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "toys-r-us-reach",
+      "label": "Expands its reach",
+      "headline": "Toys R Us expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "toys-r-us"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "toys-r-us-price",
+      "label": "Cuts prices",
+      "headline": "Toys R Us cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "toys-r-us"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "toys-r-us-cut",
+      "label": "Trims costs",
+      "headline": "Toys R Us trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "toys-r-us"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    },
+    {
+      "id": "kb-toys-ads",
+      "label": "Runs a big campaign",
+      "headline": "KB Toys launches a big ad campaign",
+      "tags": [
+        "marketing"
+      ],
+      "costCents": 1200000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "loyalty",
+          "value": 200
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kb-toys"
+      ],
+      "baseWeight": 3000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "marketing",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kb-toys-launch",
+      "label": "Launches something new",
+      "headline": "KB Toys launches a new product",
+      "tags": [
+        "innovation"
+      ],
+      "costCents": 1300000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "innovation",
+          "value": 900
+        },
+        {
+          "op": "add",
+          "target": "self",
+          "field": "awareness",
+          "value": 300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kb-toys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "innovation",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kb-toys-reach",
+      "label": "Expands its reach",
+      "headline": "KB Toys expands into new locations and channels",
+      "tags": [
+        "distribution"
+      ],
+      "costCents": 1100000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "distribution",
+          "value": 800
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kb-toys"
+      ],
+      "baseWeight": 2500,
+      "modifiers": [
+        {
+          "whenPlayerTag": "distribution",
+          "addWeight": 1500
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kb-toys-price",
+      "label": "Cuts prices",
+      "headline": "KB Toys cuts prices",
+      "tags": [
+        "price"
+      ],
+      "costCents": 0,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "add",
+          "target": "self",
+          "field": "priceCents",
+          "value": -8
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kb-toys"
+      ],
+      "baseWeight": 1000,
+      "modifiers": [
+        {
+          "whenPlayerTag": "price",
+          "addWeight": 3000
+        }
+      ],
+      "aggressive": true
+    },
+    {
+      "id": "kb-toys-cut",
+      "label": "Trims costs",
+      "headline": "KB Toys trims costs",
+      "tags": [
+        "efficiency"
+      ],
+      "costCents": 500000,
+      "costKind": "opex",
+      "effects": [
+        {
+          "op": "multiply",
+          "target": "self",
+          "field": "fixedCostCents",
+          "factorBp": 9300
+        }
+      ],
+      "requirements": [],
+      "sides": [
+        "kb-toys"
+      ],
+      "baseWeight": 1200,
+      "modifiers": [],
+      "aggressive": false
+    }
+  ],
+  "difficultyProfiles": {
+    "explorer": {
+      "label": "Explorer",
+      "description": "More cash, a calmer rival, softer shocks, numeric estimates and definitions.",
+      "startingCashBp": 12000,
+      "rivalAggressionBp": 6000,
+      "eventSeverityBp": 7000,
+      "estimates": "numeric",
+      "definitions": true
+    },
+    "competitor": {
+      "label": "Competitor",
+      "description": "Balanced. Estimates show direction only.",
+      "startingCashBp": 10000,
+      "rivalAggressionBp": 10000,
+      "eventSeverityBp": 10000,
+      "estimates": "directional",
+      "definitions": false
+    },
+    "executive": {
+      "label": "Executive",
+      "description": "Lean and leveraged: 10% of normal cash plus a $140,000 loan due at the end of round 3, higher overhead (Toys R Us x1.80, KB Toys x1.95), a sharper rival, harsher shocks and no estimates.",
+      "startingCashBp": 1000,
+      "fixedCostBp": 18750,
+      "rivalAggressionBp": 17000,
+      "eventSeverityBp": 16000,
+      "estimates": "hidden",
+      "definitions": false,
+      "loan": {
+        "principalCents": 14000000,
+        "dueRound": 3
+      },
+      "sideFixedCostBp": {
+        "toys-r-us": 18000,
+        "kb-toys": 19500
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "cavac-bain",
+      "title": "KB Toys under Bain Capital",
+      "url": "https://cavac.at/cavacopedia/KB%20Toys",
+      "publisher": "Cavacopedia (Wikipedia mirror)",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Bain Capital bought KB in December 2000 for $305 million, contributing $18.1 million with the rest financed by bank loans; in April 2002 KB paid Bain an $85 million dividend, financed with $66 million in loans; KB exited Chapter 11 in August 2005."
+    },
+    {
+      "id": "perenews-kb",
+      "title": "Prentice-backed KB Toys files bankruptcy",
+      "url": "https://www.perenews.com/prentice-backed-kb-toys-files-bankruptcy/",
+      "publisher": "Private Equity Real Estate News",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "KB entered bankruptcy in 2004 with Bain and management accused of stripping $120 million; a creditors group sued; Prentice bought KB out of bankruptcy and in 2008 KB filed again, planning to go out of business.",
+      "publishedDate": "2008-12"
+    },
+    {
+      "id": "remind-kb",
+      "title": "Whatever happened to Kay-Bee Toy and Hobby?",
+      "url": "https://www.remindmagazine.com/article/38097/kb-toys-whatever-happened-mall-store/",
+      "publisher": "Remind Magazine",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "By 2004, burdened by debt and declining mall traffic, KB filed for bankruptcy and closed hundreds of stores."
+    },
+    {
+      "id": "wiki-tru",
+      "title": "Toys R Us",
+      "url": "https://en.wikipedia.org/wiki/Toys_%22R%22_Us",
+      "publisher": "Wikipedia",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "John Eyler became CEO in May 2000; on March 17, 2005, Bain Capital, KKR and Vornado announced a $6.6 billion leveraged buyout; in August 2021 WHP Global said Toys R Us would open over 400 shops inside Macy's from 2022."
+    },
+    {
+      "id": "rg-tru",
+      "title": "Toys R Us: what went wrong?",
+      "url": "https://www.retailgazette.co.uk/blog/2018/03/toys-r-us-went-wrong-part-1/",
+      "publisher": "Retail Gazette",
+      "accessDate": "2026-12-09",
+      "confidence": "medium",
+      "excerpt": "In 2000 Toys R Us signed a 10-year deal to be Amazon's sole toy supplier; in 2006 it sued Amazon for breaking the deal and won $51 million by 2009; it filed for Chapter 11 in September 2017.",
+      "publishedDate": "2018-03"
+    },
+    {
+      "id": "business-wars",
+      "title": "Business Wars (podcast)",
+      "url": "https://podcasts.apple.com/us/podcast/business-wars/id1335814741",
+      "publisher": "Wondery",
+      "accessDate": "2026-12-09",
+      "confidence": "low",
+      "excerpt": "Discovery source only; facts in this scenario are cited to other sources."
+    }
+  ],
+  "factualClaims": [
+    {
+      "text": "Toys R Us was bought for $6.6 billion in 2005.",
+      "sourceIds": [
+        "wiki-tru"
+      ],
+      "asOf": "2005"
+    }
+  ],
+  "assumptionNotes": [
+    "Historical record: dates, events and figures in the round records, timeline and outcome are cited. Everything else is simulation.",
+    "Normalized gameplay values: game dollars, units, prices, costs, cash and the 0-100 brand indices are teaching values, not company financials. Prices do not track inflation.",
+    "Estimated historical conditions: starting positions are game calibration unless a cited figure is named.",
+    "Player-generated alternative history: your choices and the rival's responses can change who wins. Events marked (simulated event) did not necessarily happen; events without that mark are historical and happen in every game.",
+    "Each round settles in cash immediately. No taxes or depreciation. Interest is 2% of debt per round.",
+    "Store counts and deal values are reported figures.",
+    "Some details of the KB buyout were disputed in court; the campaign notes this.",
+    "Executive difficulty only: the player starts with 10% of normal cash plus a $140,000 loan repaid at the end of round 3; overhead is multiplied per company (Toys R Us x1.80, KB Toys x1.95) so a large leader and a small challenger face comparable pressure."
+  ],
+  "history": {
+    "periodStart": "2002",
+    "periodEnd": "2006",
+    "summary": "KB paid Bain an $85 million dividend in 2002 and filed for bankruptcy in 2004; Toys R Us was bought for $6.6 billion in 2005 and sued Amazon in 2006.",
+    "rounds": {
+      "bb054s3-r1": {
+        "date": "April 2002",
+        "actual": "In April 2002 KB paid Bain Capital an $85 million dividend, financed with $66 million in bank loans; creditors later accused Bain and management of stripping $120 million, which Bain denied.",
+        "sourceIds": [
+          "cavac-bain",
+          "perenews-kb"
+        ]
+      },
+      "bb054s3-r2": {
+        "date": "January 2004",
+        "actual": "By 2004, burdened by debt and declining mall traffic, KB filed for bankruptcy and closed hundreds of stores; it exited Chapter 11 in August 2005 under Prentice Capital.",
+        "sourceIds": [
+          "remind-kb",
+          "cavac-bain"
+        ]
+      },
+      "bb054s3-r3": {
+        "date": "March 2005",
+        "actual": "On March 17, 2005, Bain Capital, KKR and Vornado announced a $6.6 billion leveraged buyout of Toys R Us; in 2006 Toys R Us sued Amazon for breaking their deal and won $51 million by 2009.",
+        "sourceIds": [
+          "wiki-tru",
+          "rg-tru"
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "date": "2002-04",
+        "event": "KB dividend.",
+        "sourceIds": [
+          "cavac-bain"
+        ]
+      },
+      {
+        "date": "2004",
+        "event": "KB bankruptcy.",
+        "sourceIds": [
+          "remind-kb"
+        ]
+      },
+      {
+        "date": "2005-03-17",
+        "event": "Toys R Us buyout.",
+        "sourceIds": [
+          "wiki-tru"
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Both chains ended up carrying debt from their owners' deals.",
+      "sourceIds": [
+        "perenews-kb",
+        "wiki-tru"
+      ]
+    },
+    "contested": [
+      "Whether KB's 2002 dividend caused its bankruptcy was disputed; creditors sued and Bain denied the claims."
+    ],
+    "discussion": [
+      "Is borrowing to pay owners ever wise?",
+      "How much debt is too much for a seasonal business?"
+    ]
+  },
+  "briefing": {
+    "situation": "In 2002 KB's owners take a large dividend funded by new loans. Toys R Us is unhappy with Amazon.",
+    "challenges": [
+      "Discount stores sell toys cheaply",
+      "Most sales come at the holidays",
+      "Debt from buyouts"
+    ],
+    "opportunities": [
+      "Wide selection",
+      "Exclusive toys",
+      "Online selling"
+    ],
+    "companyNotes": {
+      "toys-r-us": [
+        "Huge selection in big stores",
+        "Brand loved by kids"
+      ],
+      "kb-toys": [
+        "Small stores in malls",
+        "Impulse buys and closeouts"
+      ]
+    }
+  },
+  "lessonMetadata": {
+    "objectives": [
+      "Explain how buyout debt can weaken a retailer",
+      "Compare mall and big-box retail strategies",
+      "Describe how online competition changed toy retail"
+    ],
+    "vocabulary": {
+      "Category killer": "A big store that dominates one product category.",
+      "Leveraged buyout": "Buying a company mostly with borrowed money that the company must repay.",
+      "Dividend recapitalization": "Borrowing to pay owners a dividend.",
+      "Liquidation": "Closing a business and selling its assets."
+    }
+  },
+  "skills": [
+    "Capital structure",
+    "Contracts"
+  ],
+  "authorId": "better-brand-bureau",
+  "visibility": "public",
+  "campaignEntry": {
+    "notes": "Continuing from the previous scenario: your business carries forward.",
+    "adjust": [
+      {
+        "note": "Amazon",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "amazon",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "distribution",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Own site",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "ownsite",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Relaunch",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "relaunch",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Price pressure",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "pressure",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "loyalty",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "KB web",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "kbweb",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "innovation",
+            "value": 200
+          }
+        ]
+      },
+      {
+        "note": "Strategic",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "strategic",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "trust",
+            "value": 100
+          }
+        ]
+      },
+      {
+        "note": "Buyout debt",
+        "target": "both",
+        "when": [
+          {
+            "kind": "flag",
+            "flag": "lbo",
+            "present": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "add",
+            "target": "self",
+            "field": "fixedCostCents",
+            "value": 100000
+          }
+        ]
+      }
+    ]
+  }
+}
