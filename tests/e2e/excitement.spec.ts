@@ -51,6 +51,7 @@ test('Blitz clock locks a move at zero; rival transmission, announcer and hype m
   await expect(page.getByText('Challenge link copied. Paste it to a friend.')).toBeVisible();
   const copied = await page.evaluate(() => (window as unknown as { __copied: string }).__copied);
   const url = copied.match(/https?:\/\/\S+\/challenge\/[\w-]+/)![0];
+  await expect(page.getByLabel('Challenge link')).toHaveValue(url);
   const myScore = Number(copied.match(/scored (\d+)\/1000/)![1]);
   await axeClean(page);
 
@@ -76,4 +77,24 @@ test('Trophy room shelves and the sealed daily dossier', async ({ page }) => {
   await expect(page.locator('.dossier')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.dossier')).toHaveCount(0);
+});
+
+test('Challenge link still works where the Clipboard API is missing (http:// or embedded)', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+  });
+  await page.goto('/battles/fizz-frontier/setup');
+  await page.getByRole('button', { name: 'Launch battle' }).click();
+  for (let i = 0; i < 3; i++) {
+    await page.goto(page.url().replace(/\/[^/]+$/, '/decision'));
+    await page.getByRole('group', { name: 'Strategy options' }).getByRole('button').first().click();
+    await page.getByRole('button', { name: /Lock decision/ }).click();
+    await expect(page).toHaveURL(/results/);
+  }
+  await page.goto(page.url().replace(/\/[^/]+$/, '/final'));
+  await page.getByRole('button', { name: 'Challenge a friend' }).click();
+  await expect(page.getByLabel('Challenge link')).toHaveValue(/\/challenge\/[\w-]+$/);
+  await expect(page.getByRole('status').filter({ hasText: /copied|Copying is blocked/ })).toBeVisible();
+  await axeClean(page);
 });

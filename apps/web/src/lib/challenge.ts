@@ -38,6 +38,26 @@ export function verifiedChallengeScore(s: Scenario, c: Challenge): { score: numb
   } catch { return null; }
 }
 
+/** Public site for links that leave this browser. The private preview runs inside claude.ai, so it links to the live site. */
+const PUBLIC_SITE = 'https://battlingbrands.com/';
+
 export function challengeUrl(code: string): string {
-  return `${window.location.origin}${import.meta.env.BASE_URL}challenge/${code}`;
+  const { protocol, origin } = window.location;
+  const base = import.meta.env.VITE_PREVIEW === '1' || !/^https?:$/.test(protocol) ? PUBLIC_SITE : `${origin}${import.meta.env.BASE_URL}`;
+  return `${base}challenge/${code}`;
+}
+
+/** Copies text. Uses the Clipboard API when the page allows it, else a hidden text area (works on http:// and in frames). */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (window.isSecureContext && navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch { /* fall through */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch { return false; }
 }

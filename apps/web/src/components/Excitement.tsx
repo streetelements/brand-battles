@@ -9,7 +9,7 @@ import { scoreSession, type TurnResult } from '@bb/engine';
 import { companyName, type LoadedGame } from '../lib/game';
 import { rivalTaunt, announcerCall } from '../lib/voices';
 import { hypeLevel, hypeWord } from '../lib/hype';
-import { challengeUrl, encodeChallenge } from '../lib/challenge';
+import { challengeUrl, copyText, encodeChallenge } from '../lib/challenge';
 import { computeProgress } from '../lib/progress';
 import { getProfile, listSessions } from '../lib/storage';
 import { prefersReducedMotion } from '../lib/motion';
@@ -92,22 +92,39 @@ export function BlitzClock({ seconds, onExpire, running }: { seconds: number; on
   );
 }
 
-/** Builds a challenge link from a finished standalone battle. */
+/** Builds a challenge link from a finished standalone battle. The link is always shown, so it works even where sharing and copying are blocked. */
 export function ChallengeFriend({ g }: { g: LoadedGame }) {
+  const [link, setLink] = useState<{ url: string; text: string } | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   if (g.run || g.saved.dailyDate) return null;
-  const share = async () => {
+  const build = () => {
     const code = encodeChallenge({ slug: g.scenario.slug, ver: g.scenario.version, setup: g.saved.setup, choices: g.saved.choices, from: getProfile()?.alias || 'A friend' });
     const url = challengeUrl(code);
     const text = `I scored ${scoreSession(g.scenario, g.state).score}/1000 running ${companyName(g.scenario, g.state.side)} in ${g.scenario.title} on Battling Brands. Same market, same luck. Beat me:`;
-    try {
-      if (navigator.share) { await navigator.share({ text, url }); setMsg('Challenge sent.'); }
-      else { await navigator.clipboard.writeText(`${text} ${url}`); setMsg('Challenge link copied. Paste it to a friend.'); }
-    } catch { setMsg('Sharing was cancelled or blocked. Nothing was sent.'); }
+    return { url, text };
+  };
+  const copy = async (l: { url: string; text: string }) => {
+    setMsg((await copyText(`${l.text} ${l.url}`)) ? 'Challenge link copied. Paste it to a friend.' : 'Copying is blocked here. Select the link above and copy it.');
+  };
+  const start = async () => {
+    const l = link ?? build();
+    setLink(l);
+    if (navigator.share && window.isSecureContext) {
+      try { await navigator.share({ text: l.text, url: l.url }); setMsg('Challenge sent.'); return; }
+      catch (e) { if ((e as Error)?.name === 'AbortError') { setMsg('Share cancelled. You can still copy the link.'); return; } }
+    }
+    await copy(l);
   };
   return (
-    <div className="stack" style={{ ['--s' as string]: '6px' }}>
-      <button type="button" className="btn btn-secondary" onClick={share}><Icon name="users" />Challenge a friend</button>
+    <div className="stack challenge-share" style={{ ['--s' as string]: '6px' }}>
+      <button type="button" className="btn btn-secondary" onClick={start}><Icon name="users" />Challenge a friend</button>
+      {link && (
+        <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <label className="sr-only" htmlFor="challenge-link">Challenge link</label>
+          <input id="challenge-link" className="challenge-link" readOnly value={link.url} onFocus={(e) => e.currentTarget.select()} />
+          <button type="button" className="btn btn-ghost" onClick={() => copy(link)}>Copy link</button>
+        </div>
+      )}
       {msg && <span role="status" className="small muted">{msg}</span>}
     </div>
   );
