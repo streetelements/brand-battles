@@ -187,3 +187,8 @@ This is not a substitute for the human playtest required before ready_for_approv
 ## 2026-12-11 run (session 17c: Bookshop.org affiliate links)
 - `pnpm test` 551/551. Web build, then tests/e2e/media.spec.ts 3/3 at 360/768/1440 with axe: one Bookshop link (bookshop.org/a/133044/9780465029174), four library links, affiliate disclosure visible.
 - Manual check in Chrome: /a/133044/9780465029174 opens For God, Country & Coca-Cola with affiliate=133044; 9780553051773, 9780394552736 and 9780375505621 return Bookshop "Page Not Found".
+
+## 2026-12-11 01:58 UTC: custom domain live (HTTP)
+- dns.google NS for battlingbrands.com returns kip.ns.cloudflare.com and samara.ns.cloudflare.com.
+- GitHub Pages settings show "Your site is live at http://battlingbrands.com/" (custom domain DNS check still in progress, so HTTPS certificate not yet issued).
+- Loaded http://battlingbrands.com/ in Chrome: Battling Brands home page renders (title "Battling Brands · Powered by Better Brand Bureau"). Enforce HTTPS pending.
