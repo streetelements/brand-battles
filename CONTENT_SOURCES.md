@@ -1690,3 +1690,6 @@ Every round record cites sources stored in its own scenario. Sources are listed 
 - BB074 (Chobani vs. Dannon vs. Yoplait) is a three-way battle.
 - BB073 reports court rulings in the Havana Club dispute as decided and takes no side on ownership; BB077 reports the 2025 dismissals and pardon without judgment.
 - BB076 shows the 1980 MGM Grand fire only as a fixed historical event with no effect; the game does not simulate gambling.
+
+## Fact-check of dated 2025-2026 claims (Claude, 2026-12-11)
+All 27 dated 2025-2026 `factualClaims` in the 37 recent scenarios were checked by web search; 27 of 27 confirmed, no text changes. Details, verdicts and confirming URLs: `docs/FACT_CHECK_2025_2026.md`. Registry status is unchanged.

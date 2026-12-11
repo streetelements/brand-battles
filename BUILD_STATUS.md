@@ -69,3 +69,9 @@ See `TEST_REPORT.md` "Known issues".
 - `pnpm --filter @bb/web build`: pass, 128 KB gzip JS.
 - `pnpm test:e2e`: 24/24 pass (8 tests x 360/768/1440), zero axe violations (evening).
 - Preview build: `VITE_PREVIEW=1 pnpm --filter @bb/web exec vite build` (memory routing, relative paths) to `apps/web/dist-preview`, smoke-tested end to end locally, then published as a private claude.ai artifact.
+
+
+## Update 2026-12-11 (session 19)
+- Fact-check of all 27 dated 2025-2026 claims complete: 27/27 confirmed, see `docs/FACT_CHECK_2025_2026.md`.
+- Tests: 573/573 unit, 78/78 e2e.
+- Open items needing David: reconnect Cloudflare Workers Builds to GitHub (needs his GitHub password), Bookshop.org affiliate verification, legal review of Privacy/Terms drafts.
