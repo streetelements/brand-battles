@@ -15,6 +15,7 @@ import { sfx, type Cue } from '../lib/audio';
 import { Music } from '../components/Sound';
 import { Beat, BreakingNews, Confetti, LockOverlay, RoundIntro, Shake } from '../components/Cinematic';
 import { ClipCard, clipsFor, DeeperDive } from '../components/Media';
+import { OnlineScore } from '../components/Online';
 import { Announcer, BlitzClock, ChallengeFriend, ChallengeResult, RivalTransmission, ShareCard, TrophyUnlocks } from '../components/Excitement';
 import { dailyStreak } from '../lib/daily';
 import { listSessions } from '../lib/storage';
@@ -683,6 +684,7 @@ export function Final() {
       </section>
       <TrophyUnlocks g={g} />
       <ChallengeResult g={g} score={report.score} />
+      <OnlineScore g={g} />
       {g.run && <CampaignNext g={g} />}
       {!spoils(g) && <DeeperDive campaignId={s.campaignId} heading={g.run ? 'Campaign complete: go deeper' : 'Go deeper'} />}
       <div className="row">

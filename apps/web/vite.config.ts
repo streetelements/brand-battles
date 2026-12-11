@@ -4,7 +4,8 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /** Strict CSP for production builds only (dev needs the React refresh inline preamble). */
-const CSP = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'";
+const API = process.env.VITE_API_URL ? new URL(process.env.VITE_API_URL).origin : '';
+const CSP = `default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'${API ? ` ${API}` : ''}; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'`;
 const csp = (): Plugin => ({
   name: 'bb-csp',
   apply: 'build',
@@ -22,6 +23,22 @@ const spaFallback = (): Plugin => {
     closeBundle() { fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, '404.html')); },
   };
 };
+/** Raw scenario files for the API worker, which checks each against its SHA-256 manifest before use. */
+const scenarioData = (): Plugin => {
+  let outDir = 'dist';
+  let root = '.';
+  return {
+    name: 'bb-scenario-data',
+    apply: 'build',
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); root = c.root; },
+    closeBundle() {
+      const src = path.resolve(root, '../../content/scenarios');
+      const dst = path.join(outDir, 'data/scenarios');
+      fs.mkdirSync(dst, { recursive: true });
+      for (const f of fs.readdirSync(src)) if (f.endsWith('.json')) fs.copyFileSync(path.join(src, f), path.join(dst, f));
+    },
+  };
+};
 const previewMeta = (): Plugin => ({
   name: 'bb-preview-meta',
   apply: 'build',
@@ -30,7 +47,7 @@ const previewMeta = (): Plugin => ({
 
 export default defineConfig({
   base: preview ? './' : (process.env.VITE_BASE ?? '/'),
-  plugins: preview ? [react(), previewMeta()] : [react(), csp(), spaFallback()],
+  plugins: preview ? [react(), previewMeta()] : [react(), csp(), spaFallback(), scenarioData()],
   build: {
     target: 'es2022', sourcemap: !preview, chunkSizeWarningLimit: 1600, outDir: preview ? 'dist-preview' : 'dist',
     rollupOptions: {

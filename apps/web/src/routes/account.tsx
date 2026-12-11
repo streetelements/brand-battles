@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { OnlineSettings } from '../components/Online';
 import { publishedCatalog } from '../lib/content';
 import { ArenaBackdrop, Avatar, AVATAR_IDS, HeroTitle, Icon } from '../components/Art';
 import { computeProgress, RANKS } from '../lib/progress';
@@ -277,6 +278,7 @@ export function SettingsPage() {
         <p className="small muted">Your device's reduced-motion preference is always respected. Nothing important is shown only through animation.</p>
       </fieldset>
       <SoundSettings />
+      <OnlineSettings />
       <section className="stack">
         <h2 className="title">Your data</h2>
         <p className="muted" style={{ margin: 0 }}>Guest saves, profile and settings are stored only in this browser.</p>

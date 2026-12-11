@@ -1,3 +1,4 @@
+import { onlineEnabled } from '../lib/api';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { publishedCatalog, usePlayedContent } from '../lib/content';
@@ -78,6 +79,7 @@ export function Layout() {
           <nav aria-label="Footer">
             <NavLink to="/play">Game modes</NavLink>
             <NavLink to="/help">How to play</NavLink>
+            {onlineEnabled() && <NavLink to="/rankings">Rankings</NavLink>}
             <NavLink to="/scenarios">Scenario library</NavLink>
             <NavLink to="/credits">Logo credits</NavLink>
             <NavLink to="/studio">Production tracker</NavLink>

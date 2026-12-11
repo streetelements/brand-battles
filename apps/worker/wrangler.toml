@@ -1,0 +1,19 @@
+# Battling Brands API (Cloudflare Workers + D1). Deployed with: pnpm --filter @bb/worker run deploy
+name = "battling-brands-api"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Scenario files are hash-checked, so http is safe; switch to https once GitHub issues the certificate.
+CONTENT_ORIGIN = "http://battlingbrands.com"
+ALLOWED_ORIGINS = "https://battlingbrands.com,http://battlingbrands.com,https://www.battlingbrands.com,https://streetelements.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "battling-brands"
+database_id = "bcc703cf-9cdd-498f-bcc3-05e7ad4b7f35"
+migrations_dir = "../../migrations"
+
+[observability]
+enabled = true

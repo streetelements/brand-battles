@@ -15,6 +15,7 @@ import { Layout } from './components/Layout';
 import { SessionShell } from './components/SessionShell';
 import { BattleSelect, Daily, Home, Play } from './routes/public';
 import { Brief, Decision, Final, History, News, Results, WarRoom } from './routes/session';
+import { RankingsPage } from './routes/rankings';
 import { AffiliateDisclosure, Help, HQ, NotFound, Privacy, ProfilePage, SettingsPage, Terms } from './routes/account';
 import { CampaignLibrary, CampaignPage, CampaignRunPage, Credits, ScenarioLibrary, Studio } from './routes/library';
 import { applyMotionClass } from './lib/motion';
@@ -47,6 +48,7 @@ const router = makeRouter([
       { path: '/privacy', element: <Privacy /> },
       { path: '/terms', element: <Terms /> },
       { path: '/affiliate-disclosure', element: <AffiliateDisclosure /> },
+      { path: '/rankings', element: <RankingsPage /> },
       {
         path: '/session/:id',
         element: <SessionShell />,
