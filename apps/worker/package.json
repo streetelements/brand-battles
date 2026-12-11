@@ -5,7 +5,9 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.test.json",
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run --outdir dist"
   },
   "dependencies": {
     "@bb/content": "workspace:*",
@@ -13,5 +15,8 @@
     "@bb/schema": "workspace:*",
     "hono": "4.6.14",
     "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
   }
 }
