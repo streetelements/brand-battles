@@ -84,6 +84,7 @@ export function Layout() {
             <NavLink to="/settings">Settings</NavLink>
             <NavLink to="/privacy">Privacy</NavLink>
             <NavLink to="/terms">Terms</NavLink>
+            <NavLink to="/affiliate-disclosure">Affiliate disclosure</NavLink>
           </nav>
         </div>
       </footer>

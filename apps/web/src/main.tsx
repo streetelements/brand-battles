@@ -15,7 +15,7 @@ import { Layout } from './components/Layout';
 import { SessionShell } from './components/SessionShell';
 import { BattleSelect, Daily, Home, Play } from './routes/public';
 import { Brief, Decision, Final, History, News, Results, WarRoom } from './routes/session';
-import { Help, HQ, NotFound, Privacy, ProfilePage, SettingsPage, Terms } from './routes/account';
+import { AffiliateDisclosure, Help, HQ, NotFound, Privacy, ProfilePage, SettingsPage, Terms } from './routes/account';
 import { CampaignLibrary, CampaignPage, CampaignRunPage, Credits, ScenarioLibrary, Studio } from './routes/library';
 import { applyMotionClass } from './lib/motion';
 import { Navigate } from 'react-router-dom';
@@ -46,6 +46,7 @@ const router = makeRouter([
       { path: '/help', element: <Help /> },
       { path: '/privacy', element: <Privacy /> },
       { path: '/terms', element: <Terms /> },
+      { path: '/affiliate-disclosure', element: <AffiliateDisclosure /> },
       {
         path: '/session/:id',
         element: <SessionShell />,

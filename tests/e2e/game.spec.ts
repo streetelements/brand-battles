@@ -282,6 +282,7 @@ test('Campaign library, scenario library, credits and tracker render honestly', 
   await noOverflow(page); await axe(page, 'scenario library');
   await page.goto('/credits'); await axe(page, 'credits');
   await page.goto('/studio'); await expect(page.getByText('BB078')).toBeVisible(); await axe(page, 'studio');
+  for (const p of ['/privacy', '/terms', '/affiliate-disclosure']) { await page.goto(p); await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); await axe(page, p); }
 });
 
 test('Full campaign: scenario 1 carries cash and choices into scenario 2', async ({ page }) => {

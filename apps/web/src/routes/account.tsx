@@ -324,22 +324,46 @@ export function Help() {
 
 export function Privacy() {
   return (
-    <div className="wrap page stack" style={{ maxWidth: 820 }}>
+    <div className="wrap page stack prose" style={{ maxWidth: 820 }}>
       <h1 className="display h1">Privacy</h1>
-      <p className="notice">Draft for owner and legal review. Not a final policy.</p>
-      <p>As a guest, your saves, profile and settings are stored in your own browser's local storage. This prototype sends no gameplay data to any server, uses no advertising or tracking cookies, and makes no calls to external AI services.</p>
-      <p>You can export or delete everything from Settings at any time. Accounts, classrooms and any server-side storage will come with an updated policy before launch.</p>
+      <p className="notice">Plain-language summary, last updated December 11, 2026. Draft pending legal review.</p>
+      <h2 className="title">What stays on your device</h2>
+      <p>Your saved battles, profile name, trophies, streaks and settings live in your own browser's local storage. Battling Brands does not send them to a server today, and the game makes no calls to AI services while you play. You can export or delete all of it from Settings.</p>
+      <h2 className="title">Hosting</h2>
+      <p>The site is hosted on GitHub Pages, with domain name service from Cloudflare. Like any website host, they receive standard request data such as your IP address and browser type to deliver the page. We do not use advertising or tracking cookies.</p>
+      <h2 className="title">Videos</h2>
+      <p>Archive clips use YouTube's privacy-enhanced mode and load only after you press play. Once you do, YouTube's own privacy policy applies to that video.</p>
+      <h2 className="title">Book links</h2>
+      <p>Some book links go to Bookshop.org through our affiliate account. If you buy, Bookshop.org knows the sale came from us so it can pay a commission. We never see who bought or what else was in the order. See the <Link to="/affiliate-disclosure">affiliate disclosure</Link>.</p>
+      <h2 className="title">Challenge links</h2>
+      <p>A challenge link holds the battle setup, your moves and the display name you chose, encoded in the address itself. Anyone you send it to can see that name and your score.</p>
+      <h2 className="title">Changes</h2>
+      <p>If we add accounts, public leaderboards or classrooms, this page will say exactly what is stored and where before those features go live.</p>
+      <p>Questions: <a href="mailto:david@streetelements.com">david@streetelements.com</a></p>
     </div>
   );
 }
 
 export function Terms() {
   return (
-    <div className="wrap page stack" style={{ maxWidth: 820 }}>
+    <div className="wrap page stack prose" style={{ maxWidth: 820 }}>
       <h1 className="display h1">Terms</h1>
-      <p className="notice">Draft for owner and legal review. Not final terms.</p>
-      <p>Battling Brands is a strategy game. Outcomes are simulated and simplified for learning and play. They are not financial, legal or business advice and are not forecasts for any real company.</p>
-      <p>Companies in the current battle are fictional. Any resemblance to real brands is unintended, and no affiliation or endorsement is implied. There are no cash prizes or gambling mechanics.</p>
+      <p className="notice">Plain-language summary, last updated December 11, 2026. Draft pending legal review.</p>
+      <p>Battling Brands is a strategy game by Street Elements Inc., powered by Better Brand Bureau. Outcomes are simulated and simplified for learning and play. They are not financial, legal or business advice and are not forecasts for any real company.</p>
+      <p>Historic battles use real company names and documented events with cited sources, plus estimated conditions and game values that are labeled as such. What happens after your decisions is alternative history, not a record. Battling Brands is not affiliated with, sponsored by or endorsed by any company shown. Names and logos belong to their owners.</p>
+      <p>Fictional battles use invented companies. Any resemblance to real brands is unintended.</p>
+      <p>The core game is free. There are no cash prizes, wagers or paid advantages.</p>
+      <p>Some links earn a commission. See the <Link to="/affiliate-disclosure">affiliate disclosure</Link>.</p>
+    </div>
+  );
+}
+
+export function AffiliateDisclosure() {
+  return (
+    <div className="wrap page stack prose" style={{ maxWidth: 820 }}>
+      <h1 className="display h1">Affiliate disclosure</h1>
+      <p>Battling Brands is an affiliate of Bookshop.org, an online bookstore that shares its profits with independent bookstores. When a "Buy at Bookshop.org" link leads to a purchase, we may earn a commission at no extra cost to you, and a matching share goes to independent bookstores.</p>
+      <p>We only show a buy link for books we have confirmed are on sale there. Library links and archive videos earn nothing. Books are chosen because they cover the battle, not because of commission.</p>
     </div>
   );
 }
