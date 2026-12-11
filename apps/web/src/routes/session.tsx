@@ -85,7 +85,7 @@ export function Brief() {
             <Can className="hero-can hero-can-l" color={meC.color} name={meC.name} kind={heroObjectFor(s.industry)} logo={artLogo(s, meC)} />
             <div className="hero-center">
               <HeroTitle kicker="Intelligence briefing" line1={`${s.title}:`} line2="Executive briefing" sub={`You run ${meC.name}. Your rival is ${rivalC.name}. ${s.subtitle}`} />
-              <p className="featured-caption"><span className="badge badge-quiet">{s.fictional ? 'Fictional scenario' : `Historic, ${s.era}`}</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
+              <p className="featured-caption"><span className="badge badge-quiet">{s.mode === 'personal' ? 'Personal battle, saved on this device' : s.fictional ? 'Fictional scenario' : `Historic, ${s.era}`}</span> <span className="badge">{s.difficultyProfiles[g.state.difficulty]!.label}</span></p>
               {g.saved.campaign && <CampaignBanner g={g} />}
               {!s.fictional && <p className="tiny muted" style={{ margin: 0 }}>Research beta: sources cited, awaiting editorial review. Your choices and the results are simulated; the record of what really happened appears after each decision.</p>}
             </div>

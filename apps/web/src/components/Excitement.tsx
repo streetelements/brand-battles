@@ -96,7 +96,7 @@ export function BlitzClock({ seconds, onExpire, running }: { seconds: number; on
 export function ChallengeFriend({ g }: { g: LoadedGame }) {
   const [link, setLink] = useState<{ url: string; text: string } | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  if (g.run || g.saved.dailyDate) return null;
+  if (g.run || g.saved.dailyDate || g.scenario.mode === 'personal') return null;
   const build = () => {
     const code = encodeChallenge({ slug: g.scenario.slug, ver: g.scenario.version, setup: g.saved.setup, choices: g.saved.choices, from: getProfile()?.alias || 'A friend' });
     const url = challengeUrl(code);
