@@ -68,7 +68,7 @@ export function Home() {
       <section className="wrap page stack" style={{ ['--s' as string]: '22px', paddingTop: 8 }} aria-label="Ways to play">
         <div className="grid-4">
           <ModeCard icon="hourglass" title="Historic mode" text="Replay real brand rivalries and try to change history." to="/battles?kind=real" status="Play now" />
-          <ModeCard icon="person" title="Personal mode" text="Put your own brand in the arena with your own numbers." status="Planned" />
+          <ModeCard icon="person" title="Personal mode" text="Put your own brand in the arena against a rival you name." to="/personal" status="Play now" />
           <ModeCard icon="bolt" title="Imagined mode" text="Fictional brands, real strategy. Playable right now." to="/battles?kind=fictional" status="Play now" />
           <ModeCard icon="cap" title="Classroom edition" text="Lessons, teams and teacher reports, built for educators." status="Planned" />
         </div>
@@ -146,7 +146,7 @@ export function Play() {
         <ModeCard icon="bolt" title="Imagined" text="Fictional companies in a believable market. Learn the levers without needing anyone's history." to="/battles?kind=fictional" status="Play now" />
         <ModeCard icon="calendar" title="Daily challenge" text="One shared seed per day and difficulty. First finished run counts; replays are practice." to="/daily" status="Play now" />
         <ModeCard icon="hourglass" title="Historic" text="Real rivalries at documented decision points, with every historical fact cited. Start with Coca-Cola vs. Pepsi, 1975 to 1985." to="/battles?kind=real" status="Play now" />
-        <ModeCard icon="person" title="Personal" text="Model your own business with your own numbers, private by default. Arrives with the scenario creator." status="Planned" />
+        <ModeCard icon="person" title="Personal" text="Your business and a rival you name, in a market template that fits. Stays in your browser." to="/personal" status="Play now" />
       </div>
       <p className="muted">Formats: Quick battles run 3 to 5 rounds in about 10 minutes and the daily runs 3 rounds. Campaigns play a full season of 8 to 12 rounds; pick Campaign on the battle setup screen where a battle offers one.</p>
     </div>
@@ -155,7 +155,7 @@ export function Play() {
 
 /* ---------------------------------------------------------------- battle selection */
 
-const DIFF_META: Record<Difficulty, { icon: string; hint: string }> = {
+export const DIFF_META: Record<Difficulty, { icon: string; hint: string }> = {
   explorer: { icon: 'star', hint: 'Learn the basics' },
   competitor: { icon: 'chart', hint: 'A real challenge' },
   executive: { icon: 'trophy', hint: 'High-stakes strategy' },

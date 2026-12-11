@@ -27,6 +27,23 @@ export interface Progress {
   completed: number;
   bestScores: { key: string; label: string; score: number }[];
   achievements: Achievement[];
+  skills: Skill[];
+}
+
+/** Skill tree: each branch grows only from objectives you master (80%+ attainment), counted once per battle, side and difficulty. */
+export interface Skill { id: string; label: string; description: string; mastered: number; level: string; next: number | null }
+const SKILL_BRANCHES: { id: string; label: string; metrics: string[]; description: string }[] = [
+  { id: 'finance', label: 'Finance', metrics: ['cumulativeOperatingProfitCents'], description: 'Hit the operating profit target.' },
+  { id: 'operations', label: 'Operations', metrics: ['cashRetainedBp'], description: 'Finish with the cash target still in the bank.' },
+  { id: 'marketing', label: 'Marketing', metrics: ['shareGainBp', 'finalShareBp'], description: 'Hit the market share target.' },
+  { id: 'innovation', label: 'Innovation', metrics: ['finalInnovation'], description: 'Hit the innovation target.' },
+  { id: 'leadership', label: 'Leadership', metrics: ['finalTrust'], description: 'Hit the customer trust target.' },
+];
+const SKILL_LEVELS: [number, string][] = [[0, 'Untested'], [1, 'Novice'], [3, 'Practiced'], [6, 'Skilled'], [10, 'Expert'], [15, 'Master']];
+function skillLevel(n: number): { level: string; next: number | null } {
+  let i = 0;
+  while (i + 1 < SKILL_LEVELS.length && n >= SKILL_LEVELS[i + 1]![0]) i++;
+  return { level: SKILL_LEVELS[i]![1], next: SKILL_LEVELS[i + 1]?.[0] ?? null };
 }
 
 const COMPLETION_XP = 100;
@@ -38,6 +55,7 @@ export function computeProgress(sessions: SavedSession[]): Progress {
   let xp = 0;
   const completions = new Map<string, number>();
   const mastered = new Set<string>();
+  const skillKeys = new Set<string>();
   const best = new Map<string, { label: string; score: number }>();
   const sides = new Map<string, Set<string>>();
   let survivedCrisis = false, profitableExpansion = false, wonShare = false, executiveFinish = false, legendFinish = false;
@@ -67,6 +85,7 @@ export function computeProgress(sessions: SavedSession[]): Progress {
     for (const c of report.components) {
       const key = `${sc.id}:${s.setup.side}:${s.setup.difficulty}:${c.metric}`;
       if (c.attainmentBp >= 8000 && !mastered.has(key)) { mastered.add(key); xp += MASTERY_XP; }
+      if (c.attainmentBp >= 8000) { const b = SKILL_BRANCHES.find((x) => x.metrics.includes(c.metric)); if (b) skillKeys.add(`${b.id}|${key}`); }
     }
     const cohort = `${sc.id}:${s.setup.side}:${s.setup.difficulty}`;
     const label = `${sc.title} · ${sc.companies.find((c) => c.id === s.setup.side)?.name} · ${s.setup.difficulty}`;
@@ -96,6 +115,10 @@ export function computeProgress(sessions: SavedSession[]): Progress {
     rank: RANKS[rankIdx]!.name,
     nextRank: RANKS[rankIdx + 1] ?? null,
     completed: finished.length,
+    skills: SKILL_BRANCHES.map((b) => {
+      const n = [...skillKeys].filter((k) => k.startsWith(`${b.id}|`)).length;
+      return { id: b.id, label: b.label, description: b.description, mastered: n, ...skillLevel(n) };
+    }),
     bestScores: [...best.entries()].map(([key, v]) => ({ key, ...v })).sort((a, b) => b.score - a.score),
     achievements: [
       { id: 'first-battle', title: 'First Battle', requirement: 'Finish any battle.', earned: completions.size > 0, tier: 'bronze' },

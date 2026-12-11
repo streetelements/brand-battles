@@ -74,7 +74,7 @@ export async function deleteOnline(): Promise<void> {
 
 /** Only standalone and daily runs rank: campaign stages depend on earlier stages. */
 export function rankable(s: SavedSession): boolean {
-  return s.status !== 'active' && !s.campaign;
+  return s.status !== 'active' && !s.campaign && !s.scenarioId.startsWith('personal-');
 }
 
 export function cohortFor(s: SavedSession, slug: string): string {

@@ -23,10 +23,31 @@ export function getScenario(slugOrId: string): Scenario | undefined {
   return loaded.get(slugOrId);
 }
 export function isLoaded(slugOrId: string): boolean {
-  return loaded.has(slugOrId) || !catalogEntry(slugOrId);
+  return loaded.has(slugOrId) || (!catalogEntry(slugOrId) && !localResolver?.(slugOrId));
 }
 
+/** Adds a scenario built in this browser (personal mode). Never shipped, never ranked. */
+export function registerScenario(s: Scenario): void {
+  loaded.set(s.slug, s);
+  loaded.set(s.id, s);
+}
+
+/** Resolves locally built scenarios (personal mode) to the template they are built from. */
+type LocalResolver = (id: string) => { template: string; build: (base: Scenario) => Scenario } | null;
+let localResolver: LocalResolver | null = null;
+export function setLocalResolver(r: LocalResolver): void { localResolver = r; }
+
 function loadOne(slugOrId: string): Promise<Scenario | undefined> {
+  const local = !catalogEntry(slugOrId) ? localResolver?.(slugOrId) : null;
+  if (local) {
+    if (loaded.has(slugOrId)) return Promise.resolve(loaded.get(slugOrId));
+    return loadOne(local.template).then((base) => {
+      if (!base) return undefined;
+      const s = local.build(base);
+      registerScenario(s);
+      return s;
+    });
+  }
   const summary = catalogEntry(slugOrId);
   if (!summary) return Promise.resolve(undefined);
   const hit = loaded.get(summary.slug);

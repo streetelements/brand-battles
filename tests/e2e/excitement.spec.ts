@@ -69,6 +69,8 @@ test('Trophy room shelves and the sealed daily dossier', async ({ page }) => {
   await page.goto('/hq');
   await expect(page.getByRole('heading', { name: 'Trophy room' })).toBeVisible();
   for (const t of ['Gold', 'Silver', 'Bronze']) await expect(page.getByRole('heading', { name: new RegExp(`^${t}`) })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Skill tree' })).toBeVisible();
+  await expect(page.getByText('Untested')).toHaveCount(5);
   await axeClean(page);
   await page.goto('/daily');
   await expect(page.getByText('No streak yet')).toBeVisible();
