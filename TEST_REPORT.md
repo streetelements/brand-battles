@@ -200,3 +200,7 @@ This is not a substitute for the human playtest required before ready_for_approv
 - `pnpm test`: 568/568 (new apps/worker/test/backend.test.ts runs every API test against both the memory store and the real D1 SQL via node:sqlite: anonymous players, server replay scoring, idempotent resubmits, forged/unfinished/stale rejection, daily window and seed checks, first-run-counts for daily, rate limit, alias rerolls, export, delete, CORS, cohort validation, manifest freshness, tampered content rejection).
 - `pnpm --filter @bb/web build`, then tests/e2e/online.spec.ts 6/6 at 360/768/1440 with axe (posting through the real API app via scripts/dev-api.ts; hidden when no API is configured). Launch-polish pages 3/3 viewports with axe.
 - Live smoke test against https://api.battlingbrands.com (in Chrome): health ok (engine 1.1.0); create player 201; fizz-frontier run 201 score 499 rank 1 of 1; forged run 400 ineligible; rankings 200 with the player marked you; DELETE /api/me 200; rankings afterwards 0 players. Local engine score for the same run: 499.
+
+## 2026-12-11 run (session 18b: personal mode, skill tree)
+- `pnpm test` 573/573 (tests/engine/personal.test.ts: all three templates rename both companies everywhere, keep ids and play to the end; name cleaning; skill tree starts untested).
+- `pnpm --filter @bb/web build`, then `pnpm test:e2e` 78/78 at 360/768/1440 with axe, including personal.spec.ts (validation, play, reload, no leaderboard or challenge link, saved list) and the HQ skill tree.
