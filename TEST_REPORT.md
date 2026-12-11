@@ -204,3 +204,8 @@ This is not a substitute for the human playtest required before ready_for_approv
 ## 2026-12-11 run (session 18b: personal mode, skill tree)
 - `pnpm test` 573/573 (tests/engine/personal.test.ts: all three templates rename both companies everywhere, keep ids and play to the end; name cleaning; skill tree starts untested).
 - `pnpm --filter @bb/web build`, then `pnpm test:e2e` 78/78 at 360/768/1440 with axe, including personal.spec.ts (validation, play, reload, no leaderboard or challenge link, saved list) and the HQ skill tree.
+
+## 2026-12-11 Session 19 (fact-check, docs only)
+- `pnpm test`: 573/573 passed (observed).
+- `pnpm --filter @bb/web build`: succeeded.
+- `pnpm test:e2e`: 78/78 passed in 8.6 min (observed).
