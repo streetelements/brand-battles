@@ -75,3 +75,7 @@ See `TEST_REPORT.md` "Known issues".
 - Fact-check of all 27 dated 2025-2026 claims complete: 27/27 confirmed, see `docs/FACT_CHECK_2025_2026.md`.
 - Tests: 573/573 unit, 78/78 e2e.
 - Open items needing David: reconnect Cloudflare Workers Builds to GitHub (needs his GitHub password), Bookshop.org affiliate verification, legal review of Privacy/Terms drafts.
+
+## Update 2026-12-11 (HTTPS)
+- GitHub Pages DNS check succeeded; "Enforce HTTPS" ticked on Dec 11 ~10:45 AM PT (David approved "try GitHub again"). Public DNS (dns.google) returns the four GitHub Pages A records; https://battlingbrands.com serves the game.
+- wrangler.toml CONTENT_ORIGIN switched to https. The deployed worker's dashboard variable still says http until the next API redeploy or a manual dashboard edit.
