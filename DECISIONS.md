@@ -169,3 +169,7 @@ Format: date, decision, reason, who. "Owner" means David approved it; "Claude (p
 ## 2026-12-10 (session 17b): DNS moves to Cloudflare
 - David chose Cloudflare DNS (free plan) for battlingbrands.com instead of GoDaddy DNS. Zone added in David's Cloudflare account (david@streetelements.com), records: A @ 185.199.108.153 / .109.153 / .110.153 / .111.153 and CNAME www -> streetelements.github.io, all DNS only (grey cloud) so GitHub Pages issues the HTTPS certificate. Kept _dmarc TXT and _domainconnect CNAME from the scan.
 - Assigned nameservers: kip.ns.cloudflare.com, samara.ns.cloudflare.com. Pending: replace ns75/ns76.domaincontrol.com at GoDaddy (needs David's sign-in), then Enforce HTTPS in GitHub Pages.
+
+## 2026-12-11 (session 17c): Bookshop.org affiliate
+- David created the Bookshop.org affiliate account "Street Elements Bookshelf" (shop URL bookshop.org/shop/streetelements, affiliate ID 133044, verification requested Dec 10). One umbrella account for all Street Elements sites; per-site lists planned.
+- Book links use https://bookshop.org/a/133044/<ISBN> (confirmed it redirects with affiliate=133044). A buy link shows only when `bookshopVerifiedOn` is set for that ISBN: 3 of 4 BB001 books are out of print and 404 on Bookshop, so they keep only the library link. Disclosure line shown whenever a Bookshop link appears (FTC). Links carry rel="sponsored".

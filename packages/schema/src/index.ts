@@ -506,6 +506,8 @@ export const MediaBook = z.object({
   isbn13: Isbn13,
   note: z.string().min(1),
   verifiedOn: isoDay,
+  /** Date this ISBN was confirmed for sale on Bookshop.org (the product page loads). Omit when it is not sold there: no buy link is shown. */
+  bookshopVerifiedOn: isoDay.optional(),
 });
 export type MediaBook = z.infer<typeof MediaBook>;
 

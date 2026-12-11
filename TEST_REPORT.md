@@ -183,3 +183,7 @@ This is not a substitute for the human playtest required before ready_for_approv
 - `pnpm test`: 8 files, 551/551 passed (new tests/engine/excitement.test.ts, 8 tests: challenge round-trip, tampering, replay-verified score, streaks, voice determinism, hype bounds, trophy set).
 - `pnpm --filter @bb/web build` then `pnpm test:e2e`: first run 65/66, one overflow failure (3 px at 768 on the campaign decision HUD). Fixed by letting the HUD wrap; reran game.spec + excitement.spec 63/63 and media.spec 3/3, at 360, 768 and 1440 with axe.
 - New tests/e2e/excitement.spec.ts: Blitz clock expiry locks a move (fake clock), transmission, hype and announcer visible, challenge link copied, opened in a second page with the replayed score, tampered link rejected; trophy shelves and sealed dossier persist across reload. axe clean on each.
+
+## 2026-12-11 run (session 17c: Bookshop.org affiliate links)
+- `pnpm test` 551/551. Web build, then tests/e2e/media.spec.ts 3/3 at 360/768/1440 with axe: one Bookshop link (bookshop.org/a/133044/9780465029174), four library links, affiliate disclosure visible.
+- Manual check in Chrome: /a/133044/9780465029174 opens For God, Country & Coca-Cola with affiliate=133044; 9780553051773, 9780394552736 and 9780375505621 return Bookshop "Page Not Found".

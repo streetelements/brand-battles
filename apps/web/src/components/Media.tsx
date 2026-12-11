@@ -62,6 +62,10 @@ export function ClipCard({ clip }: { clip: MediaVideo }) {
   );
 }
 
+/** Bookshop.org affiliate (Street Elements Bookshelf). Public link ID, not a secret. */
+export const BOOKSHOP_AFFILIATE_ID = '133044';
+export const bookshopUrl = (isbn13: string) => `https://bookshop.org/a/${BOOKSHOP_AFFILIATE_ID}/${isbn13}`;
+
 function BookItem({ b }: { b: MediaBook }) {
   return (
     <li className="book">
@@ -71,7 +75,7 @@ function BookItem({ b }: { b: MediaBook }) {
         <span className="small muted">{b.authors.join(' and ')} · {b.publisher}, {b.year}</span>
         <span className="small">{b.note}</span>
         <span className="row small" style={{ gap: 14 }}>
-          <a href={`https://bookshop.org/search?keywords=${b.isbn13}`} target="_blank" rel="noreferrer">Buy at Bookshop.org</a>
+          {b.bookshopVerifiedOn && <a href={bookshopUrl(b.isbn13)} target="_blank" rel="noreferrer sponsored">Buy at Bookshop.org</a>}
           <a href={`https://search.worldcat.org/search?q=bn:${b.isbn13}`} target="_blank" rel="noreferrer">Find it at a library</a>
         </span>
       </div>
@@ -106,7 +110,7 @@ export function DeeperDive({ campaignId, heading = 'Go deeper' }: { campaignId: 
           <ul className="books">{m.books.map((b) => <BookItem key={b.id} b={b} />)}</ul>
         </div>
       )}
-      <p className="tiny muted" style={{ margin: 0 }}>Links open other sites. Battling Brands earns nothing from them and is not affiliated with the companies, broadcasters, authors or publishers. Videos and books were checked to exist on {[...m.clips, ...m.videos, ...m.books].map((x) => x.verifiedOn).sort().at(-1)}.</p>
+      <p className="tiny muted" style={{ margin: 0 }}>Links open other sites. {m.books.some((b) => b.bookshopVerifiedOn) && 'Bookshop.org links are affiliate links: if you buy, we may earn a small commission, and a matching share supports independent bookstores. Library links and videos earn nothing. '}Battling Brands is not affiliated with the companies, broadcasters, authors or publishers. Videos and books were checked to exist on {[...m.clips, ...m.videos, ...m.books].map((x) => x.verifiedOn).sort().at(-1)}.</p>
     </section>
   );
 }
