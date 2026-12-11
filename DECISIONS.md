@@ -165,3 +165,7 @@ Format: date, decision, reason, who. "Owner" means David approved it; "Claude (p
 - Challenge links carry setup plus choices in the URL (base64url JSON, validated, sender name sanitized to 24 characters). The score shown is always recomputed by replay; a link that fails replay, is unfinished or targets another scenario version shows no score.
 - Trophy tiers use palette colors (gold = magenta glow, silver = platinum, bronze = violet) because interface chrome is never yellow.
 - HUD now wraps at all widths (campaign pips plus hype meter overflowed 3 px at 768).
+
+## 2026-12-10 (session 17b): DNS moves to Cloudflare
+- David chose Cloudflare DNS (free plan) for battlingbrands.com instead of GoDaddy DNS. Zone added in David's Cloudflare account (david@streetelements.com), records: A @ 185.199.108.153 / .109.153 / .110.153 / .111.153 and CNAME www -> streetelements.github.io, all DNS only (grey cloud) so GitHub Pages issues the HTTPS certificate. Kept _dmarc TXT and _domainconnect CNAME from the scan.
+- Assigned nameservers: kip.ns.cloudflare.com, samara.ns.cloudflare.com. Pending: replace ns75/ns76.domaincontrol.com at GoDaddy (needs David's sign-in), then Enforce HTTPS in GitHub Pages.

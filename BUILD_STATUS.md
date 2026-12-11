@@ -23,7 +23,7 @@ Last updated: 2026-12-10 by Claude (session 17: rival transmissions, announcer, 
 | Campaign library (earlier entry) | Superseded | Registry (`content/registry/campaigns.json`) with BB001 playtesting, BB002 Nike vs. Adidas and BB003 Netflix vs. Blockbuster planned. BB001 (19 sources, Claude fact-checked) and BB002 Nike vs. Adidas (27 sources, 1984 to 1998) playable as research betas, status playtesting. Campaign format built: Fizz Frontier 10-round season. |
 | More fictional battles | Done (local) | Spin Cycle (laundromats) and Heat Check (craft hot sauce), 5 rounds each, balanced. |
 | Fourth difficulty (Legend) | Done (local) | Executive's start plus a rival that never holds course and counters 3x harder, with harsher rival and events. Measured 2 to 15% lower scores than Executive with no rise in careful-play insolvency. |
-| Public deployment | Done | Approved by David Dec 9. Pages source set to GitHub Actions; every push to main builds, tests and deploys to https://streetelements.github.io/brand-battles/ (evidence in TEST_REPORT). |
+| Public deployment | Done (custom domain pending nameserver switch) | Approved by David Dec 9. battlingbrands.com DNS now in Cloudflare (free); GoDaddy nameservers still to be switched. Pages source set to GitHub Actions; every push to main builds, tests and deploys to https://streetelements.github.io/brand-battles/ (evidence in TEST_REPORT). |
 | B1-B3, C | Not started | |
 
 ## Routes
