@@ -100,6 +100,20 @@ export function HQ() {
         <p className="tiny muted" style={{ margin: 0 }}>XP comes from finishing battles (first five per battle) and mastering objectives (80%+ attainment, once each). It unlocks recognition, never a gameplay advantage.</p>
       </section>
 
+      <section className="panel stack" aria-labelledby="sk-h">
+        <div className="panel-head"><Icon name="star" /><h2 id="sk-h" className="title">Skill tree</h2><span className="aside">Grows from objectives you master</span></div>
+        <ul className="skills">
+          {progress.skills.map((k) => (
+            <li key={k.id} className="skill">
+              <div className="row" style={{ justifyContent: 'space-between' }}><strong>{k.label}</strong><span className="small">{k.level}</span></div>
+              <span className="skill-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (k.mastered / 15) * 100)}%` }} /></span>
+              <span className="tiny muted">{k.description} {k.mastered} mastered{k.next !== null ? `, ${k.next - k.mastered} to the next level` : ', top level'}.</span>
+            </li>
+          ))}
+        </ul>
+        <p className="tiny muted" style={{ margin: 0 }}>Each objective counts once per battle, side and difficulty, so the way to grow is to play new battles, both sides and harder levels. This measures play in the game, not a credential.</p>
+      </section>
+
       <div className="grid-2">
         <section className="panel stack" aria-labelledby="best">
           <div className="panel-head"><Icon name="chart" /><h2 id="best" className="title">Personal bests</h2></div>

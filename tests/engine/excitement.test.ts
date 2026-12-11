@@ -86,3 +86,11 @@ describe('trophy room', () => {
     expect(p.achievements.some((a) => a.earned)).toBe(false);
   });
 });
+
+describe('skill tree', () => {
+  it('starts untested and grows only from mastered objectives', () => {
+    const p = computeProgress([]);
+    expect(p.skills.map((k) => k.id)).toEqual(['finance', 'operations', 'marketing', 'innovation', 'leadership']);
+    expect(p.skills.every((k) => k.mastered === 0 && k.level === 'Untested' && k.next === 1)).toBe(true);
+  });
+});
