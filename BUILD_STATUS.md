@@ -24,7 +24,8 @@ Last updated: 2026-12-10 by Claude (session 17: rival transmissions, announcer, 
 | More fictional battles | Done (local) | Spin Cycle (laundromats) and Heat Check (craft hot sauce), 5 rounds each, balanced. |
 | Fourth difficulty (Legend) | Done (local) | Executive's start plus a rival that never holds course and counters 3x harder, with harsher rival and events. Measured 2 to 15% lower scores than Executive with no rise in careful-play insolvency. |
 | Public deployment | Done, HTTPS pending | Approved by David Dec 9. http://battlingbrands.com live via Cloudflare DNS (Dec 11 01:58 UTC); waiting on GitHub certificate to enable Enforce HTTPS. Pages source set to GitHub Actions; every push to main builds, tests and deploys to https://streetelements.github.io/brand-battles/ (evidence in TEST_REPORT). |
-| B1-B3, C | Not started | |
+| Leaderboards backend (B1 rankings) | Live | https://api.battlingbrands.com: anonymous players with generated names, server-replayed scores, daily and per-battle leaderboards, /rankings page, Settings name/export/delete. Worker + D1 on Cloudflare. Auto-deploy from Git waits on David reconnecting Cloudflare's GitHub access. |
+| B1 (rest), B2, B3, C | Not started | Skill tree, seasons, server duels, creator tools, classroom, payments. |
 
 ## Routes
 | Route | Status |
