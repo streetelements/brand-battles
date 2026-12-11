@@ -209,3 +209,8 @@ This is not a substitute for the human playtest required before ready_for_approv
 - `pnpm test`: 573/573 passed (observed).
 - `pnpm --filter @bb/web build`: succeeded.
 - `pnpm test:e2e`: 78/78 passed in 8.6 min (observed).
+
+## 2026-12-11 HTTPS check (observed)
+- GitHub Pages settings: "DNS check successful", Enforce HTTPS checked.
+- dns.google A records: 185.199.108-111.153 (TTL 300). https://battlingbrands.com returned the Battling Brands page.
+- One local Chrome still showed GoDaddy's /lander page from a stale DNS cache; not a site fault.
