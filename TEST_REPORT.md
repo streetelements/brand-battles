@@ -192,3 +192,6 @@ This is not a substitute for the human playtest required before ready_for_approv
 - dns.google NS for battlingbrands.com returns kip.ns.cloudflare.com and samara.ns.cloudflare.com.
 - GitHub Pages settings show "Your site is live at http://battlingbrands.com/" (custom domain DNS check still in progress, so HTTPS certificate not yet issued).
 - Loaded http://battlingbrands.com/ in Chrome: Battling Brands home page renders (title "Battling Brands · Powered by Better Brand Bureau"). Enforce HTTPS pending.
+
+## 2026-12-11 run (session 17d: challenge link fix)
+- `pnpm test` 551/551. Web build, then `pnpm test:e2e` 69/69 at 360/768/1440 with axe, including a new test with navigator.clipboard and navigator.share removed: the link field shows a /challenge/ URL and a status message appears.
