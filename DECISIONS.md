@@ -191,3 +191,7 @@ Format: date, decision, reason, who. "Owner" means David approved it; "Claude (p
 ## 2026-12-11 (session 18b): personal mode and skill tree
 - Personal mode (/personal): the player names their business and a rival and picks one of three fictional industry templates (food and drink, local service, specialty product). The template is cloned with both company names replaced everywhere; ids and economics are unchanged. Specs live in localStorage (`bb-personal`); scenarios are rebuilt on load through a local resolver in lib/content.ts. Personal runs never post to leaderboards and hide Challenge a friend (the friend would not have the scenario). No numbers are entered yet: the spec's "your own numbers" needs the creator (B2) and is not claimed.
 - Skill tree on HQ: Finance (profit objective), Operations (cash retained), Marketing (share), Innovation, Leadership (trust). Grows only from objectives mastered at 80%+, counted once per battle, side and difficulty. Levels at 1, 3, 6, 10, 15. The spec's Negotiation branch is left out because no scenario objective measures it.
+
+## 2026-12-11 Session 19: fact-check of 2025-2026 claims (Claude)
+- Checked all 27 dated 2025-2026 factual claims by web search. All confirmed; no scenario text or version changes. Report: `docs/FACT_CHECK_2025_2026.md`.
+- Decision: a passing date check does not mark any campaign `verified`; full spec section 5 verification and rights review still gate `published`.
