@@ -156,6 +156,26 @@ describe('web catalog (content/catalog.json)', () => {
   });
 });
 
+describe('books (content/media and content/shelf.json)', () => {
+  it('every campaign has a media file with books, or a note saying why there are none', async () => {
+    const { MEDIA } = await import('@bb/content');
+    const registry = (await import('../../content/registry/campaigns.json')).default as unknown as { campaigns?: { id: string }[] } | { id: string }[];
+    const ids = (Array.isArray(registry) ? registry : registry.campaigns ?? []).map((c) => c.id);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const m = MEDIA.find((x) => x.campaignId === id);
+      expect(m, `${id}: add content/media/${id}.json (books, or booksNote saying why none)`).toBeTruthy();
+      expect(m!.books.length > 0 || Boolean(m!.booksNote), `${id} books`).toBe(true);
+    }
+  });
+  it('the Strategy Shelf has 12 distinct books, all sold on Bookshop.org', async () => {
+    const { SHELF } = await import('@bb/content');
+    expect(SHELF.books).toHaveLength(12);
+    expect(new Set(SHELF.books.map((b) => b.isbn13)).size).toBe(12);
+    for (const b of SHELF.books) expect(b.bookshopVerifiedOn, b.title).toBeTruthy();
+  });
+});
+
 describe('campaign media (content/media)', () => {
   it('every clip points at a real round with a historical record, and ids are unique', async () => {
     const { MEDIA, getScenarioByScenarioId, getCampaignDetail } = await import('@bb/content');

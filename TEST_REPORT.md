@@ -2,6 +2,13 @@
 
 Latest run: 2026-12-09 (campaign architecture, 78-campaign registry, BB001 S01-S05, logos). Earlier: Dec 8 late night (campaign format, BB002, BB001 fact-check). Earlier: Dec 8 night (BB001, Spin Cycle, Heat Check, registry). Earlier: Dec 8 evening (BBB logo + Executive liquidity). Earlier: Dec 8 design alignment. First run: 2026-12-07, local Linux container, Node 22.23.5, Chromium (Playwright 1.63.0, headless). Commit: see `git log`. Only observed results are recorded here.
 
+## 2026-12-12 (session 20): books for every battle and the Strategy Shelf
+Observed in this session's sandbox:
+- `pnpm typecheck`: pass (all packages).
+- `pnpm test` (Vitest): 10 files, 575/575 pass, including the two new book tests (every registry campaign has books or a booksNote; Strategy Shelf has 12 distinct Bookshop-sold books).
+- `pnpm --filter @bb/web build`: pass.
+- `npx playwright test`: 78/78 pass in 10.3 min at 360, 768 and 1440 px. `media.spec.ts` now checks the "Read about this rivalry" heading, the open Strategy Shelf, 13 Bookshop links with the affiliate URL, the disclosure and 16 library links. (youtube-nocookie.com is blocked in this sandbox; the test only asserts the embed URL.)
+
 ## Summary
 | Suite | Result |
 |---|---|

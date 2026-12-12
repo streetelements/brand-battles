@@ -517,5 +517,13 @@ export const CampaignMedia = z.object({
   clips: z.array(MediaVideo.extend({ scenarioId: z.string().regex(/^BB\d{3}-S\d{2}$/), roundId: z.string().min(1) })),
   videos: z.array(MediaVideo),
   books: z.array(MediaBook),
-});
+  /** Why there are no books yet, when none checked out (e.g. none in print about this rivalry). Required when books is empty. */
+  booksNote: z.string().min(1).optional(),
+}).refine((m) => m.books.length > 0 || Boolean(m.booksNote), { message: 'A campaign with no books needs booksNote saying why', path: ['booksNote'] });
 export type CampaignMedia = z.infer<typeof CampaignMedia>;
+
+/** The Strategy Shelf: classic strategy and branding books shown at the end of every battle. All sold on Bookshop.org. */
+export const StrategyShelf = z.object({
+  books: z.array(MediaBook.extend({ bookshopVerifiedOn: isoDay })).min(1),
+});
+export type StrategyShelf = z.infer<typeof StrategyShelf>;

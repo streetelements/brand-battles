@@ -6,7 +6,7 @@
  */
 import { useState } from 'react';
 import type { CampaignMedia, MediaBook, MediaVideo } from '@bb/schema';
-import { getMedia } from '../lib/content';
+import { getMedia, SHELF } from '../lib/content';
 import { setTheme, sfx } from '../lib/audio';
 import { Icon } from './Art';
 
@@ -83,18 +83,23 @@ function BookItem({ b }: { b: MediaBook }) {
   );
 }
 
-/** Long-form videos and books, for after the battle. Not shown before play: titles can give away the ending. */
+/** Long-form videos and books, for after the battle. Not shown before play: titles can give away the ending.
+ * Every battle ends with the rivalry's own books (when any checked out) and the Strategy Shelf. */
 export function DeeperDive({ campaignId, heading = 'Go deeper' }: { campaignId: string | undefined; heading?: string }) {
   const m = mediaFor(campaignId);
-  if (!m || (m.videos.length === 0 && m.books.length === 0 && m.clips.length === 0)) return null;
+  const videos = m ? [...m.videos, ...m.clips] : [];
+  const books = m?.books ?? [];
+  const shelf = SHELF.books;
+  const affiliate = shelf.length > 0 || books.some((b) => b.bookshopVerifiedOn);
+  const checked = [...videos, ...books, ...shelf].map((x) => x.verifiedOn).sort().at(-1);
   return (
     <section className="panel stack deeper" aria-labelledby="deeper-h">
-      <div className="panel-head" style={{ marginBottom: 0 }}><Icon name="book" /><h2 id="deeper-h" className="title">{heading}</h2><span className="aside">Real footage and books about this rivalry</span></div>
-      {(m.videos.length > 0 || m.clips.length > 0) && (
+      <div className="panel-head" style={{ marginBottom: 0 }}><Icon name="book" /><h2 id="deeper-h" className="title">{heading}</h2><span className="aside">{m ? 'Real footage and books about this rivalry, plus the Strategy Shelf' : 'The Strategy Shelf'}</span></div>
+      {videos.length > 0 && (
         <div className="stack" style={{ ['--s' as string]: '8px' }}>
           <h3 className="small" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Watch</h3>
           <ul className="deeper-list">
-            {[...m.videos, ...m.clips].map((v) => (
+            {videos.map((v) => (
               <li key={v.id}>
                 <a href={watchUrl(v)} target="_blank" rel="noreferrer"><strong>{v.title}</strong></a>
                 <span className="small muted"> · {KIND[v.kind]}, {v.year} · {v.channel}{v.minutes ? ` · ${v.minutes} min` : ''}</span>
@@ -104,13 +109,19 @@ export function DeeperDive({ campaignId, heading = 'Go deeper' }: { campaignId: 
           </ul>
         </div>
       )}
-      {m.books.length > 0 && (
+      {books.length > 0 && (
         <div className="stack" style={{ ['--s' as string]: '8px' }}>
-          <h3 className="small" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Read</h3>
-          <ul className="books">{m.books.map((b) => <BookItem key={b.id} b={b} />)}</ul>
+          <h3 className="small" style={{ margin: 0, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Read about this rivalry</h3>
+          <ul className="books">{books.map((b) => <BookItem key={b.id} b={b} />)}</ul>
         </div>
       )}
-      <p className="tiny muted" style={{ margin: 0 }}>Links open other sites. {m.books.some((b) => b.bookshopVerifiedOn) && 'Bookshop.org links are affiliate links: if you buy, we may earn a small commission, and a matching share supports independent bookstores. Library links and videos earn nothing. '}Battling Brands is not affiliated with the companies, broadcasters, authors or publishers. Videos and books were checked to exist on {[...m.clips, ...m.videos, ...m.books].map((x) => x.verifiedOn).sort().at(-1)}.</p>
+      {shelf.length > 0 && (
+        <details open className="stack shelf" style={{ ['--s' as string]: '8px' }}>
+          <summary className="small" style={{ textTransform: 'uppercase', letterSpacing: '0.08em', cursor: 'pointer', fontWeight: 700 }}>Strategy Shelf: {shelf.length} classics on winning a market</summary>
+          <ul className="books">{shelf.map((b) => <BookItem key={b.id} b={b} />)}</ul>
+        </details>
+      )}
+      <p className="tiny muted" style={{ margin: 0 }}>Links open other sites. {affiliate && 'Bookshop.org links are affiliate links: if you buy, we may earn a small commission, and a matching share supports independent bookstores. Library links and videos earn nothing. '}Battling Brands is not affiliated with the companies, broadcasters, authors or publishers. Videos and books were checked to exist on {checked}.</p>
     </section>
   );
 }

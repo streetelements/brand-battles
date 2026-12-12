@@ -34,10 +34,13 @@ test('Archive footage unlocks after the round is decided, loads nothing from You
     await page.getByRole('link', { name: /On to round|See final report/ }).click();
   }
   await expect(page.getByRole('heading', { name: 'Go deeper' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Buy at Bookshop.org' })).toHaveCount(1);
+  // This rivalry's 4 books (1 sold on Bookshop.org) plus the 12-book Strategy Shelf.
+  await expect(page.getByRole('heading', { name: 'Read about this rivalry' })).toBeVisible();
+  await expect(page.getByText(/Strategy Shelf: 12 classics/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Buy at Bookshop.org' })).toHaveCount(13);
   await expect(page.getByRole('link', { name: 'Buy at Bookshop.org' }).first()).toHaveAttribute('href', /^https:\/\/bookshop\.org\/a\/133044\/9780465029174$/);
   await expect(page.getByText(/affiliate links/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Find it at a library' })).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'Find it at a library' })).toHaveCount(16);
   await expect(page.getByRole('link', { name: 'Find it at a library' }).first()).toHaveAttribute('href', /worldcat\.org.*9780553051773/);
   await axeClean(page);
 });

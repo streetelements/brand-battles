@@ -29,6 +29,7 @@ This is a new project. Never modify, overwrite or delete earlier Brand Battles p
 - Campaign entry rules (`campaignEntry`) must never take cash: a stage could open with no affordable move. Use ongoing costs (fixedCostCents) or non-cash stats instead (enforced by test). Large `cashCents` extras on later-stage purchases also break careful play; prefer distribution or fixed-cost effects.
 - Three-way battles: list a third company as `C` in the generator; every company the player doesn't control acts each round (`extraRivalIds`, RNG namespace `rival:<id>`). Per-round options are capped at 16.
 - Label four kinds of content distinctly: documented facts (cited), estimated historical conditions (calibration), normalized gameplay values, player-generated alternative history.
+- Books: every campaign ships `content/media/BBxxx.json` with books looked up on Bookshop.org (title, authors, publisher, year, ISBN and availability from the product page, never from memory) or a `booksNote` saying why there are none (test-enforced). Buy links (affiliate 133044) only where `bookshopVerifiedOn` is set. The Strategy Shelf (`content/shelf.json`) shows after every battle.
 - Ads: only via `AdSlot` at transitions, never inside a decision; inert until an approved network is configured; classroom and premium are ad-free.
 
 ## Engine rules that must not drift
