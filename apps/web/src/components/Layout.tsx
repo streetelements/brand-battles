@@ -33,6 +33,9 @@ function routeKey(path: string): string {
   return m ? `session-${m[1]}` : path;
 }
 
+/** Set only when this build is hosted inside the Better Brand Games hub (betterbrandgames.com/battling-brands/). */
+const HUB_URL = (import.meta.env.VITE_HUB_URL as string | undefined) ?? '';
+
 export function Layout() {
   const loc = useLocation();
   const inSession = loc.pathname.startsWith('/session/');
@@ -77,6 +80,7 @@ export function Layout() {
         <div className="wrap">
           <span className="row" style={{ gap: 14 }}><PoweredBy /><span>A strategy game with simulated outcomes, not business advice.</span></span>
           <nav aria-label="Footer">
+            {HUB_URL && <a href={HUB_URL}>Better Brand Games</a>}
             <NavLink to="/play">Game modes</NavLink>
             <NavLink to="/help">How to play</NavLink>
             {onlineEnabled() && <NavLink to="/rankings">Rankings</NavLink>}

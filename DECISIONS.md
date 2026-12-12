@@ -195,3 +195,9 @@ Format: date, decision, reason, who. "Owner" means David approved it; "Claude (p
 ## 2026-12-11 Session 19: fact-check of 2025-2026 claims (Claude)
 - Checked all 27 dated 2025-2026 factual claims by web search. All confirmed; no scenario text or version changes. Report: `docs/FACT_CHECK_2025_2026.md`.
 - Decision: a passing date check does not mark any campaign `verified`; full spec section 5 verification and rights review still gate `published`.
+
+## 2026-12-12: also hosted at betterbrandgames.com/battling-brands/ (Claude)
+- **Two homes, one game.** battlingbrands.com stays live and unchanged (David: keep it, the domain is paid for). The Better Brand Games hub also serves a copy built with `VITE_BASE=/battling-brands/`, synced by `scripts/sync-battling-brands.sh` in streetelements/better-brand-games and pinned to a commit.
+- **Saves are per site.** Browser storage is per origin, so runs on battlingbrands.com and on betterbrandgames.com are kept separately. The hub's game page says so.
+- **Same API and leaderboards.** `https://betterbrandgames.com` added to the API's ALLOWED_ORIGINS. Takes effect only when the API is redeployed.
+- **Back to the hub.** Builds with `VITE_HUB_URL` set show a "Better Brand Games" footer link. battlingbrands.com builds don't set it, so that site looks the same.
