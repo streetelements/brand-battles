@@ -214,3 +214,7 @@ This is not a substitute for the human playtest required before ready_for_approv
 - GitHub Pages settings: "DNS check successful", Enforce HTTPS checked.
 - dns.google A records: 185.199.108-111.153 (TTL 300). https://battlingbrands.com returned the Battling Brands page.
 - One local Chrome still showed GoDaddy's /lander page from a stale DNS cache; not a site fault.
+
+## 2026-12-12 Worker CONTENT_ORIGIN switched to https (observed)
+- Cloudflare dashboard: CONTENT_ORIGIN changed to https://battlingbrands.com and deployed (David approved Dec 12). Matches wrangler.toml.
+- https://api.battlingbrands.com/api/health returned {"ok":true,"engineVersion":"1.1.0"} after the deploy. A run submission (which fetches scenario content) was not re-tested.

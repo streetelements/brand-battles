@@ -78,4 +78,4 @@ See `TEST_REPORT.md` "Known issues".
 
 ## Update 2026-12-11 (HTTPS)
 - GitHub Pages DNS check succeeded; "Enforce HTTPS" ticked on Dec 11 ~10:45 AM PT (David approved "try GitHub again"). Public DNS (dns.google) returns the four GitHub Pages A records; https://battlingbrands.com serves the game.
-- wrangler.toml CONTENT_ORIGIN switched to https. The deployed worker's dashboard variable still says http until the next API redeploy or a manual dashboard edit.
+- wrangler.toml CONTENT_ORIGIN switched to https. Dashboard variable updated to https and deployed on Dec 12.
