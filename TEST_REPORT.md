@@ -8,7 +8,7 @@ Observed in this session's sandbox:
 - `pnpm test` (Vitest): 10 files, 575/575 pass, including the two new book tests (every registry campaign has books or a booksNote; Strategy Shelf has 12 distinct Bookshop-sold books).
 - `pnpm --filter @bb/web build`: pass.
 - `npx playwright test`: 78/78 pass in 10.3 min at 360, 768 and 1440 px. `media.spec.ts` now checks the "Read about this rivalry" heading, the open Strategy Shelf, 13 Bookshop links with the affiliate URL, the disclosure and 16 library links. (youtube-nocookie.com is blocked in this sandbox; the test only asserts the embed URL.)
-- After rebasing on main (3e70823): typecheck pass, 575/575 unit, build pass. First full e2e run: 77/78, one axe `target-size` failure on a book's links at 1440 px. Fixed with a 24px minimum link height in `.book` rows; excitement + media specs 12/12 pass.
+- After rebasing on main (3e70823): typecheck pass, 575/575 unit, build pass. First full e2e run: 77/78, one axe `target-size` failure on a book's links at 1440 px. Fixed with a 24px minimum link height in `.book` rows; excitement + media specs 12/12 pass. Full e2e rerun: 78/78 pass (8.8 min).
 
 ## Summary
 | Suite | Result |
