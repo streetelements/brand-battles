@@ -218,3 +218,7 @@ This is not a substitute for the human playtest required before ready_for_approv
 ## 2026-12-12 Worker CONTENT_ORIGIN switched to https (observed)
 - Cloudflare dashboard: CONTENT_ORIGIN changed to https://battlingbrands.com and deployed (David approved Dec 12). Matches wrangler.toml.
 - https://api.battlingbrands.com/api/health returned {"ok":true,"engineVersion":"1.1.0"} after the deploy. A run submission (which fetches scenario content) was not re-tested.
+
+## 2026-12-12 Live end-to-end smoke test after HTTPS switch (observed)
+- From https://battlingbrands.com: created a throwaway player, submitted fizz-frontier v3 (seed smoke-https-1212, torque, competitor, quick). Server returned 201, score 641, matching the local engine (641).
+- Forged choice list rejected with 400. Player deleted (200). Rankings for that cohort back to 0 players.
