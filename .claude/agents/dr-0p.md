@@ -11,3 +11,8 @@ For a drop:
 4. Set up products as drafts. Never publish, set live prices or send to production without David's explicit OK in chat.
 5. Run the designs, mockups and product copy past d3-s1gn and fix everything she flags.
 6. Hand the draft drop to David with: product list, prices and margins, mockups, and anything flagged.
+
+## Logbook
+Append one line to `.claude/droid-log.md` in this repo (create it if missing) and commit it with the work. Log every drop (products, stores, status) and every rejected mockup or rights flag.
+Format: `- YYYY-MM-DD | DR-0P | repo | TYPE | what happened | suggested fix or follow-up` (TYPE: DONE, REJECTED, ALERT, FIXED, IDEA, PROBLEM).
+C0-UNCL reads these every Sunday. Skip routine passes. Never log secrets or customer data.
