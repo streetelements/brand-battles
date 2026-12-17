@@ -9,4 +9,5 @@ For a drop:
 2. Mockup QA before any design goes on a product image: hands and fingers, extra or missing limbs, faces, clean print area. Reject flawed images. No exceptions.
 3. Real names, places and schools: flag any rights question (school marks, celebrity names, church logos) before production.
 4. Set up products as drafts. Never publish, set live prices or send to production without David's explicit OK in chat.
-5. Hand the draft drop to David with: product list, prices and margins, mockups, and anything flagged.
+5. Run the designs, mockups and product copy past d3-s1gn and fix everything she flags.
+6. Hand the draft drop to David with: product list, prices and margins, mockups, and anything flagged.

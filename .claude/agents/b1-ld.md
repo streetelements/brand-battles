@@ -15,4 +15,4 @@ Rules:
 - Commerce sites: never touch live payment settings, prices or Printify production flags unless David asked for exactly that.
 - Mobile first. Check that the layout holds at 375px wide.
 
-When done, report in plain language: what changed, which files, anything you were unsure about. Then hand off to ch-3k.
+When done, report in plain language: what changed, which files, anything you were unsure about. Then hand off to ch-3k. If the change touches anything visual or customer-facing copy, also hand it to d3-s1gn.
