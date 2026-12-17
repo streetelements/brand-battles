@@ -355,7 +355,7 @@ export function Privacy() {
       <p>A challenge link holds the battle setup, your moves and the display name you chose, encoded in the address itself. Anyone you send it to can see that name and your score.</p>
       <h2 className="title">Changes</h2>
       <p>If we add accounts, public leaderboards or classrooms, this page will say exactly what is stored and where before those features go live.</p>
-      <p>Questions: <a href="mailto:david@streetelements.com">david@streetelements.com</a></p>
+      <p>Questions: <a href="mailto:hello@betterbrandbureau.com">hello@betterbrandbureau.com</a></p>
     </div>
   );
 }
