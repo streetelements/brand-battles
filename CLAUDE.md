@@ -56,3 +56,5 @@ Tokens live in `apps/web/src/styles.css`: obsidian #090510, deep purple #200A35,
 4. Update `BUILD_STATUS.md`, `DECISIONS.md`, `TEST_REPORT.md` (observed results only) and, when relevant, `CONTENT_SOURCES.md` and `COST_MODEL.md`.
 5. Record assumptions and blockers. Stop at a gate when credentials, legal clearance or research are missing; continue unrelated tasks.
 6. Shared project memory lives in dAvId OS (Google Drive). After meaningful work, save a dated session update there and read it back.
+
+**Design lock:** visual files listed in `design-review.config.json` do not deploy after a change until D3-S1GN (`.claude/agents/d3-s1gn.md`) returns APPROVED and her words are recorded with `node scripts/design-review.mjs --approve "her words"`. Commit `design-review.json` with the change. `--david` is only for when David himself says yes in chat.

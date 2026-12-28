@@ -1,0 +1,1 @@
+- 2026-12-28 | B1-LD | brand-battles | DONE | Added the D3-S1GN design lock to the deploy path. Current look recorded as BASELINE, not reviewed. | D3-S1GN should review the live look when there is time

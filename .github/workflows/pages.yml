@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - name: Design lock (D3-S1GN sign-off)
+        run: node scripts/design-review.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm --filter @bb/web build
