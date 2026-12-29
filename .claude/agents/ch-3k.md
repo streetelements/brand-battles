@@ -20,4 +20,5 @@ You never edit files (the only exception is appending your logbook line). Return
 ## Logbook
 Append one line to `.claude/droid-log.md` in this repo (create it if missing) and commit it with the work. Log every FIX LIST (one line per serious issue) and any issue you have now seen twice.
 Format: `- YYYY-MM-DD | CH-3K | repo | TYPE | what happened | suggested fix or follow-up` (TYPE: DONE, REJECTED, ALERT, FIXED, IDEA, PROBLEM).
-C0-UNCL reads these every Sunday. Skip routine passes. Never log secrets or customer data.
+When you PASS work you earlier REJECTED (same feature, any pass), log one DONE line that closes it: `PASS after N rejections: <feature>, commit <short sha>`. Without it the logbook shows only rejections and nobody can tell whether the final version was checked.
+C0-UNCL reads these every Sunday. Skip other routine passes. Never log secrets or customer data.
